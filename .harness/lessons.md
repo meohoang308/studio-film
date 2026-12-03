@@ -41,3 +41,8 @@
   - *Symptom*: Single-frame t=1.2s QC missed mid/late-clip morphs (t=2.1s-5.4s fox ears, yellow backpack, angel wings on puppy), grid re-extraction without REF_MUOP_CAM inflated 1:3 tiny cat head, and 1.3s leading silence + afftdn + unhurried-pace prompt dulled sassy voice punch.
   - *Root Cause*: 1) Sampling only 1 timestamp hid mid/late Veo/Omni hallucinations; 2) Extracting 2x2 panels without REF_MUOP_CAM defaulted to generic big kitten heads; 3) Cross-entity 'winged' token bled onto dog in 2-char Omni shots; 4) Leaving 1.3s pre-speech silence and afftdn filtering killed comedy banter energy.
   - *Crystallized Skill*: `.agents/skills/learned-4frame-temporal-morph-and-sassy-trim-lock/SKILL.md`
+
+- **[2026-12-03 | 1-Chip Master Ensemble Anchor for >=4-Char Room State Changes]** (shared)
+  - *Symptom*: Multi-character shots (`>= 4` chars) like `sh09` degraded into flat 2D dot-eyed chibi faces and lost Cậu Vàng's square head / Bà Tròn's silver hair when attaching `5` separate turnaround chips + a `5,475`-char prompt while simultaneously changing room geometry (`CLOSED -> OPEN` door vs `REF_SET_FOYER_ENTRANCE`).
+  - *Root Cause*: Visual attention dilution across 5 raw reference sheets combined with heavy architectural rewriting caused Nano Banana Pro to fall back to generic chibi priors.
+  - *Fix*: Added `anchor_keyframe_shot_id` + `anchor_edit_prompt` to `scripts/export_flow_dom_macros.py`; anchoring `sh09` to a single verified 4-character master frame (`KF_ep01_sc02_sh10`) locked 100% identical 3D sculpted faces, proportions, and foyer lighting in 1 pass.

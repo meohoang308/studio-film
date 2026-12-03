@@ -178,8 +178,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -193,93 +195,93 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc01_sh02_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.79,
+          "duration_sec": 6.853,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Anh",
               "start_sec": 0.095,
-              "end_sec": 0.516
+              "end_sec": 0.417
             },
             {
               "word": "Xám",
-              "start_sec": 0.486,
-              "end_sec": 0.802
+              "start_sec": 0.387,
+              "end_sec": 0.667
             },
             {
               "word": "coi!",
-              "start_sec": 0.772,
-              "end_sec": 1.055
+              "start_sec": 0.637,
+              "end_sec": 0.885
             },
             {
               "word": "Đời",
-              "start_sec": 1.365,
-              "end_sec": 1.571
+              "start_sec": 1.305,
+              "end_sec": 1.538
             },
             {
               "word": "mèo",
-              "start_sec": 1.541,
-              "end_sec": 1.919
+              "start_sec": 1.508,
+              "end_sec": 1.765
             },
             {
               "word": "phố",
-              "start_sec": 1.889,
-              "end_sec": 2.05
+              "start_sec": 1.845,
+              "end_sec": 2.124
             },
             {
               "word": "hết",
-              "start_sec": 2.02,
-              "end_sec": 2.251
+              "start_sec": 2.094,
+              "end_sec": 2.415
             },
             {
               "word": "nước",
-              "start_sec": 2.221,
-              "end_sec": 2.505
+              "start_sec": 2.525,
+              "end_sec": 2.825
             },
             {
               "word": "chấm,",
-              "start_sec": 2.615,
-              "end_sec": 2.885
+              "start_sec": 3.215,
+              "end_sec": 3.615
             },
             {
               "word": "sáng",
-              "start_sec": 3.255,
-              "end_sec": 3.465
+              "start_sec": 3.705,
+              "end_sec": 3.935
             },
             {
               "word": "súp",
-              "start_sec": 3.435,
-              "end_sec": 3.685
+              "start_sec": 4.445,
+              "end_sec": 4.632
             },
             {
               "word": "thưởng,",
-              "start_sec": 3.785,
-              "end_sec": 4.045
+              "start_sec": 4.602,
+              "end_sec": 4.895
             },
             {
               "word": "tối",
-              "start_sec": 4.445,
-              "end_sec": 4.855
+              "start_sec": 5.065,
+              "end_sec": 5.267
             },
             {
               "word": "độc",
-              "start_sec": 5.035,
-              "end_sec": 5.405
+              "start_sec": 5.237,
+              "end_sec": 5.454
             },
             {
               "word": "chiếm",
-              "start_sec": 5.515,
-              "end_sec": 5.905
+              "start_sec": 5.424,
+              "end_sec": 5.7
             },
             {
               "word": "đệm",
-              "start_sec": 6.135,
-              "end_sec": 6.392
+              "start_sec": 5.67,
+              "end_sec": 5.905
             },
             {
               "word": "cừu!",
-              "start_sec": 6.362,
-              "end_sec": 6.685
+              "start_sec": 6.485,
+              "end_sec": 6.775
             }
           ]
         },
@@ -292,7 +294,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc01_sh02_start.png"
+        "keyframe_start_png": "renders/ep01_sc01_sh02_start.png",
+        "color_matched_mp4": "renders/ep01_sc01_sh02_trimmed.mp4",
+        "trim_start_sec": 1.19,
+        "actual_duration_sec": 6.853,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "STANDARD_WIDE",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -404,8 +410,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -419,98 +427,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc01_sh03_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.05,
+          "duration_sec": 5.1,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Cứ",
               "start_sec": 0.085,
-              "end_sec": 0.317
+              "end_sec": 0.323
             },
             {
               "word": "gáy",
-              "start_sec": 0.287,
-              "end_sec": 0.573
+              "start_sec": 0.293,
+              "end_sec": 0.557
             },
             {
               "word": "sớm",
-              "start_sec": 0.543,
-              "end_sec": 0.773
+              "start_sec": 0.527,
+              "end_sec": 0.729
             },
             {
               "word": "đi",
-              "start_sec": 0.743,
-              "end_sec": 0.916
+              "start_sec": 0.699,
+              "end_sec": 0.88
             },
             {
               "word": "em.",
-              "start_sec": 0.886,
-              "end_sec": 1.105
+              "start_sec": 0.85,
+              "end_sec": 1.055
             },
             {
               "word": "Bố",
-              "start_sec": 2.285,
-              "end_sec": 2.454
+              "start_sec": 1.675,
+              "end_sec": 1.906
             },
             {
               "word": "Còi",
-              "start_sec": 2.424,
-              "end_sec": 2.665
+              "start_sec": 1.876,
+              "end_sec": 2.028
             },
             {
               "word": "vừa",
-              "start_sec": 2.635,
-              "end_sec": 2.911
+              "start_sec": 1.998,
+              "end_sec": 2.259
             },
             {
               "word": "cất",
-              "start_sec": 2.881,
-              "end_sec": 3.145
+              "start_sec": 2.229,
+              "end_sec": 2.505
             },
             {
               "word": "bình",
-              "start_sec": 3.225,
-              "end_sec": 3.54
+              "start_sec": 2.475,
+              "end_sec": 2.84
             },
             {
               "word": "gốm,",
-              "start_sec": 3.51,
-              "end_sec": 3.765
+              "start_sec": 2.81,
+              "end_sec": 2.995
             },
             {
               "word": "Mẹ",
-              "start_sec": 4.265,
-              "end_sec": 4.478
+              "start_sec": 3.345,
+              "end_sec": 3.642
             },
             {
               "word": "Vuông",
-              "start_sec": 4.448,
-              "end_sec": 4.712
+              "start_sec": 3.612,
+              "end_sec": 3.822
             },
             {
               "word": "trải",
-              "start_sec": 4.682,
-              "end_sec": 5.015
+              "start_sec": 3.792,
+              "end_sec": 4.176
             },
             {
               "word": "chiếu",
-              "start_sec": 5.125,
-              "end_sec": 5.336
+              "start_sec": 4.146,
+              "end_sec": 4.41
             },
             {
               "word": "chờ",
-              "start_sec": 5.306,
-              "end_sec": 5.544
+              "start_sec": 4.38,
+              "end_sec": 4.609
             },
             {
               "word": "biến",
-              "start_sec": 5.514,
-              "end_sec": 5.808
+              "start_sec": 4.579,
+              "end_sec": 4.833
             },
             {
               "word": "rồi.",
-              "start_sec": 5.778,
-              "end_sec": 5.975
+              "start_sec": 4.803,
+              "end_sec": 4.995
             }
           ]
         },
@@ -523,7 +531,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc01_sh03_start.png"
+        "keyframe_start_png": "renders/ep01_sc01_sh03_start.png",
+        "color_matched_mp4": "renders/ep01_sc01_sh03_trimmed.mp4",
+        "trim_start_sec": 1.56,
+        "actual_duration_sec": 5.34,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "HIGH_ANGLE_PERCH",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -633,8 +645,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -648,93 +662,93 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc01_sh04_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.26,
+          "duration_sec": 6.08,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Xời!",
               "start_sec": 0.095,
-              "end_sec": 0.285
+              "end_sec": 0.355
             },
             {
               "word": "Trải",
-              "start_sec": 0.815,
-              "end_sec": 1.086
+              "start_sec": 0.925,
+              "end_sec": 1.145
             },
             {
               "word": "chiếu",
-              "start_sec": 1.056,
-              "end_sec": 1.256
+              "start_sec": 1.245,
+              "end_sec": 1.468
             },
             {
               "word": "là",
-              "start_sec": 1.226,
-              "end_sec": 1.386
+              "start_sec": 1.438,
+              "end_sec": 1.622
             },
             {
               "word": "dọn",
-              "start_sec": 1.356,
-              "end_sec": 1.575
+              "start_sec": 1.592,
+              "end_sec": 1.865
             },
             {
               "word": "sạp",
-              "start_sec": 1.705,
-              "end_sec": 1.835
+              "start_sec": 2.005,
+              "end_sec": 2.165
             },
             {
               "word": "bày",
-              "start_sec": 1.925,
-              "end_sec": 2.186
+              "start_sec": 2.255,
+              "end_sec": 2.491
             },
             {
               "word": "quà",
-              "start_sec": 2.156,
-              "end_sec": 2.423
+              "start_sec": 2.461,
+              "end_sec": 2.792
             },
             {
               "word": "sinh",
-              "start_sec": 2.393,
-              "end_sec": 2.605
+              "start_sec": 2.762,
+              "end_sec": 2.975
             },
             {
               "word": "nhật",
-              "start_sec": 2.735,
-              "end_sec": 2.912
+              "start_sec": 3.115,
+              "end_sec": 3.318
             },
             {
               "word": "sớm",
-              "start_sec": 2.882,
-              "end_sec": 3.182
+              "start_sec": 3.288,
+              "end_sec": 3.554
             },
             {
               "word": "cho",
-              "start_sec": 3.152,
-              "end_sec": 3.44
+              "start_sec": 3.524,
+              "end_sec": 3.814
             },
             {
               "word": "thái",
-              "start_sec": 3.41,
-              "end_sec": 3.677
+              "start_sec": 3.784,
+              "end_sec": 4.056
             },
             {
               "word": "tử",
-              "start_sec": 3.647,
-              "end_sec": 3.805
+              "start_sec": 4.026,
+              "end_sec": 4.185
             },
             {
               "word": "Mướp",
-              "start_sec": 3.905,
-              "end_sec": 4.121
+              "start_sec": 4.265,
+              "end_sec": 4.483
             },
             {
               "word": "chứ",
-              "start_sec": 4.091,
-              "end_sec": 4.365
+              "start_sec": 4.453,
+              "end_sec": 4.705
             },
             {
               "word": "gì!",
-              "start_sec": 4.885,
-              "end_sec": 5.135
+              "start_sec": 5.645,
+              "end_sec": 5.945
             }
           ]
         },
@@ -747,7 +761,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc01_sh04_start.png"
+        "keyframe_start_png": "renders/ep01_sc01_sh04_start.png",
+        "color_matched_mp4": "renders/ep01_sc01_sh04_trimmed.mp4",
+        "trim_start_sec": 1.34,
+        "actual_duration_sec": 6.32,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "WORMS_EYE_LOW",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -858,8 +876,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -873,98 +893,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc01_sh05_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 4.97,
+          "duration_sec": 6.53,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Sinh",
               "start_sec": 0.095,
-              "end_sec": 0.277
+              "end_sec": 0.287
             },
             {
               "word": "nhật",
-              "start_sec": 0.247,
-              "end_sec": 0.507
+              "start_sec": 0.257,
+              "end_sec": 0.467
             },
             {
               "word": "mày",
-              "start_sec": 0.477,
-              "end_sec": 0.654
+              "start_sec": 0.437,
+              "end_sec": 0.636
             },
             {
               "word": "tháng",
-              "start_sec": 0.624,
-              "end_sec": 0.939
+              "start_sec": 0.606,
+              "end_sec": 0.859
             },
             {
               "word": "mười",
-              "start_sec": 0.909,
-              "end_sec": 1.08
+              "start_sec": 0.829,
+              "end_sec": 1.12
             },
             {
               "word": "một.",
-              "start_sec": 1.05,
-              "end_sec": 1.215
+              "start_sec": 1.09,
+              "end_sec": 1.445
             },
             {
               "word": "Còn",
-              "start_sec": 1.955,
-              "end_sec": 2.187
+              "start_sec": 1.535,
+              "end_sec": 1.804
             },
             {
               "word": "ngoài",
-              "start_sec": 2.157,
-              "end_sec": 2.398
+              "start_sec": 1.774,
+              "end_sec": 2.176
             },
             {
               "word": "hành",
-              "start_sec": 2.368,
-              "end_sec": 2.62
+              "start_sec": 2.146,
+              "end_sec": 2.55
             },
             {
               "word": "lang",
-              "start_sec": 2.59,
-              "end_sec": 2.815
+              "start_sec": 2.52,
+              "end_sec": 2.825
             },
             {
               "word": "vừa",
-              "start_sec": 3.035,
-              "end_sec": 3.181
+              "start_sec": 3.895,
+              "end_sec": 4.197
             },
             {
               "word": "có",
-              "start_sec": 3.151,
-              "end_sec": 3.471
+              "start_sec": 4.167,
+              "end_sec": 4.483
             },
             {
               "word": "tiếng",
-              "start_sec": 3.441,
-              "end_sec": 3.741
+              "start_sec": 4.453,
+              "end_sec": 4.815
             },
             {
               "word": "thang",
-              "start_sec": 3.711,
-              "end_sec": 3.972
+              "start_sec": 5.005,
+              "end_sec": 5.297
             },
             {
               "word": "máy",
-              "start_sec": 3.942,
-              "end_sec": 4.195
+              "start_sec": 5.267,
+              "end_sec": 5.627
             },
             {
               "word": "dừng",
-              "start_sec": 4.315,
-              "end_sec": 4.5
+              "start_sec": 5.597,
+              "end_sec": 5.866
             },
             {
               "word": "kia",
-              "start_sec": 4.47,
-              "end_sec": 4.76
+              "start_sec": 5.836,
+              "end_sec": 6.128
             },
             {
               "word": "kìa.",
-              "start_sec": 4.73,
-              "end_sec": 4.875
+              "start_sec": 6.098,
+              "end_sec": 6.465
             }
           ]
         },
@@ -977,7 +997,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc01_sh05_start.png"
+        "keyframe_start_png": "renders/ep01_sc01_sh05_start.png",
+        "color_matched_mp4": "renders/ep01_sc01_sh05_trimmed.mp4",
+        "trim_start_sec": 0.05,
+        "actual_duration_sec": 6.77,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "HIGH_ANGLE_PERCH",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -1117,8 +1141,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_hallway_hum.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.22,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -1139,11 +1165,13 @@
             "at_sec": 1.1,
             "gain_db": -20.0
           }
-        ],
-        "j_cut_lead_sec": 0.22
+        ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh06_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh06_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh06_trimmed.mp4",
+        "actual_duration_sec": 3.5,
+        "trim_end_sec": 0.0
       },
       "max_silent_dur_sec": 3.5,
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
@@ -1287,8 +1315,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_hallway_hum.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -1302,98 +1332,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc02_sh07_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.4,
+          "duration_sec": 5.56,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Tới",
-              "start_sec": 0.015,
-              "end_sec": 0.498
+              "start_sec": 0.095,
+              "end_sec": 0.387
             },
             {
               "word": "cửa",
-              "start_sec": 0.468,
-              "end_sec": 0.974
+              "start_sec": 0.357,
+              "end_sec": 0.667
             },
             {
               "word": "tám",
-              "start_sec": 0.944,
-              "end_sec": 1.356
+              "start_sec": 0.637,
+              "end_sec": 0.919
             },
             {
               "word": "lẻ",
-              "start_sec": 1.326,
-              "end_sec": 1.704
+              "start_sec": 0.889,
+              "end_sec": 1.22
             },
             {
               "word": "hai",
-              "start_sec": 1.674,
-              "end_sec": 2.057
+              "start_sec": 1.19,
+              "end_sec": 1.521
             },
             {
               "word": "rồi",
-              "start_sec": 2.027,
-              "end_sec": 2.441
+              "start_sec": 1.491,
+              "end_sec": 1.839
             },
             {
               "word": "Vàng",
-              "start_sec": 2.411,
-              "end_sec": 2.778
+              "start_sec": 1.809,
+              "end_sec": 2.084
             },
             {
               "word": "ơi,",
-              "start_sec": 2.748,
-              "end_sec": 3.015
+              "start_sec": 2.054,
+              "end_sec": 2.275
             },
             {
               "word": "đứng",
-              "start_sec": 3.435,
-              "end_sec": 3.714
+              "start_sec": 2.705,
+              "end_sec": 2.966
             },
             {
               "word": "ngoan",
-              "start_sec": 3.684,
-              "end_sec": 3.945
+              "start_sec": 2.936,
+              "end_sec": 3.232
             },
             {
               "word": "bà",
-              "start_sec": 3.915,
-              "end_sec": 4.224
+              "start_sec": 3.202,
+              "end_sec": 3.511
             },
             {
               "word": "bấm",
-              "start_sec": 4.194,
-              "end_sec": 4.535
+              "start_sec": 3.481,
+              "end_sec": 3.79
             },
             {
               "word": "chuông",
-              "start_sec": 4.505,
-              "end_sec": 4.735
+              "start_sec": 3.76,
+              "end_sec": 4.139
             },
             {
               "word": "đừng",
-              "start_sec": 4.985,
-              "end_sec": 5.175
+              "start_sec": 4.109,
+              "end_sec": 4.439
             },
             {
               "word": "sủa",
-              "start_sec": 5.285,
-              "end_sec": 5.496
+              "start_sec": 4.409,
+              "end_sec": 4.75
             },
             {
               "word": "ầm",
-              "start_sec": 5.466,
-              "end_sec": 5.818
+              "start_sec": 4.72,
+              "end_sec": 4.947
             },
             {
               "word": "nhé",
-              "start_sec": 5.788,
-              "end_sec": 6.093
+              "start_sec": 4.917,
+              "end_sec": 5.163
             },
             {
               "word": "con.",
-              "start_sec": 6.063,
-              "end_sec": 6.295
+              "start_sec": 5.133,
+              "end_sec": 5.455
             }
           ]
         },
@@ -1406,7 +1436,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh07_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh07_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh07_trimmed.mp4",
+        "trim_start_sec": 1.22,
+        "actual_duration_sec": 5.8,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -1516,6 +1550,15 @@
         "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.15,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "doorbell.wav",
@@ -1525,7 +1568,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh07b_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh07b_start.png",
+        "color_matched_mp4": null,
+        "actual_duration_sec": 2.0,
+        "trim_end_sec": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -1663,8 +1709,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.22,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -1678,98 +1726,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc02_sh09_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 4.75,
+          "duration_sec": 5.97,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Ơ",
               "start_sec": 0.095,
-              "end_sec": 0.27
+              "end_sec": 0.355
             },
             {
               "word": "mẹ",
-              "start_sec": 0.24,
-              "end_sec": 0.435
+              "start_sec": 0.525,
+              "end_sec": 0.774
             },
             {
               "word": "mới",
-              "start_sec": 0.725,
-              "end_sec": 1.005
+              "start_sec": 0.744,
+              "end_sec": 0.956
             },
             {
               "word": "lên",
-              "start_sec": 0.975,
-              "end_sec": 1.215
+              "start_sec": 0.926,
+              "end_sec": 1.088
             },
             {
               "word": "ạ!",
-              "start_sec": 1.185,
-              "end_sec": 1.455
+              "start_sec": 1.058,
+              "end_sec": 1.285
             },
             {
               "word": "Đường",
-              "start_sec": 1.765,
-              "end_sec": 2.085
+              "start_sec": 1.685,
+              "end_sec": 1.915
             },
             {
               "word": "xa",
-              "start_sec": 2.055,
-              "end_sec": 2.203
+              "start_sec": 1.995,
+              "end_sec": 2.179
             },
             {
               "word": "thế",
-              "start_sec": 2.173,
-              "end_sec": 2.446
+              "start_sec": 2.149,
+              "end_sec": 2.442
             },
             {
               "word": "mà",
-              "start_sec": 2.416,
-              "end_sec": 2.621
+              "start_sec": 2.412,
+              "end_sec": 2.615
             },
             {
               "word": "mẹ",
-              "start_sec": 2.591,
-              "end_sec": 2.799
+              "start_sec": 2.715,
+              "end_sec": 2.937
             },
             {
               "word": "còn",
-              "start_sec": 2.769,
-              "end_sec": 3.055
+              "start_sec": 2.907,
+              "end_sec": 3.155
             },
             {
               "word": "xách",
-              "start_sec": 3.135,
-              "end_sec": 3.245
+              "start_sec": 3.245,
+              "end_sec": 3.546
             },
             {
               "word": "cả",
-              "start_sec": 3.325,
-              "end_sec": 3.473
+              "start_sec": 3.516,
+              "end_sec": 3.735
             },
             {
               "word": "làn",
-              "start_sec": 3.443,
-              "end_sec": 3.645
+              "start_sec": 3.835,
+              "end_sec": 4.128
             },
             {
               "word": "quà",
-              "start_sec": 3.745,
-              "end_sec": 4.046
+              "start_sec": 4.098,
+              "end_sec": 4.261
             },
             {
               "word": "quê",
-              "start_sec": 4.016,
-              "end_sec": 4.214
+              "start_sec": 4.231,
+              "end_sec": 4.517
             },
             {
               "word": "thơm",
-              "start_sec": 4.184,
-              "end_sec": 4.492
+              "start_sec": 4.487,
+              "end_sec": 4.695
             },
             {
               "word": "nức!",
-              "start_sec": 4.462,
-              "end_sec": 4.675
+              "start_sec": 5.405,
+              "end_sec": 5.555
             }
           ]
         },
@@ -1784,11 +1832,14 @@
             "at_sec": 1.6,
             "gain_db": -21.0
           }
-        ],
-        "j_cut_lead_sec": 0.22
+        ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh09_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh09_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh09_trimmed.mp4",
+        "trim_start_sec": 1.21,
+        "actual_duration_sec": 6.21,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -1938,8 +1989,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -1953,93 +2006,93 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc02_sh10_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.53,
+          "duration_sec": 7.4,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Úi",
-              "start_sec": 0.095,
-              "end_sec": 0.338
+              "start_sec": 0.085,
+              "end_sec": 0.365
             },
             {
               "word": "giời",
-              "start_sec": 0.308,
-              "end_sec": 0.696
+              "start_sec": 1.055,
+              "end_sec": 1.302
             },
             {
               "word": "hòm",
-              "start_sec": 0.666,
-              "end_sec": 1.115
+              "start_sec": 1.272,
+              "end_sec": 1.566
             },
             {
               "word": "sắt",
-              "start_sec": 1.205,
-              "end_sec": 1.315
+              "start_sec": 1.536,
+              "end_sec": 1.899
             },
             {
               "word": "rút",
-              "start_sec": 1.445,
-              "end_sec": 1.615
+              "start_sec": 1.869,
+              "end_sec": 2.235
             },
             {
               "word": "ruột",
-              "start_sec": 1.745,
-              "end_sec": 1.895
+              "start_sec": 2.395,
+              "end_sec": 2.545
             },
             {
               "word": "mẹ",
-              "start_sec": 2.005,
-              "end_sec": 2.396
+              "start_sec": 2.675,
+              "end_sec": 2.835
             },
             {
               "word": "lên",
-              "start_sec": 2.366,
-              "end_sec": 2.669
+              "start_sec": 2.935,
+              "end_sec": 3.424
             },
             {
               "word": "mây!",
-              "start_sec": 2.639,
-              "end_sec": 2.945
+              "start_sec": 3.394,
+              "end_sec": 3.845
             },
             {
               "word": "Vàng",
-              "start_sec": 3.745,
-              "end_sec": 4.102
+              "start_sec": 4.465,
+              "end_sec": 4.774
             },
             {
               "word": "ơi",
-              "start_sec": 4.072,
-              "end_sec": 4.323
+              "start_sec": 4.744,
+              "end_sec": 4.985
             },
             {
               "word": "ngoan",
-              "start_sec": 4.293,
-              "end_sec": 4.585
+              "start_sec": 5.275,
+              "end_sec": 5.588
             },
             {
               "word": "chào",
-              "start_sec": 4.925,
-              "end_sec": 5.304
+              "start_sec": 5.558,
+              "end_sec": 5.757
             },
             {
               "word": "anh",
-              "start_sec": 5.274,
-              "end_sec": 5.52
+              "start_sec": 5.727,
+              "end_sec": 5.984
             },
             {
               "word": "Mướp",
-              "start_sec": 5.49,
-              "end_sec": 5.787
+              "start_sec": 5.954,
+              "end_sec": 6.31
             },
             {
               "word": "đi",
-              "start_sec": 5.757,
-              "end_sec": 6.178
+              "start_sec": 6.28,
+              "end_sec": 6.515
             },
             {
               "word": "con!",
-              "start_sec": 6.148,
-              "end_sec": 6.415
+              "start_sec": 7.005,
+              "end_sec": 7.275
             }
           ]
         },
@@ -2052,7 +2105,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh10_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh10_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh10_trimmed.mp4",
+        "trim_start_sec": 0.3,
+        "actual_duration_sec": 7.64,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "WORMS_EYE_LOW",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -2162,6 +2219,15 @@
         "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_paw_wood_step.wav",
@@ -2176,7 +2242,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh12b_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh12b_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh12b_trimmed.mp4",
+        "actual_duration_sec": 2.5,
+        "trim_end_sec": 0.0
       },
       "video_render_tier": "VEO_FAST_SILENT"
     },
@@ -2273,8 +2342,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -2288,98 +2359,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc02_sh13_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.54,
+          "duration_sec": 6.06,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Ối",
               "start_sec": 0.095,
-              "end_sec": 0.281
+              "end_sec": 0.333
             },
             {
               "word": "giời...",
-              "start_sec": 0.251,
-              "end_sec": 0.545
+              "start_sec": 0.303,
+              "end_sec": 0.675
             },
             {
               "word": "Nhà",
-              "start_sec": 1.295,
-              "end_sec": 1.473
+              "start_sec": 1.235,
+              "end_sec": 1.431
             },
             {
               "word": "trên",
-              "start_sec": 1.443,
-              "end_sec": 1.679
+              "start_sec": 1.401,
+              "end_sec": 1.672
             },
             {
               "word": "tỉnh",
-              "start_sec": 1.649,
-              "end_sec": 1.945
+              "start_sec": 1.642,
+              "end_sec": 1.925
             },
             {
               "word": "lát",
-              "start_sec": 2.355,
-              "end_sec": 2.525
+              "start_sec": 2.025,
+              "end_sec": 2.386
             },
             {
               "word": "gương",
-              "start_sec": 2.615,
-              "end_sec": 2.804
+              "start_sec": 2.356,
+              "end_sec": 2.665
             },
             {
               "word": "dưới",
-              "start_sec": 2.774,
-              "end_sec": 2.973
+              "start_sec": 2.635,
+              "end_sec": 2.865
             },
             {
               "word": "đất",
-              "start_sec": 2.943,
-              "end_sec": 3.125
+              "start_sec": 3.315,
+              "end_sec": 3.58
             },
             {
               "word": "sao",
-              "start_sec": 3.635,
-              "end_sec": 3.857
+              "start_sec": 3.55,
+              "end_sec": 3.832
             },
             {
               "word": "cháu",
-              "start_sec": 3.827,
-              "end_sec": 4.095
+              "start_sec": 3.802,
+              "end_sec": 4.031
             },
             {
               "word": "soi",
-              "start_sec": 4.065,
-              "end_sec": 4.229
+              "start_sec": 4.001,
+              "end_sec": 4.171
             },
             {
               "word": "rõ",
-              "start_sec": 4.199,
-              "end_sec": 4.393
+              "start_sec": 4.141,
+              "end_sec": 4.412
             },
             {
               "word": "cả",
-              "start_sec": 4.363,
-              "end_sec": 4.569
+              "start_sec": 4.382,
+              "end_sec": 4.64
             },
             {
               "word": "răng",
-              "start_sec": 4.539,
-              "end_sec": 4.787
+              "start_sec": 4.61,
+              "end_sec": 4.919
             },
             {
               "word": "khểnh",
-              "start_sec": 4.757,
-              "end_sec": 4.99
+              "start_sec": 4.889,
+              "end_sec": 5.133
             },
             {
               "word": "thế",
-              "start_sec": 4.96,
-              "end_sec": 5.269
+              "start_sec": 5.103,
+              "end_sec": 5.335
             },
             {
               "word": "này!",
-              "start_sec": 5.239,
-              "end_sec": 5.445
+              "start_sec": 5.755,
+              "end_sec": 5.935
             }
           ]
         },
@@ -2392,7 +2463,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc02_sh13_start.png"
+        "keyframe_start_png": "renders/ep01_sc02_sh13_start.png",
+        "color_matched_mp4": "renders/ep01_sc02_sh13_trimmed.mp4",
+        "trim_start_sec": 1.44,
+        "actual_duration_sec": 6.3,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "STANDARD_WIDE",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -2504,8 +2579,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -2519,98 +2596,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh14_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.87,
+          "duration_sec": 5.96,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Đứng",
-              "start_sec": 0.095,
-              "end_sec": 0.336
+              "start_sec": 0.085,
+              "end_sec": 0.308
             },
             {
               "word": "im",
-              "start_sec": 0.306,
-              "end_sec": 0.518
+              "start_sec": 0.278,
+              "end_sec": 0.472
             },
             {
               "word": "mép",
-              "start_sec": 0.488,
-              "end_sec": 0.7
+              "start_sec": 0.442,
+              "end_sec": 0.653
             },
             {
               "word": "thảm",
-              "start_sec": 0.67,
-              "end_sec": 0.992
+              "start_sec": 0.623,
+              "end_sec": 0.925
             },
             {
               "word": "kia",
-              "start_sec": 0.962,
-              "end_sec": 1.295
+              "start_sec": 1.025,
+              "end_sec": 1.313
             },
             {
               "word": "củ",
-              "start_sec": 1.265,
-              "end_sec": 1.569
+              "start_sec": 1.283,
+              "end_sec": 1.488
             },
             {
               "word": "lạc!",
-              "start_sec": 1.539,
-              "end_sec": 1.765
+              "start_sec": 1.458,
+              "end_sec": 1.635
             },
             {
               "word": "Mày",
-              "start_sec": 2.495,
-              "end_sec": 2.785
+              "start_sec": 2.535,
+              "end_sec": 2.735
             },
             {
               "word": "là",
-              "start_sec": 2.755,
-              "end_sec": 3.13
+              "start_sec": 2.705,
+              "end_sec": 2.875
             },
             {
               "word": "chó",
-              "start_sec": 3.1,
-              "end_sec": 3.399
+              "start_sec": 2.965,
+              "end_sec": 3.17
             },
             {
               "word": "hay",
-              "start_sec": 3.369,
-              "end_sec": 3.715
+              "start_sec": 3.14,
+              "end_sec": 3.371
             },
             {
               "word": "cái",
-              "start_sec": 3.845,
-              "end_sec": 4.135
+              "start_sec": 3.341,
+              "end_sec": 3.645
             },
             {
               "word": "hộp",
-              "start_sec": 4.345,
-              "end_sec": 4.465
+              "start_sec": 3.725,
+              "end_sec": 3.975
             },
             {
               "word": "giày",
-              "start_sec": 4.545,
-              "end_sec": 4.825
+              "start_sec": 4.105,
+              "end_sec": 4.435
             },
             {
               "word": "mặc",
-              "start_sec": 4.795,
-              "end_sec": 5.067
+              "start_sec": 5.015,
+              "end_sec": 5.318
             },
             {
               "word": "áo",
-              "start_sec": 5.037,
-              "end_sec": 5.285
+              "start_sec": 5.288,
+              "end_sec": 5.489
             },
             {
               "word": "len",
-              "start_sec": 6.055,
-              "end_sec": 6.376
+              "start_sec": 5.459,
+              "end_sec": 5.697
             },
             {
               "word": "đấy?",
-              "start_sec": 6.346,
-              "end_sec": 6.725
+              "start_sec": 5.667,
+              "end_sec": 5.875
             }
           ]
         },
@@ -2623,7 +2700,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh14_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh14_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh14_trimmed.mp4",
+        "trim_start_sec": 1.18,
+        "actual_duration_sec": 6.2,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2735,8 +2816,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -2750,98 +2833,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh15_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.18,
+          "duration_sec": 5.565,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Áo",
               "start_sec": 0.095,
-              "end_sec": 0.302
+              "end_sec": 0.283
             },
             {
               "word": "len",
-              "start_sec": 0.272,
-              "end_sec": 0.435
+              "start_sec": 0.253,
+              "end_sec": 0.441
             },
             {
               "word": "với",
-              "start_sec": 0.405,
-              "end_sec": 0.642
+              "start_sec": 0.411,
+              "end_sec": 0.698
             },
             {
               "word": "túi",
-              "start_sec": 0.612,
-              "end_sec": 0.912
+              "start_sec": 0.668,
+              "end_sec": 1.057
             },
             {
               "word": "bùa",
-              "start_sec": 0.882,
-              "end_sec": 1.06
+              "start_sec": 1.027,
+              "end_sec": 1.236
             },
             {
               "word": "Bà",
-              "start_sec": 1.03,
-              "end_sec": 1.261
+              "start_sec": 1.206,
+              "end_sec": 1.435
             },
             {
               "word": "Nội",
-              "start_sec": 1.231,
-              "end_sec": 1.521
+              "start_sec": 1.405,
+              "end_sec": 1.674
             },
             {
               "word": "đan",
-              "start_sec": 1.491,
-              "end_sec": 1.7
+              "start_sec": 1.644,
+              "end_sec": 1.894
             },
             {
               "word": "đấy!",
-              "start_sec": 1.67,
-              "end_sec": 1.915
+              "start_sec": 1.864,
+              "end_sec": 2.085
             },
             {
               "word": "Chào",
-              "start_sec": 2.705,
-              "end_sec": 2.985
+              "start_sec": 2.905,
+              "end_sec": 3.153
             },
             {
               "word": "bác",
-              "start_sec": 3.065,
-              "end_sec": 3.346
+              "start_sec": 3.123,
+              "end_sec": 3.511
             },
             {
               "word": "bí",
-              "start_sec": 3.316,
-              "end_sec": 3.545
+              "start_sec": 3.481,
+              "end_sec": 3.666
             },
             {
               "word": "ngô",
-              "start_sec": 3.785,
-              "end_sec": 3.947
+              "start_sec": 3.636,
+              "end_sec": 3.845
             },
             {
               "word": "đeo",
-              "start_sec": 3.917,
-              "end_sec": 4.115
+              "start_sec": 3.945,
+              "end_sec": 4.145
             },
             {
               "word": "yếm",
-              "start_sec": 4.085,
-              "end_sec": 4.345
+              "start_sec": 4.115,
+              "end_sec": 4.448
             },
             {
               "word": "biết",
-              "start_sec": 4.315,
-              "end_sec": 4.584
+              "start_sec": 4.418,
+              "end_sec": 4.719
             },
             {
               "word": "nói",
-              "start_sec": 4.554,
-              "end_sec": 4.785
+              "start_sec": 4.689,
+              "end_sec": 4.874
             },
             {
               "word": "ạ!",
-              "start_sec": 6.015,
-              "end_sec": 6.105
+              "start_sec": 4.844,
+              "end_sec": 5.025
             }
           ]
         },
@@ -2854,7 +2937,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh15_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh15_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh15_trimmed.mp4",
+        "trim_start_sec": 1.45,
+        "actual_duration_sec": 5.805,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2966,8 +3053,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -2981,103 +3070,103 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh16_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.7,
+          "duration_sec": 6.18,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Á",
               "start_sec": 0.095,
-              "end_sec": 0.361
+              "end_sec": 0.389
             },
             {
               "word": "à",
-              "start_sec": 0.331,
-              "end_sec": 0.635
+              "start_sec": 0.359,
+              "end_sec": 0.555
             },
             {
               "word": "thằng",
-              "start_sec": 0.865,
-              "end_sec": 1.161
+              "start_sec": 0.755,
+              "end_sec": 1.209
             },
             {
               "word": "nhà",
-              "start_sec": 1.131,
-              "end_sec": 1.405
+              "start_sec": 1.179,
+              "end_sec": 1.348
             },
             {
               "word": "quê",
-              "start_sec": 1.375,
-              "end_sec": 1.637
+              "start_sec": 1.318,
+              "end_sec": 1.649
             },
             {
               "word": "này",
-              "start_sec": 1.607,
-              "end_sec": 1.822
+              "start_sec": 1.619,
+              "end_sec": 1.79
             },
             {
               "word": "láo!",
-              "start_sec": 1.792,
-              "end_sec": 2.015
+              "start_sec": 1.76,
+              "end_sec": 1.955
             },
             {
               "word": "Đây",
-              "start_sec": 2.485,
-              "end_sec": 2.694
+              "start_sec": 2.355,
+              "end_sec": 2.604
             },
             {
               "word": "là",
-              "start_sec": 2.664,
-              "end_sec": 2.899
+              "start_sec": 2.574,
+              "end_sec": 2.905
             },
             {
               "word": "mèo",
-              "start_sec": 2.869,
-              "end_sec": 3.135
+              "start_sec": 2.985,
+              "end_sec": 3.345
             },
             {
               "word": "quý",
-              "start_sec": 3.215,
-              "end_sec": 3.565
+              "start_sec": 3.575,
+              "end_sec": 3.791
             },
             {
               "word": "tộc",
-              "start_sec": 3.745,
-              "end_sec": 3.994
+              "start_sec": 3.761,
+              "end_sec": 4.031
             },
             {
               "word": "săn",
-              "start_sec": 3.964,
-              "end_sec": 4.165
+              "start_sec": 4.001,
+              "end_sec": 4.208
             },
             {
               "word": "mồi",
-              "start_sec": 4.255,
-              "end_sec": 4.545
+              "start_sec": 4.178,
+              "end_sec": 4.578
             },
             {
               "word": "số",
-              "start_sec": 4.635,
-              "end_sec": 4.914
+              "start_sec": 4.548,
+              "end_sec": 4.717
             },
             {
               "word": "một",
-              "start_sec": 4.884,
-              "end_sec": 5.069
+              "start_sec": 4.687,
+              "end_sec": 4.94
             },
             {
               "word": "tầng",
-              "start_sec": 5.039,
-              "end_sec": 5.272
+              "start_sec": 4.91,
+              "end_sec": 5.115
             },
             {
               "word": "tám",
-              "start_sec": 5.242,
-              "end_sec": 5.455
+              "start_sec": 5.735,
+              "end_sec": 5.92
             },
             {
               "word": "nhá!",
-              "start_sec": 6.325,
-              "end_sec": 6.585
+              "start_sec": 5.89,
+              "end_sec": 6.105
             }
           ]
         },
@@ -3090,7 +3179,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh16_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh16_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh16_trimmed.mp4",
+        "trim_start_sec": 0.96,
+        "actual_duration_sec": 6.42,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -3202,8 +3295,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -3217,98 +3312,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh17_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.32,
+          "duration_sec": 4.83,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Dạ",
-              "start_sec": 0.095,
-              "end_sec": 0.216
+              "start_sec": 0.085,
+              "end_sec": 0.231
             },
             {
               "word": "quý",
-              "start_sec": 0.186,
-              "end_sec": 0.41
+              "start_sec": 0.201,
+              "end_sec": 0.454
             },
             {
               "word": "tộc",
-              "start_sec": 0.38,
-              "end_sec": 0.575
+              "start_sec": 0.424,
+              "end_sec": 0.625
             },
             {
               "word": "thật",
-              "start_sec": 0.675,
-              "end_sec": 0.928
+              "start_sec": 0.715,
+              "end_sec": 0.966
             },
             {
               "word": "mà!",
-              "start_sec": 0.898,
-              "end_sec": 1.065
+              "start_sec": 0.936,
+              "end_sec": 1.095
             },
             {
               "word": "Ở",
-              "start_sec": 1.565,
-              "end_sec": 1.859
+              "start_sec": 1.415,
+              "end_sec": 1.672
             },
             {
               "word": "quê",
-              "start_sec": 1.829,
-              "end_sec": 2.018
+              "start_sec": 1.642,
+              "end_sec": 1.789
             },
             {
               "word": "em",
-              "start_sec": 1.988,
-              "end_sec": 2.225
+              "start_sec": 1.759,
+              "end_sec": 1.925
             },
             {
               "word": "quả",
-              "start_sec": 2.565,
-              "end_sec": 2.829
+              "start_sec": 1.895,
+              "end_sec": 2.189
             },
             {
               "word": "bí",
-              "start_sec": 2.799,
-              "end_sec": 3.068
+              "start_sec": 2.159,
+              "end_sec": 2.422
             },
             {
               "word": "tròn",
-              "start_sec": 3.038,
-              "end_sec": 3.384
+              "start_sec": 2.392,
+              "end_sec": 2.674
             },
             {
               "word": "cỡ",
-              "start_sec": 3.354,
-              "end_sec": 3.517
+              "start_sec": 2.644,
+              "end_sec": 2.917
             },
             {
               "word": "bác",
-              "start_sec": 3.487,
-              "end_sec": 3.842
+              "start_sec": 2.887,
+              "end_sec": 3.1
             },
             {
               "word": "là",
-              "start_sec": 3.812,
-              "end_sec": 3.995
+              "start_sec": 3.07,
+              "end_sec": 3.379
             },
             {
               "word": "để",
-              "start_sec": 4.265,
-              "end_sec": 4.482
+              "start_sec": 3.349,
+              "end_sec": 3.615
             },
             {
               "word": "dành",
-              "start_sec": 4.452,
-              "end_sec": 4.716
+              "start_sec": 3.585,
+              "end_sec": 3.979
             },
             {
               "word": "cúng",
-              "start_sec": 4.686,
-              "end_sec": 4.995
+              "start_sec": 3.949,
+              "end_sec": 4.165
             },
             {
               "word": "rằm!",
-              "start_sec": 4.965,
-              "end_sec": 5.165
+              "start_sec": 4.445,
+              "end_sec": 4.735
             }
           ]
         },
@@ -3321,7 +3416,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh17_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh17_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh17_trimmed.mp4",
+        "trim_start_sec": 1.31,
+        "actual_duration_sec": 5.07,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -3453,6 +3552,15 @@
         "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -3467,7 +3575,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh17b_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh17b_start.png",
+        "color_matched_mp4": null,
+        "actual_duration_sec": 2.3,
+        "trim_end_sec": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -3570,8 +3681,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -3585,88 +3698,88 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh18_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 4.74,
+          "duration_sec": 6.07,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Ê",
               "start_sec": 0.095,
-              "end_sec": 0.258
+              "end_sec": 0.335
             },
             {
               "word": "khen",
-              "start_sec": 0.228,
-              "end_sec": 0.445
+              "start_sec": 0.305,
+              "end_sec": 0.545
             },
             {
               "word": "thật",
-              "start_sec": 0.735,
-              "end_sec": 0.901
+              "start_sec": 0.825,
+              "end_sec": 1.175
             },
             {
               "word": "hay",
-              "start_sec": 0.871,
-              "end_sec": 1.085
+              "start_sec": 1.425,
+              "end_sec": 1.73
             },
             {
               "word": "khịa",
-              "start_sec": 1.335,
-              "end_sec": 1.502
+              "start_sec": 1.7,
+              "end_sec": 1.971
             },
             {
               "word": "đểu",
-              "start_sec": 1.472,
-              "end_sec": 1.707
+              "start_sec": 1.941,
+              "end_sec": 2.255
             },
             {
               "word": "thái",
-              "start_sec": 1.677,
-              "end_sec": 1.901
+              "start_sec": 2.475,
+              "end_sec": 2.771
             },
             {
               "word": "tử",
-              "start_sec": 1.871,
-              "end_sec": 2.174
+              "start_sec": 2.741,
+              "end_sec": 3.017
             },
             {
               "word": "đấy",
-              "start_sec": 2.144,
-              "end_sec": 2.406
+              "start_sec": 2.987,
+              "end_sec": 3.205
             },
             {
               "word": "hả",
-              "start_sec": 2.376,
-              "end_sec": 2.605
+              "start_sec": 3.175,
+              "end_sec": 3.405
             },
             {
               "word": "thằng",
-              "start_sec": 2.575,
-              "end_sec": 2.777
+              "start_sec": 3.755,
+              "end_sec": 4.065
             },
             {
               "word": "hộp",
-              "start_sec": 2.747,
-              "end_sec": 2.945
+              "start_sec": 4.165,
+              "end_sec": 4.357
             },
             {
               "word": "giày",
-              "start_sec": 3.285,
-              "end_sec": 3.605
+              "start_sec": 4.327,
+              "end_sec": 4.669
             },
             {
               "word": "mặc",
-              "start_sec": 3.715,
-              "end_sec": 4.055
+              "start_sec": 4.639,
+              "end_sec": 4.853
             },
             {
               "word": "áo",
-              "start_sec": 4.135,
-              "end_sec": 4.4
+              "start_sec": 4.823,
+              "end_sec": 5.055
             },
             {
               "word": "len?!",
-              "start_sec": 4.37,
-              "end_sec": 4.655
+              "start_sec": 5.675,
+              "end_sec": 5.965
             }
           ]
         },
@@ -3679,7 +3792,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh18_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh18_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh18_trimmed.mp4",
+        "trim_start_sec": 1.11,
+        "actual_duration_sec": 6.23,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -3790,8 +3907,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
@@ -3805,103 +3924,103 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc03_sh19_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.05,
+          "duration_sec": 5.275,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Một",
               "start_sec": 0.085,
-              "end_sec": 0.275
+              "end_sec": 0.285
             },
             {
               "word": "không",
               "start_sec": 0.375,
-              "end_sec": 0.687
+              "end_sec": 0.613
             },
             {
               "word": "cho",
-              "start_sec": 0.657,
-              "end_sec": 0.861
+              "start_sec": 0.583,
+              "end_sec": 0.813
             },
             {
               "word": "đội",
-              "start_sec": 0.831,
-              "end_sec": 1.036
+              "start_sec": 0.783,
+              "end_sec": 1.006
             },
             {
               "word": "lũy",
-              "start_sec": 1.006,
-              "end_sec": 1.235
+              "start_sec": 0.976,
+              "end_sec": 1.271
             },
             {
               "word": "tre",
-              "start_sec": 1.315,
-              "end_sec": 1.5
+              "start_sec": 1.241,
+              "end_sec": 1.425
             },
             {
               "word": "làng.",
-              "start_sec": 1.47,
-              "end_sec": 1.685
+              "start_sec": 1.395,
+              "end_sec": 1.625
             },
             {
               "word": "Đòn",
-              "start_sec": 2.905,
-              "end_sec": 3.115
+              "start_sec": 2.235,
+              "end_sec": 2.445
             },
             {
               "word": "khen",
-              "start_sec": 3.215,
-              "end_sec": 3.545
+              "start_sec": 2.535,
+              "end_sec": 2.672
             },
             {
               "word": "thật",
-              "start_sec": 3.665,
-              "end_sec": 3.925
+              "start_sec": 2.642,
+              "end_sec": 2.865
             },
             {
               "word": "thà",
-              "start_sec": 4.205,
-              "end_sec": 4.426
+              "start_sec": 2.975,
+              "end_sec": 3.181
             },
             {
               "word": "lúc",
-              "start_sec": 4.396,
-              "end_sec": 4.556
+              "start_sec": 3.151,
+              "end_sec": 3.367
             },
             {
               "word": "nào",
-              "start_sec": 4.526,
-              "end_sec": 4.796
+              "start_sec": 3.337,
+              "end_sec": 3.582
             },
             {
               "word": "cũng",
-              "start_sec": 4.766,
-              "end_sec": 4.986
+              "start_sec": 3.552,
+              "end_sec": 3.891
             },
             {
               "word": "đau",
-              "start_sec": 4.956,
-              "end_sec": 5.098
+              "start_sec": 3.861,
+              "end_sec": 4.012
             },
             {
               "word": "gấp",
-              "start_sec": 5.068,
-              "end_sec": 5.255
+              "start_sec": 3.982,
+              "end_sec": 4.266
             },
             {
               "word": "đôi",
-              "start_sec": 5.355,
-              "end_sec": 5.505
+              "start_sec": 4.236,
+              "end_sec": 4.358
             },
             {
               "word": "đòn",
-              "start_sec": 5.475,
-              "end_sec": 5.695
+              "start_sec": 4.328,
+              "end_sec": 4.515
             },
             {
               "word": "chửi.",
-              "start_sec": 5.785,
-              "end_sec": 5.935
+              "start_sec": 4.605,
+              "end_sec": 4.745
             }
           ]
         },
@@ -3914,7 +4033,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc03_sh19_start.png"
+        "keyframe_start_png": "renders/ep01_sc03_sh19_start.png",
+        "color_matched_mp4": "renders/ep01_sc03_sh19_trimmed.mp4",
+        "trim_start_sec": 1.36,
+        "actual_duration_sec": 5.515,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "HIGH_ANGLE_PERCH",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -4126,8 +4249,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.2,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
@@ -4141,98 +4266,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh20_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.15,
+          "duration_sec": 6.18,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Mẹ",
               "start_sec": 0.085,
-              "end_sec": 0.264
+              "end_sec": 0.266
             },
             {
               "word": "xem",
-              "start_sec": 0.234,
-              "end_sec": 0.489
+              "start_sec": 0.236,
+              "end_sec": 0.469
             },
             {
               "word": "nhà",
-              "start_sec": 0.459,
-              "end_sec": 0.665
+              "start_sec": 0.439,
+              "end_sec": 0.656
             },
             {
               "word": "sạch",
-              "start_sec": 0.635,
-              "end_sec": 0.935
+              "start_sec": 0.626,
+              "end_sec": 0.895
             },
             {
               "word": "bóng,",
-              "start_sec": 1.025,
-              "end_sec": 1.335
+              "start_sec": 0.975,
+              "end_sec": 1.275
             },
             {
               "word": "Vàng",
-              "start_sec": 1.695,
-              "end_sec": 1.972
+              "start_sec": 1.775,
+              "end_sec": 2.09
             },
             {
               "word": "ăn",
-              "start_sec": 1.942,
-              "end_sec": 2.235
+              "start_sec": 2.06,
+              "end_sec": 2.355
             },
             {
               "word": "hạt",
-              "start_sec": 2.315,
-              "end_sec": 2.634
+              "start_sec": 2.435,
+              "end_sec": 2.735
             },
             {
               "word": "hữu",
-              "start_sec": 2.604,
-              "end_sec": 2.803
+              "start_sec": 2.705,
+              "end_sec": 2.935
             },
             {
               "word": "cơ",
-              "start_sec": 2.773,
-              "end_sec": 3.029
+              "start_sec": 2.905,
+              "end_sec": 3.107
             },
             {
               "word": "ba",
-              "start_sec": 2.999,
-              "end_sec": 3.227
+              "start_sec": 3.077,
+              "end_sec": 3.391
             },
             {
               "word": "trăm",
-              "start_sec": 3.197,
-              "end_sec": 3.521
+              "start_sec": 3.361,
+              "end_sec": 3.691
             },
             {
               "word": "cành",
-              "start_sec": 3.491,
-              "end_sec": 3.878
+              "start_sec": 3.661,
+              "end_sec": 3.907
             },
             {
               "word": "túi",
-              "start_sec": 3.848,
-              "end_sec": 4.086
+              "start_sec": 3.877,
+              "end_sec": 4.186
             },
             {
               "word": "này",
-              "start_sec": 4.056,
-              "end_sec": 4.321
+              "start_sec": 4.156,
+              "end_sec": 4.435
             },
             {
               "word": "mới",
-              "start_sec": 4.291,
-              "end_sec": 4.585
+              "start_sec": 4.405,
+              "end_sec": 4.655
             },
             {
               "word": "chuẩn",
-              "start_sec": 4.555,
-              "end_sec": 4.847
+              "start_sec": 5.255,
+              "end_sec": 5.355
             },
             {
               "word": "bài!",
-              "start_sec": 4.817,
-              "end_sec": 5.045
+              "start_sec": 5.905,
+              "end_sec": 6.035
             }
           ]
         },
@@ -4242,11 +4367,14 @@
             "at_sec": 0.35,
             "gain_db": -20.0
           }
-        ],
-        "j_cut_lead_sec": 0.2
+        ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh20_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh20_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh20_trimmed.mp4",
+        "trim_start_sec": 1.24,
+        "actual_duration_sec": 6.42,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -4458,8 +4586,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
@@ -4473,103 +4603,103 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh21_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.9,
+          "duration_sec": 7.56,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Xời",
-              "start_sec": 0.095,
+              "start_sec": 0.085,
               "end_sec": 0.355
             },
             {
               "word": "mấy",
-              "start_sec": 0.505,
-              "end_sec": 0.775
+              "start_sec": 0.445,
+              "end_sec": 0.625
             },
             {
               "word": "viên",
-              "start_sec": 0.745,
-              "end_sec": 1.066
+              "start_sec": 1.155,
+              "end_sec": 1.335
             },
             {
               "word": "sỏi",
-              "start_sec": 1.036,
-              "end_sec": 1.327
+              "start_sec": 1.485,
+              "end_sec": 1.789
             },
             {
               "word": "khô",
-              "start_sec": 1.297,
-              "end_sec": 1.49
+              "start_sec": 1.759,
+              "end_sec": 2.11
             },
             {
               "word": "nhạt",
-              "start_sec": 1.46,
-              "end_sec": 1.735
+              "start_sec": 2.08,
+              "end_sec": 2.437
             },
             {
               "word": "thếch!",
-              "start_sec": 1.855,
-              "end_sec": 2.025
+              "start_sec": 2.407,
+              "end_sec": 2.725
             },
             {
               "word": "Bà",
-              "start_sec": 2.845,
-              "end_sec": 3.085
+              "start_sec": 2.855,
+              "end_sec": 3.035
             },
             {
               "word": "kho",
-              "start_sec": 3.055,
-              "end_sec": 3.298
+              "start_sec": 3.675,
+              "end_sec": 4.014
             },
             {
               "word": "sẵn",
-              "start_sec": 3.268,
-              "end_sec": 3.595
+              "start_sec": 3.984,
+              "end_sec": 4.326
             },
             {
               "word": "hộp",
-              "start_sec": 3.565,
-              "end_sec": 3.775
+              "start_sec": 4.296,
+              "end_sec": 4.585
             },
             {
               "word": "cá",
-              "start_sec": 3.865,
-              "end_sec": 4.093
+              "start_sec": 4.685,
+              "end_sec": 4.987
             },
             {
               "word": "rô",
-              "start_sec": 4.063,
-              "end_sec": 4.225
+              "start_sec": 4.957,
+              "end_sec": 5.151
             },
             {
               "word": "đồng",
-              "start_sec": 4.195,
-              "end_sec": 4.404
+              "start_sec": 5.121,
+              "end_sec": 5.441
             },
             {
               "word": "tương",
-              "start_sec": 4.374,
-              "end_sec": 4.687
+              "start_sec": 5.411,
+              "end_sec": 5.814
             },
             {
               "word": "bần",
-              "start_sec": 4.657,
-              "end_sec": 4.957
+              "start_sec": 5.784,
+              "end_sec": 6.155
             },
             {
               "word": "hết",
-              "start_sec": 4.927,
-              "end_sec": 5.279
+              "start_sec": 6.125,
+              "end_sec": 6.425
             },
             {
               "word": "nước",
-              "start_sec": 5.249,
-              "end_sec": 5.415
+              "start_sec": 6.535,
+              "end_sec": 6.815
             },
             {
               "word": "chấm!",
-              "start_sec": 5.515,
-              "end_sec": 5.805
+              "start_sec": 7.285,
+              "end_sec": 7.495
             }
           ]
         },
@@ -4582,7 +4712,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh21_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh21_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh21_trimmed.mp4",
+        "trim_start_sec": 0.26,
+        "actual_duration_sec": 7.783,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -4669,6 +4803,15 @@
         "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "container_set.wav",
@@ -4683,7 +4826,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh21b_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh21b_start.png",
+        "color_matched_mp4": null,
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "top_down_slow_drift",
@@ -4817,8 +4963,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
@@ -4832,88 +4980,88 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh22_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 4.2,
+          "duration_sec": 6.4,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Nhai",
-              "start_sec": 0.095,
-              "end_sec": 0.279
+              "start_sec": 0.085,
+              "end_sec": 0.205
             },
             {
               "word": "thử",
-              "start_sec": 0.249,
-              "end_sec": 0.486
+              "start_sec": 0.835,
+              "end_sec": 1.09
             },
             {
               "word": "viên",
-              "start_sec": 0.456,
-              "end_sec": 0.749
+              "start_sec": 1.06,
+              "end_sec": 1.462
             },
             {
               "word": "sỏi",
-              "start_sec": 0.719,
-              "end_sec": 1.03
+              "start_sec": 1.432,
+              "end_sec": 1.772
             },
             {
               "word": "ba",
-              "start_sec": 1.0,
-              "end_sec": 1.192
+              "start_sec": 1.742,
+              "end_sec": 2.041
             },
             {
               "word": "trăm",
-              "start_sec": 1.162,
-              "end_sec": 1.427
+              "start_sec": 2.011,
+              "end_sec": 2.303
             },
             {
               "word": "cành",
-              "start_sec": 1.397,
-              "end_sec": 1.751
+              "start_sec": 2.273,
+              "end_sec": 2.645
             },
             {
               "word": "cho",
-              "start_sec": 1.721,
-              "end_sec": 1.955
+              "start_sec": 3.345,
+              "end_sec": 3.616
             },
             {
               "word": "mở",
-              "start_sec": 2.135,
-              "end_sec": 2.374
+              "start_sec": 3.586,
+              "end_sec": 3.903
             },
             {
               "word": "mang",
-              "start_sec": 2.344,
-              "end_sec": 2.653
+              "start_sec": 3.873,
+              "end_sec": 4.253
             },
             {
               "word": "cái",
-              "start_sec": 2.623,
-              "end_sec": 2.953
+              "start_sec": 4.223,
+              "end_sec": 4.586
             },
             {
               "word": "mõm",
-              "start_sec": 2.923,
-              "end_sec": 3.229
+              "start_sec": 4.556,
+              "end_sec": 4.798
             },
             {
               "word": "quê",
-              "start_sec": 3.199,
-              "end_sec": 3.372
+              "start_sec": 4.768,
+              "end_sec": 5.234
             },
             {
               "word": "đi",
-              "start_sec": 3.342,
-              "end_sec": 3.662
+              "start_sec": 5.204,
+              "end_sec": 5.444
             },
             {
               "word": "chú",
-              "start_sec": 3.632,
-              "end_sec": 3.879
+              "start_sec": 5.414,
+              "end_sec": 5.715
             },
             {
               "word": "em!",
-              "start_sec": 3.849,
-              "end_sec": 4.095
+              "start_sec": 6.055,
+              "end_sec": 6.175
             }
           ]
         },
@@ -4926,7 +5074,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh22_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh22_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh22_trimmed.mp4",
+        "trim_start_sec": 0.54,
+        "actual_duration_sec": 6.64,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -5072,8 +5224,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
@@ -5087,98 +5241,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh23_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.79,
+          "duration_sec": 6.09,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Khô",
-              "start_sec": 0.065,
-              "end_sec": 0.306
+              "start_sec": 0.085,
+              "end_sec": 0.279
             },
             {
               "word": "như",
-              "start_sec": 0.276,
-              "end_sec": 0.487
+              "start_sec": 0.249,
+              "end_sec": 0.473
             },
             {
               "word": "ngói",
-              "start_sec": 0.457,
-              "end_sec": 0.658
+              "start_sec": 0.443,
+              "end_sec": 0.703
             },
             {
               "word": "vỡ",
-              "start_sec": 0.628,
-              "end_sec": 0.877
+              "start_sec": 0.673,
+              "end_sec": 0.917
             },
             {
               "word": "mà",
-              "start_sec": 0.847,
-              "end_sec": 1.085
+              "start_sec": 0.887,
+              "end_sec": 1.105
             },
             {
               "word": "đắt",
-              "start_sec": 1.275,
-              "end_sec": 1.555
+              "start_sec": 1.075,
+              "end_sec": 1.405
             },
             {
               "word": "bằng",
-              "start_sec": 1.665,
-              "end_sec": 1.909
+              "start_sec": 1.515,
+              "end_sec": 1.605
             },
             {
               "word": "năm",
-              "start_sec": 1.879,
-              "end_sec": 2.062
+              "start_sec": 1.695,
+              "end_sec": 1.971
             },
             {
               "word": "yến",
-              "start_sec": 2.032,
-              "end_sec": 2.227
+              "start_sec": 1.941,
+              "end_sec": 2.202
             },
             {
               "word": "thóc!",
-              "start_sec": 2.197,
-              "end_sec": 2.425
+              "start_sec": 2.172,
+              "end_sec": 2.405
             },
             {
               "word": "Nhường",
-              "start_sec": 3.415,
-              "end_sec": 3.63
+              "start_sec": 2.935,
+              "end_sec": 3.139
             },
             {
               "word": "thái",
-              "start_sec": 3.6,
-              "end_sec": 3.919
+              "start_sec": 3.109,
+              "end_sec": 3.465
             },
             {
               "word": "tử",
-              "start_sec": 3.889,
-              "end_sec": 4.175
+              "start_sec": 3.435,
+              "end_sec": 3.625
             },
             {
               "word": "nhai",
-              "start_sec": 4.295,
-              "end_sec": 4.486
+              "start_sec": 3.715,
+              "end_sec": 4.07
             },
             {
               "word": "cả",
-              "start_sec": 4.456,
-              "end_sec": 4.756
+              "start_sec": 4.04,
+              "end_sec": 4.335
             },
             {
               "word": "bát",
-              "start_sec": 4.726,
-              "end_sec": 4.945
+              "start_sec": 4.505,
+              "end_sec": 4.739
             },
             {
               "word": "mau",
-              "start_sec": 5.195,
-              "end_sec": 5.442
+              "start_sec": 4.709,
+              "end_sec": 4.975
             },
             {
               "word": "lớn!",
-              "start_sec": 5.412,
-              "end_sec": 5.675
+              "start_sec": 5.775,
+              "end_sec": 5.945
             }
           ]
         },
@@ -5191,7 +5345,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh23_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh23_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh23_trimmed.mp4",
+        "trim_start_sec": 1.45,
+        "actual_duration_sec": 6.33,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -5331,8 +5489,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
@@ -5356,7 +5516,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh24_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh24_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh24_trimmed.mp4",
+        "actual_duration_sec": 2.6,
+        "trim_end_sec": 0.0
       },
       "max_silent_dur_sec": 2.6,
       "camera_shot_type": "REACTION_CUTAWAY",
@@ -5487,8 +5650,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
@@ -5502,98 +5667,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh25_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.08,
+          "duration_sec": 4.705,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Tránh",
               "start_sec": 0.095,
-              "end_sec": 0.394
+              "end_sec": 0.366
             },
             {
               "word": "ra",
-              "start_sec": 0.364,
-              "end_sec": 0.557
+              "start_sec": 0.336,
+              "end_sec": 0.569
             },
             {
               "word": "củ",
-              "start_sec": 0.527,
-              "end_sec": 0.843
+              "start_sec": 0.539,
+              "end_sec": 0.735
             },
             {
               "word": "lạc!",
-              "start_sec": 0.813,
-              "end_sec": 1.035
+              "start_sec": 0.705,
+              "end_sec": 0.895
             },
             {
               "word": "Để",
-              "start_sec": 1.495,
-              "end_sec": 1.768
+              "start_sec": 1.265,
+              "end_sec": 1.394
             },
             {
               "word": "thái",
-              "start_sec": 1.738,
-              "end_sec": 2.035
+              "start_sec": 1.364,
+              "end_sec": 1.6
             },
             {
               "word": "tử",
-              "start_sec": 2.005,
-              "end_sec": 2.247
+              "start_sec": 1.57,
+              "end_sec": 1.806
             },
             {
               "word": "biểu",
-              "start_sec": 2.217,
-              "end_sec": 2.477
+              "start_sec": 1.776,
+              "end_sec": 1.984
             },
             {
               "word": "diễn",
-              "start_sec": 2.447,
-              "end_sec": 2.75
+              "start_sec": 1.954,
+              "end_sec": 2.221
             },
             {
               "word": "tuyệt",
-              "start_sec": 2.72,
-              "end_sec": 3.035
+              "start_sec": 2.191,
+              "end_sec": 2.445
             },
             {
               "word": "kỹ",
-              "start_sec": 3.145,
-              "end_sec": 3.365
+              "start_sec": 2.545,
+              "end_sec": 2.816
             },
             {
               "word": "vồ",
-              "start_sec": 3.335,
-              "end_sec": 3.565
+              "start_sec": 2.786,
+              "end_sec": 2.945
             },
             {
               "word": "mồi",
-              "start_sec": 3.535,
-              "end_sec": 3.78
+              "start_sec": 2.915,
+              "end_sec": 3.097
             },
             {
               "word": "cho",
-              "start_sec": 3.75,
-              "end_sec": 4.019
+              "start_sec": 3.067,
+              "end_sec": 3.296
             },
             {
               "word": "con",
-              "start_sec": 3.989,
-              "end_sec": 4.369
+              "start_sec": 3.266,
+              "end_sec": 3.547
             },
             {
               "word": "Sen",
-              "start_sec": 4.339,
-              "end_sec": 4.59
+              "start_sec": 3.517,
+              "end_sec": 3.797
             },
             {
               "word": "lác",
-              "start_sec": 4.56,
-              "end_sec": 4.832
+              "start_sec": 3.767,
+              "end_sec": 3.996
             },
             {
               "word": "mắt!",
-              "start_sec": 4.802,
-              "end_sec": 5.005
+              "start_sec": 3.966,
+              "end_sec": 4.165
             }
           ]
         },
@@ -5606,7 +5771,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh25_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh25_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh25_trimmed.mp4",
+        "trim_start_sec": 1.31,
+        "actual_duration_sec": 4.945,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_CRISIS_LOW_KEY",
@@ -5700,8 +5869,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 1.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
@@ -5715,98 +5886,98 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh26_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 5.28,
+          "duration_sec": 5.155,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Ấy",
-              "start_sec": 0.095,
-              "end_sec": 0.345
+              "start_sec": 0.085,
+              "end_sec": 0.299
             },
             {
               "word": "bác",
-              "start_sec": 0.455,
-              "end_sec": 0.737
+              "start_sec": 0.269,
+              "end_sec": 0.65
             },
             {
               "word": "bí",
-              "start_sec": 0.707,
-              "end_sec": 0.923
+              "start_sec": 0.62,
+              "end_sec": 0.872
             },
             {
               "word": "ngô",
-              "start_sec": 0.893,
-              "end_sec": 1.075
+              "start_sec": 0.842,
+              "end_sec": 0.995
             },
             {
               "word": "cẩn",
-              "start_sec": 1.165,
-              "end_sec": 1.333
+              "start_sec": 0.965,
+              "end_sec": 1.342
             },
             {
               "word": "thận!",
-              "start_sec": 1.303,
-              "end_sec": 1.525
+              "start_sec": 1.312,
+              "end_sec": 1.585
             },
             {
               "word": "Giống",
-              "start_sec": 2.355,
-              "end_sec": 2.571
+              "start_sec": 2.085,
+              "end_sec": 2.345
             },
             {
               "word": "gián",
-              "start_sec": 2.541,
-              "end_sec": 2.782
+              "start_sec": 2.315,
+              "end_sec": 2.519
             },
             {
               "word": "đất",
-              "start_sec": 2.752,
-              "end_sec": 3.031
+              "start_sec": 2.489,
+              "end_sec": 2.723
             },
             {
               "word": "này",
-              "start_sec": 3.001,
-              "end_sec": 3.305
+              "start_sec": 2.693,
+              "end_sec": 2.885
             },
             {
               "word": "sắp",
-              "start_sec": 3.435,
-              "end_sec": 3.675
+              "start_sec": 2.965,
+              "end_sec": 3.065
             },
             {
               "word": "xòe",
-              "start_sec": 3.645,
-              "end_sec": 3.853
+              "start_sec": 3.185,
+              "end_sec": 3.37
             },
             {
               "word": "cánh",
-              "start_sec": 3.823,
-              "end_sec": 4.108
+              "start_sec": 3.34,
+              "end_sec": 3.671
             },
             {
               "word": "bay",
-              "start_sec": 4.078,
-              "end_sec": 4.334
+              "start_sec": 3.641,
+              "end_sec": 3.888
             },
             {
               "word": "thẳng",
-              "start_sec": 4.304,
-              "end_sec": 4.579
+              "start_sec": 3.858,
+              "end_sec": 4.13
             },
             {
               "word": "vào",
-              "start_sec": 4.549,
-              "end_sec": 4.805
+              "start_sec": 4.1,
+              "end_sec": 4.278
             },
             {
               "word": "mặt",
-              "start_sec": 4.775,
-              "end_sec": 5.038
+              "start_sec": 4.248,
+              "end_sec": 4.483
             },
             {
               "word": "đấy!",
-              "start_sec": 5.008,
-              "end_sec": 5.195
+              "start_sec": 4.453,
+              "end_sec": 4.615
             }
           ]
         },
@@ -5816,11 +5987,14 @@
             "at_sec": 0.4,
             "gain_db": -20.5
           }
-        ],
-        "pre_impact_silence_sec": 1.0
+        ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh26_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh26_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh26_trimmed.mp4",
+        "trim_start_sec": 1.39,
+        "actual_duration_sec": 5.395,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "WORMS_EYE_LOW",
       "color_script_lighting": "ACT_CRISIS_LOW_KEY",
@@ -5931,6 +6105,15 @@
         "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_roach_wing_buzz.wav",
@@ -5945,7 +6128,10 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh26b_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh26b_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh26b_trimmed.mp4",
+        "actual_duration_sec": 2.5,
+        "trim_end_sec": 0.0
       },
       "video_render_tier": "VEO_FAST_SILENT"
     },
@@ -6027,8 +6213,10 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_room_tone.wav",
-        "room_ambience_gain_db": -40.0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
@@ -6042,73 +6230,73 @@
           "provider_used": "doi-thuong-flow-native-aligned",
           "file": "audio_tts/ep01_sc04_sh27_vocal.mp3",
           "start_sec": 0.0,
-          "duration_sec": 6.47,
+          "duration_sec": 7.94,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "MÁ",
-              "start_sec": 0.085,
-              "end_sec": 0.394
+              "start_sec": 0.095,
+              "end_sec": 0.305
             },
             {
               "word": "ƠI",
-              "start_sec": 0.364,
-              "end_sec": 0.656
+              "start_sec": 1.485,
+              "end_sec": 1.951
             },
             {
               "word": "NÓ",
-              "start_sec": 0.626,
-              "end_sec": 1.042
+              "start_sec": 1.921,
+              "end_sec": 2.14
             },
             {
               "word": "BIẾT",
-              "start_sec": 1.012,
-              "end_sec": 1.475
+              "start_sec": 2.11,
+              "end_sec": 2.375
             },
             {
               "word": "BAY",
-              "start_sec": 2.255,
-              "end_sec": 2.435
+              "start_sec": 2.345,
+              "end_sec": 2.674
             },
             {
               "word": "THẬT!",
-              "start_sec": 2.655,
-              "end_sec": 2.775
+              "start_sec": 2.644,
+              "end_sec": 2.985
             },
             {
               "word": "CỨU",
-              "start_sec": 3.275,
-              "end_sec": 3.774
+              "start_sec": 3.695,
+              "end_sec": 4.105
             },
             {
               "word": "THÁI",
-              "start_sec": 3.744,
-              "end_sec": 4.3
+              "start_sec": 4.075,
+              "end_sec": 4.482
             },
             {
               "word": "TỬ",
-              "start_sec": 4.27,
-              "end_sec": 4.711
+              "start_sec": 4.452,
+              "end_sec": 4.86
             },
             {
               "word": "VỚI",
-              "start_sec": 4.681,
-              "end_sec": 5.001
+              "start_sec": 4.83,
+              "end_sec": 5.185
             },
             {
               "word": "CON",
-              "start_sec": 4.971,
-              "end_sec": 5.375
+              "start_sec": 5.425,
+              "end_sec": 6.045
             },
             {
               "word": "SEN",
-              "start_sec": 5.625,
-              "end_sec": 5.98
+              "start_sec": 7.065,
+              "end_sec": 7.265
             },
             {
               "word": "ƠI!",
-              "start_sec": 5.95,
-              "end_sec": 6.405
+              "start_sec": 7.665,
+              "end_sec": 7.815
             }
           ]
         },
@@ -6131,7 +6319,11 @@
         ]
       },
       "artifacts": {
-        "keyframe_start_png": "renders/ep01_sc04_sh27_start.png"
+        "keyframe_start_png": "renders/ep01_sc04_sh27_start.png",
+        "color_matched_mp4": "renders/ep01_sc04_sh27_trimmed.mp4",
+        "trim_start_sec": 0.04,
+        "actual_duration_sec": 8.003,
+        "trim_end_sec": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_CRISIS_LOW_KEY",

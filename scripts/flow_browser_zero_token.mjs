@@ -115,18 +115,29 @@ function resolveLocalIngredientPath(chipName, seriesDir, epDir) {
       if (fs.existsSync(candidateLower)) return candidateLower;
     }
   }
-  if (chipName.startsWith("KF_")) {
-    const sid = chipName.replace(/^KF_/, "");
+  if (chipName.startsWith("KF_") || chipName.startsWith("V2KF_")) {
+    const sid = chipName.replace(/^(V2)?KF_/, "").replace(/_EXACT$/, "");
     const kfPath = path.join(epDir, "renders", `${sid}_start.png`);
-    if (fs.existsSync(kfPath)) return kfPath;
+    if (fs.existsSync(kfPath)) {
+      // Stage with exact `<chipName>.png` filename so Google Flow indexes it uniquely with zero collision!
+      const stageDir = path.join(WORKSPACE_ROOT, ".tmp", "flow_kf");
+      fs.mkdirSync(stageDir, { recursive: true });
+      const stagedPath = path.join(stageDir, `${chipName}.png`);
+      fs.copyFileSync(kfPath, stagedPath);
+      return stagedPath;
+    }
   }
   if (chipName.startsWith("VOICE_")) {
-    const vDir = path.join(seriesDir, "assets", "audio_bank", "voices");
     const charKey = chipName.replace(/^VOICE_/, "").toLowerCase();
-    if (fs.existsSync(vDir)) {
-      const files = fs.readdirSync(vDir);
-      const hit = files.find((f) => f.toLowerCase().includes(charKey) && /\.(wav|mp3|m4a)$/i.test(f));
-      if (hit) return path.join(vDir, hit);
+    for (const relDir of ["assets/audio_bank/voices", "assets/voice_samples"]) {
+      const vDir = path.join(seriesDir, relDir);
+      if (fs.existsSync(vDir)) {
+        const files = fs.readdirSync(vDir);
+        const exact = files.find((f) => f.toUpperCase().startsWith(chipName.toUpperCase()) && /\.(wav|mp3|m4a|mp4)$/i.test(f));
+        if (exact) return path.join(vDir, exact);
+        const hit = files.find((f) => f.toLowerCase().includes(charKey) && /\.(wav|mp3|m4a|mp4)$/i.test(f));
+        if (hit) return path.join(vDir, hit);
+      }
     }
   }
   return null;
@@ -199,6 +210,26 @@ async function closeRightAgentSidebar(page) {
   }
 }
 
+async function ensureDirectStudioMode(page) {
+  // Brand-new Google Flow accounts default to "Flow Agent" (`spark`), hiding the direct Settings trigger!
+  // Toggle Flow Agent OFF (`spark_off`) whenever the direct Settings trigger is hidden.
+  const hasSettings = await page
+    .evaluate(() => {
+      const s =
+        document.querySelector('button[aria-label="Điều kiện kích hoạt cài đặt"]') ||
+        document.querySelector('button[aria-label="Settings trigger"]');
+      return Boolean(s && s.getBoundingClientRect().width > 10);
+    })
+    .catch(() => false);
+  if (!hasSettings) {
+    const agentToggle = page.locator('button[aria-label="Tác nhân Flow"]:visible, button[aria-label="Flow Agent"]:visible').first();
+    if ((await agentToggle.count().catch(() => 0)) > 0) {
+      await agentToggle.click({ force: true, timeout: 3000 }).catch(() => {});
+      await sleep(700);
+    }
+  }
+}
+
 async function ensureSignedInAndProjectReady(page, projectUrl) {
   if (!page.url().startsWith("https://flow.google.com/project/")) {
     await page.goto(projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -206,6 +237,7 @@ async function ensureSignedInAndProjectReady(page, projectUrl) {
   await sleep(1500);
   await dismissOverlays(page);
   await closeRightAgentSidebar(page);
+  await ensureDirectStudioMode(page);
   await checkAntiBotOrRateLimit(page);
   const editorLoc = page.locator(EDITOR_SEL);
   if ((await editorLoc.count()) === 0) {
@@ -223,13 +255,13 @@ function assertPreFlightCreditShield(job, phase, optCfg = {}) {
     throw new Error(`[CREDIT SHIELD ABORT] ${job.shotId}: 16:9 REF_* chip forbidden in Phase 2 Video (${JSON.stringify(chips)})`);
   }
   if (tier === "OMNI_FLASH_DIALOGUE") {
-    if (chips.length !== 2 || !chips[0].startsWith("KF_") || !chips[1].startsWith("VOICE_")) {
+    if (chips.length !== 2 || !/^(V2)?KF_/.test(chips[0]) || !chips[1].startsWith("VOICE_")) {
       throw new Error(
         `[CREDIT SHIELD ABORT] ${job.shotId}: OMNI_FLASH_DIALOGUE requires exact 2-Chip Lock [KF_*, VOICE_*], got ${JSON.stringify(chips)}`
       );
     }
   } else if (tier === "VEO_FAST_SILENT") {
-    if (chips.length !== 1 || !chips[0].startsWith("KF_")) {
+    if (chips.length !== 1 || !/^(V2)?KF_/.test(chips[0])) {
       throw new Error(
         `[CREDIT SHIELD ABORT] ${job.shotId}: VEO_FAST_SILENT requires exact 1-Chip Lock [KF_*], got ${JSON.stringify(chips)}`
       );
@@ -337,29 +369,42 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
-    // Enforce Fast / Flash model (never Quality/Pro 5x credit burn!)
+    const res720 = page.locator('.cdk-overlay-pane [role="radio"]:has-text("720p")').first();
+    if ((await res720.count()) > 0) {
+      await res720.click({ timeout: 3000 }).catch(() => {});
+      await sleep(200);
+    }
+    // Enforce Fast / Flash model (`Omni 1.2 Flash` for Ingredients, `Veo 3.1 - Fast` or `Omni 1.2 Flash` for Frames — NEVER Quality/Pro!)
     if (optCfg.enforce_fast_flash_model_only !== false) {
-      const modelDrop = page.locator('.cdk-overlay-pane button:has-text("Quality"), .cdk-overlay-pane button:has-text("Pro"), .cdk-overlay-pane [role="combobox"]').first();
+      const modelDrop = page
+        .locator(
+          '.cdk-overlay-pane button:has-text("Veo"), .cdk-overlay-pane button:has-text("Omni"), .cdk-overlay-pane button:has-text("Quality"), .cdk-overlay-pane [role="combobox"]'
+        )
+        .first();
       if ((await modelDrop.count()) > 0) {
         const dropTxt = ((await modelDrop.innerText().catch(() => "")) || "").toLowerCase();
-        if (/(quality|pro)/i.test(dropTxt) && !/(fast|flash)/i.test(dropTxt)) {
-          await modelDrop.click({ timeout: 3000 }).catch(() => { });
+        const wantModel = isSilentVideo ? "veo 3.1 - fast" : "omni 1.2 flash";
+        if (!dropTxt.includes(wantModel)) {
+          await modelDrop.click({ timeout: 3000 }).catch(() => {});
           await sleep(350);
-          const fastOpt = page.locator('[role="option"]:has-text("Fast"), [role="menuitem"]:has-text("Fast"), [role="option"]:has-text("Flash"), [role="menuitem"]:has-text("Flash")').first();
-          if ((await fastOpt.count()) > 0) {
-            await fastOpt.click({ timeout: 3000 }).catch(() => { });
+          const preferredOpt = isSilentVideo
+            ? page.locator('[role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="option"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Omni 1.2 Flash")').first()
+            : page.locator('[role="menuitem"]:has-text("Omni 1.2 Flash"), [role="option"]:has-text("Omni 1.2 Flash")').first();
+          if ((await preferredOpt.count()) > 0) {
+            await preferredOpt.click({ timeout: 3000 }).catch(() => {});
             await sleep(300);
           }
         }
       }
     }
+    // ONLY click explicit duration buttons containing 'giây' or 'sec'/'s' (NEVER bare '4' which matches the 'x4' multi-output radio!)
     const durOpt = page
       .locator(
-        `.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane button:has-text("${durationSec}s"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}")`
+        `.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec} giây"), .cdk-overlay-pane button:has-text("${durationSec}s"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}s")`
       )
       .first();
     if ((await durOpt.count()) > 0) {
-      await durOpt.click({ timeout: 3000 }).catch(() => { });
+      await durOpt.click({ timeout: 3000 }).catch(() => {});
       await sleep(250);
     }
   }
@@ -383,18 +428,59 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
   }
 }
 
+async function openAssetPicker(page, useFramesStartSlot = false) {
+  await dismissOverlays(page);
+  await ensureDirectStudioMode(page);
+  for (let openTry = 0; openTry < 3; openTry++) {
+    await page.evaluate((useStart) => {
+      if (useStart) {
+        const startBtns = Array.from(document.querySelectorAll("button")).filter((b) => {
+          const r = b.getBoundingClientRect();
+          const t = (b.innerText || "").trim();
+          return r.width > 10 && r.y > window.innerHeight * 0.5 && (t === "Bắt đầu" || t === "Start");
+        });
+        if (startBtns.length > 0) {
+          startBtns[0].click();
+          return;
+        }
+      }
+      const addBtns = Array.from(
+        document.querySelectorAll(
+          'button[aria-label="Thêm thành phần vào ô nhập câu lệnh"], button[aria-label="Add ingredients to the prompt box"], button[aria-label="Add media menu"]'
+        )
+      ).filter((b) => b.getBoundingClientRect().width > 4);
+      if (addBtns.length > 0) {
+        addBtns[addBtns.length - 1].click();
+        return;
+      }
+      // Fallback if currently in Frames mode during pre-flight upload
+      const startFallback = Array.from(document.querySelectorAll("button")).find((b) => {
+        const r = b.getBoundingClientRect();
+        const t = (b.innerText || "").trim();
+        return r.width > 10 && r.y > window.innerHeight * 0.5 && (t === "Bắt đầu" || t === "Start");
+      });
+      startFallback?.click();
+    }, useFramesStartSlot);
+    await sleep(550);
+    if ((await page.locator(".cdk-overlay-pane").count()) > 0) return true;
+    await dismissOverlays(page);
+    await sleep(350);
+  }
+  return false;
+}
+
 async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, uploadedRegistry) {
   if (uploadedRegistry.has(chipName)) return false;
   await dismissOverlays(page);
+  await ensureDirectStudioMode(page);
 
-  const plusBtn = page.locator(ADD_ING_SEL).first();
-  if ((await plusBtn.count()) > 0) {
-    await plusBtn.click({ timeout: 4000 });
-    await sleep(450);
+  const opened = await openAssetPicker(page, false);
+  if (opened) {
+    // For VOICE_* chips, switch to All/Voices if search doesn't immediately show audio
     const paneInput = page.locator(".cdk-overlay-pane input").first();
     if ((await paneInput.count()) > 0) {
       await paneInput.fill(chipName);
-      await sleep(550);
+      await sleep(600);
       const exists = await page.evaluate((target) => {
         const pane = document.querySelector(".cdk-overlay-pane");
         if (!pane) return false;
@@ -417,8 +503,7 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
 
   console.log(`  📤 Auto-uploading '${chipName}' from ${path.basename(localFilePath)}...`);
   await dismissOverlays(page);
-  await plusBtn.click({ timeout: 4000 });
-  await sleep(500);
+  await openAssetPicker(page, false);
   const clearSearch = page.locator(".cdk-overlay-pane input").first();
   if ((await clearSearch.count()) > 0) {
     await clearSearch.fill("");
@@ -432,8 +517,15 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
     uploadBtn.click({ timeout: 4000 }),
   ]);
   await chooser.setFiles(localFilePath);
-  // Wait 9s so Google Flow's background AI captioner finishes BEFORE we lock the card's title to `chipName`!
-  await sleep(9000);
+  // Wait 9s so Google Flow finishes upload + indexing (and dismiss any one-time upload confirmation modal if present!)
+  await sleep(3000);
+  const agreeBtn = page
+    .locator('.cdk-overlay-pane button:has-text("I agree"), .cdk-overlay-pane button:has-text("Agree"), .cdk-overlay-pane button:has-text("Accept"), .cdk-overlay-pane button:has-text("Đồng ý"), .cdk-overlay-pane button:has-text("Tiếp tục")')
+    .first();
+  if ((await agreeBtn.count().catch(() => 0)) > 0) {
+    await agreeBtn.click({ force: true, timeout: 3000 }).catch(() => {});
+  }
+  await sleep(chipName.startsWith("VOICE_") ? 9500 : 6500);
   await dismissOverlays(page);
 
   // Explicitly rename the newly uploaded top card [0] to `chipName` so `.cdk-overlay-pane input` always finds it!
@@ -497,35 +589,22 @@ async function clearComposer(page) {
   await sleep(150);
 }
 
-async function attachIngredientChip(page, chipName) {
-  await dismissOverlays(page);
-  for (let openTry = 0; openTry < 3; openTry++) {
-    await page.evaluate(() => {
-      const btns = Array.from(
-        document.querySelectorAll(
-          'button[aria-label="Thêm thành phần vào ô nhập câu lệnh"], button[aria-label="Add ingredients to the prompt box"]'
-        )
-      ).filter((b) => b.getBoundingClientRect().width > 4);
-      btns[0]?.click();
-    });
-    await sleep(550);
-    if ((await page.locator(".cdk-overlay-pane input").count()) > 0) break;
-    await dismissOverlays(page);
-    await sleep(350);
-  }
+async function attachIngredientChip(page, chipName, useFramesStartSlot = false) {
+  await openAssetPicker(page, useFramesStartSlot);
 
   const paneInput = page.locator(".cdk-overlay-pane input").first();
   await paneInput.fill(chipName, { timeout: 6000 });
-  await sleep(550);
+  await sleep(600);
 
   const clicked = await page.evaluate((target) => {
     const pane = document.querySelector(".cdk-overlay-pane");
     if (!pane) return false;
     const upper = target.toUpperCase();
+    const boundaryRe = new RegExp(`(^|[^A-Z0-9_])${upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Z0-9_]|\\.PNG|$)`);
     const btns = Array.from(pane.querySelectorAll("button")).filter((b) => {
       const txt = (b.innerText || b.getAttribute("aria-label") || "").trim().toUpperCase();
       return (
-        txt.includes(upper) &&
+        boundaryRe.test(txt) &&
         !txt.includes("TẢI NỘI DUNG") &&
         !txt.includes("UPLOAD") &&
         !txt.includes("THÊM VÀO CÂU LỆNH") &&
@@ -562,9 +641,11 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         return null;
       };
       if (targetSrc) {
-        const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
-        if (img) {
-          const btn = findMoreInAncestors(img);
+        const mediaEl =
+          Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc) ||
+          Array.from(document.querySelectorAll("video")).find((v) => (v.currentSrc || v.src || v.poster) === targetSrc);
+        if (mediaEl) {
+          const btn = findMoreInAncestors(mediaEl);
           if (btn) {
             btn.click();
             return true;
@@ -712,18 +793,21 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   });
   await sleep(300);
 
-  // Snapshot existing /asb/ media URLs and existing policy-rejection banners before submitting
+  // Snapshot existing media URLs (`img[src*="/asb/"]` + `video`) and policy-rejection banners before submitting
   const prevAsbUrls = new Set(
-    await page.evaluate(() => Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src))
+    await page.evaluate(() => [
+      ...Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src),
+      ...Array.from(document.querySelectorAll("video")).map((v) => v.currentSrc || v.src || v.poster || "").filter(Boolean),
+    ])
   );
   const prevRejectCount = await page.evaluate(() => {
     const txt = document.body?.innerText || "";
     return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách/gi) || []).length;
   });
 
-  // Attach each required chip cleanly
+  // Attach each required chip cleanly (in Frames mode, attach the single KF_* chip via the `Bắt đầu`/`Start` slot!)
   for (const chip of job.chips || []) {
-    await attachIngredientChip(page, chip);
+    await attachIngredientChip(page, chip, isSilentVideo);
   }
 
   // Enter prompt into ProseMirror editor (VI or EN)
@@ -772,9 +856,18 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     await sleep(3000);
     await checkAntiBotOrRateLimit(page);
     const pollState = await page.evaluate(
-      ({ knownList, baseRejects }) => {
+      ({ knownList, baseRejects, isVid }) => {
         window.scrollTo(0, 0);
         const known = new Set(knownList);
+        if (isVid) {
+          const vids = Array.from(document.querySelectorAll("video")).slice(0, 8);
+          for (const v of vids) {
+            const src = v.currentSrc || v.src || v.poster || "";
+            if (src && !known.has(src)) {
+              return { foundSrc: src, rejected: false };
+            }
+          }
+        }
         const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 8);
         for (const img of imgs) {
           if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
@@ -788,7 +881,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
         }
         return { foundSrc: null, rejected: false };
       },
-      { knownList: Array.from(prevAsbUrls), baseRejects: prevRejectCount }
+      { knownList: Array.from(prevAsbUrls), baseRejects: prevRejectCount, isVid: phase === "videos" }
     );
 
     if (pollState.rejected) {
@@ -1006,6 +1099,7 @@ async function main() {
       await sleep(1200);
       await dismissOverlays(projPage);
       await closeRightAgentSidebar(projPage);
+      await ensureDirectStudioMode(projPage);
       await checkAntiBotOrRateLimit(projPage);
 
       const editorLoc = projPage.locator(EDITOR_SEL);

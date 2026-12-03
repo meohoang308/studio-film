@@ -21,11 +21,12 @@ const WORKSPACE_ROOT = path.resolve(__dirname, "..");
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { series: null, episode: null, mode: "animatic-master" };
+  const out = { series: null, episode: null, mode: "animatic-master", resume: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--series") out.series = args[++i];
     if (args[i] === "--episode") out.episode = args[++i];
     if (args[i] === "--mode") out.mode = args[++i];
+    if (args[i] === "--resume") out.resume = true;
   }
   if (!out.episode) {
     console.error("Usage: node scripts/render_episode_nle.mjs [--series <slug>] --episode <ep_id>");
@@ -111,6 +112,11 @@ async function main() {
   };
 
   async function renderVerticalEpisode() {
+    const outPath = path.join(distDir, "nle_unmastered_9x16.mp4");
+    if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
+      console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
+      return outPath;
+    }
     console.log(`▶ Rendering EpisodeMaster9x16 (${perVideoThreads} threads)...`);
     const vProps = { ...masterProps, fullBleedVertical: true };
     const comp = await selectComposition({
@@ -118,7 +124,6 @@ async function main() {
       id: "EpisodeMaster9x16",
       inputProps: vProps,
     });
-    const outPath = path.join(distDir, "nle_unmastered_9x16.mp4");
     await renderMedia({
       composition: comp,
       serveUrl: bundleLocation,
@@ -132,20 +137,25 @@ async function main() {
   }
 
   async function renderMainEpisode() {
-    console.log(`▶ Rendering EpisodeMaster16x9 (${perVideoThreads} threads)...`);
+    const outPath = path.join(distDir, "nle_unmastered_16x9.mp4");
+    if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
+      console.log(`  ⏭ Skipping EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
+      return outPath;
+    }
+    const safeThreads = Math.min(4, perVideoThreads);
+    console.log(`▶ Rendering EpisodeMaster16x9 (${safeThreads} threads)...`);
     const comp = await selectComposition({
       serveUrl: bundleLocation,
       id: "EpisodeMaster16x9",
       inputProps: masterProps,
     });
-    const outPath = path.join(distDir, "nle_unmastered_16x9.mp4");
     await renderMedia({
       composition: comp,
       serveUrl: bundleLocation,
       codec: "h264",
       outputLocation: outPath,
       inputProps: masterProps,
-      concurrency: perVideoThreads,
+      concurrency: safeThreads,
       onProgress: makeProgressLogger("EpisodeMaster16x9"),
     });
     return outPath;
