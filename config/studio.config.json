@@ -1,0 +1,167 @@
+{
+  "$schema": "../schemas/studio_config.schema.json",
+  "studio_name": "Antigravity 3D Claymation YouTube Studio (Zero-Extra-Cost CDP 9222 Edition)",
+  "version": "3.1.0",
+  "active_series": "dai-chien-chung-cu",
+  "billing_and_token_policy": {
+    "extra_api_cost_usd": 0,
+    "allow_paid_external_apis": false,
+    "google_account_mode": "isolated_chrome_flow_studio_profile_cdp_9222",
+    "preferred_browser_automation": "cdp-9222-isolated-profile-zero-token",
+    "fallback_subagent_automation": "browser-flash-dom-macro",
+    "mandatory_two_phase_image_approval_gate": true
+  },
+  "director_and_grid_defaults": {
+    "enabled_for_all_series": true,
+    "causal_continuity_engine": "ai-director-world-state",
+    "storyboard_grid_mode": "nano-banana-2x2-or-3x3-master-grid",
+    "default_grid_layout": "2x2",
+    "dense_scene_grid_layout": "3x3",
+    "grid_download_resolution": "2K",
+    "enable_multi_character_two_tier_ensembles": true,
+    "require_physical_action_payoff_chain": true,
+    "dialogue_and_voice_style": "ep_01_short_4layer_immutable_vocal_lock",
+    "four_layer_voice_lock_all_series": {
+      "enabled": true,
+      "video_two_chip_only": true,
+      "max_speakers_per_shot": 1,
+      "require_verbatim_immutable_vocal_anchor": true,
+      "require_unhurried_distinct_syllables": true,
+      "banned_voice_breaking_terms": ["screaming", "shrieking", "raspy", "hoarse", "gravelly", "high-pitched", "squeaky", "khàn"],
+      "require_dry_acoustics_no_bgm": true
+    },
+    "ep01_warm_clay_color_target": {
+      "enabled": false,
+      "preserve_raw_veo_color_100pct": true
+    },
+    "uniform_color_grade_css": "none",
+    "disable_empty_room_lab_bleaching": true
+  },
+  "paths": {
+    "series_root": "series",
+    "shared_skills_dir": ".agents/skills",
+    "shared_harness_dir": ".harness",
+    "global_audio_bank": "assets/shared_audio_bank"
+  },
+  "providers": {
+    "video_image": {
+      "default": "google-flow-cdp",
+      "fallback_chain": ["google-flow-cdp", "animatic-3d"],
+      "options": {
+        "google-flow-cdp": {
+          "flow_url": "https://flow.google.com",
+          "default_project_url": "https://flow.google.com/project/cc676596-0ffc-444c-9fe0-cb9e9a0fe113",
+          "cdp_url": "http://127.0.0.1:9222",
+          "launcher_cmd": "scripts\\open_chrome_flow.cmd",
+          "chrome_user_data_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
+          "auto_launch_isolated_chrome": true,
+          "keyframe_model": "nano-banana-pro",
+          "video_model": "veo-3.1-fast-omni-native-audio",
+          "aspect_ratio": "9:16",
+          "longform_youtube_export": "16:9-and-9:16",
+          "allowed_durations_sec": [4, 6, 8],
+          "video_two_chip_lock": true,
+          "use_flash_browser_subagent_on_dom_change": true
+        },
+        "animatic-3d": {
+          "description": "100% free local 3D Leica Reel preview before running Google Flow Web"
+        }
+      }
+    },
+    "tts": {
+      "default": "flow-native-voice",
+      "fallback_chain": ["flow-native-voice", "edge-tts"],
+      "options": {
+        "flow-native-voice": {
+          "description": "Zero-cost native Vietnamese lip-sync voice generated directly inside Google Flow via @VOICE_<CHAR_ID> ingredients",
+          "four_layer_voice_lock": true,
+          "dry_indoor_acoustics_no_bgm": true
+        },
+        "edge-tts": {
+          "description": "100% free Microsoft Neural Vietnamese TTS used ONLY for local 0-credit Animatic timing previews",
+          "default_male_voice": "vi-VN-NamMinhNeural",
+          "default_female_voice": "vi-VN-HoaiMyNeural",
+          "rate": "-6%"
+        }
+      }
+    },
+    "music_sfx": {
+      "default": "local-synth-bank",
+      "fallback_chain": ["local-synth-bank"],
+      "options": {
+        "local-synth-bank": {
+          "description": "100% free local Season Sound Kit + imported Đại Chiến Chung Cư Foley WAV bank"
+        }
+      }
+    },
+    "vision_qc": {
+      "default": "local-cv-qc",
+      "fallback_chain": ["local-cv-qc"],
+      "options": {
+        "local-cv-qc": {
+          "description": "Zero-token local OpenCV Scale/Exposure check + Laplacian Chain-Frame + Contact Sheet (100% untouched raw Veo video color)",
+          "enable_lab_histogram_match": false,
+          "temporal_fps_sample": 2.0,
+          "tail_artifact_window_sec": 0.45
+        }
+      }
+    }
+  },
+  "low_token_browser_rules": {
+    "subagent_model": "flash",
+    "parallel_flow_tabs": 1,
+    "max_concurrent_flow_jobs": 1,
+    "shots_per_subagent_lot": 8,
+    "use_single_eval_dom_macro": true,
+    "forbid_take_screenshot_polling": true,
+    "download_stagger_ms": 4500,
+    "enable_smart_tail_chaining": true
+  },
+  "concurrency": {
+    "enabled": true,
+    "tts_async_workers": 8,
+    "threejs_browser_tabs": 6,
+    "flow_cdp_parallel_tabs": 3,
+    "vision_qc_async_workers": 6,
+    "cv_process_pool_workers": 6,
+    "ffmpeg_threads": 0,
+    "remotion_concurrency": "75%",
+    "parallel_youtube_deliverables": true
+  },
+  "audio_standards": {
+    "dialogue_target_lufs": -15.5,
+    "music_bed_base_db": -18.5,
+    "music_bed_ducked_db": -27.0,
+    "duck_fade_ms": 150,
+    "room_tone_db": -36.0,
+    "sfx_peak_ceiling_db": -18.0,
+    "final_youtube_lufs": -14.0,
+    "final_true_peak_dbtp": -1.0,
+    "safe_playback_rate_min": 0.94,
+    "safe_playback_rate_max": 1.0
+  },
+  "video_standards": {
+    "fps": 24,
+    "preview_resolution": [1920, 1080],
+    "master_4k_resolution": [3840, 2160],
+    "shorts_resolution": [1080, 1920],
+    "film_grain_opacity": 0.03,
+    "j_cut_min_offset_sec": -0.30,
+    "l_cut_max_offset_sec": 0.35
+  },
+  "pacing_standards": {
+    "pre_speech_eye_lead_sec": 0.85,
+    "post_speech_linger_min_sec": 1.65,
+    "prefer_6s_8s_for_dialogue": true,
+    "min_episode_shots": 24,
+    "min_silent_breathing_shot_ratio": 0.25,
+    "shorts_split_target_sec": [135, 165],
+    "pre_impact_dead_silence_sec": 1.2
+  },
+  "kaizen_skill_evolution": {
+    "crystallize_reusable_fixes_into_skills": true,
+    "shared_skills_path": ".agents/skills",
+    "series_skills_subpath": ".agents/skills",
+    "require_evidence_in_lessons_md": true
+  }
+}

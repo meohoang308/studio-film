@@ -1,0 +1,36 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Video Files (strictly excluded from Git globally)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.mkv
+*.MKV
+*.webm
+*.WEBM
+*.avi
+*.AVI
+*.m4v
+*.M4V
+*.flv
+*.wmv
+*.mpg
+*.mpeg
+*.3gp
+
+# Temp, Cache & Logs
+.tmp/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2912 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep01_chiec_dep_to_ong",
+  "episode_number": 1,
+  "title_vi": "Vụ Án Chiếc Dép Tổ Ong Mất Tích",
+  "title_en": "The Case of the Missing Honeycomb Slipper",
+  "logline_vi": "Sáng chủ nhật yên ả ở tầng 8 bỗng chùng xuống vì Bác Bách Tổ Trưởng mất đúng chiếc dép tổ ong bên trái. Từ màn hỏi thăm thảo mai với Chị Thảo đến cuộc đấu trí chậm rãi, ăn miếng trả miếng với cậu Minh IT thức đêm, từng lời nói dối đời thường bóc vỏ lẫn nhau — trước khi gầm ghế sofa hé lộ một bí mật lạnh gáy.",
+  "Previously_on_recap": [],
+  "cliffhanger": {
+    "archetype": "silent_prop_reveal",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "clue_pink_paint_slipper",
+    "hook_question_for_next_ep": "Ai trong tầng 8 đã lén gắn chiếc máy ghi âm đang nhấp nháy đỏ vào đế dép tổ ong của Bác Tổ Trưởng?"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "MẤT 1 CHIẾC DÉP?!",
+      "focus_character_id": "char_to_truong",
+      "expression_id": "shocked_jaw_drop",
+      "camera_3d": {
+        "pos": [
+          -0.3,
+          0.92,
+          0.75
+        ],
+        "lookAt": [
+          -0.6,
+          0.78,
+          -0.5
+        ],
+        "fov": 32,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "ĐẤU TRÍ LÚC 6H SÁNG",
+      "focus_character_id": "char_minh_it",
+      "expression_id": "deadpan_blink",
+      "camera_3d": {
+        "pos": [
+          0,
+          1.15,
+          2.2
+        ],
+        "lookAt": [
+          0,
+          0.75,
+          -0.8
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "BĂNG KEO HỒNG LỘ TẨY!",
+      "focus_character_id": "char_chi_thao",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          1.8,
+          1.85,
+          1.9
+        ],
+        "lookAt": [
+          -0.4,
+          0.65,
+          -0.8
+        ],
+        "fov": 42,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep01_sc01_sh02",
+    "ep01_sc01_sh03",
+    "ep01_sc03_sh15",
+    "ep01_sc03_sh16",
+    "ep01_sc03_sh17"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep01_sc01_sh01",
+      "scene_id": "sc01",
+      "narrative_phase": "cold_open",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0,
+      "camera_3d": {
+        "pos": [
+          0,
+          1.32,
+          2.65
+        ],
+        "lookAt": [
+          0,
+          0.68,
+          -1.2
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm morning tungsten kitchen pendant lamp from upper-left",
+        "secondary_source": "5600K soft cool morning daylight streaming from right balcony glass",
+        "rim_light": "gentle warm rim highlight along matte-clay shoulders",
+        "foreground_repoussoir": "blurred ceramic tea mug edge occupying 11% of lower-right frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.55,
+            0,
+            -1.25
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "neutral",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.5,
+          "physical_acting_beat": "stands motionless in quiet morning room staring down at his one bare socked foot, hands clasped behind back",
+          "projected_head_bbox_start": {
+            "x": 651,
+            "y": 439,
+            "width": 171,
+            "height": 145,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3836
+          },
+          "projected_head_bbox_end": {
+            "x": 651,
+            "y": 439,
+            "width": 171,
+            "height": 145,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3836
+          }
+        },
+        {
+          "id": "char_meo_mun",
+          "handle_pascal": "@MeoMun",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            1.45,
+            0.44,
+            -0.25
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "deadpan_blink",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "lounges lazily on oak coffee table blinking once in unhurried morning silence",
+          "projected_head_bbox_start": {
+            "x": 1669,
+            "y": 550,
+            "width": 125,
+            "height": 78,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.9017
+          },
+          "projected_head_bbox_end": {
+            "x": 1669,
+            "y": 550,
+            "width": 125,
+            "height": 78,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.9017
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [
+          {
+            "file": "sfx_slipper_shuffle.wav",
+            "at_sec": 1.8,
+            "gain_db": -21
+          }
+        ],
+        "dialogue_tts": null
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc01_sh01_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc01_sh01_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc01_sh01_start.png",
+        "keyframe_end_png": "renders/ep01_sc01_sh01_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred ceramic tea mug edge occupying 11% of lower-right frame. Motivated practical lighting: 3200K warm morning tungsten kitchen pendant lamp from upper-left contrasting against 5600K soft cool morning daylight streaming from right balcony glass, plus gentle warm rim highlight along matte-clay shoulders. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'neutral'); replace dummy block #FF6D00 in the center-left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred ceramic tea mug edge occupying 11% of lower-right frame. Motivated practical lighting: 3200K warm morning tungsten kitchen pendant lamp from upper-left contrasting against 5600K soft cool morning daylight streaming from right balcony glass, plus gentle warm rim highlight along matte-clay shoulders. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #FF6D00 in the center-left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'neutral' for 2.5s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (stands motionless in quiet morning room staring down at his one bare socked foot, hands clasped behind back). @MeoMun in the center-left (Tier 4 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only.",
+        "ingredients_start": [
+          "guides_3d/ep01_sc01_sh01_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_neutral.png",
+          "assets/characters/char_meo_mun_deadpan_blink.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc01_sh01_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_meo_mun_deadpan_blink.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc01_sh02",
+      "scene_id": "sc01",
+      "narrative_phase": "cold_open",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0,
+      "camera_3d": {
+        "pos": [
+          0.15,
+          1.24,
+          2.25
+        ],
+        "lookAt": [
+          -0.1,
+          0.76,
+          -0.85
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten woven pendant casting soft pools on tile grout",
+        "secondary_source": "5600K cool balcony fill from right",
+        "rim_light": "subtle soft rim light separating matte-clay silhouettes",
+        "foreground_repoussoir": "out-of-focus armchair corner occupying 10% of right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0,
+            -0.75
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "deadpan_blink",
+          "end_expr": "angry_pout",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "slowly turns eyes toward Chi Thao 0.5s before turning head with dignified annoyance",
+          "projected_head_bbox_start": {
+            "x": 499,
+            "y": 459,
+            "width": 243,
+            "height": 184,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.3233
+          },
+          "projected_head_bbox_end": {
+            "x": 499,
+            "y": 459,
+            "width": 243,
+            "height": 184,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.3233
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.45,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ủa bác Bách, nay tập dưỡng sinh mốt một dép một tất hả bác?",
+          "dialogue_en_sub": "Oh Uncle Bach, is one-slipper-one-sock the new morning tai-chi trend?",
+          "prosody_tagged_vi": "Speak in an unhurried, friendly teasing Vietnamese neighbor voice after glancing down: Ủa bác Bách... nay tập dưỡng sinh... mốt một dép một tất hả bác?",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "walks in casually holding avocado smoothie, pauses 0.8s looking down at his foot before smiling",
+          "projected_head_bbox_start": {
+            "x": 1150,
+            "y": 511,
+            "width": 219,
+            "height": 188,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6562
+          },
+          "projected_head_bbox_end": {
+            "x": 1150,
+            "y": 511,
+            "width": 219,
+            "height": 188,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6562
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_chi_thao",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc01_sh02_char_chi_thao.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.344,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc01_sh02_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc01_sh02_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc01_sh02_start.png",
+        "keyframe_end_png": "renders/ep01_sc01_sh02_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: out-of-focus armchair corner occupying 10% of right frame edge. Motivated practical lighting: 3200K warm tungsten woven pendant casting soft pools on tile grout contrasting against 5600K cool balcony fill from right, plus subtle soft rim light separating matte-clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'neutral'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: out-of-focus armchair corner occupying 10% of right frame edge. Motivated practical lighting: 3200K warm tungsten woven pendant casting soft pools on tile grout contrasting against 5600K cool balcony fill from right, plus subtle soft rim light separating matte-clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'deadpan_blink' for 2s, eyes darting 0.5s before a double micro-blink into 'angry_pout' (slowly turns eyes toward Chi Thao 0.5s before turning head with dignified annoyance). @ChiThao in the center-left (Tier 1 speaker): walks in casually holding avocado smoothie, pauses 0.8s looking down at his foot before smiling, speaks animatedly in Vietnamese: \"Ủa bác Bách, nay tập dưỡng sinh mốt một dép một tất hả bác?\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc01_sh02_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_chi_thao_neutral.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc01_sh02_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc01_sh03",
+      "scene_id": "sc01",
+      "narrative_phase": "escalation",
+      "room_zone": "entrance_shoe_rack",
+      "room_anchor_id": "anchor_entrance_shoe_rack",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.3,
+      "camera_3d": {
+        "pos": [
+          0.35,
+          1.18,
+          1.55
+        ],
+        "lookAt": [
+          -0.55,
+          0.78,
+          -0.75
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm hallway light illuminating tortoise glasses",
+        "secondary_source": "5600K cool ambient bounce from balcony",
+        "rim_light": "subtle warm rim light on matte-clay collar",
+        "foreground_repoussoir": "blurred pastel sleeve of Chi Thao occupying 12% of right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.65,
+            0,
+            -0.65
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "neutral",
+          "end_expr": "angry_pout",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mất từ sáu giờ kém chị ạ, chiếc bên trái mòn gót ba ly.",
+          "dialogue_en_sub": "Gone since five-fifty AM, ma'am. Left foot, heel worn down three millimeters.",
+          "prosody_tagged_vi": "Speak calmly and deadpan like a seasoned detective reading an autopsy report: Mất từ sáu giờ kém chị ạ... chiếc bên trái... mòn gót ba ly.",
+          "reaction_beat_sec": 1.9,
+          "physical_acting_beat": "inhales slowly, pushes tortoise glasses up bridge of nose before speaking calmly",
+          "projected_head_bbox_start": {
+            "x": 688,
+            "y": 443,
+            "width": 344,
+            "height": 253,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.448
+          },
+          "projected_head_bbox_end": {
+            "x": 648,
+            "y": 430,
+            "width": 393,
+            "height": 287,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.44
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.35,
+            0,
+            -0.45
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "nods slowly holding smoothie straw with amused deadpan blink",
+          "projected_head_bbox_start": {
+            "x": 1444,
+            "y": 552,
+            "width": 364,
+            "height": 298,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.8467
+          },
+          "projected_head_bbox_end": {
+            "x": 1538,
+            "y": 562,
+            "width": 382,
+            "height": 350,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.9188
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_to_truong",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc01_sh03_char_to_truong.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.776,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc01_sh03_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc01_sh03_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc01_sh03_start.png",
+        "keyframe_end_png": "renders/ep01_sc01_sh03_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred pastel sleeve of Chi Thao occupying 12% of right foreground. Motivated practical lighting: 3200K warm hallway light illuminating tortoise glasses contrasting against 5600K cool ambient bounce from balcony, plus subtle warm rim light on matte-clay collar. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'neutral'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred pastel sleeve of Chi Thao occupying 12% of right foreground. Motivated practical lighting: 3200K warm hallway light illuminating tortoise glasses contrasting against 5600K cool ambient bounce from balcony, plus subtle warm rim light on matte-clay collar. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'deadpan_blink').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @ToTruong on the left (Tier 1 speaker): inhales slowly, pushes tortoise glasses up bridge of nose before speaking calmly, speaks animatedly in Vietnamese: \"Mất từ sáu giờ kém chị ạ, chiếc bên trái mòn gót ba ly.\". @ChiThao in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 2s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (nods slowly holding smoothie straw with amused deadpan blink).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc01_sh03_start_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_to_truong_neutral.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc01_sh03_end_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_chi_thao_deadpan_blink.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc01_sh04",
+      "scene_id": "sc01",
+      "narrative_phase": "escalation",
+      "room_zone": "kitchen_counter_medium",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          0.55,
+          1.18,
+          1.75
+        ],
+        "lookAt": [
+          -0.55,
+          0.82,
+          -0.75
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm pendant glowing directly above pink-taped cookie box on kitchen island",
+        "secondary_source": "5600K cool daylight fill from right",
+        "rim_light": "soft warm rim light along clay hair curler",
+        "foreground_repoussoir": "blurred grey sofa edge occupying 11% of right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.85,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "angry_pout",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.1,
+          "physical_acting_beat": "eyes flick briefly toward the pink-taped cookie box on the 0.85m island then look away",
+          "projected_head_bbox_start": {
+            "x": 564,
+            "y": 477,
+            "width": 328,
+            "height": 230,
+            "visibility_ratio": 0.2,
+            "screen_center_x": 0.3791
+          },
+          "projected_head_bbox_end": {
+            "x": 564,
+            "y": 477,
+            "width": 328,
+            "height": 230,
+            "visibility_ratio": 0.2,
+            "screen_center_x": 0.3791
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.05,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ui dào, dép tổ ong hai chục bạc, hay bác đá nhầm vào bếp?",
+          "dialogue_en_sub": "Come on, it's a twenty-thousand-dong slipper—maybe you kicked it under the kitchen?",
+          "prosody_tagged_vi": "Speak leisurely, brushing it off like everyday neighbor chatter: Ui dào... dép tổ ong hai chục bạc... hay bác đá nhầm vào bếp?",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "gestures casually with left hand toward kitchen island while resting elbow",
+          "projected_head_bbox_start": {
+            "x": 1145,
+            "y": 548,
+            "width": 298,
+            "height": 245,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6742
+          },
+          "projected_head_bbox_end": {
+            "x": 1145,
+            "y": 548,
+            "width": 298,
+            "height": 245,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6742
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_chi_thao",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc01_sh04_char_chi_thao.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.92,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc01_sh04_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc01_sh04_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc01_sh04_start.png",
+        "keyframe_end_png": "renders/ep01_sc01_sh04_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred grey sofa edge occupying 11% of right foreground. Motivated practical lighting: 3200K warm pendant glowing directly above pink-taped cookie box on kitchen island contrasting against 5600K cool daylight fill from right, plus soft warm rim light along clay hair curler. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'neutral'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred grey sofa edge occupying 11% of right foreground. Motivated practical lighting: 3200K warm pendant glowing directly above pink-taped cookie box on kitchen island contrasting against 5600K cool daylight fill from right, plus soft warm rim light along clay hair curler. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'angry_pout' for 2.1s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (eyes flick briefly toward the pink-taped cookie box on the 0.85m island then look away). @ChiThao in the center-left (Tier 1 speaker): gestures casually with left hand toward kitchen island while resting elbow, speaks animatedly in Vietnamese: \"Ui dào, dép tổ ong hai chục bạc, hay bác đá nhầm vào bếp?\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc01_sh04_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_chi_thao_neutral.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc01_sh04_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc01_sh05",
+      "scene_id": "sc01",
+      "narrative_phase": "escalation",
+      "room_zone": "kitchen_counter_medium",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.2,
+      "camera_3d": {
+        "pos": [
+          0.25,
+          1.16,
+          1.6
+        ],
+        "lookAt": [
+          -0.55,
+          0.78,
+          -0.75
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm kitchen pendant key light",
+        "secondary_source": "5600K cool daylight side fill",
+        "rim_light": "subtle warm rim contour on clay cheeks",
+        "foreground_repoussoir": "blurred smoothie straw tip occupying 10% of right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.85,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "deadpan_blink",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bếp tôi kiểm kỹ rồi, chỉ có người đi đêm mới đá văng thôi.",
+          "dialogue_en_sub": "I checked the kitchen thoroughly. Only a late-night wanderer would kick it away.",
+          "prosody_tagged_vi": "Speak after a brief defensive throat-clear, unhurried and suggestive: Bếp tôi kiểm kỹ rồi... chỉ có người đi đêm... mới đá văng thôi.",
+          "reaction_beat_sec": 1.9,
+          "physical_acting_beat": " subtly steps half-inch to shield view of kitchen island while raising one knowing eyebrow",
+          "projected_head_bbox_start": {
+            "x": 523,
+            "y": 446,
+            "width": 360,
+            "height": 256,
+            "visibility_ratio": 0.2,
+            "screen_center_x": 0.3664
+          },
+          "projected_head_bbox_end": {
+            "x": 523,
+            "y": 446,
+            "width": 360,
+            "height": 256,
+            "visibility_ratio": 0.2,
+            "screen_center_x": 0.3664
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.05,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "catches his subtle sidestep with a slow sideways glance",
+          "projected_head_bbox_start": {
+            "x": 1203,
+            "y": 519,
+            "width": 306,
+            "height": 268,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7062
+          },
+          "projected_head_bbox_end": {
+            "x": 1203,
+            "y": 519,
+            "width": 306,
+            "height": 268,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7062
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_to_truong",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc01_sh05_char_to_truong.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.512,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc01_sh05_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc01_sh05_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc01_sh05_start.png",
+        "keyframe_end_png": "renders/ep01_sc01_sh05_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred smoothie straw tip occupying 10% of right frame edge. Motivated practical lighting: 3200K warm kitchen pendant key light contrasting against 5600K cool daylight side fill, plus subtle warm rim contour on clay cheeks. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred smoothie straw tip occupying 10% of right frame edge. Motivated practical lighting: 3200K warm kitchen pendant key light contrasting against 5600K cool daylight side fill, plus subtle warm rim contour on clay cheeks. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 1 speaker):  subtly steps half-inch to shield view of kitchen island while raising one knowing eyebrow, speaks animatedly in Vietnamese: \"Bếp tôi kiểm kỹ rồi, chỉ có người đi đêm mới đá văng thôi.\". @ChiThao in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 1.8s, eyes darting 0.5s before a double micro-blink into 'smug_side_eye' (catches his subtle sidestep with a slow sideways glance).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc01_sh05_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc01_sh05_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh06",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "entrance_shoe_rack",
+      "room_anchor_id": "anchor_entrance_shoe_rack",
+      "duration_sec": 6,
+      "visual_cut_offset_sec": -0.3,
+      "camera_3d": {
+        "pos": [
+          -0.55,
+          1.25,
+          2.25
+        ],
+        "lookAt": [
+          0.35,
+          0.82,
+          -1.35
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "subtle_pan_follow"
+      },
+      "lighting": {
+        "primary_source": "3200K warm hallway sconce light",
+        "secondary_source": "5600K cool living room morning fill",
+        "rim_light": "soft rim highlight along grey clay hoodie",
+        "foreground_repoussoir": "blurred kitchen island edge occupying 12% of left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.15,
+            0,
+            -0.65
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "turns head slowly watching Minh IT shuffle in",
+          "projected_head_bbox_start": {
+            "x": 695,
+            "y": 566,
+            "width": 205,
+            "height": 179,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4155
+          },
+          "projected_head_bbox_end": {
+            "x": 695,
+            "y": 566,
+            "width": 205,
+            "height": 179,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4155
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.85,
+            0,
+            -1.15
+          ],
+          "end_pos_3d": [
+            0.72,
+            0,
+            -0.75
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "deadpan_blink",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.2,
+          "physical_acting_beat": "shuffles in half-asleep holding empty water mug, scratching messy clay hair in silence",
+          "projected_head_bbox_start": {
+            "x": 1083,
+            "y": 480,
+            "width": 220,
+            "height": 163,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.6213
+          },
+          "projected_head_bbox_end": {
+            "x": 1085,
+            "y": 495,
+            "width": 250,
+            "height": 184,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.63
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [
+          {
+            "file": "sfx_slipper_shuffle.wav",
+            "at_sec": 0.4,
+            "gain_db": -19
+          }
+        ],
+        "dialogue_tts": null
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh06_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh06_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh06_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh06_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred kitchen island edge occupying 12% of left foreground. Motivated practical lighting: 3200K warm hallway sconce light contrasting against 5600K cool living room morning fill, plus soft rim highlight along grey clay hoodie. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'neutral'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred kitchen island edge occupying 12% of left foreground. Motivated practical lighting: 3200K warm hallway sconce light contrasting against 5600K cool living room morning fill, plus soft rim highlight along grey clay hoodie. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one gentle, weighted stop-motion pan following the character's step. @ChiThao on the left (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only. @MinhIT in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'deadpan_blink' for 2.2s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (shuffles in half-asleep holding empty water mug, scratching messy clay hair in silence).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh06_start_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_chi_thao_neutral.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh06_end_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh07",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          0,
+          1.25,
+          2.45
+        ],
+        "lookAt": [
+          0,
+          0.78,
+          -0.85
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm kitchen pendant on left",
+        "secondary_source": "5600K cool window light on right",
+        "rim_light": "clean rim separation across all three clay neighbors",
+        "foreground_repoussoir": "blurred coffee table corner occupying 11% of lower-right frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.95,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "locks eyes onto Minh IT like a traffic officer spotting a violator",
+          "projected_head_bbox_start": {
+            "x": 332,
+            "y": 486,
+            "width": 258,
+            "height": 187,
+            "visibility_ratio": 0,
+            "screen_center_x": 0.2403
+          },
+          "projected_head_bbox_end": {
+            "x": 332,
+            "y": 486,
+            "width": 258,
+            "height": 187,
+            "visibility_ratio": 0,
+            "screen_center_x": 0.2403
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.05,
+            0,
+            -0.75
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đấy, nghi phạm khung giờ hai giờ sáng của bác vừa điểm danh kìa.",
+          "dialogue_en_sub": "There you go—your two-AM graveyard-shift suspect just clocked in.",
+          "prosody_tagged_vi": "Speak in an amused, slow pot-stirring Vietnamese neighbor tone: Đấy... nghi phạm khung giờ hai giờ sáng của bác... vừa điểm danh kìa.",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "motions subtly toward Minh IT with chin after a 0.5s side-eye",
+          "projected_head_bbox_start": {
+            "x": 846,
+            "y": 506,
+            "width": 176,
+            "height": 163,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4866
+          },
+          "projected_head_bbox_end": {
+            "x": 846,
+            "y": 506,
+            "width": 176,
+            "height": 163,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4866
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.85,
+            0,
+            -0.6
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "deadpan_blink",
+          "end_expr": "shocked_jaw_drop",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "stops mid-step holding mug, blinking slowly in confusion",
+          "projected_head_bbox_start": {
+            "x": 1272,
+            "y": 462,
+            "width": 258,
+            "height": 193,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7297
+          },
+          "projected_head_bbox_end": {
+            "x": 1272,
+            "y": 462,
+            "width": 258,
+            "height": 193,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7297
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_chi_thao",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc02_sh07_char_chi_thao.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.752,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh07_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh07_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh07_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh07_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred coffee table corner occupying 11% of lower-right frame. Motivated practical lighting: 3200K warm kitchen pendant on left contrasting against 5600K cool window light on right, plus clean rim separation across all three clay neighbors. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'neutral'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-right with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred coffee table corner occupying 11% of lower-right frame. Motivated practical lighting: 3200K warm kitchen pendant on left contrasting against 5600K cool window light on right, plus clean rim separation across all three clay neighbors. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-right with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'shocked_jaw_drop'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'neutral' for 1.8s, eyes darting 0.5s before a double micro-blink into 'smug_side_eye' (locks eyes onto Minh IT like a traffic officer spotting a violator). @ChiThao in the center-left (Tier 1 speaker): motions subtly toward Minh IT with chin after a 0.5s side-eye, speaks animatedly in Vietnamese: \"Đấy, nghi phạm khung giờ hai giờ sáng của bác vừa điểm danh kìa.\". @MinhIT in the center-right (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'deadpan_blink' for 2s, eyes darting 0.5s before a double micro-blink into 'shocked_jaw_drop' (stops mid-step holding mug, blinking slowly in confusion).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh07_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_neutral.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_deadpan_blink.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh07_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_shocked_jaw_drop.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh08",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "sofa_closeup_warm",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.3,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          1.2,
+          1.65
+        ],
+        "lookAt": [
+          0.65,
+          0.82,
+          -0.6
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm interior bounce",
+        "secondary_source": "5600K cool morning daylight illuminating sleepy eye circles",
+        "rim_light": "soft rim highlight along hoodie hood",
+        "foreground_repoussoir": "blurred tortoise glasses frame edge of To Truong occupying 13% of left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.65,
+            0,
+            -0.35
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.6,
+          "physical_acting_beat": "stands motionless watching Minh IT closely",
+          "projected_head_bbox_start": {
+            "x": 0,
+            "y": 544,
+            "width": 539,
+            "height": 349,
+            "visibility_ratio": 1,
+            "screen_center_x": -0.0863
+          },
+          "projected_head_bbox_end": {
+            "x": 0,
+            "y": 544,
+            "width": 539,
+            "height": 349,
+            "visibility_ratio": 1,
+            "screen_center_x": -0.0863
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.65,
+            0,
+            -0.6
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "deadpan_blink",
+          "end_expr": "crying_comic",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ kìa anh chị, em mới chợp mắt ba tiếng, lại vụ gì đấy?",
+          "dialogue_en_sub": "Hold on guys, I barely slept three hours—what did I get blamed for now?",
+          "prosody_tagged_vi": "Speak in a tired, unhurried, genuinely baffled young neighbor voice: Ơ kìa anh chị... em mới chợp mắt ba tiếng... lại vụ gì đấy?",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "rubs back of clay neck slowly after a sleepy double blink",
+          "projected_head_bbox_start": {
+            "x": 795,
+            "y": 436,
+            "width": 350,
+            "height": 264,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.505
+          },
+          "projected_head_bbox_end": {
+            "x": 795,
+            "y": 436,
+            "width": 350,
+            "height": 264,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.505
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_minh_it",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc02_sh08_char_minh_it.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.92,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh08_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh08_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh08_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh08_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred tortoise glasses frame edge of To Truong occupying 13% of left foreground. Motivated practical lighting: 3200K warm interior bounce contrasting against 5600K cool morning daylight illuminating sleepy eye circles, plus soft rim highlight along hoodie hood. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred tortoise glasses frame edge of To Truong occupying 13% of left foreground. Motivated practical lighting: 3200K warm interior bounce contrasting against 5600K cool morning daylight illuminating sleepy eye circles, plus soft rim highlight along hoodie hood. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'crying_comic').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only. @MinhIT in the center-left (Tier 1 speaker): rubs back of clay neck slowly after a sleepy double blink, speaks animatedly in Vietnamese: \"Ơ kìa anh chị, em mới chợp mắt ba tiếng, lại vụ gì đấy?\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh08_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh08_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_minh_it_crying_comic.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh09",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "kitchen_counter_medium",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          0.45,
+          1.18,
+          1.6
+        ],
+        "lookAt": [
+          -0.65,
+          0.8,
+          -0.55
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm overhead lamp casting detective key light",
+        "secondary_source": "5600K cool fill from balcony",
+        "rim_light": "crisp rim highlight on notebook and glasses",
+        "foreground_repoussoir": "blurred grey hoodie shoulder of Minh IT occupying 13% of right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "angry_pout",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đêm qua hai giờ rưỡi, cậu Minh lúi húi giấu cái gì ngoài sảnh?",
+          "dialogue_en_sub": "Last night at two-thirty, what were you crouching and hiding out in the lounge, Minh?",
+          "prosody_tagged_vi": "Speak slowly, weighing each word like a calm neighborhood investigator: Đêm qua hai giờ rưỡi... cậu Minh lúi húi... giấu cái gì ngoài sảnh?",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "pauses 0.9s looking over top of glasses before asking in measured low voice",
+          "projected_head_bbox_start": {
+            "x": 719,
+            "y": 448,
+            "width": 346,
+            "height": 249,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.4643
+          },
+          "projected_head_bbox_end": {
+            "x": 685,
+            "y": 435,
+            "width": 392,
+            "height": 281,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.459
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.55,
+            0,
+            -0.35
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "neutral",
+          "end_expr": "shocked_jaw_drop",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "shoulders stiffen subtly as fingers tighten around ceramic water mug",
+          "projected_head_bbox_start": {
+            "x": 1718,
+            "y": 484,
+            "width": 202,
+            "height": 371,
+            "visibility_ratio": 1,
+            "screen_center_x": 1.0245
+          },
+          "projected_head_bbox_end": {
+            "x": 1844,
+            "y": 482,
+            "width": 76,
+            "height": 443,
+            "visibility_ratio": 1,
+            "screen_center_x": 1.1392
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_to_truong",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc02_sh09_char_to_truong.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.656,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh09_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh09_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh09_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh09_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred grey hoodie shoulder of Minh IT occupying 13% of right foreground. Motivated practical lighting: 3200K warm overhead lamp casting detective key light contrasting against 5600K cool fill from balcony, plus crisp rim highlight on notebook and glasses. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'neutral').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred grey hoodie shoulder of Minh IT occupying 13% of right foreground. Motivated practical lighting: 3200K warm overhead lamp casting detective key light contrasting against 5600K cool fill from balcony, plus crisp rim highlight on notebook and glasses. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'shocked_jaw_drop').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @ToTruong on the left (Tier 1 speaker): pauses 0.9s looking over top of glasses before asking in measured low voice, speaks animatedly in Vietnamese: \"Đêm qua hai giờ rưỡi, cậu Minh lúi húi giấu cái gì ngoài sảnh?\". @MinhIT in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'neutral' for 2s, eyes darting 0.5s before a double micro-blink into 'shocked_jaw_drop' (shoulders stiffen subtly as fingers tighten around ceramic water mug).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh09_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_minh_it_neutral.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh09_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_minh_it_shocked_jaw_drop.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh10",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "sofa_closeup_warm",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0,
+      "camera_3d": {
+        "pos": [
+          0.15,
+          1.12,
+          1.55
+        ],
+        "lookAt": [
+          0.75,
+          0.72,
+          -0.55
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm side key highlighting guilty clay micro-expression",
+        "secondary_source": "5600K cool window backlight",
+        "rim_light": "subtle edge light on Minh IT and Meo Mun",
+        "foreground_repoussoir": "blurred smoothie cup rim occupying 10% of left frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.55,
+            0,
+            -0.6
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "deadpan_blink",
+          "end_expr": "crying_comic",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 3,
+          "physical_acting_beat": "stands completely frozen for 2.5s in awkward silence, eyes darting toward apartment hallway door with a nervous double micro-blink",
+          "projected_head_bbox_start": {
+            "x": 639,
+            "y": 347,
+            "width": 348,
+            "height": 296,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4234
+          },
+          "projected_head_bbox_end": {
+            "x": 639,
+            "y": 347,
+            "width": 348,
+            "height": 296,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4234
+          }
+        },
+        {
+          "id": "char_meo_mun",
+          "handle_pascal": "@MeoMun",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            1.45,
+            0.44,
+            -0.25
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "deadpan_blink",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "slowly rotates round clay head to stare directly at Minh IT",
+          "projected_head_bbox_start": {
+            "x": 1479,
+            "y": 475,
+            "width": 188,
+            "height": 120,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.8191
+          },
+          "projected_head_bbox_end": {
+            "x": 1479,
+            "y": 475,
+            "width": 188,
+            "height": 120,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.8191
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [
+          {
+            "file": "sfx_double_blink_woodblock.wav",
+            "at_sec": 2.1,
+            "gain_db": -19.5
+          },
+          {
+            "file": "sfx_dan_bau_awkward_slide.wav",
+            "at_sec": 3.4,
+            "gain_db": -20
+          }
+        ],
+        "dialogue_tts": null
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh10_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh10_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh10_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh10_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred smoothie cup rim occupying 10% of left frame edge. Motivated practical lighting: 3200K warm side key highlighting guilty clay micro-expression contrasting against 5600K cool window backlight, plus subtle edge light on Minh IT and Meo Mun. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FFD600 on the left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink'); replace dummy block #FF6D00 in the center-left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'deadpan_blink').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred smoothie cup rim occupying 10% of left frame edge. Motivated practical lighting: 3200K warm side key highlighting guilty clay micro-expression contrasting against 5600K cool window backlight, plus subtle edge light on Minh IT and Meo Mun. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FFD600 on the left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'crying_comic'); replace dummy block #FF6D00 in the center-left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'smug_side_eye').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @MinhIT on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'deadpan_blink' for 3s, eyes darting 0.5s before a double micro-blink into 'crying_comic' (stands completely frozen for 2.5s in awkward silence, eyes darting toward apartment hallway door with a nervous double micro-blink). @MeoMun in the center-left (Tier 4 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only.",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh10_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_minh_it_deadpan_blink.png",
+          "assets/characters/char_meo_mun_deadpan_blink.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh10_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_minh_it_crying_comic.png",
+          "assets/characters/char_meo_mun_smug_side_eye.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc02_sh11",
+      "scene_id": "sc02",
+      "narrative_phase": "escalation",
+      "room_zone": "sofa_closeup_warm",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.2,
+      "camera_3d": {
+        "pos": [
+          -0.15,
+          1.18,
+          1.65
+        ],
+        "lookAt": [
+          0.45,
+          0.82,
+          -0.6
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten key",
+        "secondary_source": "5600K cool window fill",
+        "rim_light": "soft clay rim highlight",
+        "foreground_repoussoir": "blurred notebook corner of To Truong occupying 11% of left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.15,
+            0,
+            -0.7
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "shocked_jaw_drop",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "leans forward half an inch eagerly listening to the hushed confession",
+          "projected_head_bbox_start": {
+            "x": 363,
+            "y": 514,
+            "width": 285,
+            "height": 248,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.2632
+          },
+          "projected_head_bbox_end": {
+            "x": 363,
+            "y": 514,
+            "width": 285,
+            "height": 248,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.2632
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.65,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "crying_comic",
+          "end_expr": "crying_comic",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Em lạy bác, bác nói bé thôi kẻo vợ em trong phòng nghe thấy.",
+          "dialogue_en_sub": "I beg you Chief, keep your voice down or my wife inside will hear!",
+          "prosody_tagged_vi": "Speak in a hushed, pleading everyday husband whisper: Em lạy bác... bác nói bé thôi... kẻo vợ em trong phòng nghe thấy.",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "leans in slightly, pressing clay palms together in a quiet pleading gesture",
+          "projected_head_bbox_start": {
+            "x": 940,
+            "y": 431,
+            "width": 364,
+            "height": 275,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5843
+          },
+          "projected_head_bbox_end": {
+            "x": 940,
+            "y": 431,
+            "width": 364,
+            "height": 275,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5843
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_minh_it",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc02_sh11_char_minh_it.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.464,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc02_sh11_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc02_sh11_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc02_sh11_start.png",
+        "keyframe_end_png": "renders/ep01_sc02_sh11_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred notebook corner of To Truong occupying 11% of left foreground. Motivated practical lighting: 3200K warm tungsten key contrasting against 5600K cool window fill, plus soft clay rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'crying_comic').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred notebook corner of To Truong occupying 11% of left foreground. Motivated practical lighting: 3200K warm tungsten key contrasting against 5600K cool window fill, plus soft clay rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'shocked_jaw_drop'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'crying_comic').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ChiThao on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 1.8s, eyes darting 0.5s before a double micro-blink into 'shocked_jaw_drop' (leans forward half an inch eagerly listening to the hushed confession). @MinhIT in the center-left (Tier 1 speaker): leans in slightly, pressing clay palms together in a quiet pleading gesture, speaks animatedly in Vietnamese: \"Em lạy bác, bác nói bé thôi kẻo vợ em trong phòng nghe thấy.\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc02_sh11_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_crying_comic.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc02_sh11_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_chi_thao_shocked_jaw_drop.png",
+          "assets/characters/char_minh_it_crying_comic.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh12",
+      "scene_id": "sc03",
+      "narrative_phase": "false_bottom_twist",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          0.05,
+          1.25,
+          2.35
+        ],
+        "lookAt": [
+          -0.15,
+          0.78,
+          -0.85
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm pendant illuminating both To Truong and the pink-taped box behind him",
+        "secondary_source": "5600K cool daylight across right sofa",
+        "rim_light": "subtle rim light on all three clay silhouettes",
+        "foreground_repoussoir": "blurred potted leaf occupying 11% of left frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.85,
+            0,
+            -0.5
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "angry_pointing",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nhận rồi nhé! Đá bay dép tôi xong phi tang xuống ống rác hả?",
+          "dialogue_en_sub": "Aha, you admit it! Kicked my slipper and dumped it down the trash chute, huh?",
+          "prosody_tagged_vi": "Speak with triumphant, unhurried self-satisfaction: Nhận rồi nhé... Đá bay dép tôi... xong phi tang xuống ống rác hả?",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "flips open black notebook triumphantly and points pen toward Minh IT",
+          "projected_head_bbox_start": {
+            "x": 437,
+            "y": 485,
+            "width": 261,
+            "height": 193,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.2955
+          },
+          "projected_head_bbox_end": {
+            "x": 437,
+            "y": 485,
+            "width": 261,
+            "height": 193,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.2955
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0,
+            0,
+            -0.75
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shocked_jaw_drop",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.6,
+          "physical_acting_beat": "raises eyebrows slowly watching Minh IT's reaction",
+          "projected_head_bbox_start": {
+            "x": 940,
+            "y": 506,
+            "width": 183,
+            "height": 169,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5369
+          },
+          "projected_head_bbox_end": {
+            "x": 940,
+            "y": 506,
+            "width": 183,
+            "height": 169,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5369
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.85,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "crying_comic",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "expression flattens from panic into utter deadpan disbelief",
+          "projected_head_bbox_start": {
+            "x": 1363,
+            "y": 466,
+            "width": 283,
+            "height": 207,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7833
+          },
+          "projected_head_bbox_end": {
+            "x": 1363,
+            "y": 466,
+            "width": 283,
+            "height": 207,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7833
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_to_truong",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc03_sh12_char_to_truong.wav",
+          "start_sec": 0.85,
+          "duration_sec": 5.568,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 0.973,
+        "guide_start_png": "guides_3d/ep01_sc03_sh12_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh12_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh12_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh12_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred potted leaf occupying 11% of left frame edge. Motivated practical lighting: 3200K warm pendant illuminating both To Truong and the pink-taped box behind him contrasting against 5600K cool daylight across right sofa, plus subtle rim light on all three clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'shocked_jaw_drop'); replace dummy block #FFD600 in the center-right with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'crying_comic'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred potted leaf occupying 11% of left frame edge. Motivated practical lighting: 3200K warm pendant illuminating both To Truong and the pink-taped box behind him contrasting against 5600K cool daylight across right sofa, plus subtle rim light on all three clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pointing'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-right with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 1 speaker): flips open black notebook triumphantly and points pen toward Minh IT, speaks animatedly in Vietnamese: \"Nhận rồi nhé! Đá bay dép tôi xong phi tang xuống ống rác hả?\". @ChiThao in the center-left (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only. @MinhIT in the center-right (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'crying_comic' for 1.8s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (expression flattens from panic into utter deadpan disbelief).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh12_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_chi_thao_shocked_jaw_drop.png",
+          "assets/characters/char_minh_it_crying_comic.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh12_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_angry_pointing.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_deadpan_blink.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh13",
+      "scene_id": "sc03",
+      "narrative_phase": "false_bottom_twist",
+      "room_zone": "sofa_closeup_warm",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.35,
+      "camera_3d": {
+        "pos": [
+          -0.15,
+          1.18,
+          1.65
+        ],
+        "lookAt": [
+          0.55,
+          0.82,
+          -0.55
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm interior fill",
+        "secondary_source": "5600K cool morning window key",
+        "rim_light": "clean matte-clay edge highlight",
+        "foreground_repoussoir": "blurred shoulder of To Truong occupying 12% of left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.65,
+            0,
+            -0.35
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "angry_pointing",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "lowers pen slowly as triumphant posture deflates",
+          "projected_head_bbox_start": {
+            "x": 0,
+            "y": 520,
+            "width": 532,
+            "height": 341,
+            "visibility_ratio": 1,
+            "screen_center_x": -0.0563
+          },
+          "projected_head_bbox_end": {
+            "x": 0,
+            "y": 520,
+            "width": 532,
+            "height": 341,
+            "visibility_ratio": 1,
+            "screen_center_x": -0.0563
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.6,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "deadpan_blink",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Rác nào bác ơi, đêm qua em nhận ship ly trà sữa giấu vợ!",
+          "dialogue_en_sub": "What trash chute, Chief? Last night I snuck a boba tea past my wife!",
+          "prosody_tagged_vi": "Speak in an exasperated, deadpan honest Vietnamese tone: Rác nào bác ơi... đêm qua em nhận ship... ly trà sữa giấu vợ!",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "waves hand dismissively with dry sigh before holding up imaginary cup size",
+          "projected_head_bbox_start": {
+            "x": 828,
+            "y": 429,
+            "width": 357,
+            "height": 276,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5241
+          },
+          "projected_head_bbox_end": {
+            "x": 828,
+            "y": 429,
+            "width": 357,
+            "height": 276,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5241
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_minh_it",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc03_sh13_char_minh_it.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.728,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc03_sh13_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh13_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh13_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh13_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred shoulder of To Truong occupying 12% of left foreground. Motivated practical lighting: 3200K warm interior fill contrasting against 5600K cool morning window key, plus clean matte-clay edge highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pointing'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred shoulder of To Truong occupying 12% of left foreground. Motivated practical lighting: 3200K warm interior fill contrasting against 5600K cool morning window key, plus clean matte-clay edge highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'angry_pointing' for 1.8s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (lowers pen slowly as triumphant posture deflates). @MinhIT in the center-left (Tier 1 speaker): waves hand dismissively with dry sigh before holding up imaginary cup size, speaks animatedly in Vietnamese: \"Rác nào bác ơi, đêm qua em nhận ship ly trà sữa giấu vợ!\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh13_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_to_truong_angry_pointing.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh13_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh14",
+      "scene_id": "sc03",
+      "narrative_phase": "false_bottom_twist",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          0,
+          1.22,
+          2.05
+        ],
+        "lookAt": [
+          0.15,
+          0.8,
+          -0.7
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm kitchen light",
+        "secondary_source": "5600K cool window fill",
+        "rim_light": "soft clay rim contour",
+        "foreground_repoussoir": "blurred coffee table tea mug occupying 10% of lower-right frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.25,
+            0,
+            -0.65
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Thế lúc cậu cúi xuống gầm tủ giấu trà sữa, có thấy dép không?",
+          "dialogue_en_sub": "So when you crouched by the cabinet hiding your boba, did you see the slipper?",
+          "prosody_tagged_vi": "Speak with amused, conversational curiosity keeping the ball rolling: Thế lúc cậu cúi xuống gầm tủ giấu trà sữa... có thấy dép không?",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "tilts head with playful curiosity, stirring smoothie straw once",
+          "projected_head_bbox_start": {
+            "x": 613,
+            "y": 509,
+            "width": 221,
+            "height": 194,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.377
+          },
+          "projected_head_bbox_end": {
+            "x": 613,
+            "y": 509,
+            "width": 221,
+            "height": 194,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.377
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.7,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "deadpan_blink",
+          "end_expr": "neutral",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "pauses thoughtfully, eyes looking upward left recalling what was on the floor",
+          "projected_head_bbox_start": {
+            "x": 1153,
+            "y": 451,
+            "width": 291,
+            "height": 223,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6764
+          },
+          "projected_head_bbox_end": {
+            "x": 1153,
+            "y": 451,
+            "width": 291,
+            "height": 223,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.6764
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_chi_thao",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc03_sh14_char_chi_thao.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.704,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc03_sh14_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh14_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh14_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh14_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred coffee table tea mug occupying 10% of lower-right frame. Motivated practical lighting: 3200K warm kitchen light contrasting against 5600K cool window fill, plus soft clay rim contour. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred coffee table tea mug occupying 10% of lower-right frame. Motivated practical lighting: 3200K warm kitchen light contrasting against 5600K cool window fill, plus soft clay rim contour. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'neutral').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ChiThao on the left (Tier 1 speaker): tilts head with playful curiosity, stirring smoothie straw once, speaks animatedly in Vietnamese: \"Thế lúc cậu cúi xuống gầm tủ giấu trà sữa, có thấy dép không?\". @MinhIT in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'deadpan_blink' for 2s, eyes darting 0.5s before a double micro-blink into 'neutral' (pauses thoughtfully, eyes looking upward left recalling what was on the floor).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh14_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_deadpan_blink.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh14_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_neutral.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh15",
+      "scene_id": "sc03",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "sofa_closeup_warm",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.25,
+      "camera_3d": {
+        "pos": [
+          -0.1,
+          1.18,
+          1.6
+        ],
+        "lookAt": [
+          0.55,
+          0.82,
+          -0.55
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm interior glow",
+        "secondary_source": "5600K cool crisp daylight side key",
+        "rim_light": "clean rim highlight along clay temple and hoodie",
+        "foreground_repoussoir": "blurred shoulder of Chi Thao occupying 11% of left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.35,
+            0,
+            -0.45
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "eyes widen slightly then glance toward To Truong",
+          "projected_head_bbox_start": {
+            "x": 9,
+            "y": 551,
+            "width": 388,
+            "height": 294,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.1054
+          },
+          "projected_head_bbox_end": {
+            "x": 0,
+            "y": 557,
+            "width": 488,
+            "height": 339,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.0386
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.55,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Dép thì không thấy, nhưng dưới sàn dính mẩu băng keo hồng chói lọi.",
+          "dialogue_en_sub": "Didn't see any slipper—just a strip of neon-pink tape stuck to the floor.",
+          "prosody_tagged_vi": "Speak slowly and matter-of-factly as realization clicks into place: Dép thì không thấy... nhưng dưới sàn... dính mẩu băng keo hồng chói lọi.",
+          "reaction_beat_sec": 1.9,
+          "physical_acting_beat": "taps temple once then points index finger calmly toward floor",
+          "projected_head_bbox_start": {
+            "x": 791,
+            "y": 427,
+            "width": 362,
+            "height": 285,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5065
+          },
+          "projected_head_bbox_end": {
+            "x": 771,
+            "y": 412,
+            "width": 411,
+            "height": 322,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5085
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_minh_it",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc03_sh15_char_minh_it.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.896,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc03_sh15_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh15_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh15_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh15_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred shoulder of Chi Thao occupying 11% of left foreground. Motivated practical lighting: 3200K warm interior glow contrasting against 5600K cool crisp daylight side key, plus clean rim highlight along clay temple and hoodie. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'neutral'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'neutral').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred shoulder of Chi Thao occupying 11% of left foreground. Motivated practical lighting: 3200K warm interior glow contrasting against 5600K cool crisp daylight side key, plus clean rim highlight along clay temple and hoodie. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'smug_side_eye').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @ChiThao on the left (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only. @MinhIT in the center-left (Tier 1 speaker): taps temple once then points index finger calmly toward floor, speaks animatedly in Vietnamese: \"Dép thì không thấy, nhưng dưới sàn dính mẩu băng keo hồng chói lọi.\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh15_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_chi_thao_neutral.png",
+          "assets/characters/char_minh_it_neutral.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh15_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/characters/char_minh_it_smug_side_eye.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh16",
+      "scene_id": "sc03",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "kitchen_to_sofa_wide",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.3,
+      "camera_3d": {
+        "pos": [
+          0.05,
+          1.2,
+          2.15
+        ],
+        "lookAt": [
+          -0.35,
+          0.8,
+          -0.75
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "3200K warm spotlight directly hitting the pink-taped cookie box on the 0.85m island",
+        "secondary_source": "5600K cool balcony fill",
+        "rim_light": "sharp rim separation on To Truong's stunned silhouette",
+        "foreground_repoussoir": "blurred tea mug handle occupying 10% of lower-right frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.85,
+            0,
+            -0.5
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "shocked_jaw_drop",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.4,
+          "physical_acting_beat": "confident posture freezes solid before jaw drops looking back at his cookie box",
+          "projected_head_bbox_start": {
+            "x": 516,
+            "y": 482,
+            "width": 274,
+            "height": 205,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3401
+          },
+          "projected_head_bbox_end": {
+            "x": 516,
+            "y": 482,
+            "width": 274,
+            "height": 205,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3401
+          }
+        },
+        {
+          "id": "char_minh_it",
+          "handle_pascal": "@MinhIT",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.45,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cả tầng tám này, chỉ có hộp bánh ăn vụng của bác dán màu đấy!",
+          "dialogue_en_sub": "On the entire eighth floor, only YOUR midnight snack stash uses that neon-pink tape!",
+          "prosody_tagged_vi": "Speak with calm, unhurried, devastating precision: Cả tầng tám này... chỉ có hộp bánh ăn vụng của bác... dán màu đấy!",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "slowly extends arm pointing straight past To Truong at the pink-taped cookie box on the kitchen counter",
+          "projected_head_bbox_start": {
+            "x": 1286,
+            "y": 464,
+            "width": 279,
+            "height": 225,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7422
+          },
+          "projected_head_bbox_end": {
+            "x": 1286,
+            "y": 464,
+            "width": 279,
+            "height": 225,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7422
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_minh_it",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc03_sh16_char_minh_it.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.584,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc03_sh16_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh16_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh16_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh16_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred tea mug handle occupying 10% of lower-right frame. Motivated practical lighting: 3200K warm spotlight directly hitting the pink-taped cookie box on the 0.85m island contrasting against 5600K cool balcony fill, plus sharp rim separation on To Truong's stunned silhouette. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred tea mug handle occupying 10% of lower-right frame. Motivated practical lighting: 3200K warm spotlight directly hitting the pink-taped cookie box on the 0.85m island contrasting against 5600K cool balcony fill, plus sharp rim separation on To Truong's stunned silhouette. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'shocked_jaw_drop'); replace dummy block #FFD600 in the center-left with @MinhIT (92cm tall sleepy matte-clay software engineer in faded grey hoodie with dark eye circles and lanyard, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera stays locked while executing one smooth rack focus from foreground repoussoir to background evidence prop. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 2.4s, eyes darting 0.5s before a double micro-blink into 'shocked_jaw_drop' (confident posture freezes solid before jaw drops looking back at his cookie box). @MinhIT in the center-left (Tier 1 speaker): slowly extends arm pointing straight past To Truong at the pink-taped cookie box on the kitchen counter, speaks animatedly in Vietnamese: \"Cả tầng tám này, chỉ có hộp bánh ăn vụng của bác dán màu đấy!\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh16_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_smug_side_eye.png",
+          "assets/characters/char_minh_it_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh16_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_shocked_jaw_drop.png",
+          "assets/characters/char_minh_it_deadpan_blink.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc03_sh17",
+      "scene_id": "sc03",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "kitchen_counter_medium",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0,
+      "camera_3d": {
+        "pos": [
+          0.25,
+          1.15,
+          1.55
+        ],
+        "lookAt": [
+          -0.45,
+          0.8,
+          -0.65
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten key exposing stunned clay face",
+        "secondary_source": "5600K cool ambient side fill",
+        "rim_light": "soft warm rim highlight",
+        "foreground_repoussoir": "blurred pink-taped cookie box occupying 14% of lower-left foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0,
+            -0.5
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shocked_jaw_drop",
+          "end_expr": "deadpan_blink",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 3,
+          "physical_acting_beat": "stands frozen completely speechless for 3 full seconds, fingers slowly closing his black notebook in awkward silence",
+          "projected_head_bbox_start": {
+            "x": 511,
+            "y": 450,
+            "width": 379,
+            "height": 271,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3648
+          },
+          "projected_head_bbox_end": {
+            "x": 511,
+            "y": 450,
+            "width": 379,
+            "height": 271,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3648
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.1,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "neutral",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.5,
+          "physical_acting_beat": "takes one loud slow sip of smoothie while side-eyeing To Truong without saying a word",
+          "projected_head_bbox_start": {
+            "x": 1204,
+            "y": 520,
+            "width": 316,
+            "height": 275,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7091
+          },
+          "projected_head_bbox_end": {
+            "x": 1204,
+            "y": 520,
+            "width": 316,
+            "height": 275,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7091
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [
+          {
+            "file": "sfx_double_blink_woodblock.wav",
+            "at_sec": 1.2,
+            "gain_db": -18.5
+          },
+          {
+            "file": "sfx_dan_bau_awkward_slide.wav",
+            "at_sec": 2.6,
+            "gain_db": -19
+          }
+        ],
+        "dialogue_tts": null
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc03_sh17_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc03_sh17_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc03_sh17_start.png",
+        "keyframe_end_png": "renders/ep01_sc03_sh17_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred pink-taped cookie box occupying 14% of lower-left foreground. Motivated practical lighting: 3200K warm tungsten key exposing stunned clay face contrasting against 5600K cool ambient side fill, plus soft warm rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'shocked_jaw_drop'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'neutral'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred pink-taped cookie box occupying 14% of lower-left foreground. Motivated practical lighting: 3200K warm tungsten key exposing stunned clay face contrasting against 5600K cool ambient side fill, plus soft warm rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'shocked_jaw_drop' for 3s, eyes darting 0.5s before a double micro-blink into 'deadpan_blink' (stands frozen completely speechless for 3 full seconds, fingers slowly closing his black notebook in awkward silence). @ChiThao in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'neutral' for 2.5s, eyes darting 0.5s before a double micro-blink into 'smug_side_eye' (takes one loud slow sip of smoothie while side-eyeing To Truong without saying a word).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc03_sh17_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_shocked_jaw_drop.png",
+          "assets/characters/char_chi_thao_neutral.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc03_sh17_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc04_sh18",
+      "scene_id": "sc04",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "kitchen_counter_medium",
+      "room_anchor_id": "anchor_kitchen_to_sofa_wide",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.2,
+      "camera_3d": {
+        "pos": [
+          0.35,
+          1.18,
+          1.75
+        ],
+        "lookAt": [
+          -0.45,
+          0.8,
+          -0.65
+        ],
+        "fov": 35,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm kitchen pendant",
+        "secondary_source": "5600K cool window fill",
+        "rim_light": "soft clay edge rim",
+        "foreground_repoussoir": "blurred mug handle occupying 10% of right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0,
+            -0.5
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "deadpan_blink",
+          "end_expr": "angry_pout",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khụ... bánh quy chống tụt huyết áp đấy! Thôi giải tán, chắc mèo tha!",
+          "dialogue_en_sub": "Ahem... medicinal low-blood-sugar biscuits! Dismissed—a cat probably dragged it off!",
+          "prosody_tagged_vi": "Speak with an embarrassed cough, trying to sound dignified while rushing everyone out: Khụ... bánh quy chống tụt huyết áp đấy... Thôi giải tán... chắc mèo tha!",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "coughs into clay fist, tucking black notebook under arm and waving both neighbors away",
+          "projected_head_bbox_start": {
+            "x": 553,
+            "y": 458,
+            "width": 343,
+            "height": 247,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3774
+          },
+          "projected_head_bbox_end": {
+            "x": 553,
+            "y": 458,
+            "width": 343,
+            "height": 247,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.3774
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.15,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "nods slowly with maximally unconvinced polite smile",
+          "projected_head_bbox_start": {
+            "x": 1214,
+            "y": 524,
+            "width": 285,
+            "height": 251,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7066
+          },
+          "projected_head_bbox_end": {
+            "x": 1214,
+            "y": 524,
+            "width": 285,
+            "height": 251,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.7066
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_an_vung_dinh_son"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_to_truong",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc04_sh18_char_to_truong.wav",
+          "start_sec": 0.85,
+          "duration_sec": 5.976,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 0.927,
+        "guide_start_png": "guides_3d/ep01_sc04_sh18_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc04_sh18_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc04_sh18_start.png",
+        "keyframe_end_png": "renders/ep01_sc04_sh18_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred mug handle occupying 10% of right frame edge. Motivated practical lighting: 3200K warm kitchen pendant contrasting against 5600K cool window fill, plus soft clay edge rim. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'deadpan_blink'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred mug handle occupying 10% of right frame edge. Motivated practical lighting: 3200K warm kitchen pendant contrasting against 5600K cool window fill, plus soft clay edge rim. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay cookie box sealed with neon pink tape.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 1 speaker): coughs into clay fist, tucking black notebook under arm and waving both neighbors away, speaks animatedly in Vietnamese: \"Khụ... bánh quy chống tụt huyết áp đấy! Thôi giải tán, chắc mèo tha!\". @ChiThao in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 1.8s, eyes darting 0.5s before a double micro-blink into 'smug_side_eye' (nods slowly with maximally unconvinced polite smile).",
+        "ingredients_start": [
+          "guides_3d/ep01_sc04_sh18_start_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_deadpan_blink.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc04_sh18_end_guide.png",
+          "assets/room_anchors/anchor_kitchen_to_sofa_wide.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png",
+          "assets/props/prop_hop_an_vung_dinh_son.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc04_sh19",
+      "scene_id": "sc04",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "entrance_shoe_rack",
+      "room_anchor_id": "anchor_entrance_shoe_rack",
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.3,
+      "camera_3d": {
+        "pos": [
+          -0.15,
+          1.22,
+          2.1
+        ],
+        "lookAt": [
+          0.1,
+          0.78,
+          -0.9
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm hallway light",
+        "secondary_source": "5600K cool balcony fill",
+        "rim_light": "gentle rim highlight",
+        "foreground_repoussoir": "blurred sofa armrest occupying 12% of right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_to_truong",
+          "handle_pascal": "@ToTruong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.7,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "angry_pout",
+          "end_expr": "neutral",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2,
+          "physical_acting_beat": "lets out a long relieved sigh once neighbors turn away, starting to crouch near sofa",
+          "projected_head_bbox_start": {
+            "x": 352,
+            "y": 488,
+            "width": 279,
+            "height": 216,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.2559
+          },
+          "projected_head_bbox_end": {
+            "x": 352,
+            "y": 488,
+            "width": 279,
+            "height": 216,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.2559
+          }
+        },
+        {
+          "id": "char_chi_thao",
+          "handle_pascal": "@ChiThao",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.35,
+            0,
+            -0.85
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Vâng, mèo nào mà biết dán băng keo hồng cẩn thận thế không biết.",
+          "dialogue_en_sub": "Sure Chief, wonder which cat learned to seal boxes so neatly with pink tape.",
+          "prosody_tagged_vi": "Speak lightly over her shoulder while strolling out, unhurried parting jab: Vâng... mèo nào mà biết dán băng keo hồng... cẩn thận thế không biết.",
+          "reaction_beat_sec": 1.8,
+          "physical_acting_beat": "strolls unhurriedly toward corridor tossing parting remark over shoulder",
+          "projected_head_bbox_start": {
+            "x": 993,
+            "y": 499,
+            "width": 208,
+            "height": 175,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5716
+          },
+          "projected_head_bbox_end": {
+            "x": 993,
+            "y": 499,
+            "width": 208,
+            "height": 175,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5716
+          }
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": {
+          "character_id": "char_chi_thao",
+          "provider_used": "edge-tts",
+          "file": "audio_tts/tts_ep01_sc04_sh19_char_chi_thao.wav",
+          "start_sec": 0.85,
+          "duration_sec": 4.728,
+          "target_lufs": -16
+        }
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc04_sh19_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc04_sh19_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc04_sh19_start.png",
+        "keyframe_end_png": "renders/ep01_sc04_sh19_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred sofa armrest occupying 12% of right foreground. Motivated practical lighting: 3200K warm hallway light contrasting against 5600K cool balcony fill, plus gentle rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'angry_pout'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye').",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred sofa armrest occupying 12% of right foreground. Motivated practical lighting: 3200K warm hallway light contrasting against 5600K cool balcony fill, plus gentle rim highlight. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF007F on the left with @ToTruong (88cm chubby matte-clay neighborhood chief in tucked beige short-sleeve shirt and thick tortoise glasses, expression faceplate 'neutral'); replace dummy block #00E5FF in the center-left with @ChiThao (82cm matte-clay neighbor lady in pastel floral pajama set with a pink plastic hair curler on bangs, expression faceplate 'smug_side_eye').",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @ToTruong on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'angry_pout' for 2s, eyes darting 0.5s before a double micro-blink into 'neutral' (lets out a long relieved sigh once neighbors turn away, starting to crouch near sofa). @ChiThao in the center-left (Tier 1 speaker): strolls unhurriedly toward corridor tossing parting remark over shoulder, speaks animatedly in Vietnamese: \"Vâng, mèo nào mà biết dán băng keo hồng cẩn thận thế không biết.\".",
+        "ingredients_start": [
+          "guides_3d/ep01_sc04_sh19_start_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_to_truong_angry_pout.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc04_sh19_end_guide.png",
+          "assets/room_anchors/anchor_entrance_shoe_rack.png",
+          "assets/characters/char_to_truong_neutral.png",
+          "assets/characters/char_chi_thao_smug_side_eye.png"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep01_sc04_sh20",
+      "scene_id": "sc04",
+      "narrative_phase": "true_payoff_cliffhanger",
+      "room_zone": "sofa_under_reveal",
+      "room_anchor_id": "anchor_sofa_closeup_warm",
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          0.42,
+          0.72
+        ],
+        "lookAt": [
+          1.15,
+          0.08,
+          -0.92
+        ],
+        "fov": 34,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm spill light grazing across ceramic floor grout lines",
+        "secondary_source": "5600K deep cool shadow under the 0.42m grey sofa skirt",
+        "rim_light": "ominous blinking red LED reflection on matte-clay honeycomb slipper",
+        "foreground_repoussoir": "blurred oak coffee table leg occupying 13% of left foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_mun",
+          "handle_pascal": "@MeoMun",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0,
+            -0.55
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "deadpan_blink",
+          "end_expr": "shocked_jaw_drop",
+          "mouth_state": "closed_silent",
+          "reaction_beat_sec": 2.2,
+          "physical_acting_beat": "crouches slowly peering under the grey sofa at the hidden voice recorder strapped to the slipper right before hard cut to black",
+          "projected_head_bbox_start": {
+            "x": 311,
+            "y": 236,
+            "width": 269,
+            "height": 216,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.232
+          },
+          "projected_head_bbox_end": {
+            "x": 172,
+            "y": 187,
+            "width": 341,
+            "height": 258,
+            "visibility_ratio": 0.8,
+            "screen_center_x": 0.1783
+          }
+        }
+      ],
+      "active_prop_ids": [
+        "prop_dep_to_ong_hong"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_room_tone.wav",
+        "room_ambience_gain_db": -36,
+        "sfx_cues": [],
+        "dialogue_tts": null
+      },
+      "artifacts": {
+        "playback_rate": 1,
+        "guide_start_png": "guides_3d/ep01_sc04_sh20_start_guide.png",
+        "guide_end_png": "guides_3d/ep01_sc04_sh20_end_guide.png",
+        "keyframe_start_png": "renders/ep01_sc04_sh20_start.png",
+        "keyframe_end_png": "renders/ep01_sc04_sh20_end.png"
+      },
+      "prompts": {
+        "nano_banana_start_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred oak coffee table leg occupying 13% of left foreground edge. Motivated practical lighting: 3200K warm spill light grazing across ceramic floor grout lines contrasting against 5600K deep cool shadow under the 0.42m grey sofa skirt, plus ominous blinking red LED reflection on matte-clay honeycomb slipper. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'deadpan_blink'); replace green prop block #00FF66 with tactile matte-clay ivory plastic honeycomb left slipper with a dab of pink tape & blinking mini voice recorder.",
+        "nano_banana_end_prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred oak coffee table leg occupying 13% of left foreground edge. Motivated practical lighting: 3200K warm spill light grazing across ceramic floor grout lines contrasting against 5600K deep cool shadow under the 0.42m grey sofa skirt, plus ominous blinking red LED reflection on matte-clay honeycomb slipper. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MeoMun (36cm round matte-black clay cat with tiny brass bell collar and wide amber eyes, expression faceplate 'shocked_jaw_drop'); replace green prop block #00FF66 with tactile matte-clay ivory plastic honeycomb left slipper with a dab of pink tape & blinking mini voice recorder.",
+        "veo_movement_prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @MeoMun on the left (Tier 4 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only.",
+        "ingredients_start": [
+          "guides_3d/ep01_sc04_sh20_start_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_meo_mun_deadpan_blink.png",
+          "assets/props/prop_dep_to_ong_hong.png"
+        ],
+        "ingredients_end": [
+          "guides_3d/ep01_sc04_sh20_end_guide.png",
+          "assets/room_anchors/anchor_sofa_closeup_warm.png",
+          "assets/characters/char_meo_mun_shocked_jaw_drop.png",
+          "assets/props/prop_dep_to_ong_hong.png"
+        ]
+      }
+    }
+  ]
+}

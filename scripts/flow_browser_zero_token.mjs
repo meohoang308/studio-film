@@ -1,0 +1,718 @@
+#!/usr/bin/env node
+/**
+ * ZERO-LLM-TOKEN Google Flow CDP 9222/9223 Runner (`scripts/flow_browser_zero_token.mjs`).
+ *
+ * Verified against live Google Flow DOM (Chrome 158+):
+ *   1. Connects over `http://127.0.0.1:9222` or `http://127.0.0.1:9223` (`chromium.connectOverCDP`) — 0 popups, 0 LLM tokens!
+ *   2. Switches Settings (`Điều kiện kích hoạt cài đặt`) strictly via `[role="radio"]` (`Hình ảnh` / `Video`, `9:16`, `x1`).
+ *   3. Searches & attaches `REF_*` / `KF_*` / `VOICE_*` strictly inside `.cdk-overlay-pane input` (auto-uploading from disk via
+ *      `Tải nội dung nghe nhìn lên` if missing).
+ *   4. Detects completion via new `img[src*="/asb/"]` / `video` cards, stops immediately if any anti-bot or
+ *      `"hoạt động bất thường"` warning appears, renames generated Start-Frames to `KF_<shotId>` for deterministic Phase 2 lookup,
+ *      and saves directly to `renders/<shotId>_start.png` / `_raw.mp4` via `Tuỳ chọn khác -> Tải xuống -> 1K / 720p`.
+ *   5. Enforces single-tab calm human pacing (`parallel_flow_tabs = 1`, `4500ms` pause) & resume-safe skip of existing files.
+ */
+
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WORKSPACE_ROOT = path.resolve(__dirname, "..");
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const out = {
+    series: null,
+    episode: null,
+    phase: "images",
+    projectUrl: null,
+    onlyShots: null,
+    dryCheck: false,
+    autoLaunch: true,
+    force: false,
+  };
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--series") out.series = args[++i];
+    else if (a === "--episode") out.episode = args[++i];
+    else if (a === "--phase") out.phase = args[++i];
+    else if (a === "--project-url") out.projectUrl = args[++i];
+    else if (a === "--only") out.onlyShots = new Set(args[++i].split(",").map((s) => s.trim()).filter(Boolean));
+    else if (a === "--dry-check") out.dryCheck = true;
+    else if (a === "--no-auto-launch") out.autoLaunch = false;
+    else if (a === "--force") out.force = true;
+  }
+  if (!out.episode) {
+    console.error(
+      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--only sh01,sh04] [--force] [--dry-check]"
+    );
+    process.exit(1);
+  }
+  return out;
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function isCdpEndpointReady(cdpUrl) {
+  try {
+    const res = await fetch(`${cdpUrl.replace(/\/$/, "")}/json/version`, {
+      signal: AbortSignal.timeout(1500),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function resolveActiveCdpEndpoint(preferredUrl) {
+  const candidates = [preferredUrl, "http://127.0.0.1:9222", "http://127.0.0.1:9223"];
+  for (const url of new Set(candidates.filter(Boolean))) {
+    if (await isCdpEndpointReady(url)) return url;
+  }
+  return null;
+}
+
+async function ensureIsolatedChromeCdp(cdpUrl, targetProjectUrl, autoLaunch) {
+  const active = await resolveActiveCdpEndpoint(cdpUrl);
+  if (active) return active;
+  if (!autoLaunch) {
+    throw new Error(`CDP port 9222/9223 not open. Run 'scripts\\open_chrome_flow.cmd' first!`);
+  }
+  const cmdPath = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow.cmd");
+  console.log(`🚀 Launching isolated Chrome-Flow-Studio via ${cmdPath}...`);
+  const child = spawn("cmd.exe", ["/c", cmdPath, targetProjectUrl], {
+    cwd: WORKSPACE_ROOT,
+    detached: true,
+    stdio: "ignore",
+  });
+  child.unref();
+
+  for (let attempt = 0; attempt < 20; attempt++) {
+    await sleep(1000);
+    const found = await resolveActiveCdpEndpoint(cdpUrl);
+    if (found) {
+      console.log(`✔ Connected to Chrome-Flow-Studio on ${found} (0 popups)!`);
+      return found;
+    }
+  }
+  throw new Error(`Timed out waiting for Chrome-Flow-Studio CDP endpoint (9222/9223).`);
+}
+
+function resolveLocalIngredientPath(chipName, seriesDir, epDir) {
+  if (chipName.startsWith("REF_")) {
+    const staged = path.join(seriesDir, "flow_upload_refs", `${chipName}.png`);
+    if (fs.existsSync(staged)) return staged;
+    const rawName = chipName.replace(/^REF_/, "");
+    for (const sub of ["assets/room_anchors", "assets/characters/sheets", "assets/props"]) {
+      const candidate = path.join(seriesDir, sub, `${rawName}.png`);
+      if (fs.existsSync(candidate)) return candidate;
+      const candidateLower = path.join(seriesDir, sub, `${rawName.toLowerCase()}.png`);
+      if (fs.existsSync(candidateLower)) return candidateLower;
+    }
+  }
+  if (chipName.startsWith("KF_")) {
+    const sid = chipName.replace(/^KF_/, "");
+    const kfPath = path.join(epDir, "renders", `${sid}_start.png`);
+    if (fs.existsSync(kfPath)) return kfPath;
+  }
+  if (chipName.startsWith("VOICE_")) {
+    const vDir = path.join(seriesDir, "assets", "audio_bank", "voices");
+    const charKey = chipName.replace(/^VOICE_/, "").toLowerCase();
+    if (fs.existsSync(vDir)) {
+      const files = fs.readdirSync(vDir);
+      const hit = files.find((f) => f.toLowerCase().includes(charKey) && /\.(wav|mp3|m4a)$/i.test(f));
+      if (hit) return path.join(vDir, hit);
+    }
+  }
+  return null;
+}
+
+async function dismissOverlays(page) {
+  if ((await page.locator(".cdk-overlay-pane").count()) > 0) {
+    await page.keyboard.press("Escape").catch(() => { });
+    await sleep(300);
+  }
+}
+
+async function checkAntiBotOrRateLimit(page) {
+  const alertText = await page.evaluate(() => {
+    const bodyTxt = (document.body?.innerText || "").toLowerCase();
+    if (bodyTxt.includes("hoạt động bất thường") || bodyTxt.includes("unusual activity")) {
+      return "Google Flow displayed 'hoạt động bất thường' rate-limit banner.";
+    }
+    const visibleCaptcha = Array.from(document.querySelectorAll('iframe[src*="recaptcha"], iframe[src*="captcha"]')).some(
+      (el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 120 && r.height > 60;
+      }
+    );
+    if (visibleCaptcha) {
+      return "Visible CAPTCHA challenge detected — stopping immediately per guardrail.";
+    }
+    return null;
+  });
+  if (alertText) {
+    throw new Error(`[GUARDRAIL STOP] ${alertText}`);
+  }
+}
+
+async function ensureSignedInAndProjectReady(page, projectUrl) {
+  if (!page.url().startsWith("https://flow.google.com/project/")) {
+    await page.goto(projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  }
+  await sleep(1500);
+  await checkAntiBotOrRateLimit(page);
+  const editorLoc = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]');
+  if ((await editorLoc.count()) === 0) {
+    console.log("⏸ Waiting for Google Flow editor to become visible (up to 60s)...");
+    await editorLoc.first().waitFor({ state: "visible", timeout: 60000 });
+  }
+}
+
+async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false) {
+  await dismissOverlays(page);
+  const settingsBtn = page
+    .locator('button[aria-label="Điều kiện kích hoạt cài đặt"], button[aria-label*="Settings"]')
+    .first();
+  if ((await settingsBtn.count()) === 0) return;
+
+  const labelNow = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
+  const wantAspectToken = aspectRatio === "9:16" ? "9_16" : "16_9";
+
+  if (
+    phase === "images" &&
+    labelNow.includes("banana pro") &&
+    (labelNow.includes(wantAspectToken) || labelNow.includes("9:16")) &&
+    labelNow.includes("x1")
+  ) {
+    return;
+  }
+
+  await settingsBtn.click({ timeout: 5000 });
+  await sleep(450);
+
+  if (phase === "images") {
+    const imgRadio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("Hình ảnh")').first();
+    if ((await imgRadio.count()) > 0) {
+      await imgRadio.click({ timeout: 3000 });
+      await sleep(300);
+    }
+    const ratioRadio = page.locator(`.cdk-overlay-pane [role="radio"]:has-text("${aspectRatio}")`).first();
+    if ((await ratioRadio.count()) > 0) {
+      await ratioRadio.click({ timeout: 3000 });
+      await sleep(250);
+    }
+    const x1Radio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("x1")').first();
+    if ((await x1Radio.count()) > 0) {
+      await x1Radio.click({ timeout: 3000 });
+      await sleep(250);
+    }
+  } else {
+    const vidRadio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("Video")').first();
+    if ((await vidRadio.count()) > 0) {
+      await vidRadio.click({ timeout: 3000 });
+      await sleep(300);
+    }
+    const subModeLabel = isSilentVideo ? "Khung hình" : "Thành phần";
+    const subRadio = page.locator(`.cdk-overlay-pane [role="radio"]:has-text("${subModeLabel}")`).first();
+    if ((await subRadio.count()) > 0) {
+      await subRadio.click({ timeout: 3000 });
+      await sleep(300);
+    }
+    const ratioRadio = page.locator(`.cdk-overlay-pane [role="radio"]:has-text("${aspectRatio}")`).first();
+    if ((await ratioRadio.count()) > 0) {
+      await ratioRadio.click({ timeout: 3000 });
+      await sleep(250);
+    }
+    const x1Radio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("x1")').first();
+    if ((await x1Radio.count()) > 0) {
+      await x1Radio.click({ timeout: 3000 });
+      await sleep(250);
+    }
+    const durOpt = page.locator(`.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}")`).first();
+    if ((await durOpt.count()) > 0) {
+      await durOpt.click({ timeout: 3000 }).catch(() => { });
+      await sleep(250);
+    }
+  }
+
+  await dismissOverlays(page);
+}
+
+async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, uploadedRegistry) {
+  if (uploadedRegistry.has(chipName)) return;
+  await dismissOverlays(page);
+
+  const plusBtn = page.locator('button[aria-label="Thêm thành phần vào ô nhập câu lệnh"]').first();
+  if ((await plusBtn.count()) > 0) {
+    await plusBtn.click({ timeout: 4000 });
+    await sleep(450);
+    const paneInput = page.locator(".cdk-overlay-pane input").first();
+    if ((await paneInput.count()) > 0) {
+      await paneInput.fill(chipName);
+      await sleep(550);
+      const exists = await page.evaluate((target) => {
+        const pane = document.querySelector(".cdk-overlay-pane");
+        if (!pane) return false;
+        return Array.from(pane.querySelectorAll("button")).some((b) =>
+          (b.innerText || b.getAttribute("aria-label") || "").toUpperCase().includes(target.toUpperCase())
+        );
+      }, chipName);
+      if (exists) {
+        await dismissOverlays(page);
+        uploadedRegistry.set(chipName, true);
+        return;
+      }
+    }
+  }
+
+  if (!localFilePath || !fs.existsSync(localFilePath)) {
+    await dismissOverlays(page);
+    throw new Error(`Missing ingredient '${chipName}' in Google Flow AND local file not found: ${localFilePath}`);
+  }
+
+  console.log(`  📤 Auto-uploading '${chipName}' from ${path.basename(localFilePath)}...`);
+  await dismissOverlays(page);
+  await plusBtn.click({ timeout: 4000 });
+  await sleep(500);
+  const clearSearch = page.locator(".cdk-overlay-pane input").first();
+  if ((await clearSearch.count()) > 0) {
+    await clearSearch.fill("");
+    await sleep(350);
+  }
+  const [chooser] = await Promise.all([
+    page.waitForEvent("filechooser", { timeout: 10000 }),
+    page.locator('.cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên")').first().click({ timeout: 4000 }),
+  ]);
+  await chooser.setFiles(localFilePath);
+  // Wait 9s so Google Flow's background AI captioner finishes BEFORE we lock the card's title to `chipName`!
+  await sleep(9000);
+  await dismissOverlays(page);
+
+  // Explicitly rename the newly uploaded top card [0] to `chipName` so `.cdk-overlay-pane input` always finds it!
+  await page.evaluate(() => {
+    const btns = Array.from(document.querySelectorAll('button[aria-label="Tuỳ chọn khác"]')).filter(
+      (b) => b.getBoundingClientRect().width > 4
+    );
+    btns[0]?.click();
+  });
+  await sleep(450);
+  const clickedRen = await page.evaluate(() => {
+    const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
+      (i.innerText || "").includes("Đổi tên")
+    );
+    if (item) {
+      item.click();
+      return true;
+    }
+    return false;
+  });
+  if (clickedRen) {
+    await sleep(400);
+    await page.keyboard.press("Control+A");
+    await page.keyboard.type(chipName);
+    await page.keyboard.press("Enter");
+    await sleep(750);
+  }
+  await dismissOverlays(page);
+  uploadedRegistry.set(chipName, true);
+}
+
+async function clearComposer(page) {
+  await dismissOverlays(page);
+  // Click 'Xoá câu lệnh' AND any individual chip close ('close' / 'Xoá thành phần') buttons inside composer
+  await page.evaluate(() => {
+    const clearAll = Array.from(document.querySelectorAll("button")).find((b) =>
+      /xoá câu lệnh|xóa câu lệnh/i.test(b.getAttribute("aria-label") || "")
+    );
+    if (clearAll) clearAll.click();
+    const ed = document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]');
+    const box = ed?.closest("form") || ed?.parentElement?.parentElement?.parentElement;
+    if (box) {
+      Array.from(box.querySelectorAll("button")).forEach((b) => {
+        const t = (b.innerText || "").trim().toLowerCase();
+        const a = (b.getAttribute("aria-label") || "").toLowerCase();
+        if (t === "close" || a.includes("xoá") || a.includes("xóa") || a.includes("remove")) {
+          b.click();
+        }
+      });
+    }
+  });
+  await sleep(300);
+  const editor = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]').first();
+  await editor.click({ timeout: 4000 }).catch(() => {});
+  await page.keyboard.press("Control+A");
+  await page.keyboard.press("Backspace");
+  await sleep(150);
+}
+
+async function attachIngredientChip(page, chipName) {
+  await dismissOverlays(page);
+  for (let openTry = 0; openTry < 3; openTry++) {
+    await page.evaluate(() => {
+      const btn = document.querySelector('button[aria-label="Thêm thành phần vào ô nhập câu lệnh"]');
+      btn?.click();
+    });
+    await sleep(550);
+    if ((await page.locator(".cdk-overlay-pane input").count()) > 0) break;
+    await dismissOverlays(page);
+    await sleep(350);
+  }
+
+  const paneInput = page.locator(".cdk-overlay-pane input").first();
+  await paneInput.fill(chipName, { timeout: 6000 });
+  await sleep(550);
+
+  const clicked = await page.evaluate((target) => {
+    const pane = document.querySelector(".cdk-overlay-pane");
+    if (!pane) return false;
+    const upper = target.toUpperCase();
+    const btns = Array.from(pane.querySelectorAll("button")).filter((b) => {
+      const txt = (b.innerText || b.getAttribute("aria-label") || "").trim().toUpperCase();
+      return txt.includes(upper) && !txt.includes("TẢI NỘI DUNG") && !txt.includes("THÊM VÀO CÂU LỆNH");
+    });
+    if (btns.length > 0) {
+      btns[0].click();
+      return true;
+    }
+    return false;
+  }, chipName);
+
+  if (!clicked) {
+    await dismissOverlays(page);
+    throw new Error(`Could not find ingredient chip '${chipName}' in .cdk-overlay-pane!`);
+  }
+  await sleep(400);
+  await dismissOverlays(page);
+}
+
+async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase) {
+  // Click the 'Tuỳ chọn khác' button belonging to the card that owns img[src=newAsbSrc] directly via DOM .click()
+  // (100% immune to sticky top header overlap when card top sits at y <= 120px!)
+  const clickCardMoreBtnDom = async () => {
+    return await page.evaluate((targetSrc) => {
+      const findMoreInAncestors = (el) => {
+        let cur = el;
+        for (let d = 0; d < 8 && cur; d++) {
+          const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"]');
+          if (m && m.getBoundingClientRect().width > 4) return m;
+          cur = cur.parentElement;
+        }
+        return null;
+      };
+      if (targetSrc) {
+        const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+        if (img) {
+          const btn = findMoreInAncestors(img);
+          if (btn) {
+            btn.click();
+            return true;
+          }
+        }
+      }
+      const moreBtns = Array.from(document.querySelectorAll('button[aria-label="Tuỳ chọn khác"]')).filter(
+        (b) => b.getBoundingClientRect().width > 4
+      );
+      if (moreBtns.length > 0) {
+        moreBtns[0].click();
+        return true;
+      }
+      return false;
+    }, newAsbSrc);
+  };
+
+  // 1. Rename Start-Frame card to `KF_<shotId>` ONLY if we find 'Tuỳ chọn khác' strictly inside that card's own ancestor (never fallback to btns[0]!)
+  if (renameTo) {
+    await dismissOverlays(page);
+    const clickedExactMore = await page.evaluate((targetSrc) => {
+      if (!targetSrc) return false;
+      const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+      if (!img) return false;
+      let cur = img;
+      for (let d = 0; d < 12 && cur; d++) {
+        // Stop before hitting the multi-card grid container!
+        if (cur.querySelectorAll?.('img[src*="/asb/"]').length > 1) break;
+        const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"]');
+        if (m) {
+          m.click();
+          return true;
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }, newAsbSrc);
+
+    if (clickedExactMore) {
+      await sleep(450);
+      const clickedRen = await page.evaluate(() => {
+        const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
+          (i.innerText || "").includes("Đổi tên")
+        );
+        if (item) {
+          item.click();
+          return true;
+        }
+        return false;
+      });
+      if (clickedRen) {
+        await sleep(400);
+        await page.keyboard.press("Control+A");
+        await page.keyboard.type(renameTo);
+        await page.keyboard.press("Enter");
+        await sleep(650);
+      }
+      await dismissOverlays(page);
+    }
+  }
+
+  fs.mkdirSync(path.dirname(destFile), { recursive: true });
+
+  // 2A. For Phase 1 Images: fetch `newAsbSrc` (`=s0` full 756x1344 native resolution) DIRECTLY in memory!
+  //     100% locked to `newAsbSrc` (impossible to ever download an adjacent/shifted card, 0 menu clicks, 0.05s speed!).
+  if (phase === "images" && newAsbSrc) {
+    const b64 = await page.evaluate(async (rawUrl) => {
+      const fullUrl = rawUrl.replace(/=s\d+[^/]*$/, "=s0");
+      const res = await fetch(fullUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${fullUrl}`);
+      const buf = new Uint8Array(await res.arrayBuffer());
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < buf.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, buf.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }, newAsbSrc);
+    fs.writeFileSync(destFile, Buffer.from(b64, "base64"));
+    const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
+    const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
+    curMap[path.basename(destFile)] = newAsbSrc;
+    fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
+    return;
+  }
+
+  // 2B. For Phase 2 Videos: download via exact card 'Tuỳ chọn khác' -> 'Tải xuống' -> '720p'
+  let lastDlErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await dismissOverlays(page);
+      await sleep(350);
+      const dlPromise = page.waitForEvent("download", { timeout: 25000 });
+      const opened = await clickCardMoreBtnDom();
+      if (!opened) throw new Error("Could not locate 'Tuỳ chọn khác' button on generated card");
+      await sleep(450);
+
+      await page.evaluate(() => {
+        const dl = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
+          (i.innerText || "").includes("Tải xuống")
+        );
+        dl?.click();
+      });
+      await sleep(450);
+
+      const subChoice = ["720p", "1080p", "Gốc"];
+      await page.evaluate((choices) => {
+        const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
+        for (const c of choices) {
+          const hit = items.find((i) => (i.innerText || "").toUpperCase().includes(c.toUpperCase()));
+          if (hit) {
+            hit.click();
+            break;
+          }
+        }
+      }, subChoice);
+
+      const download = await dlPromise;
+      await download.saveAs(destFile);
+      await dismissOverlays(page);
+      return;
+    } catch (err) {
+      lastDlErr = err;
+      console.warn(`    ⚠ Download attempt ${attempt}/3 warning: ${err.message || err}`);
+      await dismissOverlays(page);
+      await sleep(1000);
+    }
+  }
+  throw lastDlErr || new Error(`Failed downloading ${destFile} after 3 attempts`);
+}
+
+async function executeShotOnPage(page, job, phase, destFile, aspectRatio) {
+  await checkAntiBotOrRateLimit(page);
+  const isSilentVideo = phase === "videos" && (job.chips || []).length === 1;
+  await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 8, isSilentVideo);
+  await clearComposer(page);
+
+  // Force feed scroll to top (scrollTop = 0) before snapshotting so virtualized bottom cards never mount mid-poll!
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.scrollTop > 0) el.scrollTop = 0;
+    });
+  });
+  await sleep(300);
+
+  // Snapshot existing /asb/ media URLs before submitting
+  const prevAsbUrls = new Set(
+    await page.evaluate(() => Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src))
+  );
+
+  // Attach each required chip cleanly
+  for (const chip of job.chips || []) {
+    await attachIngredientChip(page, chip);
+  }
+
+  // Enter prompt into ProseMirror editor (`Bạn muốn tạo những gì?`)
+  const editor = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]').first();
+  await editor.click({ timeout: 4000 });
+  await editor.fill(job.prompt).catch(async () => {
+    await page.evaluate((txt) => {
+      const ed =
+        document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
+        document.querySelector('div.ProseMirror[contenteditable="true"]');
+      if (ed) {
+        ed.focus();
+        document.execCommand("insertText", false, txt);
+      }
+    }, job.prompt);
+  });
+  await sleep(800);
+
+  // Click Generate (`Bắt đầu tạo`)
+  const genBtn = page.locator('button[aria-label="Bắt đầu tạo"]').first();
+  await genBtn.click({ timeout: 5000 });
+  console.log(`  ⏳ [${job.shotId}] Submitted (${phase}) chips=${JSON.stringify(job.chips)}`);
+
+  // Poll DOM cleanly (0 screenshots, 0 LLM tokens) until a NEW loaded /asb/ image card appears
+  const timeoutMs = phase === "images" ? 150000 : 300000;
+  const t0 = Date.now();
+  let newAsbSrc = null;
+
+  while (Date.now() - t0 < timeoutMs) {
+    await sleep(3000);
+    await checkAntiBotOrRateLimit(page);
+    const foundSrc = await page.evaluate((knownList) => {
+      window.scrollTo(0, 0);
+      const known = new Set(knownList);
+      // Check ONLY top 4 newest cards in feed so virtual-scroll lazy-loading at bottom never triggers false hits!
+      const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 4);
+      for (const img of imgs) {
+        if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
+          return img.src;
+        }
+      }
+      return null;
+    }, Array.from(prevAsbUrls));
+
+    if (foundSrc) {
+      newAsbSrc = foundSrc;
+      await sleep(1500);
+      break;
+    }
+  }
+
+  if (!newAsbSrc) {
+    throw new Error(`[${job.shotId}] Timed out after ${timeoutMs / 1000}s waiting for new /asb/ card on Google Flow.`);
+  }
+
+  const renameTarget = phase === "images" ? job.outputKeyframeName || `KF_${job.shotId}` : null;
+  await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase);
+  const sizeKb = Math.round(fs.statSync(destFile).size / 1024);
+  console.log(`  ✔ [${job.shotId}] Saved (${sizeKb} KB) -> ${path.relative(WORKSPACE_ROOT, destFile)}`);
+}
+
+async function main() {
+  const cli = parseArgs();
+  const studioCfg = JSON.parse(fs.readFileSync(path.join(WORKSPACE_ROOT, "config", "studio.config.json"), "utf8"));
+  const seriesSlug = cli.series || studioCfg.active_series;
+  const seriesDir = path.join(WORKSPACE_ROOT, "series", seriesSlug);
+  const epDir = path.join(seriesDir, "episodes", cli.episode);
+  const manifestPath = path.join(epDir, "flow_batches", "flow_zero_token_manifest.json");
+
+  if (!fs.existsSync(manifestPath)) {
+    console.error(`✘ Manifest not found at ${manifestPath}. Run export_flow_dom_macros.py first.`);
+    process.exit(1);
+  }
+
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  let jobs = cli.phase === "images" ? manifest.phase1_image_jobs : manifest.phase2_video_jobs;
+  if (cli.onlyShots) {
+    jobs = jobs.filter((j) => cli.onlyShots.has(j.shotId));
+  }
+
+  if (cli.phase === "videos" && !fs.existsSync(path.join(epDir, ".harness", "IMAGES_APPROVED.flag"))) {
+    console.error(
+      "✘ [MANDATORY 2-PHASE GATE] Phase 1 Start-Frame images have not been approved yet!\n" +
+      `  1. Review series/${seriesSlug}/episodes/${cli.episode}/dist/contact_sheet_phase1.html\n` +
+      `  2. Approve via: New-Item -ItemType File series/${seriesSlug}/episodes/${cli.episode}/.harness/IMAGES_APPROVED.flag`
+    );
+    process.exit(2);
+  }
+
+  const flowOpts = studioCfg.providers.video_image.options["google-flow-cdp"];
+  const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
+  const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
+  const aspectRatio = flowOpts.aspect_ratio || "9:16";
+
+  if (cli.dryCheck) {
+    console.log(`✔ Zero-Token CDP Manifest Verified: Phase='${cli.phase}' | Jobs=${jobs.length} | Aspect=${aspectRatio}`);
+    return;
+  }
+
+  const resolvedCdpUrl = await ensureIsolatedChromeCdp(
+    cdpUrl,
+    projectUrl,
+    cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
+  );
+  console.log(`🔌 Connected to Google Flow over ${resolvedCdpUrl} (0 LLM tokens, single-tab calm mode)`);
+
+  const browser = await chromium.connectOverCDP(resolvedCdpUrl);
+  const context = browser.contexts()[0];
+  if (!context) throw new Error("No browser context found on CDP.");
+
+  const existingPages = context.pages();
+  const primaryPage = existingPages.find((p) => p.url().includes("flow.google.com")) || existingPages[0] || (await context.newPage());
+  await ensureSignedInAndProjectReady(primaryPage, projectUrl);
+
+  // Pre-flight: auto-upload any missing REF_* / KF_* / VOICE_* ingredients once
+  const uploadedRegistry = new Map();
+  const uniqueChips = new Set();
+  for (const job of jobs) {
+    if (!job.skip_due_to_tail_chain) {
+      for (const c of job.chips || []) uniqueChips.add(c);
+    }
+  }
+  for (const chip of uniqueChips) {
+    const localPath = resolveLocalIngredientPath(chip, seriesDir, epDir);
+    await uploadMissingIngredientFromDisk(primaryPage, chip, localPath, uploadedRegistry);
+  }
+
+  const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
+
+  for (let i = 0; i < jobs.length; i++) {
+    const job = jobs[i];
+    const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
+    const destFile = path.join(epDir, "renders", `${job.shotId}${ext}`);
+
+    if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
+      console.log(`  ⏭ [${i + 1}/${jobs.length}] ${job.shotId} already exists (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
+      continue;
+    }
+
+    console.log(`▶ [${i + 1}/${jobs.length}] Rendering ${job.shotId}...`);
+    await executeShotOnPage(primaryPage, job, cli.phase, destFile, aspectRatio);
+    if (i < jobs.length - 1) {
+      await sleep(staggerMs);
+    }
+  }
+
+  await browser.close();
+  console.log(`✔ Completed Zero-Token CDP '${cli.phase}' run (${jobs.length} shots).`);
+  process.exit(0);
+}
+
+main().catch((e) => {
+  console.error("✘ flow_browser_zero_token.mjs error:", e.message || e);
+  process.exit(1);
+});

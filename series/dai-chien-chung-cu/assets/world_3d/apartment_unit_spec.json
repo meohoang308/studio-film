@@ -1,0 +1,83 @@
+{
+  "unit_id": "dccc_apt_802_open_plan",
+  "dimensions_m": {
+    "width": 7.2,
+    "depth": 5.8,
+    "height": 2.85
+  },
+  "floor_tile_size_m": 0.6,
+  "furniture": [
+    {
+      "id": "sofa_beige_plush",
+      "label": "Sofa nỉ kem phòng khách (nệm 45cm, lưng 80cm)",
+      "size_m": [2.1, 0.80, 0.88],
+      "pos_3d": [-1.55, 0.0, -1.15],
+      "rotation_deg_y": 0,
+      "color_hex": "#d8cbb8"
+    },
+    {
+      "id": "wooden_stool_42cm",
+      "label": "Ghế đẩu gỗ tròn 42cm mốc khóa chiều cao thú cưng",
+      "size_m": [0.38, 0.42, 0.38],
+      "pos_3d": [-0.32, 0.0, -0.95],
+      "rotation_deg_y": 0,
+      "color_hex": "#a67c52"
+    },
+    {
+      "id": "sheepskin_pet_cushion",
+      "label": "Đệm lông cừu trắng VIP cạnh sofa",
+      "size_m": [0.52, 0.09, 0.52],
+      "pos_3d": [-0.85, 0.0, -0.55],
+      "rotation_deg_y": 0,
+      "color_hex": "#f5f2eb"
+    },
+    {
+      "id": "tv_cabinet_oak",
+      "label": "Kệ TV gỗ sồi ấm bên phải (nơi đặt bình gốm 15 củ & chỗ ngồi Xám Đại Ca)",
+      "size_m": [1.65, 0.54, 0.46],
+      "pos_3d": [1.65, 0.0, -1.10],
+      "rotation_deg_y": 0,
+      "color_hex": "#9b6f43"
+    },
+    {
+      "id": "fridge_brushed_silver",
+      "label": "Tủ lạnh bạc cao 1.78m cạnh vách bông gió bếp",
+      "size_m": [0.78, 1.78, 0.75],
+      "pos_3d": [0.55, 0.0, -2.25],
+      "rotation_deg_y": 0,
+      "color_hex": "#b7bec4"
+    },
+    {
+      "id": "dining_table_oak_75cm",
+      "label": "Bàn ăn gỗ sồi nguyên khối cao 75cm khu bếp mở",
+      "size_m": [1.55, 0.75, 0.82],
+      "pos_3d": [-1.25, 0.0, -2.05],
+      "rotation_deg_y": 0,
+      "color_hex": "#966b3f"
+    },
+    {
+      "id": "baby_highchair_yellow",
+      "label": "Ghế ăn dặm vàng pastel của Cục Bột",
+      "size_m": [0.52, 0.86, 0.52],
+      "pos_3d": [-0.25, 0.0, -1.95],
+      "rotation_deg_y": 0,
+      "color_hex": "#f6df7f"
+    },
+    {
+      "id": "front_entrance_door_802",
+      "label": "Cửa gỗ chính căn hộ 802 ở bức tường Nam (đối diện ban công 180 độ, mở ra hành lang thang máy)",
+      "size_m": [0.96, 2.15, 0.08],
+      "pos_3d": [0.15, 0.0, 2.82],
+      "rotation_deg_y": 180,
+      "color_hex": "#8c5e35"
+    },
+    {
+      "id": "foyer_louvered_shoe_rack_85cm",
+      "label": "Tủ giày cửa chớp nan gỗ khung kem 85cm đặc trưng tiền sảnh (có khe để dép trong nhà & móc treo áo, tách biệt hẳn kệ TV phòng khách)",
+      "size_m": [0.82, 0.85, 0.34],
+      "pos_3d": [1.15, 0.0, 2.55],
+      "rotation_deg_y": 270,
+      "color_hex": "#e8dfd1"
+    }
+  ]
+}

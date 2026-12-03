@@ -1,0 +1,218 @@
+#!/usr/bin/env node
+/**
+ * Stage 6A: Multi-Core Parallel Remotion Code-Driven NLE Renderer (`render_episode_nle.mjs`).
+ * - Stages a fast clean `.remotion_public/` folder inside the episode directory so Remotion
+ *   bundles in ~2s without scanning `.venv` or other series folders.
+ * - Renders IN PARALLEL (when `parallel_youtube_deliverables` is enabled in `studio.config.json`):
+ *   1. `dist/nle_unmastered_16x9.mp4` (J-Cut/L-Cut, Auto-Ducking, Comedy Hard-Stop, 35mm Film Grain)
+ *   2. `dist/shorts_teaser_9x16_raw.mp4` (Smart 3D Speaker Tracking vertical Shorts)
+ *   3. `dist/thumb_A_closeup_shock.png`, `thumb_B_versus_split.png`, `thumb_C_cctv_evidence.png`
+ */
+
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { bundle } from "@remotion/bundler";
+import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const WORKSPACE_ROOT = path.resolve(__dirname, "..");
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const out = { series: null, episode: null, mode: "animatic-master" };
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--series") out.series = args[++i];
+    if (args[i] === "--episode") out.episode = args[++i];
+    if (args[i] === "--mode") out.mode = args[++i];
+  }
+  if (!out.episode) {
+    console.error("Usage: node scripts/render_episode_nle.mjs [--series <slug>] --episode <ep_id>");
+    process.exit(1);
+  }
+  return out;
+}
+
+function syncDirFast(srcDir, dstDir) {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const s = path.join(srcDir, entry.name);
+    const d = path.join(dstDir, entry.name);
+    if (entry.isDirectory()) {
+      syncDirFast(s, d);
+    } else {
+      fs.copyFileSync(s, d);
+    }
+  }
+}
+
+function resolveConcurrency(spec) {
+  const cpus = os.cpus().length || 4;
+  if (typeof spec === "number") return Math.max(1, spec);
+  if (typeof spec === "string" && spec.endsWith("%")) {
+    const pct = parseFloat(spec) / 100.0;
+    return Math.max(2, Math.floor(cpus * pct));
+  }
+  return Math.max(2, Math.floor(cpus * 0.75));
+}
+
+async function main() {
+  const t0 = Date.now();
+  const cli = parseArgs();
+  const studioCfg = JSON.parse(
+    fs.readFileSync(path.join(WORKSPACE_ROOT, "config", "studio.config.json"), "utf8")
+  );
+  const seriesSlug = cli.series || studioCfg.active_series;
+  const seriesDir = path.join(WORKSPACE_ROOT, "series", seriesSlug);
+  const epDir = path.join(seriesDir, "episodes", cli.episode);
+  const distDir = path.join(epDir, "dist");
+  fs.mkdirSync(distDir, { recursive: true });
+
+  const storyboard = JSON.parse(
+    fs.readFileSync(path.join(epDir, "compiled_storyboard.json"), "utf8")
+  );
+
+  // Stage minimal isolated publicDir for ultra-fast Remotion bundling
+  const pubDir = path.join(epDir, ".remotion_public");
+  fs.rmSync(pubDir, { recursive: true, force: true });
+  syncDirFast(path.join(epDir, "renders"), path.join(pubDir, "renders"));
+  syncDirFast(path.join(epDir, "guides_3d"), path.join(pubDir, "guides_3d"));
+  syncDirFast(path.join(epDir, "audio_tts"), path.join(pubDir, "audio_tts"));
+  syncDirFast(path.join(seriesDir, "assets", "audio_bank"), path.join(pubDir, "audio_bank"));
+
+  const entryPoint = path.join(WORKSPACE_ROOT, "remotion", "index.ts");
+  const bundleLocation = await bundle({
+    entryPoint,
+    publicDir: pubDir,
+  });
+
+  const totalThreads = resolveConcurrency(studioCfg.concurrency?.remotion_concurrency || "75%");
+  // Run ONE multi-threaded renderMedia pool at a time (up to 8 threads) instead of 4 concurrent browser pools (21 Chrome tabs!) to prevent RAM/OffthreadVideo deadlock!
+  const perVideoThreads = Math.min(8, Math.max(4, totalThreads));
+
+  const makeProgressLogger = (label) => {
+    let nextMilestone = 25;
+    return ({ progress }) => {
+      const pct = Math.floor(progress * 100);
+      if (pct >= nextMilestone) {
+        console.log(`  [${label}] ${pct}%`);
+        while (nextMilestone <= pct) nextMilestone += 25;
+      }
+    };
+  };
+
+  const masterProps = {
+    storyboard,
+    filmGrainOpacity: studioCfg.video_standards?.film_grain_opacity ?? 0.03,
+    burnSubtitles: false,
+    fullBleedVertical: false,
+  };
+
+  async function renderVerticalEpisode() {
+    console.log(`▶ Rendering EpisodeMaster9x16 (${perVideoThreads} threads)...`);
+    const vProps = { ...masterProps, fullBleedVertical: true };
+    const comp = await selectComposition({
+      serveUrl: bundleLocation,
+      id: "EpisodeMaster9x16",
+      inputProps: vProps,
+    });
+    const outPath = path.join(distDir, "nle_unmastered_9x16.mp4");
+    await renderMedia({
+      composition: comp,
+      serveUrl: bundleLocation,
+      codec: "h264",
+      outputLocation: outPath,
+      inputProps: vProps,
+      concurrency: perVideoThreads,
+      onProgress: makeProgressLogger("EpisodeMaster9x16"),
+    });
+    return outPath;
+  }
+
+  async function renderMainEpisode() {
+    console.log(`▶ Rendering EpisodeMaster16x9 (${perVideoThreads} threads)...`);
+    const comp = await selectComposition({
+      serveUrl: bundleLocation,
+      id: "EpisodeMaster16x9",
+      inputProps: masterProps,
+    });
+    const outPath = path.join(distDir, "nle_unmastered_16x9.mp4");
+    await renderMedia({
+      composition: comp,
+      serveUrl: bundleLocation,
+      codec: "h264",
+      outputLocation: outPath,
+      inputProps: masterProps,
+      concurrency: perVideoThreads,
+      onProgress: makeProgressLogger("EpisodeMaster16x9"),
+    });
+    return outPath;
+  }
+
+  async function renderShortsTeaser() {
+    console.log(`▶ Rendering ShortsTeaser9x16 (${perVideoThreads} threads)...`);
+    const comp = await selectComposition({
+      serveUrl: bundleLocation,
+      id: "ShortsTeaser9x16",
+      inputProps: { storyboard },
+    });
+    const outPath = path.join(distDir, "shorts_teaser_9x16_raw.mp4");
+    await renderMedia({
+      composition: comp,
+      serveUrl: bundleLocation,
+      codec: "h264",
+      outputLocation: outPath,
+      inputProps: { storyboard },
+      concurrency: perVideoThreads,
+      onProgress: makeProgressLogger("ShortsTeaser9x16"),
+    });
+    return outPath;
+  }
+
+  async function renderThumbnails() {
+    const variants = storyboard.thumbnail_variants || [];
+    const count = Math.max(3, variants.length);
+    const paths = [];
+    await Promise.all(
+      Array.from({ length: count }, async (_, i) => {
+        const inputProps = { storyboard, variantIndex: i };
+        const comp = await selectComposition({
+          serveUrl: bundleLocation,
+          id: "ThumbnailCard",
+          inputProps,
+        });
+        const vId = variants[i]?.variant_id || `variant_${i + 1}`;
+        const outPng = path.join(distDir, `thumb_${vId}.png`);
+        await renderStill({
+          composition: comp,
+          serveUrl: bundleLocation,
+          output: outPng,
+          inputProps,
+        });
+        paths.push(outPng);
+      })
+    );
+    return paths;
+  }
+
+  await renderVerticalEpisode();
+  await renderMainEpisode();
+  await renderShortsTeaser();
+  await renderThumbnails();
+
+  // Clean temporary staging folder
+  fs.rmSync(pubDir, { recursive: true, force: true });
+
+  const elapsed = ((Date.now() - t0) / 1000).toFixed(2);
+  console.log(
+    `✔ Stage 6A Remotion NLE Complete in ${elapsed}s (9:16 Master + 16:9 Master + Shorts + 3x Thumbnails rendered cleanly with ${perVideoThreads} threads)`
+  );
+  process.exit(0);
+}
+
+main().catch((err) => {
+  console.error("✘ render_episode_nle.mjs failed:", err);
+  process.exit(1);
+});

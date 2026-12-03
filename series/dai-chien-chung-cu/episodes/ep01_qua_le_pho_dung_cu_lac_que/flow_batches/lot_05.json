@@ -1,0 +1,51 @@
+{
+  "lot_index": 5,
+  "shot_range": "ep01_sc06_sh33..ep01_sc06_sh34",
+  "subagent_instruction": "Invoke with Model='flash', open 2-3 Flow tabs, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot.",
+  "phase1_images": [
+    {
+      "shotId": "ep01_sc06_sh33",
+      "outputKeyframeName": "KF_ep01_sc06_sh33",
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_LIVING",
+        "REF_CHAR_CAU_VANG"
+      ],
+      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred celadon ceramic shard edge occupying 12% of lower foreground. Motivated practical lighting: 3200K sharp warm golden light wedge slicing from off-camera bedroom doorway crack across dark oak floor contrasting against 5600K deep midnight-blue (#0F1E36) unlit apartment interior shadow, plus dramatic warm golden rim light outlining frozen clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FFD600 on the left with @CauVang (38cm peanut-shaped golden-yellow Vietnamese rural puppy with a boxy shoebox-shaped snout, one prominent white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest exposing belly button, and beige cloth neck amulet pouch, expression faceplate 'warm_happy'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
+    },
+    {
+      "shotId": "ep01_sc06_sh34",
+      "outputKeyframeName": "KF_ep01_sc06_sh34",
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_LIVING",
+        "REF_CHAR_MUOP_CAM",
+        "REF_CHAR_CAU_VANG",
+        "REF_CHAR_XAM_DAI_CA"
+      ],
+      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred celadon ceramic shard edge occupying 12% of lower foreground. Motivated practical lighting: 3200K sharp warm golden light wedge slicing from off-camera bedroom doorway crack across dark oak floor contrasting against 5600K deep midnight-blue (#0F1E36) unlit apartment interior shadow, plus dramatic warm golden rim light outlining frozen clay silhouettes. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MuopCam (30cm inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), ultra-short 2cm stubby legs, flat airplane-wing ears, glossy black bead eyes without white sclera, wearing a bright lime-green baby bib, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @CauVang (38cm peanut-shaped golden-yellow Vietnamese rural puppy with a boxy shoebox-shaped snout, one prominent white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest exposing belly button, and beige cloth neck amulet pouch, expression faceplate 'warm_happy'); replace dummy block #00E5FF in the center-right with @XamDaiCa (28cm solid rectangular cube-shaped blue-grey British Shorthair cat shaped like a boxy brick speaker, permanent half-closed horizontal eyelids, tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows leaving eyes and mouth 100% unobstructed, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
+    }
+  ],
+  "phase2_videos": [
+    {
+      "shotId": "ep01_sc06_sh33",
+      "durationBucketSec": 8,
+      "chips": [
+        "KF_ep01_sc06_sh33",
+        "VOICE_CAU_VANG"
+      ],
+      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @CauVang on the left (Tier 1 speaker): Stares cross-eyed up at the sky-blue '500K' slip on his snout for 0.8s before whispering in bewildered shock. (Immutable Voice Lock: @VOICE_CAU_VANG — honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation), speaks animatedly in Vietnamese: \"Hả?! Sao người thành phố không cất tiền vào tủ mà đem trồng cả xấp trong lọ hoa thế bác?!\"."
+    },
+    {
+      "shotId": "ep01_sc06_sh34",
+      "durationBucketSec": 8,
+      "chips": [
+        "KF_ep01_sc06_sh34",
+        "VOICE_MUOP_CAM"
+      ],
+      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @MuopCam on the left (Tier 1 speaker): Sharp warm golden doorway light beam widens across the scattered '500K' slips as @MuopCam whispers in hushed dread while @CauVang and @XamDaiCa stand petrified with lips sealed tight -> HARD CUT 0.5s before human footsteps enter frame! (Immutable Voice Lock: @VOICE_MUOP_CAM — playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation), speaks animatedly in Vietnamese: \"Cửa phòng ngủ mở rồi... Quả này anh em mình vào nồi giả cầy hết Vàng ơi!\". @CauVang in the center-left (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only. @XamDaiCa in the center-right (Tier 3 observer): keeps mouth tightly closed, 85% static clay posture with subtle micro-blink only."
+    }
+  ]
+}

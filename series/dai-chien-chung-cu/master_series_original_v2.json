@@ -1,0 +1,3402 @@
+{
+  "project_id": "dai_chien_chung_cu_s1",
+  "series_title": "Đại Chiến Chung Cư: Khi Chó Quê Lên Phố",
+  "aspect_ratio": "9:16",
+  "longform_export_aspect_note": "Crop/pad hoặc đổi tham số 16:9 trong style_core nếu xuất chuyên biệt YouTube ngang",
+  "total_episodes": 10,
+  "total_runtime_sec": 2265,
+  "style_core": "3D stylized matte clay and designer vinyl toy animation, exaggerated geometric caricature proportions inspired by Big-Headed Son and Small-Headed Dad cartoon style, unmistakable distinct geometric silhouettes, tactile soft clay textures, vibrant warm Vietnamese apartment colors, subtle closed-mouth micro-acting via eyelid occlusion and brow angles, crisp rim lighting, zero realism, zero uncanny valley, NO text, NO subtitles.",
+  "emotion_presets": {
+    "shock_meme": "closed-mouth micro-acting stunned reaction: lips sealed tight, sudden frozen stillness, emotion conveyed 100% through wide alert eyes with tiny pinpoint pupils, sharply raised asymmetric eyebrows, and slight backward neck recoil (NO open mouth)",
+    "smug_side_eye": "closed-mouth micro-acting wry reaction: lips closed with a subtle 2mm one-sided asymmetric micro-smirk, upper eyelids drooping 25% over pupils in a skeptical side-eye glance, one eyebrow arched knowingly",
+    "panic_sweat": "closed-mouth micro-acting tense reaction: lips pressed firmly together holding breath, single tiny sweat droplet on temple, inner eyebrows drawn tight in nervous worry, stiff defensive posture",
+    "evil_grin": "closed-mouth micro-acting scheming look: mouth sealed shut with one razor-thin upward corner crease, hooded upper eyelids covering 35% of irises, pupils shifted sharply toward the corner of the eyes",
+    "warm_happy": "closed-mouth micro-acting gentle warmth: soft closed-lip smile, lower eyelids slightly raised in a warm crescent arc, bright glossy eye catchlights, relaxed affectionate head tilt",
+    "frozen_stone": "closed-mouth deadpan stillness: zero mouth opening, flat horizontal sealed lip line, unblinking fixed thousand-yard stare with cool dramatic shadow contrast"
+  },
+  "characters": {
+    "MUOP_CAM": {
+      "name": "Mướp Cam",
+      "tts": {
+        "voice": "vi-VN-NamMinhNeural",
+        "rate": "+20%",
+        "pitch": "+10Hz"
+      },
+      "visual_dna": "[MUOP_CAM: inverted-pear shaped orange striped tabby cat toy character, tiny tangerine-sized round head atop a round pumpkin belly, ultra-short 2cm stubby legs, flat airplane-wing ears, wearing a bright lime-green baby bib. STRICT SCALE: tiny 30cm housecat size, total body height equals ONE single sofa throw pillow or the 30cm ceramic vase, occupying less than half of one sofa seat cushion]",
+      "gemini_tts": {
+        "voice_name": "Puck",
+        "style_prompt": "Đọc bằng giọng mèo béo đỏng đảnh, láu cá, lanh chanh, hơi chua ngoa và tự cao, nhấn nhá sinh động:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 1.18,
+        "tempo_comp": 1.02,
+        "eq": "bass=g=-3,treble=g=4"
+      }
+    },
+    "XAM_DAI_CA": {
+      "name": "Xám Đại Ca",
+      "tts": {
+        "voice": "vi-VN-NamMinhNeural",
+        "rate": "-5%",
+        "pitch": "-12Hz"
+      },
+      "visual_dna": "[XAM_DAI_CA: solid rectangular cube-shaped blue-grey British Shorthair cat character shaped exactly like a boxy brick speaker, flat square cheeks, permanent half-closed horizontal eyelids, tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows, leaving eyes, pink nose, and mouth 100% unobstructed. STRICT SCALE: compact 28cm boxy housecat size]",
+      "gemini_tts": {
+        "voice_name": "Charon",
+        "style_prompt": "Đọc bằng giọng đại ca trầm tĩnh, lạnh lùng, chậm rãi, tỉnh bơ phũ phàng:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 0.84,
+        "tempo_comp": 0.98,
+        "eq": "bass=g=5,treble=g=-2"
+      }
+    },
+    "CAU_VANG": {
+      "name": "Cậu Vàng",
+      "tts": {
+        "voice": "vi-VN-NamMinhNeural",
+        "rate": "+8%",
+        "pitch": "-3Hz"
+      },
+      "visual_dna": "[CAU_VANG: peanut-shaped golden-yellow Vietnamese rural puppy character with a boxy rectangular shoebox-shaped snout proportionally big for its slim body, one prominent white snaggletooth tip sticking out, thick black caterpillar eyebrows, left ear floppy and right ear upright, wearing a shrunken hand-knitted red wool vest showing belly button and a tiny beige cloth neck pouch. STRICT SCALE: small 38cm knee-high puppy size, top of head reaches BELOW the sofa seat cushion and BELOW the wooden TV cabinet top]",
+      "gemini_tts": {
+        "voice_name": "Fenrir",
+        "style_prompt": "Đọc bằng giọng chàng trai quê miền Bắc thật thà, chất phác, ngơ ngác trầm trồ, cảm thán mạnh và hào sảng:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 0.95,
+        "tempo_comp": 1.03,
+        "eq": "bass=g=2,treble=g=2"
+      }
+    },
+    "CUC_BOT": {
+      "name": "Cục Bột",
+      "tts": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "rate": "+25%",
+        "pitch": "+18Hz"
+      },
+      "visual_dna": "[CUC_BOT: caricature 14-month Vietnamese toddler with a round sphere head proportionally larger than his tiny chubby body, single curly black hair strand shaped like a question mark (?) on top of bald head, chubby dumpling cheeks, yellow duckling onesie. STRICT SCALE: tiny 72cm toddler height, head reaches adult thigh level]",
+      "gemini_tts": {
+        "voice_name": "Leda",
+        "style_prompt": "Đọc bằng giọng em bé tập nói 14 tháng tuổi trong trẻo, líu lo, ngây thơ hồn nhiên:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 1.28,
+        "tempo_comp": 1.0,
+        "eq": "bass=g=-5,treble=g=5"
+      }
+    },
+    "BO_COI": {
+      "name": "Bố Còi",
+      "tts": {
+        "voice": "vi-VN-NamMinhNeural",
+        "rate": "+15%",
+        "pitch": "+4Hz"
+      },
+      "visual_dna": "[BO_COI: tall lanky matchstick-thin 178cm Vietnamese dad bent in a slight C-curve with a narrow vertical egg-shaped head, oversized round thick black-rimmed eyeglasses, faded sky-blue duck-print T-shirt and striped shorts]",
+      "gemini_tts": {
+        "voice_name": "Orus",
+        "style_prompt": "Bắt buộc phát âm chuẩn giọng miền Bắc Hà Nội, giọng ông bố trẻ hơi rụt rè sợ vợ, ngập ngừng lúng túng chột dạ nhưng chân thành:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 1.06,
+        "tempo_comp": 1.04,
+        "eq": "bass=g=-1,treble=g=2"
+      }
+    },
+    "ME_VUONG": {
+      "name": "Mẹ Vuông",
+      "tts": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "rate": "+18%",
+        "pitch": "+6Hz"
+      },
+      "visual_dna": "[ME_VUONG: petite 160cm triangle-bodied young Vietnamese mom topped with a large round black garlic-bun hairstyle with a pink plastic comb stuck diagonally in it, sharp expressive eyes, pastel-pink kitchen apron over cream homewear]",
+      "gemini_tts": {
+        "voice_name": "Zephyr",
+        "style_prompt": "Đọc bằng giọng mẹ trẻ hiện đại, nói nhanh gọn, sắc sảo, dứt khoát chuẩn khoa học:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 1.05,
+        "tempo_comp": 1.06,
+        "eq": "treble=g=3"
+      }
+    },
+    "BA_TRON": {
+      "name": "Bà Tròn",
+      "tts": {
+        "voice": "vi-VN-HoaiMyNeural",
+        "rate": "-6%",
+        "pitch": "-10Hz"
+      },
+      "visual_dna": "[BA_TRON: short plump 152cm gourd-shaped Vietnamese grandmother composed of two soft stacked round spheres, warm round face with a black bean-sized beauty mole near right lip, Northern black velvet hair coil, lavender traditional buttoned shirt, bulging brown cloth crossbody bag]",
+      "gemini_tts": {
+        "voice_name": "Aoede",
+        "style_prompt": "Đọc bằng giọng bà nội miền Bắc 70 tuổi hiền hậu, ấm áp, tròn vành rõ chữ, thương con cháu:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 0.87,
+        "tempo_comp": 0.96,
+        "eq": "bass=g=3,treble=g=-3"
+      }
+    },
+    "GA_NHON": {
+      "name": "Gã Nhọn",
+      "tts": {
+        "voice": "vi-VN-NamMinhNeural",
+        "rate": "+12%",
+        "pitch": "+14Hz"
+      },
+      "visual_dna": "[GA_NHON: 172cm inverted-triangle villain neighbor sculpted in 100% tactile unglazed matte polymer clay with broad bulky shoulders tapering down to thin clay legs, sharp drill-like pointy chin, spiky durian-fruit matte-black clay hair, matte-purple polymer clay pajamas embossed with bright green round coin emblems (strictly NO glossy silk), chunky matte-gold clay chain]",
+      "gemini_tts": {
+        "voice_name": "Fenrir",
+        "style_prompt": "Đọc cao giọng lươn lẹo, phông bạt khoe mẽ sang chảnh rởm hoặc ăn vạ chua ngoa:"
+      },
+      "ffmpeg_formant": {
+        "pitch_factor": 1.11,
+        "tempo_comp": 1.05,
+        "eq": "bass=g=-2,treble=g=4"
+      }
+    }
+  },
+  "sets": {
+    "SET_LIVING": "Cozy modern Hanoi open-plan apartment living zone with continuous warm honey-oak wooden floor planks (strictly NO ceramic tiles), plush beige minimalist sofa with small round wooden stool on left, geometric breeze-block partition wall beside ONE tall brushed-silver refrigerator at rear-right, low warm-oak wooden TV cabinet on right wall",
+    "SET_KITCHEN": "Bright modern Vietnamese open-plan apartment kitchen and dining zone sharing the EXACT SAME continuous warm honey-oak wooden floor planks as the living room (strictly NO ceramic floor tiles), matte cream-white flat upper and lower cabinets (strictly NO dark brown rustic wood shelves), white square ceramic tile backsplash, solid oak dining table with pastel-yellow baby highchair in foreground, tall brushed-silver refrigerator and breeze-block divider on left edge, warm pendant light",
+    "SET_BALCONY": "8th-floor apartment balcony at night with metal safety bars, potted cactus and plants, outdoor AC compressor unit bridging close to the adjacent neighbor balcony, glowing city lights far below",
+    "SET_SPA": "Pastel pink luxury pet grooming spa interior with stainless steel bubble bath tubs, shelves of fluffy white towels, VIP back storage curtain",
+    "SET_NEIGHBOR": "Messy bachelor apartment with instant noodle boxes on the floor except one corner staged with fake luxury gold wallpaper and a ring light tripod for livestreaming",
+    "SET_HALLWAY": "Modern apartment building corridor outside unit 802 and elevator lobby with warm recessed ceiling lights",
+    "SET_BATHROOM": "Clean white tiled apartment bathroom with a porcelain flush toilet and small step stool"
+  },
+  "episodes": [
+    {
+      "ep_num": 1,
+      "title": "Quả Lê Phố Đụng Củ Lạc Quê",
+      "cliffhanger_card": "QUỸ ĐEN 15 CỦ LỘ SÁNG - AI CHỊU TỘI?!",
+      "scenes": [
+        {
+          "scene_id": "E01_BEAT1",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "smug_side_eye",
+          "chars": [
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Morning living room, tiny orange cat lounging smugly atop a fluffy white sheepskin pet cushion beside the beige sofa",
+          "sfx": "playful morning cartoon vibe",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "intro_char": "MUOP_CAM",
+              "legacy_scene_id": "E01_S1",
+              "legacy_clip_ref": "E01_S1_1",
+              "shot_action_en": "Low-angle floor-level close-up beside plush beige sofa seat cushion: pear-shaped orange tabby cat lounging smugly atop a thick fluffy white sheepskin pet cushion patting his round pumpkin belly with one stubby paw",
+              "shot_motion_en": "Smugly pats his round orange pumpkin belly, waves stubby paw boastfully, and spreads both arms wide with lively eyebrow bounce",
+              "line": "Anh Xám coi! Đời mèo phố hết nước chấm, sáng xơi súp thưởng, tối độc chiếm đệm lông cừu!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "intro_char": "XAM_DAI_CA",
+              "legacy_scene_id": "E01_S1",
+              "legacy_clip_ref": "E01_S1_2",
+              "shot_action_en": "Elevated close-up on the smooth top edge of a tall warm-oak wooden cabinet shelf against a clean cream apartment wall: boxy blue-grey cat sitting squarely like a stone guardian looking slightly downward",
+              "shot_motion_en": "Seated high on the smooth warm-oak wooden cabinet top shelf looking slightly downward with half-lidded eyes, points one grey paw casually downward with deadpan composure",
+              "line": "Bớt vỗ bụng bí ngô đi em. Sáng nay Sen trải chiếu cói dưới sàn, điềm mất ngôi đấy.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S1",
+              "legacy_clip_ref": "E01_S1_3",
+              "shot_action_en": "Low-angle floor-level close-up beside plush beige sofa seat cushion: pear-shaped orange tabby cat puffing out his lime-green baby bib chest proudly with stubby paws on hips",
+              "shot_motion_en": "Puffs out round belly proudly, points stubby paw at his own lime-green bib chest boastfully with smug head tilt",
+              "line": "Mất ngôi thế nào được! Nhà tám mươi mét vuông này trừ Cục Bột ra em là thái tử!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "legacy_scene_id": "E01_S1",
+              "legacy_clip_ref": "E01_S1_2",
+              "sfx": "doorbell ding-dong",
+              "shot_action_en": "Elevated close-up on the smooth top edge of a tall warm-oak wooden cabinet shelf against a clean cream apartment wall: boxy blue-grey cat glancing side-eye toward the entrance direction",
+              "shot_motion_en": "Ears twitch subtly at the doorbell chime while seated on the warm-oak wooden cabinet top, gestures one grey paw sideward toward the front door with dry deadpan expression",
+              "line": "Ờ, thái tử ra cửa mà đón khách quý dưới quê mới bấm chuông kia kìa.",
+              "pause_sec": 0.85
+            }
+          ]
+        },
+        {
+          "scene_id": "E01_BEAT2",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "shock_meme",
+          "chars": [
+            "BA_TRON",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Grandmother steps into open apartment entrance doorway holding her brown cloth crossbody bag while tiny ankle-high yellow rural puppy stands wobbly-legged beside her ankles staring down at the shiny oak floor planks",
+          "sfx": "playful boing bounce",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "intro_char": "BA_TRON",
+              "shot_chars": [
+                "BA_TRON",
+                "CAU_VANG"
+              ],
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_1",
+              "shot_action_en": "Medium full-height doorway shot inside apartment entrance: plump grandmother in lavender shirt steps inside patting her chest with a crimson velvet jewelry box corner peeking slightly from her bulging brown cloth crossbody bag, while tiny ankle-high golden rural puppy stands wobbly beside her ankles staring down at the shiny oak floor",
+              "shot_motion_en": "Grandmother steps forward patting her chest in startled relief from the elevator ride then waves lovingly downward calling the tiny puppy inside, while the ankle-high golden puppy keeps lips sealed and glances dizzily at the glossy wooden floor",
+              "line": "Úi giời cái hòm sắt chung cư rút ruột tôi lên mây xanh! Vàng ơi vào đây con!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "intro_char": "CAU_VANG",
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_2",
+              "shot_action_en": "Low floor-level close-up on mirror-glossy polished honey-oak floor planks beside thick wooden table legs: golden rural puppy crouching low on all fours with front elbows bent low and boxy snout dipped down close to the shiny floor, peering wide-eyed at the clear mirror reflection of his own face and single white snaggletooth gleaming on the polished wooden floor",
+              "shot_motion_en": "Starts crouched low on all fours with head and snout bent down close to the mirror-glossy oak floor planks inspecting his clear upside-down reflection on the shiny floor, touches his white snaggletooth with one front paw while checking the floor reflection, then tilts his head slightly toward the low floor-level camera in amazed wonder while staying crouched low over the glossy floor",
+              "line": "Ối làng nước ơi! Nhà trên tỉnh lát gương dưới đất sao cháu soi rõ răng khểnh thế?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_3",
+              "shot_action_en": "Low-angle floor-level close-up beside plush beige sofa seat cushion: pear-shaped orange tabby cat leans forward squinting skeptically and pointing one stubby paw down-frame",
+              "shot_motion_en": "Leans forward squinting with one eyebrow raised skeptically, points stubby paw playfully while sizing up the newcomer",
+              "line": "Đâu ra củ lạc mặc áo len hở rốn kia? Mày là chó hay cái hộp giày gắn chân đấy?",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "warm_happy",
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_4",
+              "shot_action_en": "Low-angle floor-level close-up beside solid wooden table legs: golden rural puppy touches his shrunken red knitted wool vest and beige cloth neck amulet pouch proudly with one front paw while bowing his boxy snout politely",
+              "shot_motion_en": "Touches his hand-knitted red wool vest and beige cloth neck pouch with proud village sincerity, then bows head politely with cheerful tail wag and bright friendly eyes",
+              "line": "Áo len với túi bùa Bà Nội đan từ bé đấy! Chào bác bí ngô đeo yếm biết nói!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_3",
+              "shot_action_en": "Low-angle floor-level close-up beside plush beige sofa seat cushion: pear-shaped orange tabby cat puffs out his chest bristling whiskers and flexing tiny stubby claws boastfully",
+              "shot_motion_en": "Bristles whiskers indignantly, flexes stubby front paw like a martial-arts master and puffs out round belly",
+              "line": "Á à thằng nhà quê này láo! Tao là mèo quý tộc săn mồi số một chung cư này nhá!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "emotion": "smug_side_eye",
+              "legacy_scene_id": "E01_S2",
+              "legacy_clip_ref": "E01_S2_5",
+              "shot_action_en": "Elevated close-up on the smooth top edge of a tall warm-oak wooden cabinet shelf against a clean cream wall: boxy blue-grey cat resting one paw calmly on the cabinet edge looking slightly downward",
+              "shot_motion_en": "Seated calmly on the elevated wooden cabinet top looking down with a wry deadpan micro-smirk and slow blink",
+              "line": "Một không nghiêng về đội lũy tre làng. Cao thủ săn mồi mà thấy thạch sùng cũng khóc thét à?",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E01_BEAT3",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "ME_VUONG",
+            "BA_TRON",
+            "MUOP_CAM",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Kitchen floor beneath wooden dining table legs with a stainless bowl of dry brown kibble and braised fish container",
+          "sfx": "playful loud stone crunch",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "intro_char": "ME_VUONG",
+              "legacy_scene_id": "E01_S3",
+              "legacy_clip_ref": "E01_S3_1",
+              "shot_action_en": "Wide full-room interior shot in bright kitchen: neat young mom in pastel-pink apron holds up a sleek pastel-green bag of organic pet kibble proudly above the wooden dining table",
+              "shot_motion_en": "Holds up and taps the pastel-green organic kibble bag crisply with confident modern-mom pride",
+              "line": "Mẹ ơi, chó chung cư phải ăn hạt hữu cơ khử mùi ba trăm nghìn túi này mới sạch ạ!",
+              "pause_sec": 0.28
+            },
+            {
+              "speaker": "BA_TRON",
+              "legacy_scene_id": "E01_S3",
+              "legacy_clip_ref": "E01_S3_2",
+              "sfx": "container_set chime",
+              "is_climax_beat": true,
+              "shot_action_en": "Wide full-room interior shot in bright kitchen: plump grandmother in lavender buttoned shirt sets a warm glass container of golden braised country fish onto the wooden dining table",
+              "shot_motion_en": "Waves dismissively at the dry kibble then pats and presents the warm glass container of golden braised fish affectionately on the wooden table",
+              "line": "Ăn mấy viên sỏi khô lấy sức đâu giữ nhà! Bà kho sẵn hộp cá rô đồng tương bần!",
+              "pause_sec": 0.8
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S3",
+              "legacy_clip_ref": "E01_S3_3",
+              "shot_action_en": "Low floor-level close-up beneath solid oak kitchen dining table legs: pear-shaped orange cat nudges a shiny stainless-steel bowl of dry brown kibble pellets forward smugly with one paw",
+              "shot_motion_en": "Nudges the stainless bowl of dry brown kibble forward with a smug side-eye and arrogant chin tilt",
+              "line": "Nhai thử một viên sỏi ba trăm cành cho mở mang cái mõm quê đi chú em!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "sfx": "crash stone crunch",
+              "legacy_scene_id": "E01_S3",
+              "legacy_clip_ref": "E01_S3_4",
+              "shot_action_en": "Low floor-level close-up beneath solid oak kitchen dining table legs: golden rural puppy grimaces comically pushing away the stainless-steel bowl of dry brown kibble while a cheap bright-yellow plastic toddler toy ring molded with a tiny duck head rests visibly beside the wooden table leg",
+              "shot_motion_en": "Wrinkles boxy snout after crunching one rock-hard kibble pellet and pushes the stainless kibble bowl away generously with both front paws",
+              "line": "Khô như ngói vỡ mà bằng năm yến thóc ông nội tao! Nhường thái tử ăn cả túi mau lớn!",
+              "pause_sec": 0.35
+            }
+          ]
+        },
+        {
+          "scene_id": "E01_BEAT4_MICRO_TWIST",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "ME_VUONG",
+            "MUOP_CAM",
+            "CAU_VANG",
+            "BA_TRON",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Kitchen floor commotion beside wooden table legs as a large dark cockroach crawls near the cabinet base",
+          "sfx": "playful boing and frantic scramble",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Medium close-up in bright kitchen: startled young mom in pink apron recoils backward pointing frantically down toward the lower wooden kitchen cabinet base",
+              "shot_motion_en": "Gasps and steps back clutching her apron while pointing urgently downward toward the kitchen baseboard",
+              "line": "Á cứu mẹ con ơi! Đâu chui ra con gián đất to đùng đang bò ngay chân tủ bếp kìa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Low floor-level close-up on warm honey-oak wooden floor planks beside oak dining table legs: pear-shaped orange cat crouches in a theatrical martial-arts pounce stance facing a dark cartoon cockroach near the baseboard",
+              "shot_motion_en": "Strikes a showy hero stance waving one stubby paw aside boastfully before preparing to pounce",
+              "line": "Tránh ra củ lạc! Để thái tử biểu diễn tuyệt kỹ vồ mồi thành phố cho con Sen lác mắt!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_action_en": "Low floor-level close-up beside oak kitchen table legs: golden rural puppy leans forward urgently waving both front paws to warn the orange cat",
+              "shot_motion_en": "Leans forward with wide alarmed eyes waving both front paws urgently to warn about the bug's wings",
+              "line": "Ấy bác bí ngô cẩn thận! Giống gián đất này sắp xòe cánh... nó bay thẳng vào mặt bây giờ!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "cartoon boing panic",
+              "shot_action_en": "Low-angle close-up on warm honey-oak wooden floor planks beside oak table legs: terrified pear-shaped orange cat flails stubby paws ducking backward as a dark winged bug buzzes upward",
+              "shot_motion_en": "Recoils backward flailing stubby arms in sheer cartoon panic as the winged bug buzzes upward",
+              "line": "MÁ ƠI NÓ BIẾT BAY THẬT! CỨU THÁI TỬ VỚI CON SEN ƠI!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Wide full-room interior shot in bright kitchen: startled matte-clay young mom in pink apron whose giant matte-black garlic hair bun is clawed wildly apart into a hilarious exploded bird-nest puff with loose splayed clay hair strands, the pastel-pink plastic comb hanging crookedly sideways at 45 degrees nearly falling out, and two tiny orange fur tufts stuck in her messy hair bun",
+              "shot_motion_en": "Glares upward and touches her wildly exploded messy bird-nest hair bun in exasperated shock as the crooked pink comb wobbles sideways on her ruffled hair",
+              "line": "Trời đất ơi Mướp Cam! Sợ gián nhảy tọt lên cào bung bét quả đầu củ tỏi của tao hả?!",
+              "pause_sec": 0.22,
+              "insert_ensemble_reaction_after": true,
+              "reaction_duration_sec": 1.25,
+              "reaction_camera_mode": "WIDE_ESTABLISHING",
+              "reaction_sfx": "slipper_slap crash thud",
+              "reaction_chars": [
+                "CAU_VANG"
+              ],
+              "reaction_gaze_en": "the dark winged cockroach pinned at the wooden kitchen cabinet baseboard corner",
+              "reaction_action_en": "Floor-level action shot at the warm-oak kitchen cabinet baseboard corner beside solid oak dining table legs: ankle-high golden rural puppy in red knitted vest slams a pastel-pink rubber honeycomb slipper flat down onto a dark winged bug at the cabinet corner",
+              "reaction_motion_en": "Fast decisive downward slap of the pastel-pink rubber honeycomb slipper onto the wooden baseboard corner by the golden puppy's front paw with a proud ear perk and strictly closed mouth"
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "warm_happy",
+              "sfx": "rimshot chime",
+              "shot_action_en": "Floor-level close-up beneath wooden dining table legs: small yellow rural puppy stands squarely on all paws on the honey-oak floor right beside the flat pastel-pink rubber honeycomb slipper resting neatly at the cabinet base (all paws cleanly on the oak planks, NOT stepping inside the slipper), raising one front paw in a crisp salute",
+              "shot_motion_en": "Stands cleanly beside the pink rubber honeycomb slipper on the oak floor and raises his right front paw in a crisp proud village salute with a cheerful tail wag",
+              "line": "Báo cáo hai bà chủ, cháu mượn tạm dép tổ ong dập gọn quân địch ngay góc tủ rồi ạ!",
+              "pause_sec": 0.28
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "warm_happy",
+              "shot_action_en": "Wide full-room interior shot in bright kitchen: proud beaming grandmother holds up a thick round slice of white Vietnamese pork roll with chopsticks",
+              "shot_motion_en": "Nods proudly with a warm grandmotherly smile while holding up the thick pork roll slice to reward the puppy",
+              "line": "Đấy con dâu thấy chưa! Chó quê một đòn ăn ngay! Thưởng nóng con Vàng khoanh giò lụa to nhất!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "emotion": "warm_happy",
+              "shot_action_en": "Wide full-room interior shot in bright kitchen: matte-clay young mom uses one hand to straighten her still-slightly-ruffled matte-black garlic hair bun and tilted pink comb while gesturing approvingly",
+              "shot_motion_en": "Uses one hand to pat back her slightly ruffled black clay hair bun and crooked pink comb while nodding decisively in approval",
+              "line": "Duyệt luôn mẹ ơi! Tối nay Vàng nằm đệm lông cừu, còn Mướp ra thảm chùi chân cắt súp thưởng!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Elevated close-up on the smooth top edge of the warm honey-oak wooden TV cabinet shelf against a clean cream wall (strictly natural warm-oak wood grain, NO white painted cabinet, NO mini camera, NO power bank): boxy blue-grey cat claps two square paws slowly right beside a 30cm pale-green crackle-glaze celadon ceramic vase standing intact on the wooden TV cabinet",
+              "shot_motion_en": "Gives two slow sarcastic claps with square grey paws on the warm-oak wooden TV cabinet right beside the intact pale-green celadon ceramic vase while keeping a deadpan face",
+              "line": "Chúc mừng cao thủ săn mồi số một. Pha tự hủy búi tóc vừa rồi mười điểm không có nhưng.",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E01_BEAT5",
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT",
+          "emotion": "evil_grin",
+          "chars": [
+            "MUOP_CAM",
+            "XAM_DAI_CA",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Dark midnight blue living room, tiny orange cat tiptoeing on wooden TV cabinet beside a 30cm celadon ceramic vase",
+          "sfx": "sneaky tiptoe pizzicato strings",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S4",
+              "legacy_clip_ref": "E01_S4_1",
+              "shot_action_en": "Elevated close-up on smooth wooden TV cabinet top in midnight-blue darkness beside a 30cm pale-green crackle ceramic vase: sulky orange cat glares downward holding his lime-green bib",
+              "shot_motion_en": "Tugs his lime-green bib sulkily on top of the dark wooden TV cabinet while gesturing angrily downward toward the floor",
+              "line": "Tức nổ yếm xanh anh Xám ạ! Nó cướp giò lụa lẫn đệm lông cừu rồi ngáy khò dưới kia!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "legacy_scene_id": "E01_S4",
+              "legacy_clip_ref": "E01_S4_2",
+              "shot_action_en": "Elevated close-up on smooth warm-oak wooden cabinet shelf in midnight-blue moonlit darkness: boxy blue-grey cat peering sideways suspiciously",
+              "shot_motion_en": "Tilts boxy head slightly in the moonlit darkness questioning the orange cat with calm suspicious eyes",
+              "line": "Tại mày nhát chết nhảy lên đầu chủ chứ trách ai. Nửa đêm trèo lên kệ tivi làm gì đấy?",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S4",
+              "legacy_clip_ref": "E01_S4_1",
+              "shot_action_en": "Elevated close-up on wooden TV cabinet top in midnight-blue darkness: scheming orange cat stands right beside the 30cm pale-green celadon ceramic vase eyeing its base mischievously",
+              "shot_motion_en": "Rubs two stubby orange paws together mischievously right beside the pale-green ceramic vase on the dark wooden TV cabinet",
+              "line": "Em hẩy bình gốm này vỡ cạnh mõm nó, sáng mai Mẹ Vuông đóng lồng trả nó về quê ngay!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "legacy_scene_id": "E01_S4",
+              "legacy_clip_ref": "E01_S4_2",
+              "shot_action_en": "Elevated close-up on warm-oak wooden cabinet shelf in midnight-blue darkness: boxy blue-grey cat leans forward urgently raising one grey paw to stop him",
+              "shot_motion_en": "Leans forward urgently raising one square grey paw in warning with widened alert eyes",
+              "line": "Dừng ngay cái chân ngắn lại Mướp! Bình gốm rạn đấy không phải bình hoa đâu, lão Bố Còi...",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S4",
+              "legacy_clip_ref": "E01_S4_3",
+              "shot_action_en": "Elevated close-up on wooden TV cabinet edge in midnight-blue darkness: tiny orange cat presses stubby paw against the 30cm pale-green celadon ceramic vase tipping it at the edge",
+              "shot_motion_en": "Shoves the pale-green celadon ceramic vase stubbornly toward the cabinet edge with one stubby orange paw",
+              "line": "Mặc kệ Bố Còi! Mai trả lại đệm lông cừu cho thái tử nhá củ lạc!",
+              "pause_sec": 0.2
+            }
+          ]
+        },
+        {
+          "scene_id": "E01_S16_VASE_SMASH",
+          "legacy_scene_id": "E01_S5",
+          "legacy_clip_ref": "E01_S5_1",
+          "duration_sec": 2.5,
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT",
+          "camera_mode": "WIDE_ESTABLISHING",
+          "emotion": "shock_meme",
+          "chars": [
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Floor-level night impact shot beside wooden TV cabinet: shattered pale-green ceramic shards, thirty sky-blue '500K' paper slips, and one folded pale-yellow note drawn ONLY with a red heart icon bursting across the dark oak floor around startled puppy on a fluffy white sheepskin cushion",
+          "omni_motion_en": "Ceramic vase shatters on dark oak floor and thirty sky-blue '500K' paper slips flutter down onto the startled puppy",
+          "sfx": "loud crash shatter ceramic",
+          "dialogues": []
+        },
+        {
+          "scene_id": "E01_BEAT6_CLIFFHANGER",
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT_DOOR_CRACK",
+          "emotion": "frozen_stone",
+          "chars": [
+            "CAU_VANG",
+            "XAM_DAI_CA",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Shattered ceramic shards on dark oak floor with sky-blue '500K' slips as warm bedroom doorway light slices across the floor",
+          "sfx": "dramatic cliffhanger doorknob click",
+          "dialogues": [
+            {
+              "speaker": "XAM_DAI_CA",
+              "legacy_scene_id": "E01_S5",
+              "legacy_clip_ref": "E01_S5_1",
+              "shot_action_en": "Elevated close-up on warm-oak wooden cabinet top in dark room sliced by a warm golden doorway light beam: boxy blue-grey cat places one paw to his forehead in solemn dread",
+              "shot_motion_en": "Shakes boxy grey head slowly in solemn dread while pointing downward at the scattered blue paper slips below",
+              "line": "Xong đời mày rồi! Đấy là mười lăm củ quỹ đen Bố Còi nhịn ăn sáng hai năm giấu vợ!",
+              "pause_sec": 0.35
+            },
+            {
+              "speaker": "CAU_VANG",
+              "legacy_scene_id": "E01_S5",
+              "legacy_clip_ref": "E01_S5_2",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base: small yellow puppy sits bewildered amid pale-green ceramic shards with a sky-blue '500K' paper slip resting on his boxy snout and one folded pale-yellow sticky note drawn ONLY with a simple red heart icon beside his front paw",
+              "shot_motion_en": "Blinks wide bewildered eyes cross-eyed at the sky-blue '500K' slip resting right on top of his boxy snout",
+              "line": "Hả?! Mười lăm củ?! Sao ở phố không cất tiền vào tủ mà đem trồng trong lọ hoa hả bác?!",
+              "pause_sec": 0.22,
+              "overlay_cue": {
+                "type": "sticky_note",
+                "title": "📝 MẨU GIẤY TRONG HŨ QUỸ ĐEN CỦA BỐ CÒI",
+                "lines": [
+                  "“Góp đủ 20 củ mua ghế massage tặng Mẹ & Vợ đỡ đau lưng ❤️”"
+                ],
+                "start_sec": 0.15,
+                "duration_sec": 4.3
+              }
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "legacy_scene_id": "E01_S5",
+              "legacy_clip_ref": "E01_S5_3",
+              "camera_mode": "WIDE_ESTABLISHING",
+              "shot_chars": [
+                "MUOP_CAM",
+                "CAU_VANG",
+                "XAM_DAI_CA"
+              ],
+              "shot_action_en": "Floor-level wide shot inside dark midnight-blue living room of tiny orange cat, upright boxy-snouted yellow puppy, and boxy grey cat standing frozen stiff beside sky-blue '500K' slips as an off-camera indoor bedroom doorway casts a sharp warm golden light wedge across the dark oak floor",
+              "shot_motion_en": "Steady low-angle shot inside the dark midnight-blue living room matching the reference frame: tiny pear-shaped orange cat with flat airplane-wing ears and black bead eyes trembles in hushed dread beside the upright boxy-snouted yellow puppy with single white snaggletooth and boxy grey cat over the scattered sky-blue '500K' slips as the off-camera indoor bedroom doorway golden light beam widens slightly across the dark oak floor",
+              "line": "Cửa phòng ngủ mở rồi... Chết chùm cả nút rồi Vàng ơi!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 2,
+      "title": "Ân Nhân Gầm Ghế & Bút Đo Độ Mặn Phản Chủ",
+      "cliffhanger_card": "ỐC VÍT ĐẦU LÂU TRONG BÁT CHÁO - CỦA AI?!",
+      "scenes": [
+        {
+          "scene_id": "E02_BEAT1",
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT_DOOR_CRACK",
+          "emotion": "panic_sweat",
+          "chars": [
+            "CAU_VANG",
+            "ME_VUONG",
+            "BO_COI",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Dark midnight-blue living room with overhead ceiling lamps OFF and pitch-black night exterior, sliced by a warm golden bedroom doorway light wedge across the honey-oak floor: small yellow puppy flattened pancake-style covering the pile of sky-blue '500K' slips on the oak floor while startled young mom steps out",
+          "sfx": "wooden door click and heavy body flop",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "shot_action_en": "Wide full-room interior shot in dark midnight-blue living room sliced by a warm golden bedroom doorway light beam across the honey-oak floor: startled young mom steps out pointing down at shattered pale-green ceramic shards while small yellow puppy lies flattened belly-down hiding sky-blue '500K' slips underneath",
+              "line": "Ơ kìa bình hoa cũ vỡ tan rồi! Chắc con Mướp Cam rượt gián ban đêm làm đổ đây mà!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "intro_char": "BO_COI",
+              "shot_action_en": "Wide full-room interior shot in dark midnight-blue living room sliced by warm golden bedroom doorway light: nervous lanky dad sweats behind his thick round glasses waving gently to usher his wife back to bed after spotting one tiny sky-blue '500K' slip corner peeking out on the dark honey-oak floor",
+              "line": "Khuya rồi em vào ngủ! Mảnh sành sắc lắm, để anh tự quét dọn sạch cho, cấm ai bước ra!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base and 42cm round wooden stool in dark midnight-blue interior sliced by a warm golden doorway floor beam: small yellow puppy lies flat on his belly hiding the sky-blue '500K' slips underneath with a relieved blink",
+              "line": "Phù... bụng cháu nhỏ mà đè muốn lòi rốn mới che hết đống giấy xanh cho ông chủ đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "shot_chars": [
+                "BO_COI",
+                "CAU_VANG"
+              ],
+              "camera_mode": "HUMAN_AND_PET",
+              "shot_action_en": "Wide living-room shot in dark midnight-blue interior sliced by warm golden bedroom doorway light: lanky dad kneels quietly handing a beef sausage to the ankle-high yellow puppy while stuffing sky-blue '500K' slips and one folded pale-yellow sticky note drawn ONLY with a red heart icon and tiny armchair doodle into his pocket",
+              "line": "Huynh đệ cứu mạng! Quỹ mười lăm củ anh góp mua ghế mát-xa tặng mẹ và vợ suýt lộ!",
+              "pause_sec": 0.25,
+              "overlay_cue": {
+                "type": "sticky_note",
+                "title": "MẨU GIẤY TRONG HŨ QUỸ ĐEN",
+                "lines": [
+                  "“Góp đủ 20 củ mua ghế massage tặng Mẹ & Vợ đỡ đau lưng ❤️”"
+                ],
+                "start_sec": 0.35,
+                "duration_sec": 3.4
+              }
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "shot_action_en": "Low-angle floor-level close-up beside 42cm round wooden stool and beige sofa seat cushion in dark midnight-blue interior sliced by warm golden doorway floor light: pear-shaped orange cat gestures indignantly with stubby paws",
+              "line": "Ơ bất công! Em mới là đứa đạp vỡ bình giải phóng đồng tiền cơ! Công lý đâu anh Xám?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Elevated close-up on the smooth top edge of the warm-oak wooden cabinet shelf in dark midnight-blue interior with warm golden rim light: boxy blue-grey cat glances downward deadpan",
+              "line": "Công lý đang nhai xúc xích bò kia kìa em. Gậy ông đập nát cái bụng quả lê rồi.",
+              "pause_sec": 0.3
+            },
+            {
+              "speaker": "BO_COI",
+              "shot_chars": [
+                "BO_COI",
+                "XAM_DAI_CA"
+              ],
+              "camera_mode": "HUMAN_AND_PET",
+              "shot_action_en": "Wide living-room shot at the breeze-block divider in dark midnight-blue interior sliced by warm golden doorway light: lanky dad quietly plugs a cable into the slim black power bank feeding the tiny matte-black cube mini-camera on the wooden shelf beside the boxy grey cat",
+              "line": "Sẵn sạc đầy lại pin dự phòng cho cam góc bếp trên kệ, đêm ai mò ra biết ngay!",
+              "pause_sec": 0.25
+            }
+          ]
+        },
+        {
+          "scene_id": "E02_BEAT2_MICRO_TWIST",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "smug_side_eye",
+          "chars": [
+            "ME_VUONG",
+            "BA_TRON",
+            "BO_COI",
+            "CUC_BOT",
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Morning kitchen standoff beside yellow toddler highchair with digital gram scale and electronic salinity pen on wooden dining table",
+          "sfx": "playful kitchen chime and error beep",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "line": "Mẹ nhớ nhé, trẻ mười bốn tháng thận non, cháo rây mịn tuyệt đối cấm nêm một giọt mắm muối!",
+              "pause_sec": 0.25,
+              "shot_chars": [
+                "ME_VUONG",
+                "BA_TRON"
+              ],
+              "shot_action_en": "Medium close-up at kitchen table: modern young mom holds up a sleek white digital gram scale earnestly toward plump grandmother"
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Nhạt như nước ốc nuốt sao nổi! Xưa tôi nuôi",
+              "pause_sec": 0.22,
+              "shot_chars": [
+                "BA_TRON",
+                "ME_VUONG"
+              ],
+              "shot_action_en": "Medium close-up at kitchen counter: warm grandmother gestures earnestly beside a steaming bone-broth ladle and traditional fish-sauce bottle"
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "thằng Còi bằng nước cơm mắm cốt vẫn cao mét tám!",
+              "pause_sec": 0.25,
+              "shot_chars": [
+                "BA_TRON",
+                "ME_VUONG"
+              ],
+              "shot_action_en": "Medium close-up at kitchen counter: warm grandmother gestures earnestly beside a steaming bone-broth ladle and traditional fish-sauce bottle"
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Cao mét tám mà đầu bé bằng quả trứng, sợ vợ sun vòi thì bà đừng mang ra quảng cáo.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CUC_BOT",
+              "intro_char": "CUC_BOT",
+              "shot_action_en": "Medium close-up at yellow toddler highchair: giant-headed toddler in duckling onesie giggles happily banging his plastic-wrapped TV remote on the tray while adults debate",
+              "line": "Măm măm! Cháo cháo! Bố Còi ăn vụng!",
+              "pause_sec": 0.25,
+              "shot_chars": [
+                "CUC_BOT"
+              ]
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Ấy suỵt Cục Bột! Bố chỉ chấm ké miếng thịt bò kho rim mặn còn thừa tối qua thôi mà!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Medium close-up of young mom holding up a sleek white digital salinity meter pen like a strict detective",
+              "line": "Để con lấy bút điện tử đo độ mặn bát cháo xem mẹ có lén rưới nước mắm không nhé!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "evil_grin",
+              "line": "Cơ hội lập công chuộc tội đây rồi! Hẩy cái đĩa nước mặn sang cho bà cháu cãi nhau chơi!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Khoan bác bí ngô ơi! Cái đĩa sẫm màu kia là nước thịt bò kho ăn vụng của Bố Còi!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "sfx": "electric zap beep",
+              "emotion": "shock_meme",
+              "shot_action_en": "Close-up of young mom dipping the white digital salinity pen unknowingly into the dark savory beef sauce saucer pushed beside the porridge bowl, red LED flashing",
+              "line": "Bíp đỏ lòm! Độ mặn cao",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "sfx": "electric zap beep",
+              "emotion": "shock_meme",
+              "shot_action_en": "Close-up of young mom dipping the white digital salinity pen unknowingly into the dark savory beef sauce saucer pushed beside the porridge bowl, red LED flashing",
+              "line": "gấp mười lần mức cho phép! Ủa sao cháo lại có mùi ngũ vị hương?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Oan thị Kính! Đĩa nước thịt bò rim tiêu của thằng Còi giấu sau bình trà ai đẩy ra chứ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "panic_sweat",
+              "line": "Ơ... Anh thề chỉ chấm hai miếng đầu lưỡi thôi vợ ơi, đừng nhìn ví anh bằng ánh mắt đấy!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Dám giấu đồ mặn ăn mảnh cạnh con trai à! Tịch thu toàn",
+              "pause_sec": 0.22,
+              "reaction_chars": [
+                "BA_TRON",
+                "CUC_BOT",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "Staggered 3-layer closed-mouth ensemble reaction in bright kitchen: plump grandmother seated behind the oak dining table, giant-headed toddler seated inside the pastel-yellow highchair, and ankle-high golden puppy standing on the oak floor beside the highchair all staring off-camera left in stunned silence"
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "bộ tiền ăn sáng tuần này của anh!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "BA_TRON",
+                "CUC_BOT",
+                "CAU_VANG"
+              ],
+              "reaction_gaze_en": "the confiscated breakfast wallet off-camera left",
+              "reaction_action_en": "Staggered 3-layer closed-mouth ensemble reaction in bright kitchen: plump grandmother seated behind the oak dining table, giant-headed toddler seated inside the pastel-yellow highchair, and ankle-high golden puppy standing on the oak floor beside the highchair all staring off-camera left in stunned silence"
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "frozen_stone",
+              "line": "Đêm qua suýt mất quỹ lớn, sáng nay bay luôn quỹ nhỏ... Nhà này phong thủy khắc tuổi bố rồi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Mướp Cam định gài bẫy bà cháu mà bắn nhầm đồng minh. Đúng là thần đồng báo thủ nhà 802.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Ờ thì... tai nạn nghề nghiệp tí thôi làm gì căng thế anh Xám!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E02_BEAT3",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "BA_TRON",
+            "ME_VUONG",
+            "CUC_BOT",
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Grandmother testing actual porridge bowl cleanly at kitchen table while toddler sits happily in yellow highchair",
+          "sfx": "playful chime",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "line": "Đo lại đúng bát cháo trắng của tôi xem nào! Không một hạt muối đúng chuẩn khoa học nhé!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Dạ báo không phẩy không phần trăm chuẩn đét rồi! Con xin lỗi mẹ, mời bà đút cho Cục Bột!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "evil_grin",
+              "line": "Bố Còi cay vụ mất tiền ăn sáng thế nào cũng ghét lây con chó quê cho mà coi!",
+              "pause_sec": 0.25,
+              "shot_chars": [
+                "MUOP_CAM",
+                "CAU_VANG"
+              ],
+              "camera_mode": "WIDE_ESTABLISHING",
+              "shot_action_en": "Floor-level shot beneath solid oak kitchen dining table legs: orange cat whispers to golden puppy while a cheap bright-yellow plastic toddler toy ring molded with a tiny duck head lies visibly beside the puppy's front paw"
+            },
+            {
+              "speaker": "CUC_BOT",
+              "sfx": "cartoon boing",
+              "shot_action_en": "Wide full-room interior shot at the pastel-yellow baby highchair: giant-headed toddler in yellow duckling onesie sits inside the highchair suddenly coughing and spitting a spoonful of white porridge onto the yellow highchair tray",
+              "line": "Khụ khụ! Cứng quá! Cục Bột nhè ra đây này!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E02_BEAT4_CLIFFHANGER",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "frozen_stone",
+          "chars": [
+            "ME_VUONG",
+            "BA_TRON",
+            "XAM_DAI_CA",
+            "CUC_BOT"
+          ],
+          "nano_action_en": "Tense kitchen huddle around the toddler highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge",
+          "sfx": "tense dramatic sting",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "emotion": "panic_sweat",
+              "line": "Chết rồi sao thằng bé hóc thế kia?! Hay xương cá rô kho của mẹ vương vào nồi cháo rồi?!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "panic_sweat",
+              "line": "Hộp cá kho tôi còn chưa mở nắp! Cô nhìn kỹ",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "panic_sweat",
+              "line": "xem nó vừa nhè ra cục kim loại gì kìa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Mùi sắt gỉ trộn mùi nước hoa hắc xì dầu lạ hoắc đại ca Xám ơi, không phải người",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "nhà mình!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Macro close-up on wooden table surface: boxy grey cat's paw pushes porridge aside revealing a tiny gleaming gold-plated skull-shaped screw",
+              "line": "Đinh vít mạ vàng hình đầu lâu... Có kẻ lạ vừa lẻn sát bát cháo của Cục Bột đấy!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 3,
+      "title": "Dưa Hấu Bổ Dở & Phi Vụ Thẻ Từ Đen",
+      "cliffhanger_card": "THẺ TỪ SAO CHÉP NHẮM VÀO NHÀ 802 - BỊ LỘ?!",
+      "scenes": [
+        {
+          "scene_id": "E03_BEAT1",
+          "set_id": "SET_KITCHEN",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "BO_COI",
+            "ME_VUONG",
+            "BA_TRON",
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Lanky dad holds tiny gold skull screw close to his thick round glasses in kitchen while mom and grandma watch relieved",
+          "sfx": "playful chime",
+          "dialogues": [
+            {
+              "speaker": "BO_COI",
+              "line": "Khoan đừng hoảng! Vít đầu lâu mạ vàng rởm này rơi từ gọng kính lão Nhọn tối qua mượn khoan!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Hú hồn con xin lỗi mẹ! Lão hàng xóm đeo kính mỹ ký rởm rơi ốc lung tung nguy hiểm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Lão cằm khoan mặc đồ ngủ tím ấy hả? Nhìn cái tướng mắt la mày lém cháu ngứa răng lắm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Cơ người Vàng ám mùi bùn quê! Anh Còi bế Cục Bột dắt cả ba đứa xuống Spa tắm ngay!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Đi Pa-tê là được ăn bánh mì kẹp pa-tê gan nóng giòn hả bác Xám ơi?",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "Đồ lúa nước! Spa là chỗ thái tử nằm bồn hoa hồng tỉa lông kiểu Pháp đấy hiểu chưa!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E03_BEAT2_MICRO_TWIST",
+          "set_id": "SET_SPA",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA",
+            "CUC_BOT",
+            "BO_COI"
+          ],
+          "nano_action_en": "Luxury pastel-pink pet grooming spa with stainless bubble tubs floating lemongrass stalks and wooden grooming stools",
+          "sfx": "playful cartoon boing and electric buzzer",
+          "dialogues": [
+            {
+              "speaker": "CAU_VANG",
+              "line": "ỐI CỨU CHÁU! Nước nóng thả sả với gừng thế ở quê cháu đích thị là nồi nấu giả cầy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "Quê một cục! Đấy là thảo mộc khử mùi phèn cho mày, nhìn thái tử lên bàn tỉa lông này!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Bụng toàn mỡ tròn xoe như quả bóng nhựa thì tỉa kiểu gì cũng ra trái bí đao thôi em.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Chị thợ đâu, cạo tạo khối sáu múi sư tử Pháp cho con chó quê kia lóa mắt hộ em!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CUC_BOT",
+              "shot_action_en": "Medium close-up of giant-headed toddler reaching a chubby hand toward a buzzing electric pet grooming clipper dial on the counter",
+              "line": "Xe đua kêu vè vè! Cục Bột vặn số to nhá!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Ấy chết Cục Bột đừng bấm nút tăng tốc tông-đơ của cô nhân viên con ơi!",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "electric zap buzz",
+              "emotion": "shock_meme",
+              "shot_action_en": "Close-up on wooden grooming stool: orange pear-shaped cat stares down horrified at a wide pale shaved stripe running straight across the middle of his round pumpkin belly",
+              "line": "Á Á CÁI GÌ MÁT LẠNH thế?! SAO GIỮA BỤNG EM TRẮNG HẾU NHƯ DƯA HẤU BỔ DỞ THẾ KIA?!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "CAU_VANG",
+                "XAM_DAI_CA",
+                "CUC_BOT"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring at the hilarious shaved stripe across the orange cat's round belly in the pastel-pink spa"
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "warm_happy",
+              "shot_action_en": "Floor-level close-up beside spa towel stack: fluffy blow-dried golden puppy spins happily with glossy clean fur and red vest",
+              "line": "Wow gió ấm sấy bông lông thơm mùi dâu tây thích mê! Còn bụng bác",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "warm_happy",
+              "shot_action_en": "Floor-level close-up beside spa towel stack: fluffy blow-dried golden puppy spins happily with glossy clean fur and red vest",
+              "line": "Mướp giống trái dừa gọt vỏ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Sáu múi sư tử Pháp chưa thấy đâu, chỉ thấy nguyên đường băng sân bay Nội Bài giữa rốn em.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Thôi chết bố xin lỗi Mướp, tại Cục Bột",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "nghịch tay... để về nhà bố dán băng cá nhân che cho!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Floor-level close-up beside fluffy towel stack: orange cat covers his shaved belly stripe with both stubby paws in sheer embarrassment",
+              "line": "Nhục không để đâu cho hết! Cấm đứa nào cầm điện thoại chụp cái bụng bổ đôi của tao đấy!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E03_BEAT3",
+          "set_id": "SET_SPA",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels",
+          "sfx": "sneaky tiptoe",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "shot_action_en": "Floor-level close-up under spa towel rack: orange cat hides behind white towels clutching his shaved belly stripe grumpy-faced",
+              "line": "Tao trốn luôn trong rèm kho này tới tối mới về! Ra đường mèo cái hàng xóm cười thối mũi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Thôi đừng dỗi bác bí ơi, về nhà cháu cho mượn áo len đỏ hở rốn của cháu mặc tạm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Áo len củ lạc của mày xỏ vừa một bên đùi tao à?! Cút ra đừng nhìn vào rốn tao!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Nhìn tích cực đi Mướp, hè này Hà Nội 40 độ mày có sẵn điều hòa thông gió dưới bụng.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Đúng rồi! Mai mốt lông mọc lại xoăn tít như mì tôm sống nhìn càng phong độ bác ạ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Hai anh em mày hùa nhau trêu tao hả?! Tao mách Bà Tròn cắt khẩu phần cá kho bây giờ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Suỵt im mồm ngay cả hai đứa! Nghe giọng ai đang thì thầm ngoài khe cửa ngách sau kho kìa!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E03_BEAT4_CLIFFHANGER",
+          "set_id": "SET_SPA",
+          "lighting": "DAY",
+          "emotion": "evil_grin",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Through towel rack gap at dim back doorway of spa: sharp-chinned villain neighbor in purple silk pajamas pockets a matte-black cloned RFID keycard",
+          "sfx": "tense dramatic sting",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "intro_char": "GA_NHON",
+              "shot_action_en": "Medium close-up at dim back doorway: spiky durian-haired villain neighbor smirks holding up a matte-black cloned RFID keycard",
+              "line": "Tối qua cháy sạch túi rồi! May bà già quê nhà 802 mới mang lên cục vàng to lắm!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "shot_action_en": "Close-up of sharp drill-chinned neighbor tapping the black RFID keycard against his palm with a sly scheming smirk",
+              "line": "Có thẻ từ sao chép thang hàng này, đêm mai cả",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "shot_action_en": "Close-up of sharp drill-chinned neighbor tapping the black RFID keycard against his palm with a sly scheming smirk",
+              "line": "nhà nó ngủ say tao sang quẹt nhẹ là êm!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Là thằng cha Nhọn phòng tám lẻ bốn sát vách nhà mình! Nó thuê thợ chép trộm thẻ từ kìa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "shock_meme",
+              "line": "Á à thằng cha cằm mũi khoan dám rình trộm vàng dưỡng già của Bà Nội tao hả?!",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "panic_sweat",
+              "line": "Bịt cái mõm hộp giày của mày lại Vàng ơi, tiếng vang ra tới cửa sau rồi kìa!",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "frozen_stone",
+              "sfx": "dramatic cliffhanger boom",
+              "shot_action_en": "Sharp close-up as the spiky durian-haired villain snaps his pointy chin straight toward the velvet storage curtain gap with narrowed eyes",
+              "line": "Đứa nào vừa sủa gâu gâu sau kệ khăn bông kia?! Ra đây mau!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 4,
+      "title": "Nụ Cười Quý Tộc Hóa Chó Dại & Vụ Án Hộp Nhung",
+      "cliffhanger_card": "MẤT TRẮNG 2 CÂY VÀNG - CẬU VÀNG BỊ ĐỔ TỘI!",
+      "scenes": [
+        {
+          "scene_id": "E04_BEAT1",
+          "set_id": "SET_SPA",
+          "lighting": "DAY",
+          "emotion": "frozen_stone",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Villain neighbor pulls back crimson spa curtain staring at foam-covered puppy and orange cat posing frozen like plush dolls beside boxy grey cat",
+          "sfx": "tense heartbeat and cartoon boing",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "shot_chars": [
+                "GA_NHON",
+                "CAU_VANG"
+              ],
+              "line": "Ủa không có người... tiệm nay nhập con thú nhồi bông hình củ lạc xấu ma chê quỷ hờn thế!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Phù... may mà tao nhịn thở giỏi, không thì lão vặt trụi nốt nửa lông bụng còn lại rồi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Nghe rõ chưa hai thằng đệ? Mục tiêu đêm nay của lão Nhọn chính là túi vải của Bà Tròn!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Về tới hành lang cháu gặp lão là cháu táp cho rụng cằm mũi khoan khỏi đi ăn trộm luôn!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Đừng manh động! Chưa có bằng chứng mà mày sủa bậy là con Sen khóa mõm mày trước đấy.",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E04_BEAT2_MICRO_TWIST",
+          "set_id": "SET_HALLWAY",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "ME_VUONG",
+            "BA_TRON",
+            "CAU_VANG",
+            "XAM_DAI_CA",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Modern 8th-floor apartment corridor outside unit 802 as ankle-high puppy barks at fake-smiling neighbor and mom holds a soft fabric muzzle",
+          "sfx": "playful boing and strap zip",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "shot_chars": [
+                "GA_NHON",
+                "BA_TRON"
+              ],
+              "line": "Chào bác gái dưới quê mới lên! Bác đeo túi",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "shot_chars": [
+                "GA_NHON",
+                "BA_TRON"
+              ],
+              "line": "vải căng phồng thế kia chắc nhiều quà quý lắm nhỉ?",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_chars": [
+                "CAU_VANG",
+                "ME_VUONG"
+              ],
+              "line": "Gâu gâu! Lùi xa cái túi của Bà Nội tao ra đồ trộm thẻ từ lươn lẹo!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "shot_action_en": "Medium shot in hallway: young mom kneels fastening a soft beige fabric muzzle strap gently around the ankle-high puppy's snout",
+              "line": "Chết thật Vàng hư quá! Đeo ngay rọ vải mềm này vào cho chừa tật sủa hàng xóm nhé!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "shot_action_en": "Floor-level close-up beside sofa cushion: golden puppy paws sadly at a loose beige fabric strap around his boxy snout",
+              "line": "Ư ư... Khóa mõm thế này tối nay trộm vào cháu lấy răng đâu mà táp hả đại ca Xám?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "line": "Dùng mưu con! Giờ lão Nhọn giả vờ sang mượn hành lá, mày cứ cười",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "line": "mỉm quý tộc hiền lành là Sen tháo ngay!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_LIVING",
+              "emotion": "smug_side_eye",
+              "line": "Đúng đấy! Nhếch nhẹ khóe môi híp mắt giống mèo phố bọn tao xem nào củ lạc!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_LIVING",
+              "line": "Hì hì em sang xin cọng hành lá nấu mì... không biết con",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_LIVING",
+              "line": "chó nhà mình hết dữ chưa chị Vuông?",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "emotion": "shock_meme",
+              "shot_action_en": "Floor-level extreme close-up beside wooden chair legs: puppy strains to smile politely through the fabric strap, making his single white snaggletooth jut out wildly and eyes bulge fiercely",
+              "line": "Hì... khè khè... Cháu đang cười mỉm quý tộc thân thiện hết cỡ đây bà chủ tháo dây đi ạ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_LIVING",
+              "emotion": "panic_sweat",
+              "line": "Ối mẹ ơi chị nhìn nó nhe nanh trợn ngược mắt giật mép y hệt chó lên cơn dại kìa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "set_id": "SET_LIVING",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "shot_action_en": "Young mom ties the ankle-high puppy's red leash cord securely around a heavy wooden dining chair leg",
+              "line": "Sao mặt nó co giật đáng sợ thế! tối nay buộc",
+              "pause_sec": 0.22,
+              "reaction_chars": [
+                "XAM_DAI_CA",
+                "MUOP_CAM",
+                "BA_TRON"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring helplessly at the puppy tied to the heavy wooden chair leg"
+            },
+            {
+              "speaker": "ME_VUONG",
+              "set_id": "SET_LIVING",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "shot_action_en": "Young mom ties the ankle-high puppy's red leash cord securely around a heavy wooden dining chair leg",
+              "line": "dây cố định vào chân ghế ăn cho an toàn!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "XAM_DAI_CA",
+                "MUOP_CAM",
+                "BA_TRON"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring helplessly at the puppy tied to the heavy wooden chair leg"
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "line": "Thầy Xám dạy kiểu gì mà từ tháo rọ mõm thành bị xích luôn vào chân ghế thế hả trời?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "line": "Ai bảo cái răng khểnh của mày móc ngược vào dây vải nhìn như quái thú săn mồi chứ.",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E04_BEAT3",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "BA_TRON",
+            "BO_COI",
+            "ME_VUONG",
+            "MUOP_CAM",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Grandmother opens a crimson velvet jewelry box revealing a heavy 2-tael dragon gold cuff bracelet before placing it in the TV cabinet drawer",
+          "sfx": "gold treasure sparkle chime",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "shot_action_en": "Medium close-up of plump grandmother holding open a crimson velvet box displaying a gleaming thick gold dragon bracelet",
+              "line": "Mẹ gom tiền bán nhãn cả năm đánh chiếc lắc hai cây vàng này mừng thôi nôi Cục Bột đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh chín mươi mấy triệu một lượng liền đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Hai cây gần 200 củ! Mẹ cất kỹ vào ngăn kéo kệ tivi khóa lại cho chắc ăn mẹ ạ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "lighting": "NIGHT",
+              "line": "Một giờ sáng rồi. Thằng Vàng bị buộc chân ghế thế kia, tao phải canh cửa ban công mới được.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "lighting": "NIGHT",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Night floor-level close-up beside wooden cabinet base: orange cat with a beige bandage over his belly pries the drawer crack slightly holding the red velvet box",
+              "line": "Kéo ngăn tủ mượn vàng thật soi xem lông bụng mình mọc lại được phân nào chưa... Ấy trượt tay!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "lighting": "NIGHT",
+              "emotion": "panic_sweat",
+              "line": "Chết cha cái hộp nhung lăn tọt sâu vào gầm ghế sofa rồi, có tiếng mở khóa ngoài kia!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "lighting": "NIGHT",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Night floor-level close-up beside wooden chair leg: golden puppy tugs hard chewing at his fabric strap as a dark shadow glides across the floor",
+              "line": "Gừm... Đợi ông cắn đứt dây rọ mõm đã tên trộm kia!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E04_S23_SHADOW_SWIPE",
+          "duration_sec": 2.4,
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT",
+          "camera_mode": "HUMAN_AND_PET",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Dark midnight apartment floor: toothpick-thin legs in purple silk pajamas snatch the gleaming gold bracelet from under the sofa and slip out into darkness while ankle-high puppy strains against chair leash",
+          "omni_motion_en": "Shadowy figure snatches the gold bracelet swiftly and vanishes while puppy's leash pulls taut",
+          "sfx": "sneaky whoosh and tense bass",
+          "dialogues": []
+        },
+        {
+          "scene_id": "E04_BEAT4_CLIFFHANGER",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "shock_meme",
+          "chars": [
+            "BA_TRON",
+            "ME_VUONG",
+            "BO_COI",
+            "GA_NHON",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Morning chaos in living room: grandmother holds open the red velvet box containing only toddler's plastic-wrapped TV remote while neighbor points at puppy's chewed muzzle",
+          "sfx": "dramatic cliffhanger boom",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "shot_action_en": "Medium close-up of stunned grandmother holding the open crimson velvet box containing only a plastic-bagged black TV remote",
+              "line": "Trời đất ơi! Hai cây vàng biến mất rồi! Sao trong hộp chỉ còn cái điều khiển bọc túi bóng?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Nhìn dưới chân ghế kìa! Rọ mõm con Vàng bị cắn rách toạc lại còn dính sợi vải nhung đỏ!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Khoan đã vợ ơi, con Vàng thật thà lắm làm sao nó biết mở hộp tráo điều khiển vào được!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Oan cho cháu quá bà ơi! Cháu cắn rọ mõm đuổi thằng trộm chân tăm chứ có nuốt vàng đâu!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "shot_action_en": "Medium close-up at open apartment doorway: pointy-chinned neighbor smirks slyly pointing down accusingly",
+              "line": "Tôi nói cấm có sai! Giống chó quê thấy cục vàng là tưởng khúc xương tha đi chôn ngay ấy!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 5,
+      "title": "Phiên Tòa Dịch Nhầm & Bản Án Vé Xe Sáu Giờ Sáng",
+      "cliffhanger_card": "CHỈ CÒN 4 TIẾNG TRƯỚC KHI VỀ QUÊ - ĐỘT KÍCH!",
+      "scenes": [
+        {
+          "scene_id": "E05_BEAT1",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "ME_VUONG",
+            "BO_COI",
+            "BA_TRON",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Living room investigation: lanky dad holds smartphone beside unplugged wall camera cord while puppy sits earnestly in center",
+          "sfx": "error beep",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "line": "Dây camera phòng khách tuột ngay ổ điện cạnh chỗ Vàng nằm! Rõ ràng nó tức vụ rọ mõm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Cửa chính khóa vân tay không vết cạy... 200 triệu dưỡng già của mẹ bốc hơi thật rồi Còi ơi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Từ từ để anh mở phiên tòa tâm lý! Anh hiểu tiếng",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "chó quê lắm, để anh hỏi cung thằng Vàng!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "emotion": "smug_side_eye",
+              "line": "Giao mạng cho ông thám tử đầu trứng gà này dịch tiếng chó thì xác định đi tàu suốt Vàng.",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E05_BEAT2_MICRO_TWIST",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "shock_meme",
+          "chars": [
+            "CAU_VANG",
+            "BO_COI",
+            "ME_VUONG",
+            "BA_TRON",
+            "XAM_DAI_CA",
+            "MUOP_CAM",
+            "CUC_BOT"
+          ],
+          "nano_action_en": "Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans",
+          "sfx": "playful cartoon boing",
+          "dialogues": [
+            {
+              "speaker": "BO_COI",
+              "shot_chars": [
+                "BO_COI",
+                "CAU_VANG"
+              ],
+              "line": "Nào Vàng nhìn thẳng mắt anh! Đêm qua đứa",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "shot_chars": [
+                "BO_COI",
+                "CAU_VANG"
+              ],
+              "line": "nào lấy vàng của Bà Nội, mày diễn tả hình dáng xem!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_action_en": "Floor-level close-up beside sofa cushion: golden puppy puffs chest wide then sucks belly flat mimicking a skinny stick-legged villain",
+              "line": "Gâu! Là thằng cha vai bè chân que tăm bụng lép kẹp ở phòng sát vách lẻn vào đấy ạ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "shock_meme",
+              "line": "Á à anh đọc vị ra rồi! Nó khua tay lên đầu vỗ bẹp bụng kìa cả nhà thấy không?!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Nó bảo có thằng trộm bụng lép vào nhà hả con trai?",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Không phải! Nó thú nhận vừa nuốt chửng cả cái lắc hai cây vào ruột nên đang quặn bụng đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "panic_sweat",
+              "line": "Hả?! Dịch kiểu gì lệch 180 độ thế ông chủ?! Cái lắc to bằng cổ tay sao nuốt!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Medium close-up of young mom rushing out from kitchen holding a huge plate heaped with bright orange ripe papaya chunks",
+              "line": "Thế thì nguy! Mau giữ chặt",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Medium close-up of young mom rushing out from kitchen holding a huge plate heaped with bright orange ripe papaya chunks",
+              "line": "cho nó ăn hết đĩa đu đủ chín một cân này đặng nhuận tràng xổ vàng ra!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "sfx": "cartoon boing gulp",
+              "shot_action_en": "Floor-level close-up beside wooden table legs: golden puppy sits with a comically round stuffed papaya belly hiccuping helplessly",
+              "line": "Ực... Cứu cháu với! Oan chưa rửa được bắt ăn nguyên cân đu đủ muốn bục cả khuy áo len!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "XAM_DAI_CA",
+                "MUOP_CAM",
+                "CUC_BOT"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring at the papaya-stuffed puppy sitting beside an empty plastic potty tray"
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Đợi hai tiếng nó vệ sinh ba bận toàn hạt đu đủ chứ có thấy vảy vàng nào đâu Còi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Thám tử Bố Còi phá án đỉnh. Vàng chưa tìm thấy suýt biến chó quê thành sinh tố đu đủ.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Nhìn cái bụng nó căng tròn ngang ngửa bụng thái tử của em luôn rồi anh Xám ơi...",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E05_BEAT3",
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT",
+          "emotion": "frozen_stone",
+          "chars": [
+            "ME_VUONG",
+            "BO_COI",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Somber night living room: golden puppy sits quietly inside a wire travel crate near the door while lanky dad holds a clean blank minimalist smartphone",
+          "sfx": "tense sad sigh",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "lighting": "DAY",
+              "line": "Lão Nhọn vừa báo ban quản lý chuyện chó sủa hành lang rồi, em áp lực căng thẳng mất sữa!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "lighting": "DAY",
+              "shot_chars": [
+                "BO_COI",
+                "CAU_VANG"
+              ],
+              "line": "Anh biết mày oan Vàng ạ... Nhưng sáu giờ sáng mai anh tạm gửi xe khách mày về quê.",
+              "pause_sec": 0.3
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Mang tiếng ăn cắp vàng của Bà Nội phải về quê thì cháu còn",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "mặt mũi nào nhìn họ hàng chó xóm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Đứng dậy đi Vàng! Không tìm ra thủ phạm trước sáu giờ sáng là nhục cả lũ!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E05_BEAT4_CLIFFHANGER",
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "emotion": "evil_grin",
+          "chars": [
+            "XAM_DAI_CA",
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Moonlit 8th-floor balcony at night: boxy grey cat inspects a stiff spiky black gelled hair caught in the sliding door track beside puppy and orange cat",
+          "sfx": "detective chime and dramatic cliffhanger wind",
+          "dialogues": [
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Close-up on dark iron balcony base rail at night: boxy grey cat holds up a stiff spiky black gelled hair strand in his square paw",
+              "line": "Lão Nhọn quẹt thẻ từ thang hàng lẻn qua lối nối ban công! Nhìn gai tóc",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Close-up on dark iron balcony base rail at night: boxy grey cat holds up a stiff spiky black gelled hair strand in his square paw",
+              "line": "sầu riêng kẹt rãnh cửa này!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Đúng mùi sáp vuốt tóc hắc xì dầu hôm qua rơi ốc vít! Mở lồng cho",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "em sang đòi nợ máu!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Để tao gạt chốt sắt lồng cho mày ra. Nhớ sang lấy",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "lại vàng chứ đừng đớp mông lão nghe chưa!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Em thề lấy nguyên hộp nhung mang về tận gối cho Bà Nội khỏi tốn tiền vé xe đò!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Cho em theo lập công chuộc tội với! Mất thằng Vàng lấy ai cãi nhau với em mỗi sáng!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Ái chà nay bác bí ngô biết thương em cơ đấy! Thế lát qua khe hẹp bác đừng run chân!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Chân tao tuy ngắn hai phân nhưng độ lì có thừa! Đi thì đi sợ gì lão cằm khoan!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "camera_mode": "WIDE_ESTABLISHING",
+              "shot_chars": [
+                "XAM_DAI_CA",
+                "CAU_VANG",
+                "MUOP_CAM"
+              ],
+              "shot_action_en": "Dramatic moonlit 8th-floor balcony wide shot: three tiny pillow-sized pets stand shoulder to shoulder gazing across the narrow AC compressor gap toward the neighbor apartment",
+              "line": "Chỉ còn bốn tiếng trước giờ xe chạy. Đêm nay ba anh em đột kích hang ổ sầu riêng!",
+              "pause_sec": 0.9,
+              "overlay_cue": {
+                "type": "countdown_timer",
+                "badge": "⏳ GIỜ XE KHÁCH 06:00 SÁNG",
+                "title": "02:00 ĐÊM • CÒN ĐÚNG 04:00:00!",
+                "lines": [
+                  "Không tìm lại 2 cây vàng = Cậu Vàng bị trả về quê"
+                ],
+                "start_sec": 0.2,
+                "duration_sec": 3.8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 6,
+      "title": "Loa Bluetooth Vong Đòi Nợ & Cái Bẫy Vợt Điện",
+      "cliffhanger_card": "BỊ NHỐT KÍN VỚI VỢT ĐIỆN - ĐƯỜNG LUI ĐÃ KHÓA!",
+      "scenes": [
+        {
+          "scene_id": "E06_BEAT1",
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "emotion": "panic_sweat",
+          "chars": [
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Moonlit 8th-floor apartment balcony beside dark iron bars and a small portable Bluetooth speaker left near a cactus pot",
+          "sfx": "sneaky night wind",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Ối nhìn xuống tầng một hoa cả mắt! Rớt xuống là",
+              "pause_sec": 0.22,
+              "overlay_cue": {
+                "type": "countdown_timer",
+                "badge": "⏳ ĐỘT KÍCH TẦNG 8",
+                "title": "03:15 ĐÊM • CÒN 02:45:00!",
+                "lines": [
+                  "Vượt gờ cục nóng sang căn 804 lấy lại vàng"
+                ],
+                "start_sec": 0.15,
+                "duration_sec": 2.8
+              }
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "thành mứt bí ngô dẹp lép mất anh Xám ơi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Nãy bác vừa vỗ ngực bảo độ lì có thừa! Chưa bước qua gờ gạch đã run bần bật thế!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "emotion": "smug_side_eye",
+              "line": "Khoan trèo vội! Nhìn trong phòng lão Nhọn qua tấm rèm kính kìa, lão đang thức chong đèn livestream đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Á à nó đang ngồi ngay bàn trà canh lắc vàng thì hai đứa",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "em lẻn vào sao nổi đại ca?",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Close-up on dark stone balcony ledge: boxy grey cat taps a glowing blue LED on dad's mini cylinder Bluetooth speaker",
+              "line": "Trời độ chúng mày! Loa Bluetooth Bố",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "shot_action_en": "Close-up on dark stone balcony ledge: boxy grey cat taps a glowing blue LED on dad's mini cylinder Bluetooth speaker",
+              "line": "Còi để quên bên chậu cây nhà lão vẫn đang bắt sóng máy cũ ở đây!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "evil_grin",
+              "line": "Hiểu ý quân sư! Bật mic điện thoại giả ma dọa cho lão chạy vắt giò lên cổ khỏi phòng!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E06_BEAT2_MICRO_TWIST",
+          "set_id": "SET_NEIGHBOR",
+          "lighting": "NIGHT",
+          "emotion": "evil_grin",
+          "chars": [
+            "GA_NHON",
+            "XAM_DAI_CA",
+            "MUOP_CAM",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Messy instant-noodle bachelor room staged in one corner with cheap fake gold-palace wallpaper and glowing LED ring-light tripod",
+          "sfx": "playful spooky echo and crash thud",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "intro_char": "GA_NHON",
+              "shot_action_en": "Medium shot in front of glowing ring light: pointy-chinned neighbor flexes his toothpick ankle wearing the thick 2-tael dragon gold bracelet before a fake gold backdrop",
+              "line": "Chào 500 anh em! Chiêm ngưỡng cổ",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "shot_action_en": "Medium shot in front of glowing ring light: pointy-chinned neighbor flexes his toothpick ankle wearing the thick 2-tael dragon gold bracelet before a fake gold backdrop",
+              "line": "chân đại gia đeo lắc rồng hai cây vàng ròng mới tậu chiều nay!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "Sống ở đời phải tâm đức sạch trong thì lộc lá tự khắc rơi đầy nhà nghe chưa các em!",
+              "pause_sec": 0.25,
+              "shot_action_en": "Medium close-up before glowing LED ring-light tripod and cheap peel-and-stick gold-palace corner wallpaper while red instant-noodle boxes peek out at the frame edge: pointy-chinned neighbor preaches smugly toward a clean blank smartphone mount",
+              "overlay_cue": {
+                "type": "livestream_chat",
+                "title": "CHỦ TỊCH NHỌN OFFICIAL",
+                "badge": "👁️ 14 mắt xem",
+                "lines": [
+                  "💬 Chủ nhà 803: Đóng 3 tháng tiền điện đi chủ tịch Nhọn ơi!",
+                  "💬 Tạp hóa Tầng 1: Ghi sổ 4 thùng mì tôm chưa trả kìa!",
+                  "💬 Hùng Tài Xỉu: Lắc mạ hay vàng thật đấy anh trai?"
+                ],
+                "start_sec": 0.2,
+                "duration_sec": 3.8
+              }
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "intro_char": "CAU_VANG",
+              "line": "Nghe nó giảng đạo đức cháu sôi máu! Đưa mic điện thoại đây cháu gào trước cho nó rụng tim!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "intro_char": "XAM_DAI_CA",
+              "shot_action_en": "Night close-up on wooden table surface: boxy grey cat presses recording mic icon on an old smartphone screen",
+              "line": "Nhớ bóp mũi ngân dài giọng âm binh đòi nợ vào, một hai ba bắt đầu!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "line": "Nhọn ơiii... Trả ngay hai cây vàng cho bà già nhà tám lẻ haiii... Không trả đêm nay gãy cằmmm...",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "shock_meme",
+              "line": "Hả?! Đứa nào bật nhạc ma dưới gầm bàn trà nhà tao thế?! Tắt ngay không khóa kênh bây giờ!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_LIVING",
+              "intro_char": "MUOP_CAM",
+              "line": "Tới lượt thái tử bồi thêm đòn kết liễu này: Nhọn ơiii... Thần",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_LIVING",
+              "line": "giữ của đang bò dưới cổ chân mày kìaaa!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "sfx": "crash shatter thud",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Comedic medium shot: terrified villain neighbor flips backward off his rolling chair ripping down the cheap peel-and-stick gold wallpaper to expose piles of red instant-noodle boxes behind him",
+              "line": "MÁ ƠI MA ĐÒI VÀNG THẬT! CỨU TÔI VỚI ANH EM TRÊN SÓNG ƠI!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "XAM_DAI_CA",
+                "MUOP_CAM",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction trembling silently trying to hold back laughter while watching the neighbor crash on livestream"
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Medium close-up of frantic neighbor tangled in torn fake-gold wallpaper scrambling to tap off his smartphone livestream amid instant-noodle boxes",
+              "line": "Chết cha rách phông nền cung điện lộ sạch đống thùng mì tôm nợ",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Medium close-up of frantic neighbor tangled in torn fake-gold wallpaper scrambling to tap off his smartphone livestream amid instant-noodle boxes",
+              "line": "tiền điện trước năm trăm mắt xem!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "Cái lắc này vía nặng! Tháo vứt tạm",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "lên bàn trà vào nhà tắm rửa mặt đắp mặt nạ trấn hồn đã!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_BALCONY",
+              "line": "Mục tiêu đã rời phòng khách và tháo vàng để trên bàn! Mướp với Vàng",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_BALCONY",
+              "line": "lách song sắt hành động ngay!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E06_BEAT3",
+          "set_id": "SET_NEIGHBOR",
+          "lighting": "NIGHT",
+          "emotion": "warm_happy",
+          "chars": [
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Dim cluttered bachelor apartment floor beside low glass coffee table holding the gleaming 2-tael gold bracelet and a plate of spicy chicken feet",
+          "sfx": "sneaky tiptoe and stomach growl",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "line": "May quá bụng cạo bớt lông của tao trơn tuột, lách qua khe sắt êm ru không kẹt tí nào!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Chiếc lắc rồng của Bà Nội nằm ngay mép bàn kính kia rồi! Kênh lưng cho em ngoạm lẹ rút!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "stomach growl siren",
+              "emotion": "shock_meme",
+              "shot_action_en": "Floor-level close-up beside low table leg: orange cat stares wide-eyed at a plate of glossy spicy chicken feet as his round belly rumbles loudly",
+              "line": "Khoan... Đĩa chân gà rút xương sả tắc thơm điếc mũi kìa... Ọc ọc!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "panic_sweat",
+              "line": "Bụng bác kêu to như máy cày thế kia tiếng nước trong nhà tắm tắt phụt luôn rồi kìa!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E06_BEAT4_CLIFFHANGER",
+          "set_id": "SET_NEIGHBOR",
+          "lighting": "NIGHT",
+          "emotion": "frozen_stone",
+          "chars": [
+            "GA_NHON",
+            "MUOP_CAM",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Villain neighbor wearing a ghostly white facial sheet mask slams the sliding balcony glass lock shut while wielding a sparking blue electric mosquito swatter",
+          "sfx": "electric zap and dramatic cliffhanger slam",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "shot_action_en": "Medium close-up of spiky-haired neighbor in a white facial sheet mask slamming the aluminum balcony door latch shut with a loud click",
+              "line": "Á à hóa ra hai con quỷ sứ nhà 802 bày trò giả ma phá sập buổi livestream của ông!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "panic_sweat",
+              "line": "Ối mẹ ơi lão đắp mặt nạ trắng ởn nhìn còn giống ma hơn cả giọng thằng Vàng nữa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "panic_sweat",
+              "line": "Cửa kính ban công bị lão chốt cứng bác Mướp ơi! Trên tay lão",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "panic_sweat",
+              "line": "cầm vũ khí gì nổ tanh tách kìa!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "sfx": "electric zap crackle",
+              "shot_action_en": "Dramatic close-up of masked villain swinging a glowing blue electric mosquito swatter racket sparking bright arcs",
+              "line": "Cửa khóa kín rồi! Đêm nay ông lấy vợt muỗi điện nướng chín cả chó quê lẫn mèo phố!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 7,
+      "title": "Bản Tin Tivi Giả & Sợi Len Sinh Tử Tầng Tám",
+      "cliffhanger_card": "ÁO LEN SẮP ĐỨT GIỮA TẦNG 8 - SINH TỬ 1 GIÂY!",
+      "scenes": [
+        {
+          "scene_id": "E07_BEAT1",
+          "set_id": "SET_NEIGHBOR",
+          "lighting": "NIGHT",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Cornered behind instant-noodle boxes in neighbor room, puppy grips the gold bracelet while villain swings the sparking blue electric racket",
+          "sfx": "electric zap",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "line": "Đứng im nộp lại hai cây vàng ngay! Vợt điện mới",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "sạc đầy pin giật phát là xoăn râu đấy!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Bác Mướp giữ chặt lắc vàng! Để cháu sủa báo động xuyên tường gọi quân sư Xám giải vây!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Anh Xám bên kia cứu viện khẩn cấp! Sắp có món",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "thịt mèo xông khói vợt muỗi tới nơi rồi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "intro_char": "XAM_DAI_CA",
+              "emotion": "smug_side_eye",
+              "line": "Bị nhốt bên hang cọp à? Muốn thằng nhát",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "emotion": "smug_side_eye",
+              "line": "gan tự mở cửa thì phải đánh thẳng vào tật có tật giật mình!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "line": "Bước một: hất đổ giàn bình sữa nhựa đánh thức trùm cuối Cục Bột dậy bật loa phường!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E07_BEAT2_MICRO_TWIST",
+          "set_id": "SET_LIVING",
+          "lighting": "NIGHT",
+          "emotion": "shock_meme",
+          "chars": [
+            "CUC_BOT",
+            "BO_COI",
+            "XAM_DAI_CA",
+            "GA_NHON",
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Apartment 802 lights switch on as toddler cries beside toppled plastic milk bottles while grey brick cat presses the TV remote and phone mic",
+          "sfx": "loud siren cry and dramatic chime",
+          "dialogues": [
+            {
+              "speaker": "CUC_BOT",
+              "lighting": "DAY",
+              "intro_char": "CUC_BOT",
+              "line": "OA OA OA! ĐỔ BÌNH SỮA RỒI! BỐ CÒI DẬY BẬT ĐÈN LÊN!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "lighting": "DAY",
+              "intro_char": "BO_COI",
+              "line": "Ấy bố dậy bật hết đèn hành lang lên rồi đây! Ai gõ lạch",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "lighting": "DAY",
+              "line": "cạch ngoài ban công thế nhỉ?!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "lighting": "DAY",
+              "emotion": "evil_grin",
+              "shot_action_en": "Close-up on wooden table surface: boxy grey cat steps on the plastic-wrapped TV remote turning volume max while speaking gravely into the connected phone mic",
+              "line": "Thông báo khẩn! Tổ tuần tra đang kiểm tra hành chính căn 804 thu hồi hai cây vàng tang vật!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_NEIGHBOR",
+              "emotion": "panic_sweat",
+              "line": "Chết cha loa thông báo tòa nhà đọc đích danh căn 804! Bên kia lại",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_NEIGHBOR",
+              "emotion": "panic_sweat",
+              "line": "bật đèn sáng trưng rầm rập!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_NEIGHBOR",
+              "emotion": "smug_side_eye",
+              "line": "Xong phim chú em! Tang vật hai cây vàng còn nằm ngay trong phòng chú là bóc lịch 10 năm!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_NEIGHBOR",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Frantic villain neighbor slides the balcony glass door wide open and grabs the gold bracelet off the table in sheer panic",
+              "line": "Không thể để bắt quả tang trong phòng được! Phải ném trả",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "set_id": "SET_NEIGHBOR",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Frantic villain neighbor slides the balcony glass door wide open and grabs the gold bracelet off the table in sheer panic",
+              "line": "lắc sang chậu cây nhà nó phi tang ngay!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_BALCONY",
+              "sfx": "gold sparkle chime",
+              "emotion": "warm_happy",
+              "shot_action_en": "Night close-up beside terracotta planter pot: golden rural puppy catches the flying gleaming 2-tael gold dragon bracelet cleanly onto his boxy snout",
+              "line": "Chụp gọn! Cảm ơn chú hàng xóm tốt bụng mở sẵn cửa lại còn ném vàng dâng tận mõm cháu!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "XAM_DAI_CA",
+                "MUOP_CAM",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring amazed at the gleaming gold bracelet resting neatly around the puppy's snout"
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_BALCONY",
+              "line": "Đỉnh cao trí tuệ mèo Anh! Không tốn một giọt mồ hôi mà giặc tự dâng chiến lợi phẩm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_BALCONY",
+              "line": "Đừng đứng gáy! Lăn nhanh qua gờ điều hòa về nhà trước khi lão hoàn hồn nhận ra giọng tao!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E07_BEAT3",
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "High-tension chase across the narrow night 8th-floor balcony AC unit gap as unmasked villain spots the trick",
+          "sfx": "tense chase drums",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "emotion": "shock_meme",
+              "line": "Khoan... Tiếng loa phát ra từ cục Bluetooth dưới gầm bàn! Làm quái gì có công an nào kiểm tra!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "line": "Lũ chó mèo ranh ma dám lừa ông tự ném vàng à! Đứng lại trả hai trăm củ đây!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Em lăn cái vèo qua tới ban công tám lẻ hai rồi! Nhảy mạnh sang đây đi Vàng ơi!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Một hai ba phóng! Lắc vàng đeo chắc trong cổ rồi, đừng hòng tóm được đuôi ông nhá!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Cẩn thận đằng sau! Tay lão dài ngoằng vươn qua song sắt tóm trúng lưng áo mày kìa!",
+              "pause_sec": 0.25
+            }
+          ]
+        },
+        {
+          "scene_id": "E07_S26_VEST_GRAB",
+          "duration_sec": 2.4,
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "camera_mode": "HUMAN_AND_PET",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Night balcony close-up: villain leans over dark iron railing yanking the back of the ankle-high puppy's red knitted vest while a sparkly purple rhinestone phone slips unseen from his pajama pocket into unit 802's planter pot",
+          "omni_motion_en": "Villain yanks red knitted vest taut as purple rhinestone smartphone drops silently into the planter soil",
+          "sfx": "tense rip and soft thud",
+          "dialogues": []
+        },
+        {
+          "scene_id": "E07_BEAT4_CLIFFHANGER",
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "emotion": "frozen_stone",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Extreme tension at 8th-floor balcony ledge: two cats pull puppy's front paws inward while villain yanks red wool vest from behind, red yarn snapping thread by thread",
+          "sfx": "dramatic cliffhanger heartbeat boom",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Bám chặt móng vào chậu cây Vàng ơi! Em với anh Xám đang cắn tai kéo phụ mày đây!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Áo len Bà Nội đan từ hồi cháu hai tháng đang kêu rắc rắc sau lưng rồi các bác ơi!",
+              "pause_sec": 0.22,
+              "overlay_cue": {
+                "type": "countdown_timer",
+                "badge": "⏳ SINH TỬ BAN CÔNG TẦNG 8",
+                "title": "05:10 SÁNG • CÒN 50 PHÚT!",
+                "lines": [
+                  "Áo len đỏ Bà Nội đan căng chỉ cuối giữa tầng 8"
+                ],
+                "start_sec": 0.15,
+                "duration_sec": 3.0
+              }
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Sợi len cuối cùng căng như dây đàn rồi! Chịu đựng thêm đúng một giây nữa thôi Vàng!",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "shot_action_en": "Macro night shot of villain's hand yanking the stretched red knitted vest as the final red wool stitch snaps halfway over the dark balcony gap",
+              "line": "Mày rớt kệ xác mày, nhưng hai cây vàng phải ở lại tay ông! Đứt chỉ này!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 8,
+      "title": "Màn Ăn Vạ Gai Xương Rồng & Chiếc Điện Thoại Ốp Tím",
+      "cliffhanger_card": "ĐIỆN THOẠI RƠI LỘ DIỆN - CHUYỂN TIỀN HAY DỪNG?!",
+      "scenes": [
+        {
+          "scene_id": "E08_BEAT1",
+          "set_id": "SET_BALCONY",
+          "lighting": "NIGHT",
+          "emotion": "shock_meme",
+          "chars": [
+            "MUOP_CAM",
+            "CAU_VANG",
+            "GA_NHON",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Orange cat scratches villain's hand as wool button pops, launching puppy safely inward while villain tumbles chin-first into his own spiky green cactus pot",
+          "sfx": "cartoon boing pop and thud",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Nếm thử bộ móng mèo phố chưa từng cắt bao giờ này! Buông thằng đệ củ lạc của ông ra!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "sfx": "cartoon boing crash",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Medium night shot on neighbor balcony: pointy-chinned villain stumbles backward planting his sharp drill-chin straight into a prickly green cactus pot",
+              "line": "Á Á Đứt khuy áo rồi! Ối cha mẹ ơi cái cằm phong thủy cắm trọn vào chậu xương rồng!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "lighting": "DAY",
+              "emotion": "warm_happy",
+              "line": "Thoát chết rồi! Vàng về nguyên vẹn không sứt một chỉ nào đúng năm rưỡi sáng nhé đại ca!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "lighting": "DAY",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base: boxy grey cat zips the real gold bracelet inside puppy's beige cloth neck pouch while holding a yellow plastic duck toy ring",
+              "line": "Khoan mừng vội! Để tao giấu vàng vào túi bùa cổ mày, còn gài vòng",
+              "pause_sec": 0.22,
+              "overlay_cue": {
+                "type": "countdown_timer",
+                "badge": "⏳ TRÁO MỒI NHỬ PHÚT CHÓT",
+                "title": "05:30 SÁNG • CHỈ CÒN 30 PHÚT!",
+                "lines": [
+                  "Vàng thật vào túi bùa • Vòng nhựa vịt gài dưới gối"
+                ],
+                "start_sec": 0.15,
+                "duration_sec": 2.9
+              }
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "lighting": "DAY",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base: boxy grey cat zips the real gold bracelet inside puppy's beige cloth neck pouch while holding a yellow plastic duck toy ring",
+              "line": "nhựa dưới gối cũi làm mồi nhử!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_LIVING",
+              "lighting": "DAY",
+              "sfx": "doorbell ding-dong",
+              "line": "Ủa sao mới sáu giờ sáng ai vừa đập cửa vừa gào khóc thảm thiết ngoài hành lang thế kia?!",
+              "pause_sec": 0.85
+            }
+          ]
+        },
+        {
+          "scene_id": "E08_BEAT2_MICRO_TWIST",
+          "set_id": "SET_HALLWAY",
+          "lighting": "DAY",
+          "emotion": "evil_grin",
+          "chars": [
+            "GA_NHON",
+            "BO_COI",
+            "ME_VUONG",
+            "BA_TRON",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Apartment 8th-floor corridor outside unit 802: villain wrapped in ridiculous mummy-style white head bandages wails dramatically before the family",
+          "sfx": "playful boing and crowd gasp",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "shot_action_en": "Medium close-up in corridor: villain with thick white mummy bandages wrapped under his pointy chin waves dramatically crying fake tears",
+              "line": "Bà con tầng tám ra phân xử! Chó dữ nhà 802 xổng ra cắn nát cằm người nổi tiếng rồi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "panic_sweat",
+              "line": "Ấy chết anh Nhọn nói nhỏ! Cửa khóa vân tay suốt đêm sao con Vàng ra cắn cằm anh được?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "Lúc năm giờ tôi ra đổ rác nó phóng ra táp ngập răng vào",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "cằm tôi còn sưng vù mưng mủ này!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "emotion": "panic_sweat",
+              "line": "Thôi chết thật không đấy anh?! Hay để nhà em đưa anh ra trạm y tế kiểm tra vết thương!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "Khỏi cần khám! Đền ngay mười lăm triệu tiền tiêm huyết thanh ngoại và sửa cằm V-line cho tôi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Medium close-up of discerning grandmother putting on reading glasses and leaning closely toward the villain's bandaged chin holding small silver tweezers",
+              "line": "Khoan rút ví con trai! Để bà già",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "smug_side_eye",
+              "shot_action_en": "Medium close-up of discerning grandmother putting on reading glasses and leaning closely toward the villain's bandaged chin holding small silver tweezers",
+              "line": "nhà quê này soi kỹ xem nanh chó cắm sâu cỡ nào đã!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "line": "Ấy bà tránh ra đừng đụng vào băng gạc... Á ui da bà nhổ cái gì ở cằm cháu thế?!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "sfx": "cartoon boing pluck",
+              "emotion": "warm_happy",
+              "shot_action_en": "Close-up of grandmother holding silver tweezers pinching three bright-green prickly cactus spines right in front of the red-faced bandaged villain",
+              "line": "Bà con coi này! Chó quê nhà",
+              "pause_sec": 0.22,
+              "reaction_chars": [
+                "BO_COI",
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring with folded arms and wry eyes at the exposed villain facing three green cactus spines"
+            },
+            {
+              "speaker": "BA_TRON",
+              "sfx": "cartoon boing pluck",
+              "emotion": "warm_happy",
+              "shot_action_en": "Close-up of grandmother holding silver tweezers pinching three bright-green prickly cactus spines right in front of the red-faced bandaged villain",
+              "line": "tôi đổi sang mọc răng bằng ba gai xương rồng xanh lè tự bao giờ thế?!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "BO_COI",
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring with folded arms and wry eyes at the exposed villain facing three green cactus spines"
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "smug_side_eye",
+              "line": "Ồ hay nhỉ! Xương rồng tai thỏ này nhìn giống hệt chậu đặt ngoài ban công phòng anh Nhọn ta!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Mẹ già như chuối chín cây, Bà Nội gắp một nhíp bay sạch mười lăm triệu ăn vạ luôn!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Embarrassed bandaged villain hides his chin with one hand and shoves his scratched backhand forward defensively",
+              "line": "Ờ thì... Cằm là do tôi vấp ngã! Nhưng bốn vệt",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "shot_action_en": "Embarrassed bandaged villain hides his chin with one hand and shoves his scratched backhand forward defensively",
+              "line": "móng mèo cào rớm máu trên tay này là chắc chắn!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E08_BEAT3",
+          "set_id": "SET_HALLWAY",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "GA_NHON",
+            "ME_VUONG",
+            "BO_COI",
+            "BA_TRON",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Corridor confrontation escalates as bandaged villain threatens to call animal capture squad while lanky dad pulls out his phone",
+          "sfx": "tense ticking heartbeat",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "line": "Chung cư cấm nuôi thú thả rông! Không chuyển 15",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "line": "triệu ngay, tôi bấm gọi đội bắt chó phường lên tịch thu hết!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "set_id": "SET_LIVING",
+              "line": "Chết cha vệt cào giải cứu thằng Vàng đêm qua của em để lại dấu tích trên tay lão thật!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Đội bắt thú lên thu mất con Vàng thì tội nghiệp Bà Nội lắm anh Còi ơi, tính sao bây",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "giờ?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Hay là... lấy tạm 15 triệu tiền bán nhãn còn lại của mẹ đền cho lão êm chuyện đi con...",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "shot_action_en": "Medium close-up in corridor: lanky dad sweats nervously holding a clean minimalist smartphone screen with zero text or numbers",
+              "line": "Tiền mẹ cứ giữ! Để con bấm bụng lấy khoản tiết kiệm riêng chuyển khoản dập dịch cho lão vậy...",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E08_BEAT4_CLIFFHANGER",
+          "set_id": "SET_HALLWAY",
+          "lighting": "DAY",
+          "emotion": "frozen_stone",
+          "chars": [
+            "BO_COI",
+            "GA_NHON",
+            "CUC_BOT",
+            "ME_VUONG"
+          ],
+          "nano_action_en": "Dad's thumb hovers 1mm over phone transfer button in corridor right as giant-headed toddler waddles out holding villain's sparkly purple rhinestone phone",
+          "sfx": "dramatic cliffhanger chime and record scratch",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "line": "Nhanh ngón tay lên chú Còi! Quét mã xong",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "evil_grin",
+              "line": "15 củ là anh em hàng xóm lại tắt lửa tối đèn!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "panic_sweat",
+              "line": "Vâng nhập đủ tám số không... Hai năm nhịn phở bò của tôi chuẩn bị bấm nút bay màu đây...",
+              "pause_sec": 0.22,
+              "shot_action_en": "Close-up in hallway: lanky dad's trembling thumb hovers 1mm above a blank glowing solid green button on a clean minimalist smartphone screen with zero text or numbers",
+              "overlay_cue": {
+                "type": "bank_transfer",
+                "title": "🏦 XÁC NHẬN CHUYỂN KHOẢN ĐỀN VẠ",
+                "badge": "QUỸ GHẾ MASSAGE",
+                "lines": [
+                  "💰 Số dư khả dụng: 15.012.000 đ",
+                  "💸 Chuyển khoản đền bù: -15.000.000 đ",
+                  "⚠️ Số dư còn lại: 12.000 đ!"
+                ],
+                "start_sec": 0.15,
+                "duration_sec": 3.6
+              }
+            },
+            {
+              "speaker": "CUC_BOT",
+              "intro_char": "CUC_BOT",
+              "sfx": "gold sparkle chime",
+              "shot_action_en": "Low doorway shot in corridor: giant-headed toddler in yellow duckling onesie waddles out holding up a glowing sparkly purple rhinestone smartphone found in the balcony pot",
+              "line": "A ba! Điện thoại tím lấp lánh ngoài chậu cây có mặt chú Nhọn này bố ơi!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "frozen_stone",
+              "shot_action_en": "Extreme close-up of bandaged villain's face turning ghostly pale with toothpick knees buckling as he recognizes his purple rhinestone phone",
+              "line": "Hả?! Sao máy phụ quay clip nháp tối qua của tao lại nằm trong tay thằng nhóc nhà 802?!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 9,
+      "title": "Thám Tử Trưởng Nhận Vơ & Tiếng Giật Nước Rụng Rời",
+      "cliffhanger_card": "CỤC BỘT XẢ 2 CÂY VÀNG XUỐNG BỒN CẦU?!",
+      "scenes": [
+        {
+          "scene_id": "E09_BEAT1",
+          "set_id": "SET_HALLWAY",
+          "lighting": "DAY",
+          "emotion": "shock_meme",
+          "chars": [
+            "GA_NHON",
+            "CAU_VANG",
+            "ME_VUONG",
+            "BO_COI",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Ankle-high puppy trips lunging bandaged villain in corridor while mom catches the purple rhinestone phone playing villain's loud confession video",
+          "sfx": "cartoon boing trip and siren sting",
+          "dialogues": [
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "line": "Trả ngay cái máy ốp tím riêng tư đây cho chú thằng nhóc đầu bự kia! Cấm bấm nút phát!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_chars": [
+                "CAU_VANG",
+                "GA_NHON"
+              ],
+              "line": "Ngáng chân một phát cho đo sàn này! Tưởng dễ giật",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "shot_chars": [
+                "CAU_VANG",
+                "GA_NHON"
+              ],
+              "line": "đồ trên tay em trai Cục Bột của tao à!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_action_en": "Medium close-up of sharp-eyed young mom catching the sparkly purple rhinestone phone with video playing loudly on screen",
+              "line": "Ủa màn hình tự mở sẵn video nháp chưa đăng của anh Nhọn này, cả tầng nghe rõ tiếng nhé!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "Ấy ấy clip do trí tuệ nhân tạo ghép mặt vu khống tôi chứ",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "GA_NHON",
+              "line": "tôi lấy hai cây vàng hồi nào!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "shot_action_en": "Elevated close-up on smooth warm-oak wooden cabinet top shelf: boxy grey cat taps a tiny black backup kitchen camera connected to a power bank",
+              "line": "Ghép mặt hả? Mời ông Còi trích xuất cam góc bếp chạy sạc dự phòng tôi vừa gõ giùm đây!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "smug_side_eye",
+              "line": "Nét căng bốn ca lúc một giờ sáng cảnh anh quẹt thẻ lẻn vào nhé! Giải lên phường!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "GA_NHON",
+              "emotion": "panic_sweat",
+              "line": "Thôi xong đời đại gia phông bạt rồi... Biết thế tối qua đừng tham lắc vàng nhà bà già quê!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E09_BEAT2_MICRO_TWIST",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "ME_VUONG",
+            "BA_TRON",
+            "BO_COI",
+            "CAU_VANG",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Happy family celebration in living room as smug orange cat climbs onto the low table bragging before flipping up an empty crib pillow",
+          "sfx": "playful fanfare cutting to cricket chirp",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "line": "Trời ơi em trách lầm con Vàng anh ơi! Hôm ở thang",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "shot_chars": [
+                "ME_VUONG",
+                "CAU_VANG"
+              ],
+              "line": "máy nó sủa đúng tên trộm bị rọ mõm!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "shot_chars": [
+                "BA_TRON",
+                "CAU_VANG"
+              ],
+              "line": "Thương đứt ruột con chó ngoan của bà! Thế đêm qua các con lấy lại được vàng giấu ở đâu?",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "E hèm! Xin trân trọng",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "giới thiệu em là Tổng Chỉ Huy chiến dịch giải cứu hai cây vàng đêm qua!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Ơ lúc ở phòng lão Nhọn bác sợ vợt điện run như cầy sấy mà giờ chém gió kinh thế!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Suỵt để anh ngoại giao kiếm súp thưởng cho cả đội! Mẹ Vuông ứng",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "trước 10 gói cá hồi em chỉ chỗ cho!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Nếu lấy lại được nguyên vẹn lắc vàng cho bà thì mẹ thưởng hẳn hai mươi gói súp thưởng luôn!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Cả nhà nín thở chiêm ngưỡng! Kho báu 200 củ nằm ngay dưới gấu gối cũi Cục Bột... Mở bát!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "cartoon boing hollow",
+              "emotion": "shock_meme",
+              "shot_action_en": "Floor-level close-up beside wooden crib slats: orange cat flips over a pastel baby pillow revealing completely empty bare mattress sheet underneath",
+              "line": "Ủa... Sao dưới gối trống trơn sạch bách không có lấy một cọng râu vàng nào thế hả anh Xám?!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "BA_TRON",
+                "ME_VUONG",
+                "BO_COI",
+                "CAU_VANG"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction staring deadpan at the bragging orange cat frozen stiff beside the empty baby pillow"
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "smug_side_eye",
+              "line": "Tổng chỉ huy vừa nổ vang trời mà mở bát ra toàn không khí thế là trừ sạch súp thưởng!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "panic_sweat",
+              "line": "Thề có bóng đèn chứng giám! Năm rưỡi sáng em tận mắt thấy cục màu vàng dưới gối mà!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Khoan cười đã... Cái vòng tao đặt dưới gối đâu mất rồi?! Từ sáng tới giờ ai chạm vào cũi?!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E09_BEAT3",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "panic_sweat",
+          "chars": [
+            "BA_TRON",
+            "ME_VUONG",
+            "BO_COI",
+            "CAU_VANG",
+            "MUOP_CAM"
+          ],
+          "nano_action_en": "Panicked family realizes the bathroom door is ajar with running water sounds coming from inside",
+          "sfx": "tense rising strings",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "line": "Từ lúc sáu giờ cả nhà đứng ngoài hành lang cãi nhau với thằng",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Nhọn không một ai vào phòng ngủ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "Đúng! Lúc nãy ra",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "line": "đưa điện thoại tím xong có mỗi mình Cục Bột tự lẫm chẫm bò quay vào nhà!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Thôi chết tật xấu mới của thằng bé dạo này là vớ được vật",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "gì tròn tròn cũng đem thả nước!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Cửa nhà vệ sinh đằng kia đang mở hé kìa các bác ơi! Có tiếng nước róc rách bên trong!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E09_BEAT4_CLIFFHANGER",
+          "set_id": "SET_BATHROOM",
+          "lighting": "DAY",
+          "emotion": "frozen_stone",
+          "chars": [
+            "CUC_BOT",
+            "BO_COI",
+            "ME_VUONG",
+            "BA_TRON",
+            "MUOP_CAM",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Clean pastel-mint tiled bathroom: giant-headed toddler stands on yellow step-stool pressing the chrome toilet flush lever waving at a swirling yellow ring",
+          "sfx": "toilet flush gurgle and dramatic cliffhanger scream sting",
+          "dialogues": [
+            {
+              "speaker": "CUC_BOT",
+              "emotion": "warm_happy",
+              "shot_action_en": "Medium shot in pastel-mint bathroom: toddler in yellow duckling onesie stands on yellow step-stool waving bye-bye down into the porcelain toilet bowl",
+              "line": "Bye bye vòng vàng nhá! Vàng lặn xuống biển đi bơi với cá vui vẻ nhá!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "ME_VUONG",
+              "emotion": "panic_sweat",
+              "line": "Khoan Cục Bột đứng im tuyệt đối đừng chạm bàn tay mũm mĩm vào cần gạt inox kia con ơi!",
+              "pause_sec": 0.2
+            },
+            {
+              "speaker": "CUC_BOT",
+              "sfx": "toilet flush swirl",
+              "shot_action_en": "Close-up of toddler's chubby hand pressing down firmly on the shiny chrome flush lever as water swirls rapidly",
+              "line": "Ấn nút tàu ngầm lặn ục ục xào xào luôn này!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "frozen_stone",
+              "shot_chars": [
+                "BO_COI",
+                "BA_TRON",
+                "XAM_DAI_CA"
+              ],
+              "shot_action_en": "Bathroom doorway reaction: lanky dad and plump grandma freeze in horror while ankle-high grey cube cat stands stunned with his forehead sunglasses tilted askew 25 degrees and his flat eyelids popped wide open into giant round saucers",
+              "line": "KHÔNGGGG! HAI TRĂM TRIỆU DƯỠNG GIÀ XOÁY TỤT XUỐNG ỐNG CỐNG THẬT RỒI!",
+              "pause_sec": 0.9,
+              "camera_mode": "HUMAN_AND_PET"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ep_num": 10,
+      "title": "Đòn Bánh Tét Vinh Danh & Đại Kiếp Nạn Ngỗng Sư Tử",
+      "cliffhanger_card": "HẾT PHẦN 1 - ĐÓN XEM ĐẠI NÁO NGỖNG SƯ TỬ!",
+      "scenes": [
+        {
+          "scene_id": "E10_BEAT1",
+          "set_id": "SET_BATHROOM",
+          "lighting": "DAY",
+          "emotion": "shock_meme",
+          "chars": [
+            "BO_COI",
+            "ME_VUONG",
+            "BA_TRON",
+            "XAM_DAI_CA",
+            "CAU_VANG"
+          ],
+          "nano_action_en": "Wet-sleeved lanky dad pulls a dripping cheap yellow plastic duck toy ring from the toilet bowl before revealing the real gold in puppy's neck pouch",
+          "sfx": "playful splash and gold treasure sparkle",
+          "dialogues": [
+            {
+              "speaker": "BO_COI",
+              "shot_action_en": "Medium close-up in bathroom: wet-sleeved lanky dad kneels triumphantly holding up a dripping bright-yellow plastic duck-head toddler ring",
+              "line": "Bắt sống trước khi qua khúc chữ U rồi! Hai cây vàng của mẹ vẫn còn nguyên trong tay con!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Anh lau mắt kính nhìn kỹ lại đi! Đấy là cái vòng nhựa con vịt năm nghìn hàng khuyến mãi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "panic_sweat",
+              "line": "Ơ thế vòng nhựa trôi bồn cầu... vậy còn chiếc lắc rồng hai cây thật của bà bốc hơi đâu?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "set_id": "SET_LIVING",
+              "sfx": "gold treasure sparkle",
+              "emotion": "warm_happy",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base: golden puppy tilts his boxy chin proudly as the unzipped beige neck amulet pouch gleams with the real 2-tael gold dragon bracelet",
+              "line": "Tèn ten! Quân sư Xám cất vàng thật vào túi bùa bình an trước ngực cháu từ lúc bình minh!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "emotion": "smug_side_eye",
+              "line": "Ở cái chung cư này, kẻ khoe vàng trên mạng thì úp mì gói không người lái...",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "set_id": "SET_LIVING",
+              "emotion": "smug_side_eye",
+              "line": "...còn đứa mặc áo len hở rốn lại đeo nguyên hai trăm củ đi ngủ ngon lành.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "set_id": "SET_LIVING",
+              "emotion": "warm_happy",
+              "shot_chars": [
+                "BA_TRON",
+                "CAU_VANG"
+              ],
+              "line": "Thương quá! Áo len bà đan đứt cúc cứu mạng, túi bùa quê lại giữ trọn hai cây vàng!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BO_COI",
+              "set_id": "SET_LIVING",
+              "emotion": "warm_happy",
+              "line": "Mừng rơi nước mắt! Vàng còn nguyên mà quỹ mười lăm củ mua ghế mát-xa vẫn bất tử!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "set_id": "SET_LIVING",
+              "emotion": "warm_happy",
+              "line": "Góp thêm năm củ nữa là con rinh ghế êm lưng tặng cả mẹ lẫn vợ nhé!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E10_BEAT2_MICRO_TWIST",
+          "set_id": "SET_LIVING",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "ME_VUONG",
+            "BA_TRON",
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA",
+            "CUC_BOT"
+          ],
+          "nano_action_en": "Joyful living room celebration: mom tears up the printed bus ticket while grandma presents a tiny hand-knitted red wool vest to the eager orange cat",
+          "sfx": "playful cartoon boing and rolling thud",
+          "dialogues": [
+            {
+              "speaker": "ME_VUONG",
+              "line": "Xé nát vé xe đò luôn! Từ hôm nay Cậu Vàng chính thức nhập hộ khẩu vĩnh viễn căn 802!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "ME_VUONG",
+              "line": "Chuyện ăn dặm của Cục Bột thì sáng cháo rây chuẩn Nhật, chiều nước hầm xương ngọt lành của mẹ!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Con dâu nói mát lòng bà! Để thưởng công",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "cứu thằng Vàng, bà vừa đan nóng áo len huân chương tặng Mướp!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "Ái chà áo len đỏ thêu tay độc quyền che vừa khít vết cạo lông bụng! Mặc vào cho oách!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Khoan bác bí ơi, Bà Nội quen tay đan theo số đo eo củ lạc thon gọn của em đấy...",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "Thái tử hóp hơi một phát là... Hự... Sao chui",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "line": "qua đầu xong bốn chân ngắn không chạm đất nổi thế?!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CUC_BOT",
+              "sfx": "cartoon boing bounce",
+              "shot_action_en": "Medium floor shot: toddler claps delightedly as the orange cat squeezed tight inside the tiny red knitted vest tips sideways like a round red cylindrical rice cake",
+              "line": "A ha ha! Đòn bánh tét đỏ biết lăn tròn kìa bà ơi!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "cartoon boing",
+              "emotion": "shock_meme",
+              "shot_action_en": "Floor-level close-up beside wooden sofa base: orange cat bound snug like a plump red cylindrical rice cake rolls onto his side waving tiny 2cm legs in the air",
+              "line": "CỨU THÁI TỬ! Áo bó cứng ngắc biến em thành đòn bánh tét lăn lông lốc không phanh lại được!",
+              "pause_sec": 0.25,
+              "insert_ensemble_reaction_after": true,
+              "reaction_chars": [
+                "CAU_VANG",
+                "XAM_DAI_CA",
+                "BA_TRON",
+                "CUC_BOT"
+              ],
+              "reaction_action_en": "3-layer zig-zag closed-mouth ensemble reaction watching the snug red-vested orange cat roll sideways like a plump rice cake across the oak floor"
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Tết năm nay nhà 802 khỏi tốn tiền gói giò, đặt quả bánh tét cam này lên mâm là chuẩn.",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "Thôi chết bà ước lượng nhầm vòng bụng! Lại đây bà",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "line": "tháo bớt hai hàng chỉ nới rộng cho thái tử!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Nới dây ra nhìn anh em mình diện đồng phục áo len đỏ đẹp đôi phết đấy bác bí ngô!",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E10_BEAT3",
+          "set_id": "SET_BALCONY",
+          "lighting": "DAY",
+          "emotion": "warm_happy",
+          "chars": [
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Sunny afternoon balcony feast with safety mesh installed: orange cat in loosened red vest shares a fluffy white sheepskin cushion and clinks stainless treat bowls with golden puppy while grey brick cat sunbathes",
+          "sfx": "playful bowl clink",
+          "dialogues": [
+            {
+              "speaker": "MUOP_CAM",
+              "shot_chars": [
+                "MUOP_CAM",
+                "CAU_VANG"
+              ],
+              "camera_mode": "WIDE_ESTABLISHING",
+              "shot_action_en": "Floor-level sunny balcony shot: orange cat in loosened red wool vest nudges half of his fluffy white sheepskin cushion toward golden puppy and clinks stainless treat bowls",
+              "line": "Cụng bát! Phong mày làm Phó Thái Tử, súp thưởng cưa đôi, tối nằm chung đệm lông cừu nhé!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "Nhưng tuyệt đối cấm hé răng kể chuyện bụng dưa hấu với đòn bánh",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "emotion": "smug_side_eye",
+              "line": "tét cho mèo hàng xóm nghe chưa!",
+              "pause_sec": 0.25
+            },
+            {
+              "speaker": "CAU_VANG",
+              "line": "Nhất trí cao bác bí! Chó quê lên phố nay thành anh em kết nghĩa một nhà!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "XAM_DAI_CA",
+              "line": "Hai thằng giặc hòa thuận là cái nóc tủ của tao từ mai được ngủ trưa yên tĩnh.",
+              "pause_sec": 0.3
+            }
+          ]
+        },
+        {
+          "scene_id": "E10_BEAT4_CLIFFHANGER",
+          "set_id": "SET_BALCONY",
+          "lighting": "DAY",
+          "emotion": "frozen_stone",
+          "chars": [
+            "BA_TRON",
+            "BO_COI",
+            "MUOP_CAM",
+            "CAU_VANG",
+            "XAM_DAI_CA"
+          ],
+          "nano_action_en": "Grandma steps out to sunny balcony holding speakerphone showing two giant fierce long-necked Lion Geese on video call while dad and all three pets freeze in terror",
+          "sfx": "loud goose honk and dramatic cliffhanger slam",
+          "dialogues": [
+            {
+              "speaker": "BA_TRON",
+              "emotion": "warm_happy",
+              "shot_action_en": "Medium close-up of beaming grandmother holding up her smartphone video call screen showing two huge muscular grey Lion Geese honking fiercely",
+              "line": "Tin vui cả nhà ơi! Ông Nội thấy",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "emotion": "warm_happy",
+              "shot_action_en": "Medium close-up of beaming grandmother holding up her smartphone video call screen showing two huge muscular grey Lion Geese honking fiercely",
+              "line": "trên phố nhiều trộm cắp nên Chủ nhật gửi thêm viện binh lên!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BO_COI",
+              "emotion": "panic_sweat",
+              "line": "Viện binh nào nữa hả mẹ?! Nhà tám mươi mét vuông ba con thú đã kín chỗ rồi!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "sfx": "goose honk",
+              "line": "Ông gửi xe tải đôi Ngỗng Sư Tử đực dữ nhất xóm lên ban",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "BA_TRON",
+              "sfx": "goose honk",
+              "line": "công tầng tám mổ trộm phụ con Vàng!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "CAU_VANG",
+              "emotion": "panic_sweat",
+              "line": "Hả?! Cặp ngỗng đầu gấu chuyên rượt mổ tím mông cháu ngoài bờ ao quê cũng lên chung cư á?!",
+              "pause_sec": 0.22
+            },
+            {
+              "speaker": "MUOP_CAM",
+              "sfx": "goose honk",
+              "camera_mode": "WIDE_ESTABLISHING",
+              "shot_chars": [
+                "MUOP_CAM",
+                "CAU_VANG",
+                "XAM_DAI_CA"
+              ],
+              "shot_action_en": "Floor-level wide comedy freeze shot: orange cat and golden puppy stiffen beside dropped bowls while grey cube cat's forehead sunglasses tilt crookedly 25 degrees as his flat eyelids pop wide open into giant round saucers",
+              "line": "NGỖNG SƯ TỬ ĐỰC Á?! AI ĐẶT VÉ XE KHÁCH CHO CHÚNG TÔI VỀ QUÊ LÁNH NẠN NGAY ĐI!",
+              "pause_sec": 0.9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "micro_acting_rigs": {
+    "MUOP_CAM": {
+      "archetype": "Amused / Curious Instigator",
+      "staging_slot": "LEFT MIDGROUND (perched on sofa armrest or table edge, medium height)",
+      "face_rig_en": "head leaning slightly forward and tilted 9 degrees to the right with nosy curiosity, bright alert eyes, asymmetric eyebrows (left brow slightly raised), lower eyelids curved warmly upward, closed mouth with a subtle one-sided asymmetric micro-smirk",
+      "motion_offset_en": "MUOP_CAM blinks once at 0.4s and twitches one flat airplane-ear tip slightly, keeping mouth closed"
+    },
+    "CAU_VANG": {
+      "archetype": "Skeptical / Wary Country Puppy",
+      "staging_slot": "CENTER-LOW MIDGROUND (standing low on wooden floor planks, lowest head height)",
+      "face_rig_en": "lowered defensive center of gravity, neck slightly retracted while boxy chin tilts up 6 degrees for an upward side-eye, thick caterpillar inner brows pressed slightly down, upper eyelids covering 18% of irises, mouth sealed in a flat slightly downturned line showing only the tip of one white snaggletooth",
+      "motion_offset_en": "CAU_VANG sniffs once subtly and blinks slowly at 1.1s while holding upward side-eye, mouth stays closed"
+    },
+    "XAM_DAI_CA": {
+      "archetype": "Deadpan / Blank Stare Anchor",
+      "staging_slot": "CENTER-HIGH BACKGROUND/MIDGROUND (perched high on silver fridge top or tall cabinet back, highest head tier)",
+      "face_rig_en": "perfectly vertical upright boxy rectangular posture with 0-degree head tilt, calm horizontal eyes below tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows leaving nose and mouth 100% unobstructed, completely flat horizontal sealed mouth line",
+      "motion_offset_en": "XAM_DAI_CA remains 100% motionless like a grey stone brick until a single slow deadpan blink at 1.9s"
+    },
+    "CUC_BOT": {
+      "archetype": "Innocent Pure Awe",
+      "staging_slot": "EXTREME RIGHT FOREGROUND (placed close to wide-angle lens in bottom-right corner, chubby round cheek framing)",
+      "face_rig_en": "close foreground wide-angle framing highlighting round sphere head and chubby dumpling cheeks tilted up 5 degrees, dilated glossy dark pupils occupying over 70% of eye sockets with strong white catchlights, soft rounded raised brows, tiny naturally closed mouth",
+      "motion_offset_en": "CUC_BOT blinks big glossy eyes at 0.8s while the question-mark hair curl sways gently, tiny mouth closed"
+    },
+    "BO_COI": {
+      "archetype": "Guilty / Nervous Defensive Dad",
+      "staging_slot": "REAR UPPER-LEFT (tall C-curved lanky frame leaning slightly back)",
+      "face_rig_en": "C-curved neck pulled slightly back defensively with chin tucked in, peering nervously over the top rim of thick round eyeglasses, inner brows knitted in anxious guilt, lower eyelids slightly tense, lips pressed tightly inward as if holding breath",
+      "motion_offset_en": "BO_COI does a subtle nervous double-blink at 0.5s and 0.7s and gulps once with lips sealed"
+    },
+    "ME_VUONG": {
+      "archetype": "Laser-Focused Skeptic Mom",
+      "staging_slot": "LEFT MIDGROUND STANDING (crisp upright triangle posture)",
+      "face_rig_en": "straight poised neck with a sharp -7 degree analytical head tilt and steady giant garlic hair bun, inner brows drawn firmly down, upper eyelids covering 25% of dark irises in a piercing 'truth-scanner' gaze, closed lips pursed slightly to one side",
+      "motion_offset_en": "ME_VUONG holds an unwavering analytical gaze and blinks crisply once at 1.4s, mouth closed"
+    },
+    "BA_TRON": {
+      "archetype": "Seasoned Wry Grandmother",
+      "staging_slot": "CENTER-LEFT LOWER SEATED/STANDING (compact plump gourd height)",
+      "face_rig_en": "chin gently tucked with a warm 6-degree head tilt looking across plump round cheek, one eyebrow subtly arched in a seasoned 'grandma knows best' look, warm discerning eyes, closed mouth with right corner near the black beauty mole lifting slightly",
+      "motion_offset_en": "BA_TRON blinks calmly at 1.6s with a tiny 2-degree knowing nod, mouth remains closed"
+    },
+    "GA_NHON": {
+      "archetype": "Calculating Shifty Schemer",
+      "staging_slot": "FAR EDGE / DOORWAY GAP (angled sideways in frame margin)",
+      "face_rig_en": "bulky V-taper shoulders hunched slightly up while sharp pointy drill-chin angles 14 degrees sideways to cast a shifty corner-eye glance, hooded upper eyelids covering 35% of eyes, pupils darted to the corner, sealed mouth with a razor-thin one-sided smirk",
+      "motion_offset_en": "GA_NHON shifts eye pupils slightly at 0.6s and blinks asymmetrically at 1.3s, keeping mouth shut"
+    }
+  }
+}

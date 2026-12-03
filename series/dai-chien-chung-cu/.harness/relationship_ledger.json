@@ -1,0 +1,32 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "stillness_signatures": {
+    "MUOP_CAM": "lies sprawled or puffs lime-green bib out, stubby orange tail tip flicking rhythmically against oak floor while glossy black bead eyes dart sideways",
+    "XAM_DAI_CA": "sits 100% motionless like a rectangular blue-grey stone speaker atop elevated wooden shelves, half-closed eyelids blinking once every 3 seconds, sunglasses resting flat on forehead",
+    "CAU_VANG": "stands slightly pigeon-toed with honest rural posture, left floppy ear soft while right pointed ear pivots toward sounds, white snaggletooth peeking from sealed lip",
+    "BA_TRON": "hands resting warmly over brown cloth crossbody bag, gentle reassuring nod with soft closed-lip grandmotherly smile",
+    "ME_VUONG": "crisp upright A-line posture with hands on pastel-pink apron waist, quick decisive head turns",
+    "BO_COI": "slight C-curve stooped shoulders, fingers nervously adjusting oversized round black glasses whenever money or chores are mentioned",
+    "CUC_BOT": "rocks gently in yellow highchair clutching plastic-wrapped TV remote, question-mark hair curl bobbing",
+    "GA_NHON": "leans sideways showing off chunky matte-gold chain, smoothing spiky durian hair with smug narrowed eyes"
+  },
+  "relationship_arcs": [
+    {
+      "pair": ["MUOP_CAM", "CAU_VANG"],
+      "progression": [
+        { "episode": "ep01a", "score": -55, "state": "Turf Guard vs. Naive Country Newcomer (Cậu Vàng disarms Mướp Cam with innocent pumpkin compliments)" },
+        { "episode": "ep01b", "score": -80, "state": "Dethroned Prince vs. Accidental Cushion Winner (Mướp Cam plots midnight vase frame-up)" },
+        { "episode": "ep02", "score": -35, "state": "Reluctant Secret Keepers (Cậu Vàng covers Bố Còi's 15M stash; Mướp Cam begrudgingly impressed)" },
+        { "episode": "ep06_09", "score": 50, "state": "Trench Comrades against Gã Nhọn's 2-tael gold theft" },
+        { "episode": "ep10", "score": 90, "state": "Sworn Apartment 802 Brothers sharing the white sheepskin cushion 50/50" }
+      ]
+    },
+    {
+      "pair": ["ME_VUONG", "BA_TRON"],
+      "progression": [
+        { "episode": "ep01_02", "score": 35, "state": "Loving Generational Friction (300k Organic Kibble / 0% Salt Meter vs. Braised Fish / Bone Broth)" },
+        { "episode": "ep08_10", "score": 95, "state": "United Family Front (Bà Tròn exposes Gã Nhọn's cactus spines; mutual respect)" }
+      ]
+    }
+  ]
+}

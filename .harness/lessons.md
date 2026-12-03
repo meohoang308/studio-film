@@ -1,0 +1,43 @@
+# Evidence-Supported Studio Lessons (`lessons.md`)
+
+> Managed by Harness² recursion & `07-kaizen-bug-to-skill`. Only record verified root causes + deterministic fixes.
+
+- **[ENV-WIN-001] PowerShell `.ps1` ExecutionPolicy & Missing Global FFmpeg**
+  - *Symptom*: `npm` fails with `PSSecurityException` and `ffmpeg` throws `CommandNotFoundException` on Windows PowerShell.
+  - *Fix*: Invoke Node CLIs via `npm.cmd`/`npx.cmd` or `node`, Python via `uv run`, and resolve FFmpeg via `imageio_ffmpeg.get_ffmpeg_exe()` fallback in `scripts/media_utils.py`.
+  - *Scope*: Shared Studio Guardrail.
+
+- **[2026-11-28 | learned-remotion-root-tsx-separation]** (shared)
+  - *Symptom*: tsc --noEmit fails with TS1110 Type expected on remotion/index.ts when <Composition> JSX is placed inside a .ts file.
+  - *Root Cause*: TypeScript treats angle brackets in .ts files as type assertions rather than JSX elements even when jsx: react-jsx is set in tsconfig.json.
+  - *Crystallized Skill*: `.agents/skills/learned-remotion-root-tsx-separation/SKILL.md`
+
+- **[2026-11-28 | learned-natural-cinema-dialogue-pacing]** (shared)
+  - *Symptom*: Scenes feel rushed and unnatural when characters speak 0.25s after every cut and jump straight to twists in 5-6 shots without silent reaction beats or gradual back-and-forth dialogue.
+  - *Root Cause*: Defaulting to minimal pre/post speech padding and skipping silent reaction cutaways removes real-life conversational breathing room.
+  - *Crystallized Skill*: `.agents/skills/learned-natural-cinema-dialogue-pacing/SKILL.md`
+
+- **[2026-11-28 | learned-chrome-cdp-9222-isolated-profile]** (shared)
+  - *Symptom*: Connecting Playwright CDP to default Chrome User Data returns 404 on /json/version or hangs on Chrome's Allow remote debugging prompt, while Chrome DevTools MCP blocks local disk upload_file.
+  - *Root Cause*: Chrome 136+/140+ restricts remote debugging on the default User Data directory for security, whereas an explicit non-default --user-data-dir opens full HTTP/WS CDP on port 9222 without interactive prompts.
+  - *Crystallized Skill*: `.agents/skills/learned-chrome-cdp-9222-isolated-profile/SKILL.md`
+
+- **[2026-11-28 | learned-foreground-prop-scale-master-anchoring]** (shared)
+  - *Symptom*: Characters oscillate taller or shorter than a recurring foreground prop (e.g., 42cm stool) across consecutive close-ups (#14 vs #15), or the foreground prop itself inflates taller than background furniture (#04 vs #02).
+  - *Root Cause*: Re-compositing independent shots from 16:9 character turnaround sheets without a shared depth plane places characters closer to the lens than the prop or rescales the prop independently.
+  - *Crystallized Skill*: `.agents/skills/learned-foreground-prop-scale-master-anchoring/SKILL.md`
+
+- **[2026-11-28 | learned-veo-clay-lock-no-live-action-drift]** (shared)
+  - *Symptom*: Speaking clips in Google Flow 'Thanh phan' mode replace approved clay Start-Frames with real live-action cats, golden retrievers, or live-action human faces, spawn phantom heads on solo shots, and burn '42cm' text onto wooden floors.
+  - *Root Cause*: In 'Thanh phan' (Omni 1.2) mode, realistic Vietnamese @VOICE_* audio chips paired with generic nouns ('tabby cat', 'puppy', 'young mom') without repeating '3D stylized soft-matte clay and designer vinyl toy finish, strictly ZERO photorealism' + 'STRICT START-FRAME & SCALE LOCK' cause Omni to re-synthesize live-action video; metric numbers ('42cm', '1:3') in video prompts render as on-screen captions; and verify_continuity_gate.py lacked Frame-0 MAE fidelity checks against *_start.png.
+  - *Crystallized Skill*: `.agents/skills/learned-veo-clay-lock-no-live-action-drift/SKILL.md`
+
+- **[2026-11-28 | learned-human-chair-fit-and-bipedal-pet-silhouette]** (shared)
+  - *Symptom*: Humans bloat to 50-70% of vertical 9:16 height at doorways/tables ('con dau bi to, ba vao cua bi to') and bipedal cartoon pets switch inconsistently between 2 legs and 4 legs.
+  - *Root Cause*: Prompts contained 'medium-wide / medium-full / upper body from waist up' on human shots (triggering close-up framing) and 4-legged verbs ('kneads', 'lies sprawled', 'hunter crouch') on bipedal pear-cat MUOP_CAM, plus missing true SET_KITCHEN upload.
+  - *Crystallized Skill*: `.agents/skills/learned-human-chair-fit-and-bipedal-pet-silhouette/SKILL.md`
+
+- **[2026-11-28 | learned-4frame-temporal-morph-and-sassy-trim-lock]** (shared)
+  - *Symptom*: Single-frame t=1.2s QC missed mid/late-clip morphs (t=2.1s-5.4s fox ears, yellow backpack, angel wings on puppy), grid re-extraction without REF_MUOP_CAM inflated 1:3 tiny cat head, and 1.3s leading silence + afftdn + unhurried-pace prompt dulled sassy voice punch.
+  - *Root Cause*: 1) Sampling only 1 timestamp hid mid/late Veo/Omni hallucinations; 2) Extracting 2x2 panels without REF_MUOP_CAM defaulted to generic big kitten heads; 3) Cross-entity 'winged' token bled onto dog in 2-char Omni shots; 4) Leaving 1.3s pre-speech silence and afftdn filtering killed comedy banter energy.
+  - *Crystallized Skill*: `.agents/skills/learned-4frame-temporal-morph-and-sassy-trim-lock/SKILL.md`

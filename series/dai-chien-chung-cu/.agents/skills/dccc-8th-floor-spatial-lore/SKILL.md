@@ -1,0 +1,50 @@
+---
+name: dccc-8th-floor-spatial-lore
+description: Canonical 4-Wall 360° 3D spatial & Furniture-Horizon Scale-Cage rules for Unit 802 ('MASTER_APT_802') in 'Đại Chiến Chung Cư: Khi Chó Quê Lên Phố'. Prevents balcony-vs-entrance confusion, duplicate foyer sofa, elevator-axis error, and pet size inflation.
+---
+
+# Đại Chiến Chung Cư — Luật Kiến Trúc 360° (4 Hướng) & Tỷ Lệ Nội Thất Căn Hộ 802
+
+## 1. Bản Đồ 4 Hướng Kiến Trúc Chuẩn (`4-Wall 360° Master Concept`)
+Tuyệt đối KHÔNG bao giờ dùng nhầm tấm `SET_LIVING` (nhìn ra ban công) cho các cảnh mở cửa chính đón khách, và KHÔNG đặt thang máy đối diện trực tiếp cửa chính! Căn hộ 802 khóa cứng 4 tấm Concept gốc:
+1. **`SET_LIVING.png` (Trục Bắc — Phòng khách nhìn ra Ban công tầng 8)**:
+   - Hậu cảnh là **cửa kính lùa ra Ban công có lan can sắt & chậu cây**.
+   - Bên **trái**: Sofa nỉ kem (`nệm 45cm, lưng 80cm`) + ghế đẩu gỗ tròn `42cm` + đệm lông cừu trắng.
+   - Bên **phải**: Kệ TV gỗ sồi thấp `54cm` + bình gốm xanh ngọc `30cm` -> vách gạch bông gió -> tủ lạnh bạc `1.78m`.
+2. **`SET_KITCHEN.png` (Trục Đông-Bắc — Khu Bếp Mở)**:
+   - Nối liền sàn gỗ sồi với phòng khách qua vách bông gió & tủ lạnh bạc; chính giữa là bàn ăn gỗ sồi `75cm`, 4 ghế ăn `45cm`, và ghế ăn dặm vàng pastel của Cục Bột.
+3. **`SET_FOYER_ENTRANCE.png` (Trục Nam — Khu Tiền Sảnh Cửa Ra Vào Riêng Biệt)**:
+   - Là khoang tiền sảnh trước khi bước vào khu sofa phòng khách: **TUYỆT ĐỐI KHÔNG CÓ SOFA, KHÔNG CÓ KỆ TV PHÒNG KHÁCH, KHÔNG CỬA SỔ/BAN CÔNG**.
+   - Tường trái tiền sảnh đặt **tủ giày cửa chớp nan ngang khung kem `85cm`** (gầm hở xếp 2 đôi dép đi trong nhà, mặt trên có khay đựng chìa khóa, tường phía trên gắn thanh gỗ 3 móc treo áo/mũ — phân biệt 100% với kệ TV gỗ sồi ở phòng khách!).
+   - Tường phải tiền sảnh thoáng sạch, chỉ đặt 1 ghế đẩu gỗ tròn thấp `38cm` sát chân tường để ngồi xỏ giày (và làm mốc khóa chiều cao thú cưng `< 38cm`).
+   - Chính giữa là **cửa gỗ đặc căn hộ 802 + thảm chùi chân dệt màu kem**.
+   - **LUẬT TRỤC HÀNH LANG KHI MỞ CỬA (`Perpendicular Elevator Law`)**: Vì ở `SET_HALLWAY_802.png` cửa 802 nằm bên tường hông còn thang máy nằm ở cuối hành lang vuông góc `90°`, nên khi mở cửa 802 nhìn thẳng từ trong nhà ra ngoài **CHỈ THẤY SÀN GẠCH KEM HÀNH LANG & BỨC TƯỜNG PHẲNG MÀU KEM ĐỐI DIỆN** — **TUYỆT ĐỐI KHÔNG THẤY CỬA THANG MÁY ĐỐI DIỆN CỬA RA VÀO**!
+4. **`SET_HALLWAY_802.png` (Ngoài hành lang dài tầng 8 — Luật Khoảng Cách Đi Bộ `6–8m` Từ Thang Máy Tới Cửa `802`)**:
+   - Hành lang chung cư tầng 8 có **chiều sâu phối cảnh dài `6–8 mét`** (sàn gạch kem bóng mờ, dãy đèn trần âm ấm `3500K` trải dọc chiều sâu):
+   - **Cửa thang máy inox (`Elevator Lobby`) nằm ở TÍT XA CUỐI HÀNH LANG PHÍA HẬU CẢNH (`6–8m` phía xa, có đi ngang qua mảng tường/cửa căn `804` ở giữa)** — **TUYỆT ĐỐI KHÔNG đặt cửa thang máy sát ngay cạnh cửa `802`**!
+   - **Cửa gỗ căn hộ `802` + bảng số `'802'` + nút chuông trắng** nằm ở **tường bên trái tiền cảnh/trung cảnh**, cách xa sảnh thang máy một đoạn hành lang dài để ở cảnh `#06` Bà Nội & Cậu Vàng bước từ thang máy đi bộ một quãng hành lang dài rồi sang cảnh `#07` mới tới đứng bấm chuông trước cửa `802` (lúc này nhìn lại phía sau thì cửa thang máy nằm tít xa cuối hành lang!).
+
+## 2. Sàn Gỗ Sồi Liền Mạch (`SET_LIVING` <-> `SET_KITCHEN` <-> `SET_FOYER_ENTRANCE`)
+- Toàn bộ không gian bên trong căn hộ 802 lát **100% ván sàn gỗ sồi màu mật ong ấm (`warm honey-oak wooden floor planks`)** — **CẤM TUYỆT ĐỐI** vẽ gạch men vuông trong nhà!
+
+## 3. Khóa Trần Tỷ Lệ Bất Biến Giữa Thú Cưng – Ghế Đẩu `42cm` – Sofa `60cm` (`TRIPLE-TIER STOOL-HORIZON LAW`)
+Để tránh lỗi lúc mèo/chó thấp hơn ghế đẩu (`#14`), lúc lại cao vọt hơn ghế đẩu (`#15`) hoặc ghế đẩu phình to hơn sofa:
+1. **Bất Đẳng Thức Chiều Cao 3 Tầng Bắt Buộc Ở Mọi Cú Máy Phòng Khách**:
+   `Đỉnh đầu + chóp tai Thú cưng (Mướp Cam 30cm / Cậu Vàng 38cm) < Mặt trên Ghế đẩu gỗ tròn (42cm) < Tay vịn Sofa kem (60cm)`
+   - **Khóa Ghế đẩu vs. Sofa**: Mặt ghế đẩu gỗ tròn `42cm` bắt buộc **thấp hơn tay vịn sofa `60cm` khoảng `25–30%`** (cấm phóng to ghế đẩu cao bằng/hơn lưng sofa!).
+   - **Khóa Thú cưng vs. Ghế đẩu (Cùng mặt phẳng chiều sâu)**: Khi quay cận cảnh thú cưng cạnh ghế đẩu, nhân vật **bắt buộc đứng ngang hàng cạnh chân phải của ghế đẩu (cấm đứng lùi về sát ống kính trước ghế đẩu!)**, sao cho **toàn bộ đỉnh đầu và cả chóp tai nhọn của `Cậu Vàng` lẫn tai ngang của `Mướp Cam` LUÔN NẰM THẤP HƠN mặt bàn ghế đẩu `42cm`**!
+   - **Kỹ thuật Neo Khung Chuẩn (`Same-Setup Stool-Master Anchoring`)**: Trong chuỗi đối thoại cắt qua lại (`Shot-Reverse-Shot` như `#12-#18`), sau khi khóa được 1 tấm chuẩn tỷ lệ ghế đẩu cho `Mướp Cam` (`#14`) và 1 tấm chuẩn tỷ lệ ghế đẩu cho `Cậu Vàng` (`#12`), các cú cắt tiếp theo cùng góc (`#15, #16, #17, #18`) **bắt buộc gắn trực tiếp tấm Khung Chuẩn đó làm Ingredient Chip** thay vì sinh tự do từ `REF_<CHAR>` `16:9`!
+   - **`MUOP_CAM` — Bắt Buộc Đứng/Ngồi Thẳng Bằng `2 Chân Ngắn` & Tỷ Lệ Quả Lê `1:3` (`STRICT BIPEDAL PEAR-CAT SILHOUETTE`)**:
+     - Theo tờ thiết kế gốc `MUOP_CAM.png`, `Mướp Cam` (`30cm`) **100% mọi cảnh đều đứng/ngồi thẳng người bằng 2 chân sau ngắn cũn như búp bê đất sét** (`ALWAYS standing or sitting upright anthropomorphically on TWO short stubby hind legs with two short orange arms at his sides, flat horizontal airplane-wing ears, solid glossy black bead eyes, NO white muzzle pads, wearing smooth lime-green baby bib — STRICTLY NEVER walking, crouching, or lying flat on four legs like a real cat!`).
+     - Đầu quýt tròn nhỏ xíu **nhỏ gấp `3 lần` bề ngang phần bụng/hông bí ngô sọc cam tròn xoe**, kể cả khi quay lưng lại máy quay (`#08`).
+   - **`CAU_VANG` — Bắt Buộc Đứng Bằng `2 Chân Sau`, Đầu Hộp Giày & Cấm Dây Xích (`STRICT BIPEDAL & NO-LEASH LAW`)**:
+     - `CAU_VANG` (`38cm`) **100% mọi cảnh đều đứng/đi bằng 2 chân sau như nhân vật hoạt hình** (`always stands and walks upright anthropomorphically on TWO short hind legs exposing his belly button beneath the shrunken red knitted vest, rectangular shoebox head, moderate jaw opening preserving single white snaggletooth shape, two front paws free at his sides like arms — STRICTLY NEVER standing, sitting, or walking on all four legs!`).
+     - **TUYỆT ĐỐI CẤM DÂY DẮT / DÂY XÍCH CỔ (`STRICTLY NO LEASH, NO ROPE, NO TETHER`)** ở mọi cảnh đi cạnh Bà Tròn (`#06, #07, #09, #11`) — trên cổ chỉ đeo duy nhất túi bùa vải màu kem!
+   - **Khóa Chống Phình To Người (`CHAIR-FIT & FRIDGE-WIDTH HUMAN ANTI-BLOAT LAW` — Cấm `"close-up / medium-wide / upper body from waist up"`)**:
+     - Mọi cảnh có người (`BA_TRON`, `ME_VUONG`, `BO_COI`, `GA_NHON`) **BẮT BUỘC quay góc rộng toàn phòng / trung-viễn hành lang (`Wide full-room / mid-corridor interior shot`)**, nơi nhân vật người chỉ cao **`23%–26%` chiều dọc khung `9:16`**, bề ngang vai bằng **đúng `1` lưng ghế ăn (`12%–14%` chiều ngang khung)**, đỉnh đầu/búi tóc **thấp hơn khung trên cửa gỗ ra vào và chỉ cao `~78%` tủ lạnh bạc**!
+     - **CẤM TUYỆT ĐỐI** các cụm `"close-up"`, `"medium-wide"`, `"medium-full"`, `"upper body from waist up"` trong cả prompt ảnh lẫn prompt video của cảnh có người (gây lỗi phóng đại đầu/người Bà Nội & Con Dâu ở cửa `#07, #10` và bàn bếp `#20, #21`)!
+3. **Dưới Gầm Bàn Ăn Gỗ Sồi `75cm` (`SET_KITCHEN`)**: Đỉnh đầu thú cưng **bắt buộc thấp hơn mặt ghế ăn `45cm` và chỉ cao `38–42%` chân bàn ăn `75cm`**.
+4. **Trên Kệ TV Gỗ Sồi `54cm` (`XAM_DAI_CA` & Bình Gốm Men Rạn Cổ Thấp)**:
+   - Tấm bối cảnh gốc `SET_LIVING.png` (`REF_SET_LIVING_V2.png`) khóa cứng **bình gốm men rạn bụng tròn thấp, cổ ngắn** (`REF_BINH_GOM_THAP.png`, cao `~22cm`, thấp hơn đầu `Mướp Cam` & ngang ngực/yếm xanh — tuyệt đối KHÔNG dùng bình cổ cao!).
+   - Ở các cảnh sàn phòng khách không tương tác trực tiếp với bình (`sh09..sh16`), CHỈ gắn `REF_SET_LIVING_V2` + chip nhân vật (không gắn riêng chip đạo cụ `REF_BINH_GOM_THAP` để tránh AI nhân bản thêm 1 chiếc bình đặt dưới sàn); ở cảnh cận trên kệ TV (`sh20`), gắn tấm `REF_SH18_SHELF_MASTER` + `REF_BINH_GOM_THAP` để khóa 1:1 kích thước mèo – kệ – bình!
+5. **Khóa 2 Chip Ở Pha Video (`STRICT START-FRAME & SCALE LOCK`)**: Khi tạo video trên Google Flow, **CHỈ đính kèm `["KF_<SID>", "VOICE_<SPEAKER>"]`** — tuyệt đối không đính kèm lại tấm `REF_<CHAR>` `16:9`!

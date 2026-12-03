@@ -1,0 +1,29 @@
+{
+  "name": "studio-film-harness",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless Three.js Spatial Blockout + Remotion Code-Driven NLE for 3D Claymation YouTube Studio",
+  "scripts": {
+    "render:3d": "node scripts/render_3d_layout.mjs",
+    "remotion:studio": "remotion studio remotion/index.ts",
+    "remotion:render": "node scripts/render_episode_nle.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/renderer": "4.0.242",
+    "playwright": "^1.49.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242",
+    "three": "^0.170.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.7.2"
+  }
+}
