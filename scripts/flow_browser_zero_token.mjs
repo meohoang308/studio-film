@@ -172,7 +172,51 @@ async function ensureSignedInAndProjectReady(page, projectUrl) {
   }
 }
 
-async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false) {
+function assertPreFlightCreditShield(job, phase, optCfg = {}) {
+  if (phase !== "videos") return;
+  const chips = job.chips || [];
+  const tier = job.videoRenderTier || (chips.length === 1 ? "VEO_FAST_SILENT" : "OMNI_FLASH_DIALOGUE");
+
+  if (chips.some((c) => c.startsWith("REF_"))) {
+    throw new Error(`[CREDIT SHIELD ABORT] ${job.shotId}: 16:9 REF_* chip forbidden in Phase 2 Video (${JSON.stringify(chips)})`);
+  }
+  if (tier === "OMNI_FLASH_DIALOGUE") {
+    if (chips.length !== 2 || !chips[0].startsWith("KF_") || !chips[1].startsWith("VOICE_")) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: OMNI_FLASH_DIALOGUE requires exact 2-Chip Lock [KF_*, VOICE_*], got ${JSON.stringify(chips)}`
+      );
+    }
+  } else if (tier === "VEO_FAST_SILENT") {
+    if (chips.length !== 1 || !chips[0].startsWith("KF_")) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: VEO_FAST_SILENT requires exact 1-Chip Lock [KF_*], got ${JSON.stringify(chips)}`
+      );
+    }
+  }
+
+  if (optCfg.enable_preflight_prompt_firewall !== false) {
+    const p = String(job.prompt || "");
+    const bannedVoice = p.match(/\b(screaming|shrieking|raspy|hoarse|gravelly|high-pitched|squeaky|khàn)\b/i);
+    if (bannedVoice) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: Prompt contains voice-breaking term '${bannedVoice[0]}' — fix before burning Omni credits!`
+      );
+    }
+    const metricLeak = p.match(/\b(\d+\s*cm|1:3)\b/i);
+    if (metricLeak) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: Prompt contains metric text '${metricLeak[0]}' that burns onto floor — fix before burning credits!`
+      );
+    }
+    if (/\bwings?\b/i.test(p) && /(@MuopCam|@CauVang|orange\s+tabby|yellow\s+puppy)/i.test(p)) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: Cross-entity 'wing' keyword alongside pet causes temporal morph — remove before burning credits!`
+      );
+    }
+  }
+}
+
+async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false, optCfg = {}) {
   await dismissOverlays(page);
   const settingsBtn = page
     .locator('button[aria-label="Điều kiện kích hoạt cài đặt"], button[aria-label*="Settings"]')
@@ -232,6 +276,22 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
+    // Enforce Fast / Flash model (never Quality/Pro 5x credit burn!)
+    if (optCfg.enforce_fast_flash_model_only !== false) {
+      const modelDrop = page.locator('.cdk-overlay-pane button:has-text("Quality"), .cdk-overlay-pane button:has-text("Pro"), .cdk-overlay-pane [role="combobox"]').first();
+      if ((await modelDrop.count()) > 0) {
+        const dropTxt = ((await modelDrop.innerText().catch(() => "")) || "").toLowerCase();
+        if (/(quality|pro)/i.test(dropTxt) && !/(fast|flash)/i.test(dropTxt)) {
+          await modelDrop.click({ timeout: 3000 }).catch(() => { });
+          await sleep(350);
+          const fastOpt = page.locator('[role="option"]:has-text("Fast"), [role="menuitem"]:has-text("Fast"), [role="option"]:has-text("Flash"), [role="menuitem"]:has-text("Flash")').first();
+          if ((await fastOpt.count()) > 0) {
+            await fastOpt.click({ timeout: 3000 }).catch(() => { });
+            await sleep(300);
+          }
+        }
+      }
+    }
     const durOpt = page.locator(`.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}")`).first();
     if ((await durOpt.count()) > 0) {
       await durOpt.click({ timeout: 3000 }).catch(() => { });
@@ -240,6 +300,22 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
   }
 
   await dismissOverlays(page);
+
+  // Post-configuration HARD CREDIT SHIELD VERIFICATION before clicking Generate!
+  const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
+  if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
+    throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
+  }
+  if (
+    phase === "videos" &&
+    optCfg.abort_on_quality_or_pro_model !== false &&
+    /\b(quality|pro)\b/i.test(verifiedLabel) &&
+    !/\b(fast|flash)\b/i.test(verifiedLabel)
+  ) {
+    throw new Error(
+      `[CREDIT SHIELD ABORT] Video model is '${verifiedLabel}' (Quality/Pro burns 4x-5x credits!). Switch to Fast/Flash first!`
+    );
+  }
 }
 
 async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, uploadedRegistry) {
@@ -538,10 +614,11 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
   throw lastDlErr || new Error(`Failed downloading ${destFile} after 3 attempts`);
 }
 
-async function executeShotOnPage(page, job, phase, destFile, aspectRatio) {
+async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg = {}) {
   await checkAntiBotOrRateLimit(page);
+  assertPreFlightCreditShield(job, phase, optCfg);
   const isSilentVideo = phase === "videos" && (job.chips || []).length === 1;
-  await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 8, isSilentVideo);
+  await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, isSilentVideo, optCfg);
   await clearComposer(page);
 
   // Force feed scroll to top (scrollTop = 0) before snapshotting so virtualized bottom cards never mount mid-poll!
@@ -641,6 +718,52 @@ async function main() {
     jobs = jobs.filter((j) => cli.onlyShots.has(j.shotId));
   }
 
+  const flowOpts = studioCfg.providers.video_image.options["google-flow-cdp"];
+  const optCfg = studioCfg.omni_credit_optimizer || {};
+  const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
+  const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
+  const aspectRatio = flowOpts.aspect_ratio || "9:16";
+
+  // Apply 04c Omni Credit Optimizer: filter 0-credit Motion-Still & Cached-Reuse jobs before uploading or rendering!
+  const skippedZeroCredit = [];
+  const activeJobs = [];
+  for (const job of jobs) {
+    if (cli.phase === "videos" && job.skipFlowVideo && !cli.force) {
+      skippedZeroCredit.push(job);
+      continue;
+    }
+    if (cli.phase === "images" && job.skip_due_to_cached_reuse && !cli.force) {
+      skippedZeroCredit.push(job);
+      continue;
+    }
+    activeJobs.push(job);
+  }
+
+  if (cli.dryCheck) {
+    for (const j of activeJobs) {
+      assertPreFlightCreditShield(j, cli.phase, optCfg);
+    }
+    const rep = manifest.credit_budget_report || {};
+    console.log(
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio}`
+    );
+    if (cli.phase === "videos" && rep.tier_breakdown) {
+      console.log(
+        `  💰 Credit Budget: OMNI_FLASH_DIALOGUE=${rep.tier_breakdown.OMNI_FLASH_DIALOGUE || 0} | VEO_FAST_SILENT=${rep.tier_breakdown.VEO_FAST_SILENT || 0} | REMOTION_MOTION_STILL_0CREDIT=${rep.tier_breakdown.REMOTION_MOTION_STILL_0CREDIT || 0} | REUSE_CACHED_VIDEO_0CREDIT=${rep.tier_breakdown.REUSE_CACHED_VIDEO_0CREDIT || 0} (Est. Savings ~${rep.weighted_credit_savings_pct || 0}%)`
+      );
+      if (skippedZeroCredit.length > 0) {
+        console.log(`  ⏭ 0-Credit Skipped Shots: ${skippedZeroCredit.map((j) => `${j.shotId}[${j.videoRenderTier}]`).join(", ")}`);
+      }
+      const durDist = activeJobs.reduce((acc, j) => {
+        const k = `${j.durationBucketSec || 6}s`;
+        acc[k] = (acc[k] || 0) + 1;
+        return acc;
+      }, {});
+      console.log(`  ⏱ Min-Safe Duration Buckets: ${JSON.stringify(durDist)} | Pre-Flight Prompt Firewall: PASS`);
+    }
+    return;
+  }
+
   if (cli.phase === "videos" && !fs.existsSync(path.join(epDir, ".harness", "IMAGES_APPROVED.flag"))) {
     console.error(
       "✘ [MANDATORY 2-PHASE GATE] Phase 1 Start-Frame images have not been approved yet!\n" +
@@ -650,14 +773,12 @@ async function main() {
     process.exit(2);
   }
 
-  const flowOpts = studioCfg.providers.video_image.options["google-flow-cdp"];
-  const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
-  const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
-  const aspectRatio = flowOpts.aspect_ratio || "9:16";
-
-  if (cli.dryCheck) {
-    console.log(`✔ Zero-Token CDP Manifest Verified: Phase='${cli.phase}' | Jobs=${jobs.length} | Aspect=${aspectRatio}`);
-    return;
+  if (skippedZeroCredit.length > 0) {
+    console.log(
+      `💰 [04c CREDIT OPTIMIZER] Skipping ${skippedZeroCredit.length} 0-credit shot(s): ${skippedZeroCredit
+        .map((j) => `${j.shotId}(${j.videoRenderTier})`)
+        .join(", ")}`
+    );
   }
 
   const resolvedCdpUrl = await ensureIsolatedChromeCdp(
@@ -675,10 +796,10 @@ async function main() {
   const primaryPage = existingPages.find((p) => p.url().includes("flow.google.com")) || existingPages[0] || (await context.newPage());
   await ensureSignedInAndProjectReady(primaryPage, projectUrl);
 
-  // Pre-flight: auto-upload any missing REF_* / KF_* / VOICE_* ingredients once
+  // Pre-flight: auto-upload any missing REF_* / KF_* / VOICE_* ingredients once (only for activeJobs!)
   const uploadedRegistry = new Map();
   const uniqueChips = new Set();
-  for (const job of jobs) {
+  for (const job of activeJobs) {
     if (!job.skip_due_to_tail_chain) {
       for (const c of job.chips || []) uniqueChips.add(c);
     }
@@ -690,25 +811,25 @@ async function main() {
 
   const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
 
-  for (let i = 0; i < jobs.length; i++) {
-    const job = jobs[i];
+  for (let i = 0; i < activeJobs.length; i++) {
+    const job = activeJobs[i];
     const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
     const destFile = path.join(epDir, "renders", `${job.shotId}${ext}`);
 
     if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
-      console.log(`  ⏭ [${i + 1}/${jobs.length}] ${job.shotId} already exists (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
+      console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
       continue;
     }
 
-    console.log(`▶ [${i + 1}/${jobs.length}] Rendering ${job.shotId}...`);
-    await executeShotOnPage(primaryPage, job, cli.phase, destFile, aspectRatio);
-    if (i < jobs.length - 1) {
+    console.log(`▶ [${i + 1}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`);
+    await executeShotOnPage(primaryPage, job, cli.phase, destFile, aspectRatio, optCfg);
+    if (i < activeJobs.length - 1) {
       await sleep(staggerMs);
     }
   }
 
   await browser.close();
-  console.log(`✔ Completed Zero-Token CDP '${cli.phase}' run (${jobs.length} shots).`);
+  console.log(`✔ Completed Zero-Token CDP '${cli.phase}' run (${activeJobs.length} rendered, ${skippedZeroCredit.length} saved at 0 credits).`);
   process.exit(0);
 }
 

@@ -1,11 +1,13 @@
 {
   "lot_index": 3,
   "shot_range": "ep01_sc03_sh18..ep01_sc04_sh24",
-  "subagent_instruction": "Invoke with Model='flash', open 2-3 Flow tabs, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot.",
+  "subagent_instruction": "Invoke with Model='flash', open 1 Flow tab, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot, SKIP any job with skipFlowVideo=true.",
   "phase1_images": [
     {
       "shotId": "ep01_sc03_sh18",
       "outputKeyframeName": "KF_ep01_sc03_sh18",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -18,6 +20,8 @@
     {
       "shotId": "ep01_sc03_sh19",
       "outputKeyframeName": "KF_ep01_sc03_sh19",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -30,6 +34,8 @@
     {
       "shotId": "ep01_sc04_sh20",
       "outputKeyframeName": "KF_ep01_sc04_sh20",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -44,6 +50,8 @@
     {
       "shotId": "ep01_sc04_sh21",
       "outputKeyframeName": "KF_ep01_sc04_sh21",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -58,6 +66,8 @@
     {
       "shotId": "ep01_sc04_sh21b",
       "outputKeyframeName": "KF_ep01_sc04_sh21b",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -68,6 +78,8 @@
     {
       "shotId": "ep01_sc04_sh22",
       "outputKeyframeName": "KF_ep01_sc04_sh22",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -80,6 +92,8 @@
     {
       "shotId": "ep01_sc04_sh23",
       "outputKeyframeName": "KF_ep01_sc04_sh23",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -93,6 +107,8 @@
     {
       "shotId": "ep01_sc04_sh24",
       "outputKeyframeName": "KF_ep01_sc04_sh24",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -106,6 +122,11 @@
   "phase2_videos": [
     {
       "shotId": "ep01_sc03_sh18",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh18",
@@ -115,6 +136,11 @@
     },
     {
       "shotId": "ep01_sc03_sh19",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh19",
@@ -124,6 +150,11 @@
     },
     {
       "shotId": "ep01_sc04_sh20",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh20",
@@ -133,6 +164,11 @@
     },
     {
       "shotId": "ep01_sc04_sh21",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh21",
@@ -141,15 +177,12 @@
       "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (grandmother gives an affectionate knowing chuckle waving her right hand lightly); main overlapping action (gestures proudly toward the compact glass jar of glazed braised fish beside the open woven bamboo basket on the oak table while young mom smiles gently listening and foreground pets look up eagerly); smooth settle (rests both hands fondly on the wooden chair back beaming warmly). Subtle living background: warm kitchen lighting stays steady with soft rim highlight on glass jar. @VOICE_BA_TRON (the compact plump rounded cartoon clay Vietnamese grandmother with smooth rounded soft-matte clay and designer vinyl toy finish (silky-smooth molded soft-matte clay-vinyl skin, strictly ZERO live-action human skin, black beauty mole near right lip, Northern black velvet hair coil, lavender buttoned shirt, and brown cloth crossbody bag) positioned on the left): Waves gently dismissing the dry kibble bag and pats her braised-fish box affectionately, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with warm loving 70-year-old Northern Vietnamese grandmother voice, gentle mellow female pitch, clear affectionate articulation, sounding warm, witty, and affectionate: \"Xời mấy viên sỏi khô nhạt thếch! Bà kho sẵn hộp cá rô đồng tương bần hết nước chấm!\". While the other character in the center-left (the compact geometric A-line triangle-bodied cartoon clay young mom with smooth rounded soft-matte clay and designer vinyl toy finish matching Grandma and the clay pets (silky-smooth molded soft-matte clay-vinyl skin and pastel-pink apron, strictly ZERO live-action human face or real skin, smooth spherical matte-black top hair bun with diagonal pink comb)) listens silently with lips sealed and keeps mouth tightly closed (keeps mouth tightly closed, blinks politely with hands on pastel-pink apron). While the other character in the center-right (the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green baby bib)) listens silently with lips sealed and keeps mouth tightly closed (keeps mouth tightly closed, stands upright on two short stubby legs crossing stubby paws in mild annoyance). While the other character on the right (the compact bipedal anthropomorphic golden-yellow cartoon clay puppy with smooth rounded soft-matte clay and designer vinyl toy finish STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or rope, clean smooth bare yellow back with ZERO backpack or bag, broad rectangular square-jawed clay head and boxy snout, moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red molded wool vest exposing belly button, beige neck pouch)) listens silently with lips sealed and keeps mouth tightly closed (keeps mouth tightly closed, stands upright on two short hind legs keeps ears steady eagerly at Grandma's fish box). Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     },
     {
-      "shotId": "ep01_sc04_sh21b",
-      "durationBucketSec": 4,
-      "chips": [
-        "KF_ep01_sc04_sh21b"
-      ],
-      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (subtle delicate curl of translucent steam rises softly from the open braised-fish jar); main overlapping action (warm pendant light glints cleanly across the amber glaze contrasting with the dry matte kibble bag); smooth settle (holds crisp graphic contrast steady for comic appetite payoff). Subtle living background: delicate soft warmth shimmers gently above the homemade braised fish.  Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
-    },
-    {
       "shotId": "ep01_sc04_sh22",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh22",
@@ -159,6 +192,11 @@
     },
     {
       "shotId": "ep01_sc04_sh23",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh23",
@@ -168,6 +206,11 @@
     },
     {
       "shotId": "ep01_sc04_sh24",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "veo-fast",
       "durationBucketSec": 4,
       "chips": [
         "KF_ep01_sc04_sh24"

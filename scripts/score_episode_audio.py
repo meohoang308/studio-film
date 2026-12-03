@@ -466,17 +466,28 @@ def main() -> None:
                 }
                 aligned_count += 1
         else:
-            # Silent visual beat: preserve custom pre-trimmed clip (like sh08 zoompan) if no raw audio, else trim cleanly
-            max_sil = float(shot.get("max_silent_dur_sec") or (3.5 if "sh06" in sid else 2.5))
-            if sid == "ep01_sc02_sh08" and trimmed_mp4.exists():
-                eff_dur = float(shot["artifacts"].get("actual_duration_sec", 2.21))
+            # 0-Credit Remotion Motion-Still (`04c-omni-credit-optimizer`): animate keyframe directly in Remotion!
+            if shot.get("video_render_tier") == "REMOTION_MOTION_STILL_0CREDIT" or not src_mp4.exists():
+                eff_dur = float(shot.get("motion_still_duration_sec") or shot.get("max_silent_dur_sec") or 2.3)
+                kf_png = ep_dir / "renders" / f"{sid}_start.png"
+                if kf_png.exists():
+                    shot.setdefault("artifacts", {})["keyframe_start_png"] = f"renders/{kf_png.name}"
+                shot.setdefault("artifacts", {})["color_matched_mp4"] = None
+                shot["artifacts"]["actual_duration_sec"] = round(eff_dur, 3)
+                shot["artifacts"]["trim_end_sec"] = 0.0
+                shot["visual_cut_offset_sec"] = 0.0
             else:
-                eff_dur = min(float(shot.get("artifacts", {}).get("raw_duration_sec") or shot["duration_sec"]), max_sil)
-                trim_silent_video(src_mp4, trimmed_mp4, eff_dur)
-            shot["artifacts"]["color_matched_mp4"] = f"renders/{trimmed_mp4.name}"
-            shot["artifacts"]["actual_duration_sec"] = round(eff_dur, 3)
-            shot["artifacts"]["trim_end_sec"] = 0.0
-            shot["visual_cut_offset_sec"] = 0.0
+                # Silent visual beat: preserve custom pre-trimmed clip (like sh08 zoompan) if no raw audio, else trim cleanly
+                max_sil = float(shot.get("max_silent_dur_sec") or (3.5 if "sh06" in sid else 2.5))
+                if sid == "ep01_sc02_sh08" and trimmed_mp4.exists():
+                    eff_dur = float(shot["artifacts"].get("actual_duration_sec", 2.21))
+                else:
+                    eff_dur = min(float(shot.get("artifacts", {}).get("raw_duration_sec") or shot["duration_sec"]), max_sil)
+                    trim_silent_video(src_mp4, trimmed_mp4, eff_dur)
+                shot["artifacts"]["color_matched_mp4"] = f"renders/{trimmed_mp4.name}"
+                shot["artifacts"]["actual_duration_sec"] = round(eff_dur, 3)
+                shot["artifacts"]["trim_end_sec"] = 0.0
+                shot["visual_cut_offset_sec"] = 0.0
 
         eff_dur_final = float(shot["artifacts"].get("actual_duration_sec", shot["duration_sec"]))
         prev_ad = shot.get("audio_direction") or {}

@@ -1,0 +1,51 @@
+---
+name: 04c-omni-credit-optimizer
+description: Cuts Google Flow / Omni 1.2 / Veo 3.1 video & image credit burn by 50%-65% across all series. Enforces 4-Tier Video Routing (0-credit Remotion Motion-Still for eligible silent inserts/freeze-reactions, 0-credit Selective Video Cache Reuse, Veo 3.1 Fast for motion silent shots, Omni Fast/Flash minimum duration bucket 4s/6s/8s for dialogue), Hard Pre-Flight Credit Shield (blocks Quality/Pro/x2/x4/wrong-chip/morph-word burn before clicking Generate), and 2x2 Grid Phase-1 compression.
+---
+
+# 04c — Omni & Google Flow Credit Optimizer (Shared Core — All Series)
+
+Activate this skill BEFORE running Phase 1 Images or Phase 2 Omni/Veo Videos on any episode. Its goal is **maximum Disney+ visual/audio impact at 35%–50% of normal Google Flow credit cost**, while preserving **100% untouched raw Google Veo color** and the **4-Layer `@VOICE_*` Lock**.
+
+---
+
+## 1. The 4-Tier Video Credit Routing Table
+
+Every shot in `compiled_storyboard.json` is automatically assigned a `video_render_tier` by `scripts/export_flow_dom_macros.py` (which can also be explicitly set per shot):
+
+| Tier (`video_render_tier`) | Flow Credit Cost | When to Use | Execution Engine |
+| :--- | :---: | :--- | :--- |
+| **`REMOTION_MOTION_STILL_0CREDIT`** | **0 credits** | Static/prop/graphic inserts (`TOP_DOWN_INSERT`, doorbell/food macro inserts with no lip-sync, deadpan blink/freeze `REACTION_CUTAWAY` holds <= 2.8s). | Remotion `<MotionStillShot/>` (`ken_burns_push_in`, `deadpan_freeze_zoom`, `top_down_slow_drift`, `snap_zoom_punch`) + `<ImpactShakeWrapper>` + `<FloatingDustMotes>` + 8-Layer Foley SFX. **Zero CSS color filters!** |
+| **`REUSE_CACHED_VIDEO_0CREDIT`** | **0 credits** | Rebuilding/upgrading an episode when specific wide/establishing shots already passed QC (voice, silhouette, raw color) in an archived version. | Copy approved `*_start.png` + `*_raw.mp4` via `uv run python scripts/reuse_approved_video_cache.py`. Skipped automatically by `flow_browser_zero_token.mjs`. |
+| **`VEO_FAST_SILENT`** | **Low (Fast · 4s)** | Silent shots that genuinely require physical locomotion or dynamic creature motion (e.g., walking down hallway, paw tapping glossy wood, cockroach leaping). | Google Flow `Khung hình` (`Frames to Video`) · **`Veo 3.1 - Fast`** · `9:16` · `x1` · `4s` bucket (`1` chip: `[KF_<SID>]`). |
+| **`OMNI_FLASH_DIALOGUE`** | **Optimized (Fast/Flash · Min Dur)** | Speaking shots requiring native Vietnamese lip-sync & `@VOICE_*` identity lock. | Google Flow `Thành phần` (`Ingredients`) · **`Fast / Flash`** · `9:16` · `x1` · strict **2-Chip Lock** (`[KF_<SID>, VOICE_<SPEAKER>]`) · **Minimum safe duration bucket** (`4s` for <= 9 syllables, `6s` for <= 15 syllables, `8s` ONLY for > 15 syllables or multi-beat 2-in-1 clips). |
+
+---
+
+## 2. Hard Pre-Flight Omni Credit Shield (Zero Wasted Re-Rolls)
+
+Before `scripts/flow_browser_zero_token.mjs` clicks `Bắt đầu tạo` on any video job, it MUST pass all 5 automated shield assertions (hard aborting before spending 1 credit if any check fails):
+
+1. **Fast/Flash Model Lock (`NO_QUALITY_PRO_BURN`)**: Inspects the Flow Settings trigger label (`button[aria-label="Điều kiện kích hoạt cài đặt"]`) and active model selector; explicitly chooses `Fast` / `Flash` and **ABORTS** if `Quality` or `Pro` (which burns 4x–5x credits!) remains active.
+2. **Strict `x1` Output Lock (`NO_MULTI_GEN`)**: Verifies `x1` is active (never `x2` or `x4`).
+3. **Exact Chip-Count & Name Verification**:
+   - `OMNI_FLASH_DIALOGUE` (`Thành phần`): **strictly 2 chips** (`KF_<SID>` + `VOICE_<SPEAKER>`). Never attaches 16:9 `REF_*` in Phase 2!
+   - `VEO_FAST_SILENT` (`Khung hình`): **strictly 1 chip** (`KF_<SID>`).
+4. **Anti-Morph & Voice-Lock Prompt Firewall**: Blocks submission if prompt contains banned voice-breaking or morph-trigger strings (`screaming`, `shrieking`, `raspy`, `hoarse`, `gravelly`, `high-pitched`, `squeaky`, `khàn`, `42cm`, `1:3`, or `wings` alongside `@MuopCam`/`@CauVang`).
+5. **Zero-Credit Tier Auto-Skip & Budget Dry-Check**:
+   - Shots with `video_render_tier` in `["REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT"]` are NEVER submitted to Flow Phase 2.
+   - Always preview the exact credit budget before rendering:
+     ```powershell
+     node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase videos --dry-check
+     ```
+
+---
+
+## 3. Additional Credit-Saving Techniques
+
+- **2-in-1 Multi-Beat Tail Reuse**: When a speaking `6s/8s` Omni clip ends with `>= 1.8s` of clean silent reaction, slice that tail in Remotion instead of burning a separate reaction video call.
+- **Phase 1 `2x2` Master Grid Compression (`slice_storyboard_grids.py`)**: Group up to 4 same-room shots into 1 `Nano Banana Pro 2K` `2x2` grid generation to cut Phase 1 image calls by up to **75%** while locking lighting & character scale identically across all 4 panels.
+- **Selective Cache Reuse CLI**:
+  ```powershell
+  uv run python scripts/reuse_approved_video_cache.py --from-archive _archive_ep01a_v13 --to-episode ep01a_khach_que_bam_chuong_802 --shots ep01_sc01_sh02,ep01_sc02_sh06,ep01_sc02_sh07,ep01_sc02_sh09,ep01_sc02_sh13,ep01_sc03_sh16,ep01_sc03_sh18,ep01_sc04_sh20,ep01_sc04_sh21
+  ```

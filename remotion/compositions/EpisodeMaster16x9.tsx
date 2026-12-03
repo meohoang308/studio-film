@@ -559,6 +559,72 @@ const ImpactShakeWrapper: React.FC<{
   );
 };
 
+/**
+ * 0-Credit Omni Optimizer (`04c-omni-credit-optimizer`):
+ * Smooth Pixar-style camera move directly on a Nano Banana Pro keyframe (`0` Flow video credits, ZERO CSS color filters!).
+ */
+const MotionStillShot: React.FC<{
+  src: string;
+  preset?: string | null;
+  totalFrames: number;
+  fullBleedVertical: boolean;
+}> = ({ src, preset = "ken_burns_push_in", totalFrames, fullBleedVertical }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const safeTotal = Math.max(12, totalFrames);
+
+  let scale = 1.0;
+  let tx = 0;
+  let ty = 0;
+
+  if (preset === "deadpan_freeze_zoom") {
+    // Hold completely deadpan for 0.55s, then smooth comic zoom-in on blink beat!
+    const holdEnd = Math.round(0.55 * fps);
+    const zoomProg = spring({
+      frame: Math.max(0, frame - holdEnd),
+      fps,
+      config: { damping: 18, stiffness: 110, mass: 0.9 },
+    });
+    scale = 1.0 + 0.085 * zoomProg;
+    ty = -8 * zoomProg;
+  } else if (preset === "top_down_slow_drift") {
+    scale = interpolate(frame, [0, safeTotal], [1.02, 1.085], { extrapolateRight: "clamp" });
+    tx = interpolate(frame, [0, safeTotal], [-8, 8], { extrapolateRight: "clamp" });
+  } else if (preset === "snap_zoom_punch") {
+    const snap = spring({ frame, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } });
+    scale = 1.0 + 0.11 * snap;
+  } else {
+    // ken_burns_push_in
+    scale = interpolate(frame, [0, safeTotal], [1.0, 1.075], { extrapolateRight: "clamp" });
+    ty = interpolate(frame, [0, safeTotal], [4, -6], { extrapolateRight: "clamp" });
+  }
+
+  const transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+  if (fullBleedVertical) {
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform }} />
+      </AbsoluteFill>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#0c0e14", overflow: "hidden" }}>
+      <Img
+        src={staticFile(src)}
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          filter: "blur(28px) brightness(0.42)",
+          transform: "scale(1.08)",
+        }}
+      />
+      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", transform }} />
+    </AbsoluteFill>
+  );
+};
+
 export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
   storyboard,
   burnSubtitles = false,
@@ -684,10 +750,12 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
         </Sequence>
       ))}
 
-      {/* 2. Frame-0 Lip-Sync Video Track (100% Untouched Raw Google Veo Color + Optional Spring Impact Shake & Sunlit Dust Motes) */}
+      {/* 2. Frame-0 Lip-Sync Video Track & 0-Credit Motion-Still Inserts (100% Untouched Raw Colors) */}
       {scheduledShots.map(({ shot, idx, startFrame, durFrames }) => {
-        const videoRel = shot.artifacts.color_matched_mp4 || shot.artifacts.raw_video_mp4;
+        const isMotionStill = (shot as Record<string, unknown>).video_render_tier === "REMOTION_MOTION_STILL_0CREDIT";
+        const videoRel = isMotionStill ? null : shot.artifacts.color_matched_mp4 || shot.artifacts.raw_video_mp4;
         const fallbackImg = shot.artifacts.keyframe_start_png || shot.artifacts.guide_start_png;
+        const motionStillPreset = ((shot as Record<string, unknown>).motion_still_preset as string | undefined) || "ken_burns_push_in";
         const rawSec = (shot.artifacts as Record<string, unknown>).actual_duration_sec as number | undefined;
         const rawFrames = rawSec ? Math.max(1, Math.round(rawSec * fps)) : durFrames;
         const playFrames = Math.min(durFrames, rawFrames);
@@ -749,7 +817,15 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
                   </AbsoluteFill>
                 )
               ) : fallbackImg ? (
-                <Img src={staticFile(fallbackImg)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <AbsoluteFill>
+                  <MotionStillShot
+                    src={fallbackImg}
+                    preset={motionStillPreset}
+                    totalFrames={durFrames}
+                    fullBleedVertical={fullBleedVertical}
+                  />
+                  {showDust && <FloatingDustMotes />}
+                </AbsoluteFill>
               ) : null}
             </ImpactShakeWrapper>
           </Sequence>

@@ -230,6 +230,18 @@ class ShotSpec(BaseModel):
     room_anchor_id: str
     camera_shot_type: Optional[str] = None
     color_script_lighting: Optional[str] = None
+    video_render_tier: Optional[
+        Literal[
+            "OMNI_FLASH_DIALOGUE",
+            "VEO_FAST_SILENT",
+            "REMOTION_MOTION_STILL_0CREDIT",
+            "REUSE_CACHED_VIDEO_0CREDIT",
+        ]
+    ] = None
+    motion_still_preset: Optional[
+        Literal["ken_burns_push_in", "deadpan_freeze_zoom", "top_down_slow_drift", "snap_zoom_punch"]
+    ] = None
+    motion_still_duration_sec: Optional[float] = Field(default=None, ge=1.0, le=6.0)
     disney_acting_3beat: Optional[DisneyActing3Beat] = None
     visual_polish: Optional[VisualPolishSpec] = None
     duration_sec: Literal[4, 6, 8] = 6

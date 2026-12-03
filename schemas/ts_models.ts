@@ -114,6 +114,18 @@ export const ShotSpecSchema = z.object({
   room_anchor_id: z.string(),
   camera_shot_type: z.string().optional(),
   color_script_lighting: z.string().optional(),
+  video_render_tier: z
+    .enum([
+      "OMNI_FLASH_DIALOGUE",
+      "VEO_FAST_SILENT",
+      "REMOTION_MOTION_STILL_0CREDIT",
+      "REUSE_CACHED_VIDEO_0CREDIT",
+    ])
+    .optional(),
+  motion_still_preset: z
+    .enum(["ken_burns_push_in", "deadpan_freeze_zoom", "top_down_slow_drift", "snap_zoom_punch"])
+    .optional(),
+  motion_still_duration_sec: z.number().optional(),
   visual_polish: VisualPolishSchema.optional(),
   duration_sec: z.union([z.literal(4), z.literal(6), z.literal(8)]),
   visual_cut_offset_sec: z.number().min(-0.35).max(0.4).default(0),

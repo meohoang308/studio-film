@@ -117,6 +117,17 @@
     "download_stagger_ms": 4500,
     "enable_smart_tail_chaining": true
   },
+  "omni_credit_optimizer": {
+    "enabled": true,
+    "enforce_fast_flash_model_only": true,
+    "abort_on_quality_or_pro_model": true,
+    "enforce_x1_output_count": true,
+    "enable_zero_credit_motion_stills": true,
+    "auto_min_duration_bucket": true,
+    "short_dialogue_max_syllables_for_4s": 9,
+    "medium_dialogue_max_syllables_for_6s": 15,
+    "enable_preflight_prompt_firewall": true
+  },
   "concurrency": {
     "enabled": true,
     "tts_async_workers": 8,

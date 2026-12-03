@@ -1,11 +1,13 @@
 {
   "lot_index": 2,
   "shot_range": "ep01_sc02_sh10..ep01_sc03_sh17b",
-  "subagent_instruction": "Invoke with Model='flash', open 2-3 Flow tabs, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot.",
+  "subagent_instruction": "Invoke with Model='flash', open 1 Flow tab, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot, SKIP any job with skipFlowVideo=true.",
   "phase1_images": [
     {
       "shotId": "ep01_sc02_sh10",
       "outputKeyframeName": "KF_ep01_sc02_sh10",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -21,6 +23,8 @@
     {
       "shotId": "ep01_sc02_sh12b",
       "outputKeyframeName": "KF_ep01_sc02_sh12b",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -32,6 +36,8 @@
     {
       "shotId": "ep01_sc02_sh13",
       "outputKeyframeName": "KF_ep01_sc02_sh13",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": "ep01_sc02_sh12b",
       "chips": [
@@ -43,6 +49,8 @@
     {
       "shotId": "ep01_sc03_sh14",
       "outputKeyframeName": "KF_ep01_sc03_sh14",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -55,6 +63,8 @@
     {
       "shotId": "ep01_sc03_sh15",
       "outputKeyframeName": "KF_ep01_sc03_sh15",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -67,6 +77,8 @@
     {
       "shotId": "ep01_sc03_sh16",
       "outputKeyframeName": "KF_ep01_sc03_sh16",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -79,6 +91,8 @@
     {
       "shotId": "ep01_sc03_sh17",
       "outputKeyframeName": "KF_ep01_sc03_sh17",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -91,6 +105,8 @@
     {
       "shotId": "ep01_sc03_sh17b",
       "outputKeyframeName": "KF_ep01_sc03_sh17b",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
@@ -104,6 +120,11 @@
   "phase2_videos": [
     {
       "shotId": "ep01_sc02_sh10",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc02_sh10",
@@ -113,6 +134,11 @@
     },
     {
       "shotId": "ep01_sc02_sh12b",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "veo-fast",
       "durationBucketSec": 4,
       "chips": [
         "KF_ep01_sc02_sh12b"
@@ -121,6 +147,11 @@
     },
     {
       "shotId": "ep01_sc02_sh13",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc02_sh13",
@@ -130,6 +161,11 @@
     },
     {
       "shotId": "ep01_sc03_sh14",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh14",
@@ -139,6 +175,11 @@
     },
     {
       "shotId": "ep01_sc03_sh15",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh15",
@@ -148,6 +189,11 @@
     },
     {
       "shotId": "ep01_sc03_sh16",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh16",
@@ -157,20 +203,17 @@
     },
     {
       "shotId": "ep01_sc03_sh17",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc03_sh17",
         "VOICE_CAU_VANG"
       ],
       "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (yellow puppy nods solemnly with wide sincere eyes); main overlapping action (curves both front paws gently describing a round shape in innocent admiration while tail wags politely behind him); smooth settle (holds a pure beaming grin as orange cat's foreground shoulder freezes stiffly). Subtle living background: soft natural daylight stays constant across honey-oak floor. @VOICE_CAU_VANG (the compact bipedal anthropomorphic golden-yellow cartoon clay puppy with smooth rounded soft-matte clay and designer vinyl toy finish STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or rope, clean smooth bare yellow back with ZERO backpack or bag, broad rectangular square-jawed clay head and boxy snout, moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red molded wool vest exposing belly button, beige neck pouch) positioned on the left): Standing upright on two short hind legs beside the wooden stool, gestures a round circle in the air with both front paws in earnest village admiration, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation, sounding earnest, admiring, and innocently savage: \"Dạ quý tộc thật mà! Ở quê em quả bí tròn cỡ bác là để dành cúng rằm!\". While the other character in the center-left (the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green baby bib)) listens silently with lips sealed and keeps mouth tightly closed (keeps mouth tightly closed, stands upright on the sheepskin rug freezing wide-eyed as his jaw nearly drops in disbelief). Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
-    },
-    {
-      "shotId": "ep01_sc03_sh17b",
-      "durationBucketSec": 4,
-      "chips": [
-        "KF_ep01_sc03_sh17b"
-      ],
-      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (both pets hold dead-still in comic freeze-frame contrast right beside the wooden stool); main overlapping action (orange cat executes two razor-crisp deadpan micro-blinks while his round striped belly tenses subtly and tail tip twitches once as yellow puppy tilts his head happily); smooth settle (orange cat's black bead eyes narrow by a hair signaling imminent explosion). Subtle living background: sheer white balcony curtain drifts faintly behind the closed glass sliding door. Background clay character on the left (the compact bipedal anthropomorphic golden-yellow cartoon clay puppy with smooth rounded soft-matte clay and designer vinyl toy finish STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or rope, clean smooth bare yellow back with ZERO backpack or bag, broad rectangular square-jawed clay head and boxy snout, moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red molded wool vest exposing belly button, beige neck pouch)) listens silently with lips sealed and keeps mouth tightly closed, static soft-matte clay posture with subtle micro-blink only. Background clay character in the center-left (the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green baby bib)) listens silently with lips sealed and keeps mouth tightly closed, static soft-matte clay posture with subtle micro-blink only. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     }
   ]
 }
