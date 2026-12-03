@@ -27,7 +27,16 @@
       "max_speakers_per_shot": 1,
       "require_verbatim_immutable_vocal_anchor": true,
       "require_unhurried_distinct_syllables": true,
-      "banned_voice_breaking_terms": ["screaming", "shrieking", "raspy", "hoarse", "gravelly", "high-pitched", "squeaky", "khàn"],
+      "banned_voice_breaking_terms": [
+        "screaming",
+        "shrieking",
+        "raspy",
+        "hoarse",
+        "gravelly",
+        "high-pitched",
+        "squeaky",
+        "khàn"
+      ],
       "require_dry_acoustics_no_bgm": true
     },
     "ep01_warm_clay_color_target": {
@@ -46,7 +55,10 @@
   "providers": {
     "video_image": {
       "default": "google-flow-cdp",
-      "fallback_chain": ["google-flow-cdp", "animatic-3d"],
+      "fallback_chain": [
+        "google-flow-cdp",
+        "animatic-3d"
+      ],
       "options": {
         "google-flow-cdp": {
           "flow_url": "https://flow.google.com",
@@ -67,18 +79,18 @@
             },
             {
               "id": "acc2",
-              "label": "Flow Account 2",
+              "label": "saodoingoi13@gmail.com",
               "cdp_url": "http://127.0.0.1:9224",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
-              "project_url": "",
+              "project_url": "https://flow.google.com/project/2bc6a1ea-3f45-4063-ae02-ac250c464569",
               "enabled": true
             },
             {
               "id": "acc3",
-              "label": "Flow Account 3",
+              "label": "saodoingoi53@gmail.com",
               "cdp_url": "http://127.0.0.1:9225",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
-              "project_url": "",
+              "project_url": "https://flow.google.com/project/e4bfb98d-4852-4179-bc84-aa6c7eecce34",
               "enabled": true
             }
           ],
@@ -86,7 +98,11 @@
           "video_model": "veo-3.1-fast-omni-native-audio",
           "aspect_ratio": "9:16",
           "longform_youtube_export": "16:9-and-9:16",
-          "allowed_durations_sec": [4, 6, 8],
+          "allowed_durations_sec": [
+            4,
+            6,
+            8
+          ],
           "video_two_chip_lock": true,
           "use_flash_browser_subagent_on_dom_change": true
         },
@@ -97,7 +113,10 @@
     },
     "tts": {
       "default": "flow-native-voice",
-      "fallback_chain": ["flow-native-voice", "edge-tts"],
+      "fallback_chain": [
+        "flow-native-voice",
+        "edge-tts"
+      ],
       "options": {
         "flow-native-voice": {
           "description": "Zero-cost native Vietnamese lip-sync voice generated directly inside Google Flow via @VOICE_<CHAR_ID> ingredients",
@@ -114,7 +133,9 @@
     },
     "music_sfx": {
       "default": "local-synth-bank",
-      "fallback_chain": ["local-synth-bank"],
+      "fallback_chain": [
+        "local-synth-bank"
+      ],
       "options": {
         "local-synth-bank": {
           "description": "100% free local Season Sound Kit + imported Đại Chiến Chung Cư Foley WAV bank"
@@ -123,7 +144,9 @@
     },
     "vision_qc": {
       "default": "local-cv-qc",
-      "fallback_chain": ["local-cv-qc"],
+      "fallback_chain": [
+        "local-cv-qc"
+      ],
       "options": {
         "local-cv-qc": {
           "description": "Zero-token local OpenCV Scale/Exposure check + Laplacian Chain-Frame + Contact Sheet (100% untouched raw Veo video color)",
@@ -180,9 +203,18 @@
   },
   "video_standards": {
     "fps": 24,
-    "preview_resolution": [1920, 1080],
-    "master_4k_resolution": [3840, 2160],
-    "shorts_resolution": [1080, 1920],
+    "preview_resolution": [
+      1920,
+      1080
+    ],
+    "master_4k_resolution": [
+      3840,
+      2160
+    ],
+    "shorts_resolution": [
+      1080,
+      1920
+    ],
     "film_grain_opacity": 0.03,
     "j_cut_min_offset_sec": -0.30,
     "l_cut_max_offset_sec": 0.35
@@ -193,7 +225,10 @@
     "prefer_6s_8s_for_dialogue": true,
     "min_episode_shots": 24,
     "min_silent_breathing_shot_ratio": 0.25,
-    "shorts_split_target_sec": [135, 165],
+    "shorts_split_target_sec": [
+      135,
+      165
+    ],
     "pre_impact_dead_silence_sec": 1.2
   },
   "kaizen_skill_evolution": {

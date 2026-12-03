@@ -166,14 +166,14 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             f"REF_{c['id'].replace('char_', '').upper()}" for c in shot["characters_left_to_right"]
         ]
         prop_chips: List[str] = []
+        raw_act_low = (shot.get("raw_action_detail") or "").lower()
         for pid in shot.get("active_prop_ids", []):
             if pid == "prop_dep_to_ong_hong":
                 prop_chips.append("REF_PROP_DEP_TO_ONG_HONG")
             elif pid == "prop_binh_gom_quy_den_15cu":
                 prop_chips.append("REF_BINH_GOM_THAP")
-            else:
+            elif any(kw in raw_act_low for kw in ("bracelet", "jewelry", "banknotes", "duck ring", "vàng", "vòng vịt")):
                 prop_chips.append("REF_HERO_PROPS")
-        raw_act_low = (shot.get("raw_action_detail") or "").lower()
         if "banknotes" in raw_act_low and "REF_HERO_PROPS" not in prop_chips:
             prop_chips.append("REF_HERO_PROPS")
 

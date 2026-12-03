@@ -59,7 +59,7 @@ CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
         "(shallow f/2.8 bokeh occupying 16%-20% of the foreground side) framing the rival cleanly across depth on the same floor-plank plane."
     ),
     "HIGH_ANGLE_PERCH": (
-        "CINEMATIC HIGH-ANGLE SNIPER PERCH (30-degree downward angle): camera positioned high atop the oak TV cabinet shelf beside the compact short-necked celadon vase, "
+        "CINEMATIC ELEVATED HIGH-ANGLE PERCH (30-degree downward angle): camera positioned high atop the oak TV cabinet beside the compact short-necked celadon vase, "
         "looking diagonally downward across the honey-oak living room arena below."
     ),
     "WORMS_EYE_LOW": (
@@ -83,7 +83,7 @@ CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
         "while tiny bipedal clay pets react expressively on the foreground floor tier."
     ),
     "REACTION_CUTAWAY": (
-        "CINEMATIC DEADPAN REACTION CUTAWAY: crisp intimate character reaction shot holding steady eye-line with subtle brow/ear micro-acting."
+        "CINEMATIC BLANK-FACED REACTION CUTAWAY: crisp expressive character reaction shot holding steady eye-line with subtle brow/ear micro-acting."
     ),
 }
 
@@ -98,8 +98,8 @@ COLOR_SCRIPT_PRESETS: Dict[str, str] = {
         "clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks."
     ),
     "ACT_CRISIS_LOW_KEY": (
-        "PIXAR COLOR SCRIPT [DRAMATIC LOW-KEY CRISIS]: lowered ambient background wall exposure creating focused warm overhead pendant pool "
-        "contrasting against cool slate-cyan kitchen shadows, crisp specular eye catchlights heightening comic panic."
+        "PIXAR COLOR SCRIPT [DRAMATIC LOW-KEY CRISIS]: dimmed moody ambient kitchen walls creating a focused warm overhead pendant pool "
+        "contrasting against cool slate-cyan kitchen shadows, crisp specular eye catchlights heightening comic surprise."
     ),
     "ACT_MIDNIGHT_GOBO": (
         "PIXAR COLOR SCRIPT [MIDNIGHT MOONLIT GOBO]: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows "
@@ -115,17 +115,17 @@ CHAR_CLEAN_LABELS: Dict[str, str] = {
         "the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS "
         "with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, "
         "two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean smooth forehead with ZERO objects on head), "
-        "short flat horizontal cat ears, solid glossy black bead eyes without white sclera, smooth orange cheeks, wearing a lime-green baby bib"
+        "short flat horizontal cat ears, solid glossy black bead eyes without white sclera, smooth orange cheeks, wearing a smooth lime-green cloth bib"
     ),
     "XAM_DAI_CA": (
         "the compact rectangular cube-bodied blue-grey British Shorthair clay cat with a solid square-block torso, "
         "and tiny round black sunglasses pushed up resting flat on his boxy forehead above eyebrows leaving eyes, pink nose, and mouth 100% unobstructed"
     ),
     "CAU_VANG": (
-        "the compact bipedal anthropomorphic golden-yellow rural clay puppy ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a cartoon toddler "
-        "(two front paws free like arms, exposing round belly button below shrunken red knitted wool vest, beige cloth neck amulet pouch, "
-        "clean smooth bare yellow clay back with STRICTLY NO backpack, NO schoolbag, "
-        "STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO LEASH, NO ROPE, NO TETHER!), "
+        "the compact bipedal anthropomorphic golden-yellow rural clay puppy figurine ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful cartoon mascot "
+        "(two front paws free like little arms, wearing a short red knitted wool vest over his smooth round yellow tummy, beige cloth charm pouch around neck, "
+        "plain smooth yellow clay back with STRICTLY NO backpack and NO bag, "
+        "STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), "
         "with a broad rectangular square-jawed clay head and boxy snout, single white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright pointed right ear"
     ),
     "CUC_BOT": (
@@ -158,17 +158,17 @@ CLAY_VIDEO_CHAR_LABELS: Dict[str, str] = {
         "with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, "
         "keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, "
         "short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, "
-        "NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green baby bib)"
+        "NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green cloth bib)"
     ),
     "XAM_DAI_CA": (
         "the compact rectangular cube-bodied blue-grey cartoon clay cat with smooth soft-matte clay and designer vinyl toy finish "
         "(strictly ZERO real animal fur, solid square-block clay torso with tiny round black sunglasses resting flat on his boxy clay forehead above eyebrows)"
     ),
     "CAU_VANG": (
-        "the compact bipedal anthropomorphic golden-yellow cartoon clay puppy with smooth rounded soft-matte clay and designer vinyl toy finish "
-        "STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or rope, clean smooth bare yellow back with ZERO backpack or bag, "
+        "the compact bipedal anthropomorphic golden-yellow cartoon clay puppy figurine with smooth rounded soft-matte clay and designer vinyl toy finish "
+        "STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or cord, plain smooth yellow back with ZERO backpack or bag, "
         "broad rectangular square-jawed clay head and boxy snout, "
-        "moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red molded wool vest exposing belly button, beige neck pouch)"
+        "moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, short red molded wool vest over smooth yellow tummy, beige cloth charm pouch)"
     ),
     "CUC_BOT": (
         "the tiny round-headed cartoon clay toddler with smooth rounded soft-matte clay and designer vinyl toy finish "
@@ -515,10 +515,19 @@ def compile_shot_prompts(
             )
 
     prop_descs = []
+    raw_low = raw_action.lower()
     for pid in shot.get("active_prop_ids", []):
         pmeta = props_map.get(pid, {})
-        if pmeta.get("name"):
-            prop_descs.append(pmeta["name"])
+        pname = pmeta.get("name") or ""
+        if not pname:
+            continue
+        # Only emit explicit visual prop clause when visibly featured in the shot action (prevents stray jewelry boxes or rubber ducks on floor!)
+        if pid == "prop_binh_gom_quy_den_15cu" and ("vase" in raw_low or "celadon" in raw_low or "bình" in raw_low):
+            prop_descs.append("compact squat plump round-bellied short-necked pale-green crackle-glaze celadon ceramic jar-vase")
+        elif pid == "prop_dep_to_ong_hong" and ("slipper" in raw_low or "dép" in raw_low):
+            prop_descs.append(pname)
+        elif any(kw in raw_low for kw in ("bracelet", "jewelry", "banknotes", "duck ring", "vòng vịt", "vàng")):
+            prop_descs.append(pname)
     prop_sentence = f" Key tactile prop in frame: {'; '.join(prop_descs)}." if prop_descs else ""
 
     style_header = (

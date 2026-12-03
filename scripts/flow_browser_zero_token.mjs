@@ -133,9 +133,30 @@ function resolveLocalIngredientPath(chipName, seriesDir, epDir) {
 }
 
 async function dismissOverlays(page) {
-  if ((await page.locator(".cdk-overlay-pane").count()) > 0) {
-    await page.keyboard.press("Escape").catch(() => { });
-    await sleep(300);
+  for (let pass = 0; pass < 3; pass++) {
+    const hasOverlay = await page
+      .evaluate(() => Boolean(document.querySelector(".cdk-overlay-pane, .cdk-overlay-backdrop-showing")))
+      .catch(() => false);
+    if (!hasOverlay) return;
+    // First try clicking persistent onboarding/changelog dialog CTA with real Playwright pointer click!
+    const modalCta = page
+      .locator(
+        '.cdk-overlay-pane button:has-text("Get started"), .cdk-overlay-pane button:has-text("Bắt đầu"), .cdk-overlay-pane button:has-text("Got it"), .cdk-overlay-pane button:has-text("Đã hiểu"), .cdk-overlay-pane button:has-text("Continue")'
+      )
+      .first();
+    if ((await modalCta.count().catch(() => 0)) > 0) {
+      await modalCta.click({ force: true, timeout: 3000 }).catch(() => {});
+      await sleep(700);
+      continue;
+    }
+    await page.keyboard.press("Escape").catch(() => {});
+    await sleep(350);
+    const stillThere = await page
+      .evaluate(() => Boolean(document.querySelector(".cdk-overlay-backdrop-showing")))
+      .catch(() => false);
+    if (!stillThere) return;
+    await page.locator(".cdk-overlay-backdrop-showing").first().click({ force: true, timeout: 2000 }).catch(() => {});
+    await sleep(400);
   }
 }
 
@@ -161,13 +182,32 @@ async function checkAntiBotOrRateLimit(page) {
   }
 }
 
+const EDITOR_SEL =
+  'div[aria-label="Bạn muốn tạo những gì?"]:visible, div[aria-label="What do you want to create?"]:visible, div.ProseMirror[contenteditable="true"]:visible';
+const SETTINGS_SEL =
+  'button[aria-label="Điều kiện kích hoạt cài đặt"]:visible, button[aria-label="Settings trigger"]:visible, button[aria-label*="Settings trigger"]:visible';
+const ADD_ING_SEL =
+  'button[aria-label="Thêm thành phần vào ô nhập câu lệnh"]:visible, button[aria-label="Add ingredients to the prompt box"]:visible';
+const GEN_BTN_SEL =
+  'button[aria-label="Bắt đầu tạo"]:visible, button[aria-label="Start generation"]:visible';
+
+async function closeRightAgentSidebar(page) {
+  const closeBtn = page.locator('button:has-text("right_panel_close"):visible').first();
+  if ((await closeBtn.count().catch(() => 0)) > 0) {
+    await closeBtn.click({ force: true, timeout: 3000 }).catch(() => {});
+    await sleep(500);
+  }
+}
+
 async function ensureSignedInAndProjectReady(page, projectUrl) {
   if (!page.url().startsWith("https://flow.google.com/project/")) {
     await page.goto(projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
   }
   await sleep(1500);
+  await dismissOverlays(page);
+  await closeRightAgentSidebar(page);
   await checkAntiBotOrRateLimit(page);
-  const editorLoc = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]');
+  const editorLoc = page.locator(EDITOR_SEL);
   if ((await editorLoc.count()) === 0) {
     console.log("⏸ Waiting for Google Flow editor to become visible (up to 60s)...");
     await editorLoc.first().waitFor({ state: "visible", timeout: 60000 });
@@ -220,9 +260,7 @@ function assertPreFlightCreditShield(job, phase, optCfg = {}) {
 
 async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false, optCfg = {}) {
   await dismissOverlays(page);
-  const settingsBtn = page
-    .locator('button[aria-label="Điều kiện kích hoạt cài đặt"], button[aria-label*="Settings"]')
-    .first();
+  const settingsBtn = page.locator(SETTINGS_SEL).first();
   if ((await settingsBtn.count()) === 0) return;
 
   const labelNow = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
@@ -241,7 +279,9 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
   await sleep(450);
 
   if (phase === "images") {
-    const imgRadio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("Hình ảnh")').first();
+    const imgRadio = page
+      .locator('.cdk-overlay-pane [role="radio"]:has-text("Hình ảnh"), .cdk-overlay-pane [role="radio"]:has-text("Image")')
+      .first();
     if ((await imgRadio.count()) > 0) {
       await imgRadio.click({ timeout: 3000 });
       await sleep(300);
@@ -256,14 +296,33 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
+    // Enforce Nano Banana Pro model in image mode (never let secondary accounts fall back to Imagen!)
+    const imgModelDrop = page
+      .locator('.cdk-overlay-pane button:has-text("Imagen"), .cdk-overlay-pane button:has-text("Banana"), .cdk-overlay-pane [role="combobox"]')
+      .first();
+    if ((await imgModelDrop.count()) > 0) {
+      const mTxt = ((await imgModelDrop.innerText().catch(() => "")) || "").toLowerCase();
+      if (!mTxt.includes("banana pro")) {
+        await imgModelDrop.click({ timeout: 3000 }).catch(() => {});
+        await sleep(350);
+        const nbPro = page
+          .locator('[role="option"]:has-text("Nano Banana Pro"), [role="menuitem"]:has-text("Nano Banana Pro"), [role="option"]:has-text("Banana Pro")')
+          .first();
+        if ((await nbPro.count()) > 0) {
+          await nbPro.click({ timeout: 3000 }).catch(() => {});
+          await sleep(300);
+        }
+      }
+    }
   } else {
     const vidRadio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("Video")').first();
     if ((await vidRadio.count()) > 0) {
       await vidRadio.click({ timeout: 3000 });
       await sleep(300);
     }
-    const subModeLabel = isSilentVideo ? "Khung hình" : "Thành phần";
-    const subRadio = page.locator(`.cdk-overlay-pane [role="radio"]:has-text("${subModeLabel}")`).first();
+    const subRadio = isSilentVideo
+      ? page.locator('.cdk-overlay-pane [role="radio"]:has-text("Khung hình"), .cdk-overlay-pane [role="radio"]:has-text("Frames")').first()
+      : page.locator('.cdk-overlay-pane [role="radio"]:has-text("Thành phần"), .cdk-overlay-pane [role="radio"]:has-text("Ingredients")').first();
     if ((await subRadio.count()) > 0) {
       await subRadio.click({ timeout: 3000 });
       await sleep(300);
@@ -294,7 +353,11 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
         }
       }
     }
-    const durOpt = page.locator(`.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}")`).first();
+    const durOpt = page
+      .locator(
+        `.cdk-overlay-pane button:has-text("${durationSec} giây"), .cdk-overlay-pane button:has-text("${durationSec}s"), .cdk-overlay-pane [role="radio"]:has-text("${durationSec}")`
+      )
+      .first();
     if ((await durOpt.count()) > 0) {
       await durOpt.click({ timeout: 3000 }).catch(() => { });
       await sleep(250);
@@ -321,10 +384,10 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
 }
 
 async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, uploadedRegistry) {
-  if (uploadedRegistry.has(chipName)) return;
+  if (uploadedRegistry.has(chipName)) return false;
   await dismissOverlays(page);
 
-  const plusBtn = page.locator('button[aria-label="Thêm thành phần vào ô nhập câu lệnh"]').first();
+  const plusBtn = page.locator(ADD_ING_SEL).first();
   if ((await plusBtn.count()) > 0) {
     await plusBtn.click({ timeout: 4000 });
     await sleep(450);
@@ -342,7 +405,7 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
       if (exists) {
         await dismissOverlays(page);
         uploadedRegistry.set(chipName, true);
-        return;
+        return false;
       }
     }
   }
@@ -361,9 +424,12 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
     await clearSearch.fill("");
     await sleep(350);
   }
+  const uploadBtn = page
+    .locator('.cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên"), .cdk-overlay-pane button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload")')
+    .first();
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser", { timeout: 10000 }),
-    page.locator('.cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên")').first().click({ timeout: 4000 }),
+    uploadBtn.click({ timeout: 4000 }),
   ]);
   await chooser.setFiles(localFilePath);
   // Wait 9s so Google Flow's background AI captioner finishes BEFORE we lock the card's title to `chipName`!
@@ -372,15 +438,15 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
 
   // Explicitly rename the newly uploaded top card [0] to `chipName` so `.cdk-overlay-pane input` always finds it!
   await page.evaluate(() => {
-    const btns = Array.from(document.querySelectorAll('button[aria-label="Tuỳ chọn khác"]')).filter(
-      (b) => b.getBoundingClientRect().width > 4
-    );
+    const btns = Array.from(
+      document.querySelectorAll('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')
+    ).filter((b) => b.getBoundingClientRect().width > 4 && b.getBoundingClientRect().y > 70);
     btns[0]?.click();
   });
   await sleep(450);
   const clickedRen = await page.evaluate(() => {
     const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
-      (i.innerText || "").includes("Đổi tên")
+      /Đổi tên|Rename/i.test(i.innerText || "")
     );
     if (item) {
       item.click();
@@ -402,26 +468,29 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
 
 async function clearComposer(page) {
   await dismissOverlays(page);
-  // Click 'Xoá câu lệnh' AND any individual chip close ('close' / 'Xoá thành phần') buttons inside composer
+  // Click 'Xoá câu lệnh'/'Clear prompt' AND any individual chip close buttons inside composer
   await page.evaluate(() => {
     const clearAll = Array.from(document.querySelectorAll("button")).find((b) =>
-      /xoá câu lệnh|xóa câu lệnh/i.test(b.getAttribute("aria-label") || "")
+      /xoá câu lệnh|xóa câu lệnh|clear prompt/i.test(b.getAttribute("aria-label") || "")
     );
     if (clearAll) clearAll.click();
-    const ed = document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]');
+    const ed =
+      document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
+      document.querySelector('div[aria-label="What do you want to create?"]') ||
+      document.querySelector('div.ProseMirror[contenteditable="true"]');
     const box = ed?.closest("form") || ed?.parentElement?.parentElement?.parentElement;
     if (box) {
       Array.from(box.querySelectorAll("button")).forEach((b) => {
         const t = (b.innerText || "").trim().toLowerCase();
         const a = (b.getAttribute("aria-label") || "").toLowerCase();
-        if (t === "close" || a.includes("xoá") || a.includes("xóa") || a.includes("remove")) {
+        if (t === "close" || a.includes("xoá") || a.includes("xóa") || a.includes("remove") || a.includes("delete")) {
           b.click();
         }
       });
     }
   });
   await sleep(300);
-  const editor = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]').first();
+  const editor = page.locator(EDITOR_SEL).first();
   await editor.click({ timeout: 4000 }).catch(() => {});
   await page.keyboard.press("Control+A");
   await page.keyboard.press("Backspace");
@@ -432,8 +501,12 @@ async function attachIngredientChip(page, chipName) {
   await dismissOverlays(page);
   for (let openTry = 0; openTry < 3; openTry++) {
     await page.evaluate(() => {
-      const btn = document.querySelector('button[aria-label="Thêm thành phần vào ô nhập câu lệnh"]');
-      btn?.click();
+      const btns = Array.from(
+        document.querySelectorAll(
+          'button[aria-label="Thêm thành phần vào ô nhập câu lệnh"], button[aria-label="Add ingredients to the prompt box"]'
+        )
+      ).filter((b) => b.getBoundingClientRect().width > 4);
+      btns[0]?.click();
     });
     await sleep(550);
     if ((await page.locator(".cdk-overlay-pane input").count()) > 0) break;
@@ -451,7 +524,13 @@ async function attachIngredientChip(page, chipName) {
     const upper = target.toUpperCase();
     const btns = Array.from(pane.querySelectorAll("button")).filter((b) => {
       const txt = (b.innerText || b.getAttribute("aria-label") || "").trim().toUpperCase();
-      return txt.includes(upper) && !txt.includes("TẢI NỘI DUNG") && !txt.includes("THÊM VÀO CÂU LỆNH");
+      return (
+        txt.includes(upper) &&
+        !txt.includes("TẢI NỘI DUNG") &&
+        !txt.includes("UPLOAD") &&
+        !txt.includes("THÊM VÀO CÂU LỆNH") &&
+        !txt.includes("ADD TO PROMPT")
+      );
     });
     if (btns.length > 0) {
       btns[0].click();
@@ -476,7 +555,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       const findMoreInAncestors = (el) => {
         let cur = el;
         for (let d = 0; d < 8 && cur; d++) {
-          const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"]');
+          const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]');
           if (m && m.getBoundingClientRect().width > 4) return m;
           cur = cur.parentElement;
         }
@@ -492,9 +571,9 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           }
         }
       }
-      const moreBtns = Array.from(document.querySelectorAll('button[aria-label="Tuỳ chọn khác"]')).filter(
-        (b) => b.getBoundingClientRect().width > 4
-      );
+      const moreBtns = Array.from(
+        document.querySelectorAll('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')
+      ).filter((b) => b.getBoundingClientRect().width > 4 && b.getBoundingClientRect().y > 70);
       if (moreBtns.length > 0) {
         moreBtns[0].click();
         return true;
@@ -503,7 +582,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
     }, newAsbSrc);
   };
 
-  // 1. Rename Start-Frame card to `KF_<shotId>` ONLY if we find 'Tuỳ chọn khác' strictly inside that card's own ancestor (never fallback to btns[0]!)
+  // 1. Rename Start-Frame card to `KF_<shotId>` ONLY if we find 'Tuỳ chọn khác'/'More options' strictly inside that card's own ancestor!
   if (renameTo) {
     await dismissOverlays(page);
     const clickedExactMore = await page.evaluate((targetSrc) => {
@@ -514,7 +593,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       for (let d = 0; d < 12 && cur; d++) {
         // Stop before hitting the multi-card grid container!
         if (cur.querySelectorAll?.('img[src*="/asb/"]').length > 1) break;
-        const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"]');
+        const m = cur.querySelector?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]');
         if (m) {
           m.click();
           return true;
@@ -528,7 +607,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       await sleep(450);
       const clickedRen = await page.evaluate(() => {
         const item = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
-          (i.innerText || "").includes("Đổi tên")
+          /Đổi tên|Rename/i.test(i.innerText || "")
         );
         if (item) {
           item.click();
@@ -585,13 +664,13 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
 
       await page.evaluate(() => {
         const dl = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
-          (i.innerText || "").includes("Tải xuống")
+          /Tải xuống|Download/i.test(i.innerText || "")
         );
         dl?.click();
       });
       await sleep(450);
 
-      const subChoice = ["720p", "1080p", "Gốc"];
+      const subChoice = ["720p", "1080p", "Gốc", "Original"];
       await page.evaluate((choices) => {
         const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
         for (const c of choices) {
@@ -633,23 +712,28 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   });
   await sleep(300);
 
-  // Snapshot existing /asb/ media URLs before submitting
+  // Snapshot existing /asb/ media URLs and existing policy-rejection banners before submitting
   const prevAsbUrls = new Set(
     await page.evaluate(() => Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src))
   );
+  const prevRejectCount = await page.evaluate(() => {
+    const txt = document.body?.innerText || "";
+    return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách/gi) || []).length;
+  });
 
   // Attach each required chip cleanly
   for (const chip of job.chips || []) {
     await attachIngredientChip(page, chip);
   }
 
-  // Enter prompt into ProseMirror editor (`Bạn muốn tạo những gì?`)
-  const editor = page.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]').first();
+  // Enter prompt into ProseMirror editor (VI or EN)
+  const editor = page.locator(EDITOR_SEL).first();
   await editor.click({ timeout: 4000 });
   await editor.fill(job.prompt).catch(async () => {
     await page.evaluate((txt) => {
       const ed =
         document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
+        document.querySelector('div[aria-label="What do you want to create?"]') ||
         document.querySelector('div.ProseMirror[contenteditable="true"]');
       if (ed) {
         ed.focus();
@@ -659,15 +743,18 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   });
   await sleep(800);
 
-  // Click Generate (`Bắt đầu tạo`)
-  const genBtn = page.locator('button[aria-label="Bắt đầu tạo"]').first();
+  // Click Generate (`Bắt đầu tạo` or `Start generation`)
+  const genBtn = page.locator(GEN_BTN_SEL).first();
   await genBtn.click({ timeout: 5000 });
   console.log(`  ⏳ [${job.shotId}] Submitted (${phase}) chips=${JSON.stringify(job.chips)}`);
 
   // Verify submission actually cleared the composer (if still populated after 2.5s, re-click once cleanly)
   await sleep(2500);
   const stillUnsent = await page.evaluate(() => {
-    const ed = document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]');
+    const ed =
+      document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
+      document.querySelector('div[aria-label="What do you want to create?"]') ||
+      document.querySelector('div.ProseMirror[contenteditable="true"]');
     return (ed?.innerText || "").trim().length > 40;
   });
   if (stillUnsent) {
@@ -684,21 +771,31 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   while (Date.now() - t0 < timeoutMs) {
     await sleep(3000);
     await checkAntiBotOrRateLimit(page);
-    const foundSrc = await page.evaluate((knownList) => {
-      window.scrollTo(0, 0);
-      const known = new Set(knownList);
-      // Check top 8 newest cards in feed so virtual-scroll lazy-loading at bottom never triggers false hits!
-      const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 8);
-      for (const img of imgs) {
-        if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
-          return img.src;
+    const pollState = await page.evaluate(
+      ({ knownList, baseRejects }) => {
+        window.scrollTo(0, 0);
+        const known = new Set(knownList);
+        const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 8);
+        for (const img of imgs) {
+          if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
+            return { foundSrc: img.src, rejected: false };
+          }
         }
-      }
-      return null;
-    }, Array.from(prevAsbUrls));
+        const txt = document.body?.innerText || "";
+        const rejNow = (txt.match(/Không thành công|violate our policies|vi phạm các chính sách/gi) || []).length;
+        if (rejNow > baseRejects) {
+          return { foundSrc: null, rejected: true };
+        }
+        return { foundSrc: null, rejected: false };
+      },
+      { knownList: Array.from(prevAsbUrls), baseRejects: prevRejectCount }
+    );
 
-    if (foundSrc) {
-      newAsbSrc = foundSrc;
+    if (pollState.rejected) {
+      throw new Error(`[POLICY REJECT] [${job.shotId}] Google Flow rejected prompt (0 credits charged) — sanitize sensitive words!`);
+    }
+    if (pollState.foundSrc) {
+      newAsbSrc = pollState.foundSrc;
       await sleep(1500);
       break;
     }
@@ -907,9 +1004,11 @@ async function main() {
         await projPage.goto(targetProjUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
       }
       await sleep(1200);
+      await dismissOverlays(projPage);
+      await closeRightAgentSidebar(projPage);
       await checkAntiBotOrRateLimit(projPage);
 
-      const editorLoc = projPage.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]');
+      const editorLoc = projPage.locator(EDITOR_SEL);
       const waitMs = spec.id === "acc1" ? 60000 : 12000;
       const ready = await editorLoc
         .first()
@@ -963,27 +1062,27 @@ async function main() {
       if (myCursor >= pendingJobs.length) break;
       const { job, destFile, idx } = pendingJobs[myCursor];
 
-      // On-demand per-worker ingredient upload (each account uploads ONLY the chips its pulled shots need!)
-      let uploadedNow = false;
-      for (const chip of job.chips || []) {
-        if (!worker.uploadedRegistry.has(chip)) {
-          const localPath = resolveLocalIngredientPath(chip, seriesDir, epDir);
-          const didUp = await uploadMissingIngredientFromDisk(worker.page, chip, localPath, worker.uploadedRegistry);
-          if (didUp) uploadedNow = true;
-        }
-      }
-      if (uploadedNow) {
-        console.log(`  🔄 [${worker.id}] Reloading Flow project cleanly after auto-uploading ingredient(s)...`);
-        await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
-        await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
-      }
-
       console.log(
         `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`
       );
       let shotOk = false;
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
+          // On-demand per-worker ingredient upload inside retry guard (each account uploads ONLY chips its shots need!)
+          let uploadedNow = false;
+          for (const chip of job.chips || []) {
+            if (!worker.uploadedRegistry.has(chip)) {
+              const localPath = resolveLocalIngredientPath(chip, seriesDir, epDir);
+              const didUp = await uploadMissingIngredientFromDisk(worker.page, chip, localPath, worker.uploadedRegistry);
+              if (didUp) uploadedNow = true;
+            }
+          }
+          if (uploadedNow) {
+            console.log(`  🔄 [${worker.id}] Reloading Flow project cleanly after auto-uploading ingredient(s)...`);
+            await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+            await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
+          }
+
           await executeShotOnPage(worker.page, job, cli.phase, destFile, aspectRatio, optCfg);
           shotOk = true;
           completedCount++;
