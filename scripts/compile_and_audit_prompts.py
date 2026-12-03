@@ -89,17 +89,18 @@ CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
 
 COLOR_SCRIPT_PRESETS: Dict[str, str] = {
     "ACT_WARM_MORNING_BAO": (
-        "PIXAR COLOR SCRIPT [HIGH-KEY WARM MORNING]: inviting warm 3200K golden morning indoor illumination balanced with soft 5600K sunlit balcony bounce, "
-        "crisp warm rim light cleanly separating matte-clay silhouettes from cream walls, subtle warm subsurface scattering glow on clay ears and cheeks, "
+        "NATURAL WARM MORNING LIGHTING: inviting warm 3200K golden morning indoor illumination balanced with soft natural daylight bounce, "
+        "crisp warm rim light cleanly separating matte-clay silhouettes from cream walls, subtle warm glow on clay ears and cheeks, "
         "and tiny crisp white specular catchlights in glossy black eyes."
     ),
     "ACT_SPARRING_CONTRAST": (
-        "PIXAR COLOR SCRIPT [RIVALRY CONTRAST]: sculpted neutral-warm key light contrasting against crisp 5600K cool balcony daylight edge, "
+        "NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), "
         "clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks."
     ),
     "ACT_CRISIS_LOW_KEY": (
-        "PIXAR COLOR SCRIPT [DRAMATIC LOW-KEY CRISIS]: dimmed moody ambient kitchen walls creating a focused warm overhead pendant pool "
-        "contrasting against cool slate-cyan kitchen shadows, crisp specular eye catchlights heightening comic surprise."
+        "NATURAL WARM KITCHEN LIGHTING: consistent warm golden honey-oak kitchen daylight with glowing warm pendant light above the dining table "
+        "(preserving natural warm cream walls and warm wood color matching previous kitchen shots — strictly NO dark blue/cyan tint!), "
+        "crisp specular eye catchlights heightening comic surprise."
     ),
     "ACT_MIDNIGHT_GOBO": (
         "PIXAR COLOR SCRIPT [MIDNIGHT MOONLIT GOBO]: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows "

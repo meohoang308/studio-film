@@ -181,10 +181,14 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
         if room_chip == "REF_SET_LIVING" and (ep_dir.parent.parent / "flow_upload_refs" / "REF_SET_LIVING_V2.png").exists():
             room_chip = "REF_SET_LIVING_V2"
         char_chips = [room_chip] + char_only_chips + prop_chips
+        anchor_chips = shot.get("anchor_chips")
         anchor_kf_sid = shot.get("anchor_keyframe_shot_id")
-        if anchor_kf_sid:
+        if anchor_chips:
+            p1_chips = list(anchor_chips)[:6]
+            p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
+        elif anchor_kf_sid:
             # 1-Chip Master Ensemble Anchor: preserves 100% identical 3D sculpted faces & room lighting across multi-character shots!
-            p1_chips = [f"KF_{anchor_kf_sid}"]
+            p1_chips = [f"V3KF_{anchor_kf_sid}"]
             p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
         else:
             p1_chips = char_chips[:6]

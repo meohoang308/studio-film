@@ -115,8 +115,8 @@ function resolveLocalIngredientPath(chipName, seriesDir, epDir) {
       if (fs.existsSync(candidateLower)) return candidateLower;
     }
   }
-  if (chipName.startsWith("KF_") || chipName.startsWith("V2KF_")) {
-    const sid = chipName.replace(/^(V2)?KF_/, "").replace(/_EXACT$/, "");
+  if (/^(V\d+)?KF_/.test(chipName)) {
+    const sid = chipName.replace(/^(V\d+)?KF_/, "").replace(/_EXACT$/, "");
     const kfPath = path.join(epDir, "renders", `${sid}_start.png`);
     if (fs.existsSync(kfPath)) {
       // Stage with exact `<chipName>.png` filename so Google Flow indexes it uniquely with zero collision!
@@ -255,13 +255,13 @@ function assertPreFlightCreditShield(job, phase, optCfg = {}) {
     throw new Error(`[CREDIT SHIELD ABORT] ${job.shotId}: 16:9 REF_* chip forbidden in Phase 2 Video (${JSON.stringify(chips)})`);
   }
   if (tier === "OMNI_FLASH_DIALOGUE") {
-    if (chips.length !== 2 || !/^(V2)?KF_/.test(chips[0]) || !chips[1].startsWith("VOICE_")) {
+    if (chips.length !== 2 || !/^(V\d+)?KF_/.test(chips[0]) || !chips[1].startsWith("VOICE_")) {
       throw new Error(
         `[CREDIT SHIELD ABORT] ${job.shotId}: OMNI_FLASH_DIALOGUE requires exact 2-Chip Lock [KF_*, VOICE_*], got ${JSON.stringify(chips)}`
       );
     }
   } else if (tier === "VEO_FAST_SILENT") {
-    if (chips.length !== 1 || !/^(V2)?KF_/.test(chips[0])) {
+    if (chips.length !== 1 || !/^(V\d+)?KF_/.test(chips[0])) {
       throw new Error(
         `[CREDIT SHIELD ABORT] ${job.shotId}: VEO_FAST_SILENT requires exact 1-Chip Lock [KF_*], got ${JSON.stringify(chips)}`
       );
