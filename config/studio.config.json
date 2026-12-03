@@ -53,8 +53,35 @@
           "default_project_url": "https://flow.google.com/project/cc676596-0ffc-444c-9fe0-cb9e9a0fe113",
           "cdp_url": "http://127.0.0.1:9222",
           "launcher_cmd": "scripts\\open_chrome_flow.cmd",
+          "pool_launcher_cmd": "scripts\\open_chrome_flow_pool.cmd",
           "chrome_user_data_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
           "auto_launch_isolated_chrome": true,
+          "flow_account_pool": [
+            {
+              "id": "acc1",
+              "label": "quytat.qt@gmail.com (Primary)",
+              "cdp_url": "http://127.0.0.1:9223",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
+              "project_url": "https://flow.google.com/project/cc676596-0ffc-444c-9fe0-cb9e9a0fe113",
+              "enabled": true
+            },
+            {
+              "id": "acc2",
+              "label": "Flow Account 2",
+              "cdp_url": "http://127.0.0.1:9224",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
+              "project_url": "",
+              "enabled": true
+            },
+            {
+              "id": "acc3",
+              "label": "Flow Account 3",
+              "cdp_url": "http://127.0.0.1:9225",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
+              "project_url": "",
+              "enabled": true
+            }
+          ],
           "keyframe_model": "nano-banana-pro",
           "video_model": "veo-3.1-fast-omni-native-audio",
           "aspect_ratio": "9:16",

@@ -14,11 +14,16 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
 - Launching Chrome via **`scripts\open_chrome_flow.cmd`** with a dedicated **`--user-data-dir="%LOCALAPPDATA%\Google\Chrome-Flow-Studio"`** alongside **`--remote-debugging-port=9222`** opens `http://127.0.0.1:9222` directly for `chromium.connectOverCDP` with **ZERO `"Allow remote debugging"` popups**, native local disk `setInputFiles` upload (`REF_*`, `KF_*`, `VOICE_*`), and direct `download.saveAs()` into `renders/`!
 
 ### Step-by-Step Execution (`0` LLM Tokens)
-1. **Launch (or Auto-Launch) Isolated Chrome on Port `9222`**:
-   ```powershell
-   scripts\open_chrome_flow.cmd
-   ```
-   *(User signs into their Google account ONCE inside `%LOCALAPPDATA%\Google\Chrome-Flow-Studio`; session persists permanently across runs. `flow_browser_zero_token.mjs` also auto-invokes `open_chrome_flow.cmd` if port `9222` is not yet listening!)*
+1. **Launch Isolated Chrome (`1` Account or `3`-Account Parallel Pool)**:
+   - Single account (`acc1`, port `9223`):
+     ```powershell
+     scripts\open_chrome_flow.cmd
+     ```
+   - **3 Independent Google Flow Accounts (`3x` throughput, `3x` credit pool, `0` cross-tab mix-ups!)**:
+     ```powershell
+     scripts\open_chrome_flow_pool.cmd
+     ```
+     *(Opens 3 isolated profiles: `Chrome-Flow-Studio` on port `9223`, `Chrome-Flow-Studio-2` on port `9224`, `Chrome-Flow-Studio-3` on port `9225`. Sign into each Google account & open/create 1 Flow Project per window ONCE — `flow_browser_zero_token.mjs --workers 3` automatically detects & saves each account's `/project/...` URL into `config/studio.config.json` and auto-uploads missing `REF_*`/`KF_*`/`VOICE_*` ingredients per worker!)*
 2. **Compile Clean Scale-Cage Prompts & Zero-Token Flow Manifest**:
    ```powershell
    uv run python scripts/compile_and_audit_prompts.py --series dai-chien-chung-cu --episode <ep_id>
@@ -26,7 +31,7 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
    ```
 3. **Phase 1 — Generate Start-Frame Images ONLY (`Nano Banana Pro · 9:16 · x1`) & Build Contact Sheet**:
    ```powershell
-   node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase images
+   node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase images --workers 3
    uv run python scripts/build_contact_sheet.py --episode <ep_id>
    ```
    *(To regenerate only specific shots after inspection: `node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase images --only ep01_sc01_sh04,ep01_sc02_sh08`)*

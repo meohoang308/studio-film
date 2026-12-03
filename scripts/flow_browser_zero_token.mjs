@@ -33,6 +33,7 @@ function parseArgs() {
     dryCheck: false,
     autoLaunch: true,
     force: false,
+    workers: 1,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -44,10 +45,11 @@ function parseArgs() {
     else if (a === "--dry-check") out.dryCheck = true;
     else if (a === "--no-auto-launch") out.autoLaunch = false;
     else if (a === "--force") out.force = true;
+    else if (a === "--workers") out.workers = Math.max(1, Math.min(3, Number(args[++i] || 1)));
   }
   if (!out.episode) {
     console.error(
-      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--only sh01,sh04] [--force] [--dry-check]"
+      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
     );
     process.exit(1);
   }
@@ -395,6 +397,7 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
   }
   await dismissOverlays(page);
   uploadedRegistry.set(chipName, true);
+  return true;
 }
 
 async function clearComposer(page) {
@@ -661,6 +664,18 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   await genBtn.click({ timeout: 5000 });
   console.log(`  ⏳ [${job.shotId}] Submitted (${phase}) chips=${JSON.stringify(job.chips)}`);
 
+  // Verify submission actually cleared the composer (if still populated after 2.5s, re-click once cleanly)
+  await sleep(2500);
+  const stillUnsent = await page.evaluate(() => {
+    const ed = document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]');
+    return (ed?.innerText || "").trim().length > 40;
+  });
+  if (stillUnsent) {
+    await dismissOverlays(page);
+    await genBtn.click({ timeout: 5000 }).catch(() => {});
+    console.log(`  ↻ [${job.shotId}] Re-clicked Generate (composer had not cleared yet).`);
+  }
+
   // Poll DOM cleanly (0 screenshots, 0 LLM tokens) until a NEW loaded /asb/ image card appears
   const timeoutMs = phase === "images" ? 150000 : 300000;
   const t0 = Date.now();
@@ -672,8 +687,8 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     const foundSrc = await page.evaluate((knownList) => {
       window.scrollTo(0, 0);
       const known = new Set(knownList);
-      // Check ONLY top 4 newest cards in feed so virtual-scroll lazy-loading at bottom never triggers false hits!
-      const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 4);
+      // Check top 8 newest cards in feed so virtual-scroll lazy-loading at bottom never triggers false hits!
+      const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 8);
       for (const img of imgs) {
         if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
           return img.src;
@@ -690,7 +705,12 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   }
 
   if (!newAsbSrc) {
-    throw new Error(`[${job.shotId}] Timed out after ${timeoutMs / 1000}s waiting for new /asb/ card on Google Flow.`);
+    const diag = await page.evaluate(() => ({
+      setBtn: document.querySelector('button[aria-label="Điều kiện kích hoạt cài đặt"]')?.innerText?.trim(),
+      edLen: (document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]')?.innerText || "").trim().length,
+      alerts: Array.from(document.querySelectorAll('[role="alert"], .mat-mdc-snack-bar-label')).map((e) => e.innerText.trim()).filter(Boolean),
+    })).catch(() => ({}));
+    throw new Error(`[${job.shotId}] Timed out after ${timeoutMs / 1000}s waiting for new /asb/ card on Google Flow. diag=${JSON.stringify(diag)}`);
   }
 
   const renameTarget = phase === "images" ? job.outputKeyframeName || `KF_${job.shotId}` : null;
@@ -744,9 +764,15 @@ async function main() {
       assertPreFlightCreditShield(j, cli.phase, optCfg);
     }
     const rep = manifest.credit_budget_report || {};
+    const pool = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
     console.log(
-      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio}`
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | RequestedWorkers=${cli.workers} (ConfiguredPool=${pool.length})`
     );
+    if (cli.workers > 1 && pool.length > 0) {
+      console.log(
+        `  👥 3-Account Pool: ${pool.slice(0, cli.workers).map((a) => `${a.id}(${a.cdp_url}, project=${a.project_url ? "SET" : "AUTO-DETECT"})`).join(" | ")}`
+      );
+    }
     if (cli.phase === "videos" && rep.tier_breakdown) {
       console.log(
         `  💰 Credit Budget: OMNI_FLASH_DIALOGUE=${rep.tier_breakdown.OMNI_FLASH_DIALOGUE || 0} | VEO_FAST_SILENT=${rep.tier_breakdown.VEO_FAST_SILENT || 0} | REMOTION_MOTION_STILL_0CREDIT=${rep.tier_breakdown.REMOTION_MOTION_STILL_0CREDIT || 0} | REUSE_CACHED_VIDEO_0CREDIT=${rep.tier_breakdown.REUSE_CACHED_VIDEO_0CREDIT || 0} (Est. Savings ~${rep.weighted_credit_savings_pct || 0}%)`
@@ -781,55 +807,218 @@ async function main() {
     );
   }
 
-  const resolvedCdpUrl = await ensureIsolatedChromeCdp(
-    cdpUrl,
-    projectUrl,
-    cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
-  );
-  console.log(`🔌 Connected to Google Flow over ${resolvedCdpUrl} (0 LLM tokens, single-tab calm mode)`);
-
-  const browser = await chromium.connectOverCDP(resolvedCdpUrl);
-  const context = browser.contexts()[0];
-  if (!context) throw new Error("No browser context found on CDP.");
-
-  const existingPages = context.pages();
-  const primaryPage = existingPages.find((p) => p.url().includes("flow.google.com")) || existingPages[0] || (await context.newPage());
-  await ensureSignedInAndProjectReady(primaryPage, projectUrl);
-
-  // Pre-flight: auto-upload any missing REF_* / KF_* / VOICE_* ingredients once (only for activeJobs!)
-  const uploadedRegistry = new Map();
-  const uniqueChips = new Set();
-  for (const job of activeJobs) {
-    if (!job.skip_due_to_tail_chain) {
-      for (const c of job.chips || []) uniqueChips.add(c);
-    }
-  }
-  for (const chip of uniqueChips) {
-    const localPath = resolveLocalIngredientPath(chip, seriesDir, epDir);
-    await uploadMissingIngredientFromDisk(primaryPage, chip, localPath, uploadedRegistry);
-  }
-
-  const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
-
+  const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
+  const pendingJobs = [];
   for (let i = 0; i < activeJobs.length; i++) {
     const job = activeJobs[i];
-    const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
     const destFile = path.join(epDir, "renders", `${job.shotId}${ext}`);
-
     if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
       console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
       continue;
     }
+    pendingJobs.push({ job, destFile, idx: i + 1 });
+  }
+  if (pendingJobs.length === 0) {
+    console.log(`✔ All ${activeJobs.length} '${cli.phase}' files already exist on disk — nothing to render!`);
+    process.exit(0);
+  }
 
-    console.log(`▶ [${i + 1}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`);
-    await executeShotOnPage(primaryPage, job, cli.phase, destFile, aspectRatio, optCfg);
-    if (i < activeJobs.length - 1) {
-      await sleep(staggerMs);
+  // Build worker endpoints: 1-account default OR multi-account isolated pool (`--workers 2|3`)
+  const configuredPool = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
+  const desiredWorkers = Math.min(cli.workers, Math.max(1, configuredPool.length || 1));
+
+  if (desiredWorkers > 1 && cli.autoLaunch) {
+    const poolCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_pool.cmd");
+    if (fs.existsSync(poolCmd)) {
+      const urls = [0, 1, 2].map((k) => configuredPool[k]?.project_url || "https://flow.google.com");
+      console.log(`🚀 Ensuring ${desiredWorkers}-Account Chrome-Flow-Studio Pool is open (${poolCmd})...`);
+      const child = spawn("cmd.exe", ["/c", poolCmd, urls[0], urls[1], urls[2]], {
+        cwd: WORKSPACE_ROOT,
+        detached: true,
+        stdio: "ignore",
+      });
+      child.unref();
+      await sleep(3500);
     }
   }
 
-  await browser.close();
-  console.log(`✔ Completed Zero-Token CDP '${cli.phase}' run (${activeJobs.length} rendered, ${skippedZeroCredit.length} saved at 0 credits).`);
+  const workerSpecs =
+    desiredWorkers > 1
+      ? configuredPool.slice(0, desiredWorkers)
+      : [
+          {
+            id: "acc1",
+            label: "Primary Flow Account",
+            cdp_url: await ensureIsolatedChromeCdp(
+              cdpUrl,
+              projectUrl,
+              cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
+            ),
+            project_url: projectUrl,
+          },
+        ];
+
+  const connectedWorkers = [];
+  let cfgMutated = false;
+
+  for (const spec of workerSpecs) {
+    let endpoint = spec.cdp_url;
+    if (!(await isCdpEndpointReady(endpoint))) {
+      // Wait up to 8s if just launched by pool cmd
+      for (let t = 0; t < 8; t++) {
+        await sleep(1000);
+        if (await isCdpEndpointReady(endpoint)) break;
+      }
+    }
+    if (!(await isCdpEndpointReady(endpoint))) {
+      console.warn(`  ⚠ [${spec.id}] CDP ${endpoint} not reachable — skipping worker.`);
+      continue;
+    }
+    try {
+      const verRes = await fetch(`${endpoint.replace(/\/$/, "")}/json/version`, { signal: AbortSignal.timeout(5000) });
+      const verJson = await verRes.json();
+      const browser = await chromium.connectOverCDP(verJson.webSocketDebuggerUrl || endpoint);
+      const context = browser.contexts()[0];
+      if (!context) {
+        await browser.close();
+        continue;
+      }
+      const pages = context.pages();
+      const projPage =
+        pages.find((p) => p.url().startsWith("https://flow.google.com/project/")) ||
+        pages.find((p) => p.url().includes("flow.google.com")) ||
+        pages[0] ||
+        (await context.newPage());
+
+      let targetProjUrl = spec.project_url || "";
+      if (projPage.url().startsWith("https://flow.google.com/project/") && !targetProjUrl) {
+        targetProjUrl = projPage.url();
+        // Auto-save discovered Flow project URL for Account 2 / Account 3 into studio.config.json!
+        const cfgEntry = (studioCfg.providers.video_image.options["google-flow-cdp"].flow_account_pool || []).find(
+          (a) => a.id === spec.id
+        );
+        if (cfgEntry && !cfgEntry.project_url) {
+          cfgEntry.project_url = targetProjUrl;
+          cfgMutated = true;
+        }
+      }
+
+      if (targetProjUrl && !projPage.url().startsWith("https://flow.google.com/project/")) {
+        await projPage.goto(targetProjUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+      }
+      await sleep(1200);
+      await checkAntiBotOrRateLimit(projPage);
+
+      const editorLoc = projPage.locator('div[aria-label="Bạn muốn tạo những gì?"], div.ProseMirror[contenteditable="true"]');
+      const waitMs = spec.id === "acc1" ? 60000 : 12000;
+      const ready = await editorLoc
+        .first()
+        .waitFor({ state: "visible", timeout: waitMs })
+        .then(() => true)
+        .catch(() => false);
+
+      if (!ready) {
+        console.warn(
+          `  ⚠ [${spec.id}] Not signed into a Flow /project/ yet on ${endpoint} (url=${projPage.url()}) — sign in & open a Flow project in that Chrome window to activate!`
+        );
+        await browser.close();
+        continue;
+      }
+
+      if (projPage.url().startsWith("https://flow.google.com/project/")) {
+        targetProjUrl = projPage.url();
+      }
+      console.log(`🔌 [${spec.id}] Ready on ${endpoint} -> ${targetProjUrl} (0 LLM tokens)`);
+      connectedWorkers.push({
+        id: spec.id,
+        browser,
+        page: projPage,
+        projectUrl: targetProjUrl || projectUrl,
+        uploadedRegistry: new Map(),
+      });
+    } catch (err) {
+      console.warn(`  ⚠ [${spec.id}] Could not attach to ${endpoint}: ${err.message || err}`);
+    }
+  }
+
+  if (cfgMutated) {
+    fs.writeFileSync(path.join(WORKSPACE_ROOT, "config", "studio.config.json"), JSON.stringify(studioCfg, null, 2), "utf8");
+    console.log("  💾 Auto-saved discovered Flow Project URL(s) into config/studio.config.json!");
+  }
+
+  if (connectedWorkers.length === 0) {
+    throw new Error("No signed-in Google Flow worker windows are ready! Open scripts\\open_chrome_flow_pool.cmd and sign in.");
+  }
+
+  console.log(`🚀 Starting ${cli.phase} work-stealing pool across ${connectedWorkers.length} independent Flow account(s) for ${pendingJobs.length} shot(s)...`);
+
+  const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
+  let queueCursor = 0;
+  let completedCount = 0;
+  let fatalStopErr = null;
+
+  async function runWorkerLoop(worker) {
+    while (!fatalStopErr) {
+      const myCursor = queueCursor++;
+      if (myCursor >= pendingJobs.length) break;
+      const { job, destFile, idx } = pendingJobs[myCursor];
+
+      // On-demand per-worker ingredient upload (each account uploads ONLY the chips its pulled shots need!)
+      let uploadedNow = false;
+      for (const chip of job.chips || []) {
+        if (!worker.uploadedRegistry.has(chip)) {
+          const localPath = resolveLocalIngredientPath(chip, seriesDir, epDir);
+          const didUp = await uploadMissingIngredientFromDisk(worker.page, chip, localPath, worker.uploadedRegistry);
+          if (didUp) uploadedNow = true;
+        }
+      }
+      if (uploadedNow) {
+        console.log(`  🔄 [${worker.id}] Reloading Flow project cleanly after auto-uploading ingredient(s)...`);
+        await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+        await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
+      }
+
+      console.log(
+        `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`
+      );
+      let shotOk = false;
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        try {
+          await executeShotOnPage(worker.page, job, cli.phase, destFile, aspectRatio, optCfg);
+          shotOk = true;
+          completedCount++;
+          break;
+        } catch (err) {
+          const msg = String(err?.message || err);
+          if (msg.includes("[GUARDRAIL STOP]") || msg.includes("[CREDIT SHIELD ABORT]")) {
+            fatalStopErr = err;
+            return;
+          }
+          if (attempt < 2) {
+            console.warn(`  ⚠ [${worker.id}] [${job.shotId}] Attempt ${attempt} hiccup (${msg.slice(0, 120)}) — reloading & retrying once...`);
+            await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+            await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
+            await sleep(4000);
+          } else {
+            console.error(`  ✘ [${worker.id}] [${job.shotId}] Failed after 2 attempts: ${msg.slice(0, 160)} — continuing!`);
+          }
+        }
+      }
+      if (shotOk && queueCursor < pendingJobs.length) {
+        await sleep(staggerMs);
+      }
+    }
+  }
+
+  await Promise.all(connectedWorkers.map((w) => runWorkerLoop(w)));
+  for (const w of connectedWorkers) {
+    await w.browser.close().catch(() => {});
+  }
+  if (fatalStopErr) throw fatalStopErr;
+
+  console.log(
+    `✔ Completed Zero-Token CDP '${cli.phase}' run across ${connectedWorkers.length} account(s): ${completedCount}/${pendingJobs.length} rendered (${skippedZeroCredit.length} saved at 0 credits).`
+  );
   process.exit(0);
 }
 
