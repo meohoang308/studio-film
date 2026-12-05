@@ -72,6 +72,8 @@
             {
               "id": "acc1",
               "label": "quytat.qt@gmail.com (Primary)",
+              "tier": "ultra",
+              "has_video_watermark": false,
               "cdp_url": "http://127.0.0.1:9223",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
               "project_url": "https://flow.google.com/project/cc676596-0ffc-444c-9fe0-cb9e9a0fe113",
@@ -80,6 +82,8 @@
             {
               "id": "acc2",
               "label": "saodoingoi13@gmail.com",
+              "tier": "pro",
+              "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9224",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
               "project_url": "https://flow.google.com/project/2bc6a1ea-3f45-4063-ae02-ac250c464569",
@@ -88,6 +92,8 @@
             {
               "id": "acc3",
               "label": "saodoingoi53@gmail.com",
+              "tier": "pro",
+              "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9225",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
               "project_url": "https://flow.google.com/project/e4bfb98d-4852-4179-bc84-aa6c7eecce34",
@@ -176,7 +182,8 @@
     "auto_min_duration_bucket": true,
     "short_dialogue_max_syllables_for_4s": 9,
     "medium_dialogue_max_syllables_for_6s": 15,
-    "enable_preflight_prompt_firewall": true
+    "enable_preflight_prompt_firewall": true,
+    "pro_draft_before_ultra_master": true
   },
   "concurrency": {
     "enabled": true,

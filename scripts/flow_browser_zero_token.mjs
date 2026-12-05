@@ -34,6 +34,8 @@ function parseArgs() {
     autoLaunch: true,
     force: false,
     workers: 1,
+    accountTier: "auto",
+    skipProDraftGate: false,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -46,10 +48,12 @@ function parseArgs() {
     else if (a === "--no-auto-launch") out.autoLaunch = false;
     else if (a === "--force") out.force = true;
     else if (a === "--workers") out.workers = Math.max(1, Math.min(3, Number(args[++i] || 1)));
+    else if (a === "--account-tier") out.accountTier = String(args[++i] || "auto").toLowerCase();
+    else if (a === "--skip-pro-draft-gate") out.skipProDraftGate = true;
   }
   if (!out.episode) {
     console.error(
-      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
+      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--account-tier auto|pro-only|pro-draft|ultra-final|all] [--skip-pro-draft-gate] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
     );
     process.exit(1);
   }
@@ -949,18 +953,43 @@ async function main() {
     activeJobs.push(job);
   }
 
+  const configuredPoolAll = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
+  const proPool = configuredPoolAll.filter((a) => (a.tier || "").toLowerCase() === "pro");
+  const ultraPool = configuredPoolAll.filter((a) => (a.tier || "").toLowerCase() === "ultra");
+  const isProDraftMode = cli.phase === "videos" && cli.accountTier === "pro-draft";
+  const requireDraftGate =
+    cli.phase === "videos" &&
+    !isProDraftMode &&
+    (cli.accountTier === "ultra-final" ||
+      (cli.accountTier === "auto" && optCfg.pro_draft_before_ultra_master !== false));
+
+  let selectedTierPool = configuredPoolAll;
+  if (cli.accountTier === "pro-only" || isProDraftMode) {
+    selectedTierPool = proPool.length > 0 ? proPool : configuredPoolAll;
+  } else if (cli.accountTier === "ultra-final" || (cli.phase === "videos" && cli.accountTier === "auto")) {
+    selectedTierPool = ultraPool.length > 0 ? ultraPool : configuredPoolAll;
+  } else if (cli.phase === "images" && cli.accountTier === "auto") {
+    // Prefer reachable Pro accounts first for Phase 1 Images; fall back cleanly to Ultra if Pro tabs aren't open
+    selectedTierPool = proPool.length > 0 ? [...proPool, ...ultraPool] : configuredPoolAll;
+  }
+
   if (cli.dryCheck) {
     for (const j of activeJobs) {
       assertPreFlightCreditShield(j, cli.phase, optCfg);
     }
     const rep = manifest.credit_budget_report || {};
-    const pool = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
+    const draftFlagPath = path.join(epDir, ".harness", "PRO_DRAFT_APPROVED.flag");
     console.log(
-      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | RequestedWorkers=${cli.workers} (ConfiguredPool=${pool.length})`
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | RequestedWorkers=${cli.workers} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
     );
-    if (cli.workers > 1 && pool.length > 0) {
+    if (requireDraftGate && !cli.skipProDraftGate) {
       console.log(
-        `  👥 3-Account Pool: ${pool.slice(0, cli.workers).map((a) => `${a.id}(${a.cdp_url}, project=${a.project_url ? "SET" : "AUTO-DETECT"})`).join(" | ")}`
+        `  🛡 Pro-Draft Gate Status: ${fs.existsSync(draftFlagPath) ? "APPROVED (ready for clean Ultra Final render)" : "LOCKED (run '--phase videos --account-tier pro-draft' + 'verify_perceptual_and_master_qc.py --mode approve-draft' first, or pass '--skip-pro-draft-gate')"}`
+      );
+    }
+    if (cli.workers > 1 && selectedTierPool.length > 0) {
+      console.log(
+        `  👥 Account Pool: ${selectedTierPool.slice(0, cli.workers).map((a) => `${a.id}[${a.tier || "std"}](${a.cdp_url}, project=${a.project_url ? "SET" : "AUTO-DETECT"})`).join(" | ")}`
       );
     }
     if (cli.phase === "videos" && rep.tier_breakdown) {
@@ -989,6 +1018,18 @@ async function main() {
     process.exit(2);
   }
 
+  const proDraftFlagPath = path.join(epDir, ".harness", "PRO_DRAFT_APPROVED.flag");
+  if (requireDraftGate && !cli.skipProDraftGate && !fs.existsSync(proDraftFlagPath)) {
+    console.error(
+      "✘ [ULTRA CREDIT PROTECTION GATE] Pro-Draft video QC has not been approved yet!\n" +
+      `  Render & QC on Pro accounts first to avoid wasting Ultra credits:\n` +
+      `  1. node scripts/flow_browser_zero_token.mjs --episode ${cli.episode} --phase videos --account-tier pro-draft --workers 2\n` +
+      `  2. uv run python scripts/verify_perceptual_and_master_qc.py --episode ${cli.episode} --mode approve-draft\n` +
+      `  (Or pass --skip-pro-draft-gate if explicitly overriding on a small surgical re-roll.)`
+    );
+    process.exit(3);
+  }
+
   if (skippedZeroCredit.length > 0) {
     console.log(
       `💰 [04c CREDIT OPTIMIZER] Skipping ${skippedZeroCredit.length} 0-credit shot(s): ${skippedZeroCredit
@@ -998,30 +1039,31 @@ async function main() {
   }
 
   const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
+  const outputSubdir = isProDraftMode ? "renders_draft" : "renders";
+  fs.mkdirSync(path.join(epDir, outputSubdir), { recursive: true });
   const pendingJobs = [];
   for (let i = 0; i < activeJobs.length; i++) {
     const job = activeJobs[i];
-    const destFile = path.join(epDir, "renders", `${job.shotId}${ext}`);
+    const destFile = path.join(epDir, outputSubdir, `${job.shotId}${ext}`);
     if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
-      console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
+      console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists in ${outputSubdir}/ (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
       continue;
     }
     pendingJobs.push({ job, destFile, idx: i + 1 });
   }
   if (pendingJobs.length === 0) {
-    console.log(`✔ All ${activeJobs.length} '${cli.phase}' files already exist on disk — nothing to render!`);
+    console.log(`✔ All ${activeJobs.length} '${cli.phase}' files already exist in ${outputSubdir}/ — nothing to render!`);
     process.exit(0);
   }
 
-  // Build worker endpoints: 1-account default OR multi-account isolated pool (`--workers 2|3`)
-  const configuredPool = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
-  const desiredWorkers = Math.min(cli.workers, Math.max(1, configuredPool.length || 1));
+  // Build worker endpoints strictly from the resolved account-tier pool (`pro-only`, `pro-draft`, `ultra-final`, or `auto`)
+  const desiredWorkers = Math.min(cli.workers, Math.max(1, selectedTierPool.length || 1));
 
   if (desiredWorkers > 1 && cli.autoLaunch) {
     const poolCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_pool.cmd");
     if (fs.existsSync(poolCmd)) {
-      const urls = [0, 1, 2].map((k) => configuredPool[k]?.project_url || "https://flow.google.com");
-      console.log(`🚀 Ensuring ${desiredWorkers}-Account Chrome-Flow-Studio Pool is open (${poolCmd})...`);
+      const urls = [0, 1, 2].map((k) => configuredPoolAll[k]?.project_url || "https://flow.google.com");
+      console.log(`🚀 Ensuring Chrome-Flow-Studio Pool is open (${poolCmd})...`);
       const child = spawn("cmd.exe", ["/c", poolCmd, urls[0], urls[1], urls[2]], {
         cwd: WORKSPACE_ROOT,
         detached: true,
@@ -1032,9 +1074,13 @@ async function main() {
     }
   }
 
-  const workerSpecs =
-    desiredWorkers > 1
-      ? configuredPool.slice(0, desiredWorkers)
+  let workerSpecs;
+  if (cli.accountTier === "pro-only" || isProDraftMode) {
+    workerSpecs = selectedTierPool.slice(0, desiredWorkers);
+  } else if (cli.accountTier === "ultra-final" || (cli.phase === "videos" && cli.accountTier === "auto")) {
+    const ultraSpec = selectedTierPool[0];
+    workerSpecs = ultraSpec
+      ? [ultraSpec]
       : [
           {
             id: "acc1",
@@ -1047,6 +1093,47 @@ async function main() {
             project_url: projectUrl,
           },
         ];
+  } else if (cli.phase === "images" && cli.accountTier === "auto") {
+    // Check which Pro endpoints are already reachable; if none, fall back cleanly to Ultra acc1
+    const reachablePro = [];
+    for (const pSpec of proPool) {
+      if (await isCdpEndpointReady(pSpec.cdp_url)) reachablePro.push(pSpec);
+    }
+    if (reachablePro.length > 0) {
+      workerSpecs = reachablePro.slice(0, cli.workers);
+    } else if (desiredWorkers > 1) {
+      workerSpecs = selectedTierPool.slice(0, desiredWorkers);
+    } else {
+      workerSpecs = [
+        {
+          id: "acc1",
+          label: "Primary Flow Account",
+          cdp_url: await ensureIsolatedChromeCdp(
+            cdpUrl,
+            projectUrl,
+            cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
+          ),
+          project_url: projectUrl,
+        },
+      ];
+    }
+  } else {
+    workerSpecs =
+      desiredWorkers > 1
+        ? selectedTierPool.slice(0, desiredWorkers)
+        : [
+            {
+              id: selectedTierPool[0]?.id || "acc1",
+              label: selectedTierPool[0]?.label || "Primary Flow Account",
+              cdp_url: await ensureIsolatedChromeCdp(
+                selectedTierPool[0]?.cdp_url || cdpUrl,
+                selectedTierPool[0]?.project_url || projectUrl,
+                cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
+              ),
+              project_url: selectedTierPool[0]?.project_url || projectUrl,
+            },
+          ];
+  }
 
   const connectedWorkers = [];
   let cfgMutated = false;

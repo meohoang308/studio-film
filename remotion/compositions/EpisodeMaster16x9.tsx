@@ -610,17 +610,31 @@ const MotionStillShot: React.FC<{
   }
   return (
     <AbsoluteFill style={{ backgroundColor: "#0c0e14", overflow: "hidden" }}>
-      <Img
-        src={staticFile(src)}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          filter: "blur(28px) brightness(0.42)",
-          transform: "scale(1.08)",
-        }}
-      />
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "contain", transform }} />
+      <AbsoluteFill style={{ overflow: "hidden", zIndex: 1 }}>
+        <Img
+          src={staticFile(src)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            filter: "blur(28px) brightness(0.42)",
+            transform: "scale(1.08)",
+          }}
+        />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", zIndex: 2 }}>
+        <div
+          style={{
+            position: "relative",
+            height: "100%",
+            aspectRatio: "9 / 16",
+            overflow: "hidden",
+            boxShadow: "0 0 48px rgba(0, 0, 0, 0.72)",
+          }}
+        >
+          <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform }} />
+        </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -795,25 +809,75 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
                     {showDust && <FloatingDustMotes />}
                   </AbsoluteFill>
                 ) : (
-                  <AbsoluteFill style={{ backgroundColor: "#0c0e14" }}>
-                    <OffthreadVideo
-                      src={staticFile(videoRel)}
-                      muted
-                      playbackRate={1}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        filter: "blur(28px) brightness(0.42)",
-                        transform: "scale(1.08)",
-                      }}
-                    />
-                    <OffthreadVideo
-                      src={staticFile(videoRel)}
-                      muted
-                      playbackRate={1}
-                      style={{ width: "100%", height: "100%", objectFit: "contain" }}
-                    />
+                  <AbsoluteFill style={{ backgroundColor: "#0c0e14", overflow: "hidden" }}>
+                    {/* Background ambient side-blur layer (explicitly isolated in its own AbsoluteFill so Flexbox never pushes foreground off-screen!) */}
+                    <AbsoluteFill style={{ overflow: "hidden", zIndex: 1 }}>
+                      <Sequence from={0} durationInFrames={playFrames}>
+                        <OffthreadVideo
+                          src={staticFile(videoRel)}
+                          muted
+                          playbackRate={1}
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            filter: "blur(28px) brightness(0.42)",
+                            transform: "scale(1.08)",
+                          }}
+                        />
+                      </Sequence>
+                      {holdFrames > 0 && (
+                        <Sequence from={playFrames} durationInFrames={holdFrames}>
+                          <Freeze frame={Math.max(0, playFrames - 1)}>
+                            <OffthreadVideo
+                              src={staticFile(videoRel)}
+                              muted
+                              playbackRate={1}
+                              style={{
+                                width: "100%",
+                                height: "100%",
+                                objectFit: "cover",
+                                filter: "blur(28px) brightness(0.42)",
+                                transform: "scale(1.08)",
+                              }}
+                            />
+                          </Freeze>
+                        </Sequence>
+                      )}
+                    </AbsoluteFill>
+                    {/* Sharp centered 9:16 foreground video (100% untouched raw Google Omni/Veo color, ZERO CSS filters!) */}
+                    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", zIndex: 2 }}>
+                      <div
+                        style={{
+                          position: "relative",
+                          height: "100%",
+                          aspectRatio: "9 / 16",
+                          overflow: "hidden",
+                          boxShadow: "0 0 48px rgba(0, 0, 0, 0.72)",
+                        }}
+                      >
+                        <Sequence from={0} durationInFrames={playFrames}>
+                          <OffthreadVideo
+                            src={staticFile(videoRel)}
+                            muted
+                            playbackRate={1}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          />
+                        </Sequence>
+                        {holdFrames > 0 && (
+                          <Sequence from={playFrames} durationInFrames={holdFrames}>
+                            <Freeze frame={Math.max(0, playFrames - 1)}>
+                              <OffthreadVideo
+                                src={staticFile(videoRel)}
+                                muted
+                                playbackRate={1}
+                                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                              />
+                            </Freeze>
+                          </Sequence>
+                        )}
+                      </div>
+                    </AbsoluteFill>
                   </AbsoluteFill>
                 )
               ) : fallbackImg ? (

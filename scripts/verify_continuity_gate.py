@@ -188,9 +188,20 @@ async def run_keyframe_qc(series_slug: str, episode_id: str) -> None:
             console.print(f"  - {f}")
         sys.exit(1)
 
+    # Run 04d cross-shot rug, wooden-floor, warm-color & pet proportion audit (Dell 7760 compatible)
+    from scripts.verify_perceptual_and_master_qc import run_keyframe_perceptual_qc
+
+    rep_04d, fail_04d = run_keyframe_perceptual_qc(sb, ep_dir)
+    if fail_04d:
+        console.print(f"[bold red]✘ GATE 3A [04d PERCEPTUAL QC] FAILED ({len(fail_04d)} shot(s)): {fail_04d}[/bold red]")
+        for item in rep_04d:
+            if not item["pass"]:
+                console.print(f"  - {item['shot_id']}: {'; '.join(item['errors'])}")
+        sys.exit(1)
+
     update_pipeline_gate(series_slug, episode_id, episode_gate="KEYFRAME_QC_PASS")
     console.print(
-        f"[bold green]✔ GATE 3A PASSED (KEYFRAME_QC_PASS) — All {len(sb['shots'])} shots verified in parallel[/bold green]"
+        f"[bold green]✔ GATE 3A PASSED (KEYFRAME_QC_PASS + 04d Perceptual) — All {len(sb['shots'])} shots verified in parallel[/bold green]"
     )
 
 
@@ -445,10 +456,21 @@ def run_video_qc_parallel(series_slug: str, episode_id: str) -> None:
             console.print(f"  - {f}", markup=False)
         sys.exit(1)
 
+    # Run 04d temporal pear-shape, Dog>Cat ratio & strict 0-watermark audit
+    from scripts.verify_perceptual_and_master_qc import run_video_perceptual_qc
+
+    v_rep_04d, v_fail_04d = run_video_perceptual_qc(sb, ep_dir, "renders", allow_watermark=False, workers=workers)
+    if v_fail_04d:
+        console.print(f"[bold red]✘ GATE 3B [04d VIDEO QC] FAILED ({len(v_fail_04d)} shot(s)): {v_fail_04d}[/bold red]")
+        for item in v_rep_04d:
+            if not item["pass"]:
+                console.print(f"  - {item['shot_id']}: {'; '.join(item['errors'])}", markup=False)
+        sys.exit(1)
+
     update_pipeline_gate(series_slug, episode_id, episode_gate="VIDEO_QC_PASS")
 
     console.print(
-        f"[bold green]✔ GATE 3B PASSED (VIDEO_QC_PASS) across {workers} parallel threads:[/bold green]"
+        f"[bold green]✔ GATE 3B PASSED (VIDEO_QC_PASS + 04d 0-Watermark) across {workers} parallel threads:[/bold green]"
     )
     for n in notes:
         console.print(f"  • {n}")

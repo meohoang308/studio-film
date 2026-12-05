@@ -229,6 +229,16 @@ def main() -> None:
     vi_srt, en_srt = export_bilingual_srt(sb, dist_dir)
     pack_json = build_youtube_metadata_pack(sb, measured_lufs, dist_dir)
 
+    # Gate 4 Delivery Verification (04d Master QC: Laplacian sharpness >= 60, yuv420p+bt709, raw Omni RGB lock)
+    from scripts.verify_perceptual_and_master_qc import check_master_deliverables
+
+    master_qc = check_master_deliverables(ep_dir)
+    if not master_qc["pass"]:
+        console.print("[bold red]✘ GATE 4 MASTER QC FAILED — refusing to mark PACKAGED:[/bold red]")
+        for err in master_qc["errors"]:
+            console.print(f"  - {err}")
+        sys.exit(1)
+
     for s in sb["shots"]:
         update_pipeline_gate(series_slug, args.episode, shot_id=s["shot_id"], shot_gate="PACKAGED", new_status="PACKAGED")
     update_pipeline_gate(series_slug, args.episode, episode_gate="PACKAGED")

@@ -1,0 +1,152 @@
+"""
+04d Automated Self-Healing Flow Render -> QC -> Targeted Auto-Reroll Loop
+(`scripts/auto_qc_and_reroll.py`).
+
+Enforces the Zero-Waste Pro-Draft -> Clean Ultra-Final Credit Protection Workflow:
+  - `--stage images`      : Runs Phase 1 Keyframes on Pro accounts (`acc2,acc3`), runs `04d` keyframe QC,
+                            and automatically re-rolls failed shots up to `--max-retries` times before approving `IMAGES_APPROVED.flag`.
+  - `--stage pro-draft`   : Runs Phase 2A Draft Videos on Pro accounts (`acc2,acc3` -> `renders_draft/`),
+                            runs `04d` video-draft QC (ignoring Pro `✦` logo), auto-rerolls any drifted/stretched/bad-scale shot,
+                            and stamps `.harness/PRO_DRAFT_APPROVED.flag` once 0 errors remain.
+  - `--stage ultra-final` : Requires `.harness/PRO_DRAFT_APPROVED.flag`, runs 1 clean pass on Ultra (`acc1` -> `renders/`),
+                            and enforces `0` `✦` logo + `0` drift in `--mode video-final`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import List
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rich.console import Console
+
+from scripts.media_utils import get_episode_dir, load_studio_config
+
+console = Console()
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def _run(cmd: List[str], check_fail: bool = True) -> int:
+    console.print(f"[dim]$ {' '.join(cmd)}[/dim]")
+    res = subprocess.run(cmd, cwd=ROOT_DIR)
+    if check_fail and res.returncode != 0:
+        raise RuntimeError(f"Command failed (exit={res.returncode}): {' '.join(cmd)}")
+    return res.returncode
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="04d Self-Healing Flow Render + QC + Auto-Reroll Orchestrator")
+    parser.add_argument("--series", default=None)
+    parser.add_argument("--episode", required=True)
+    parser.add_argument("--stage", choices=["images", "pro-draft", "ultra-final"], required=True)
+    parser.add_argument("--max-retries", type=int, default=2)
+    parser.add_argument("--workers", type=int, default=None, help="Override worker count (default: 2 for pro-*, 1 for ultra-final)")
+    parser.add_argument("--only", default=None, help="Optional comma-separated shot IDs")
+    parser.add_argument("--skip-render", action="store_true", help="Only run QC + targeted rerolls on existing outputs")
+    args = parser.parse_args()
+
+    cfg = load_studio_config(args.series)
+    series_slug = cfg["active_series"]
+    ep_dir = get_episode_dir(series_slug, args.episode)
+    report_path = ep_dir / "dist" / "qc_04d_report.json"
+
+    if args.stage == "images":
+        phase = "images"
+        tier = "pro-only"
+        qc_mode = "keyframe"
+        workers = args.workers or 2
+    elif args.stage == "pro-draft":
+        phase = "videos"
+        tier = "pro-draft"
+        qc_mode = "video-draft"
+        workers = args.workers or 2
+    else:
+        phase = "videos"
+        tier = "ultra-final"
+        qc_mode = "video-final"
+        workers = 1
+
+    flow_base = [
+        "node",
+        "scripts/flow_browser_zero_token.mjs",
+        "--episode",
+        args.episode,
+        "--phase",
+        phase,
+        "--account-tier",
+        tier,
+        "--workers",
+        str(workers),
+    ]
+    if not args.skip_render:
+        cmd = list(flow_base)
+        if args.only:
+            cmd.extend(["--only", args.only])
+        _run(cmd)
+
+    qc_cmd = [
+        "uv",
+        "run",
+        "python",
+        "scripts/verify_perceptual_and_master_qc.py",
+        "--episode",
+        args.episode,
+        "--mode",
+        qc_mode,
+    ]
+    rc = _run(qc_cmd, check_fail=False)
+
+    attempt = 0
+    while rc != 0 and attempt < max(0, args.max_retries):
+        attempt += 1
+        failed_shots: List[str] = []
+        if report_path.exists():
+            rep = json.loads(report_path.read_text(encoding="utf-8"))
+            failed_shots = rep.get("failed_shots", [])
+        if not failed_shots:
+            console.print("[bold red]✘ QC failed without shot-level list — manual inspection required![/bold red]")
+            sys.exit(1)
+
+        csv = ",".join(failed_shots)
+        console.print(
+            f"[yellow]↻ Auto-Reroll Attempt {attempt}/{args.max_retries} on [{tier}] for {len(failed_shots)} failed shot(s): {csv}[/yellow]"
+        )
+        _run(list(flow_base) + ["--only", csv, "--force"])
+        rc = _run(qc_cmd, check_fail=False)
+
+    if rc != 0:
+        console.print(
+            f"[bold red]✘ Stage '{args.stage}' still has QC failures after {attempt} auto-reroll(s). "
+            f"Inspect {report_path} before spending further credits.[/bold red]"
+        )
+        sys.exit(1)
+
+    if args.stage == "images":
+        flag = ep_dir / ".harness" / "IMAGES_APPROVED.flag"
+        flag.parent.mkdir(parents=True, exist_ok=True)
+        flag.write_text("APPROVED_BY_04D_KEYFRAME_QC\n", encoding="utf-8")
+        console.print(f"[bold green]✔ Stage 'images' complete & stamped {flag.name}![/bold green]")
+    elif args.stage == "pro-draft":
+        _run(
+            [
+                "uv",
+                "run",
+                "python",
+                "scripts/verify_perceptual_and_master_qc.py",
+                "--episode",
+                args.episode,
+                "--mode",
+                "approve-draft",
+            ]
+        )
+    else:
+        console.print(f"[bold green]✔ Stage 'ultra-final' complete with 0 watermarks & 0 continuity defects![/bold green]")
+
+
+if __name__ == "__main__":
+    main()
