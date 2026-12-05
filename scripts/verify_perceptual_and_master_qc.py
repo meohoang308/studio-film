@@ -1,19 +1,20 @@
 """
-04d Perceptual Continuity, Silhouette Scale & Master Delivery QC Engine
+04d Perceptual Continuity, Color Uniformity, Silhouette Scale, Vocal Consistency & Master Delivery QC Engine
 (`scripts/verify_perceptual_and_master_qc.py`).
 
 Hardware-Portable Design (`Dell Precision 7760 8GB VRAM` + `Desktop GTX 1080 Ti` + `CPU 0-VRAM fallback`):
-  - Pure OpenCV (`cv2` + safe OpenCL acceleration if available) + NumPy + skimage + PIL.
+  - Pure OpenCV (`cv2` + safe OpenCL acceleration if available) + NumPy + SciPy + skimage + PIL.
   - Peak footprint < 400 MB RAM, < 0.3 GB VRAM (`0` PyTorch/ONNX dependencies).
 
-Implements 5 Deterministic QC Detectors:
-  1. Cross-Shot Room, Rug & Floor Material Continuity (catches floor tile swaps, missing sheepskin rug, blue ceiling shifts).
+Implements 6 Deterministic QC Detectors:
+  1. Cross-Shot Room, Rug, Floor Material & Daytime Color Uniformity Band (`1A-1D`: catches faded `nhạt` & dark/oversaturated `đậm quá` scenes).
   2. Character Silhouette Aspect, Min-Height & `Dog > Cat` Scale Lock (bib + red-vest connected-component tracker).
   3. Temporal Background Stability & Mid-Clip Scene-Swap Detector (`F0_MAE` + internal 5-timestamp continuity).
   4. Google `✦` Sparkle Watermark Detector (`--allow-watermark` in `video-draft`, strict HARD FAIL in `video-final`).
   5. Gate 4 Master Delivery QC (`episode_master_9x16.mp4` & `episode_master_16x9.mp4`:
      Laplacian Sharpness >= 60.0 catching blurry renders, `yuv420p + bt709` color tag verification,
      and Raw Google Omni RGB color delta <= 4.0 / 255).
+  6. Vocal Timbre, Pitch & Northern Speaker Consistency Detector (16 kHz 12-dim MFCC + voiced F0 check against `@VOICE_*` & episode speaker median).
 
 Also supports `--mode approve-draft` to lock `.harness/PRO_DRAFT_APPROVED.flag` only after `0` Pro-Draft failures!
 """
@@ -34,6 +35,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import cv2
 import numpy as np
+import scipy.fftpack
 
 # Safe optional GPU acceleration (works transparently on Dell Precision 7760 8GB VRAM & CPU-only fallback)
 try:
@@ -49,8 +51,64 @@ from rich.console import Console
 from scripts.media_utils import (
     get_episode_dir,
     get_ffmpeg_bin,
+    get_series_dir,
     load_studio_config,
 )
+
+DAYTIME_COLOR_SETS = ("SET_LIVING", "SET_KITCHEN", "SET_FOYER", "SET_FOYER_ENTRANCE")
+
+
+def evaluate_daytime_color_metrics(
+    hsv: np.ndarray,
+    set_id: str,
+) -> Tuple[Dict[str, float], List[str]]:
+    """Detector 1D: Checks single-shot daytime HSV saturation, brightness, and black-point band."""
+    mean_sat = float(np.mean(hsv[:, :, 1]))
+    mean_val = float(np.mean(hsv[:, :, 2]))
+    black_p05 = float(np.percentile(hsv[:, :, 2], 5))
+    metrics = {
+        "mean_sat": round(mean_sat, 1),
+        "mean_val": round(mean_val, 1),
+        "black_p05": round(black_p05, 1),
+    }
+    errs: List[str] = []
+    if mean_sat < 94.0 or (set_id not in ("SET_FOYER", "SET_FOYER_ENTRANCE") and mean_val > 182.0):
+        errs.append(
+            f"[04d-COLOR-FADED] Daytime shot washed out / too pale (sat={mean_sat:.1f}, val={mean_val:.1f}; target sat>=94.0, val<=182.0)"
+        )
+    if mean_sat > 134.0 or mean_val < 130.0 or black_p05 < 52.0:
+        errs.append(
+            f"[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat={mean_sat:.1f}, val={mean_val:.1f}, p05={black_p05:.1f}; target sat<=134.0, val>=130.0, p05>=52.0)"
+        )
+    return metrics, errs
+
+
+def apply_daytime_spread_guard(
+    reports: List[Dict[str, Any]],
+    day_sats: List[Tuple[str, float]],
+    metric_prefix: str = "",
+) -> List[str]:
+    """Flags episode-wide cross-scene daytime saturation divergence when P90 - P10 > 30.0."""
+    added_fails: List[str] = []
+    if len(day_sats) < 4:
+        return added_fails
+    vals = np.array([s for _, s in day_sats], dtype=np.float32)
+    sat_spread = float(np.percentile(vals, 90) - np.percentile(vals, 10))
+    med_sat = float(np.median(vals))
+    if sat_spread <= 30.0:
+        return added_fails
+    outlier_ids = {sid for sid, sat in day_sats if abs(sat - med_sat) > 16.0}
+    sat_key = f"{metric_prefix}mean_sat"
+    for rep in reports:
+        sid = rep["shot_id"]
+        if sid in outlier_ids:
+            sat_v = rep.get("metrics", {}).get(sat_key, 0.0)
+            rep["errors"].append(
+                f"[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10={sat_spread:.1f} > 30.0; shot sat={sat_v} vs median={med_sat:.1f})"
+            )
+            rep["pass"] = False
+            added_fails.append(sid)
+    return added_fails
 
 console = Console()
 
@@ -183,6 +241,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
 
     floor_hists_by_set: Dict[str, List[Tuple[str, np.ndarray]]] = {}
     cached_imgs: Dict[str, np.ndarray] = {}
+    day_sats: List[Tuple[str, float]] = []
 
     for shot in shots:
         sid = shot["shot_id"]
@@ -273,6 +332,13 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
             if b_minus_r > 14.0:
                 errs.append(f"[04d-COLOR] Artificial cool cyan-blue tint in DAY shot (mean_B - mean_R = {b_minus_r:.1f} > 14.0)")
 
+        # 1D. Daytime Saturation & Exposure Uniformity Band (no washed-out haze, no dark shadow crush)
+        if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+            c_met, c_errs = evaluate_daytime_color_metrics(hsv, set_id)
+            metrics.update(c_met)
+            errs.extend(c_errs)
+            day_sats.append((sid, c_met["mean_sat"]))
+
         # 2A. Pet BBox Detection: Solo Min-Height (prevents Omni auto-zoom stretching) + Dog>Cat Scale Lock
         mb, db = detect_pet_bboxes(img, present_codes)
         if mb:
@@ -300,6 +366,11 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         if not ok_shot:
             failed_ids.append(sid)
         shot_reports.append({"shot_id": sid, "pass": ok_shot, "errors": errs, "metrics": metrics})
+
+    spread_fails = apply_daytime_spread_guard(shot_reports, day_sats, metric_prefix="")
+    for sf in spread_fails:
+        if sf not in failed_ids:
+            failed_ids.append(sf)
 
     return shot_reports, failed_ids
 
@@ -367,6 +438,20 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool]) -> Dic
     if internal_adj_max > 38.0 and ct not in ("DOORWAY_BACKLIT",):
         errs.append(f"[04d-CUT] Mid-clip camera cut or abrupt scene morph detected (internal_mae={internal_adj_max:.1f} > 38.0)")
 
+    # 1D (Video). Daytime Saturation & Exposure Uniformity Band at representative frame t=0.4s
+    rz = (shot.get("room_zone") or "").lower()
+    set_id = (shot.get("set_id") or "").upper()
+    is_day = "day" in rz and "night" not in rz
+    if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+        _, rep_frm = sampled_full[1] if len(sampled_full) > 1 else sampled_full[0]
+        rep_hsv = cv2.cvtColor(rep_frm, cv2.COLOR_BGR2HSV)
+        c_met, c_errs = evaluate_daytime_color_metrics(rep_hsv, set_id)
+        metrics["video_mean_sat"] = c_met["mean_sat"]
+        metrics["video_mean_val"] = c_met["mean_val"]
+        metrics["video_black_p05"] = c_met["black_p05"]
+        metrics["_is_daytime_color_checked"] = True
+        errs.extend(c_errs)
+
     # 4. Google ✦ Sparkle Watermark Check (sample at ~2.0s frame)
     _, wm_frm = min(sampled_full, key=lambda x: abs(x[0] - 2.2))
     has_logo, peak_diff, bright_px = detect_sparkle_watermark(wm_frm)
@@ -419,6 +504,166 @@ def run_video_perceptual_qc(
     tasks = [(s, ep_dir, video_dir, allow_watermark) for s in shots]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         reports = list(pool.map(_audit_one_video, tasks))
+    day_v_sats = [
+        (r["shot_id"], float(r["metrics"]["video_mean_sat"]))
+        for r in reports
+        if r.get("metrics", {}).get("_is_daytime_color_checked") and "video_mean_sat" in r.get("metrics", {})
+    ]
+    for r in reports:
+        r.get("metrics", {}).pop("_is_daytime_color_checked", None)
+    apply_daytime_spread_guard(reports, day_v_sats, metric_prefix="video_")
+    failed_ids = [r["shot_id"] for r in reports if not r["pass"]]
+    return reports, failed_ids
+
+
+# ---------------------------------------------------------------------------
+# Detector 6: Vocal Timbre, Pitch & Northern Speaker Consistency (16kHz MFCC + F0)
+# ---------------------------------------------------------------------------
+def _extract_vocal_signature(audio_path: Path, ffmpeg_bin: str) -> Optional[Tuple[np.ndarray, float]]:
+    """Extracts 12-dim median MFCC vector (c1..c12) + voiced autocorrelation F0 median at 16kHz."""
+    proc = subprocess.run(
+        [ffmpeg_bin, "-y", "-hide_banner", "-v", "error", "-t", "10", "-i", str(audio_path), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0 or len(proc.stdout) < 512 * 4 * 4:
+        return None
+    y = np.frombuffer(proc.stdout, dtype=np.float32)
+    sr = 16000
+    fl, hop = 512, 160
+    if len(y) < fl * 4:
+        return None
+    frames = np.lib.stride_tricks.sliding_window_view(y, fl)[::hop]
+    rms = np.sqrt(np.mean(frames**2, axis=1) + 1e-12)
+    thr = max(float(np.percentile(rms, 60)) * 0.45, 0.015)
+    act = frames[rms > thr]
+    if len(act) < 5:
+        act = frames
+    if len(act) < 2:
+        return None
+    spec = np.abs(np.fft.rfft(act * np.hanning(fl), axis=1)) + 1e-9
+    fmin, fmax = 80.0, 7600.0
+    mels = np.linspace(2595.0 * np.log10(1.0 + fmin / 700.0), 2595.0 * np.log10(1.0 + fmax / 700.0), 26)
+    hz = 700.0 * (10.0 ** (mels / 2595.0) - 1.0)
+    bins = np.floor((fl + 1) * hz / sr).astype(int)
+    fb = np.zeros((24, spec.shape[1]), dtype=np.float32)
+    for m in range(1, 25):
+        f0_b, f1_b, f2_b = bins[m - 1], bins[m], bins[m + 1]
+        if f1_b > f0_b:
+            fb[m - 1, f0_b:f1_b] = (np.arange(f0_b, f1_b) - f0_b) / float(f1_b - f0_b)
+        if f2_b > f1_b:
+            fb[m - 1, f1_b:f2_b] = (f2_b - np.arange(f1_b, f2_b)) / float(f2_b - f1_b)
+    logmel = np.log(spec @ fb.T + 1e-9)
+    mfcc = scipy.fftpack.dct(logmel, type=2, axis=1, norm="ortho")[:, 1:13]
+    vec = np.median(mfcc, axis=0).astype(np.float32)
+
+    f0s: List[float] = []
+    min_l, max_l = int(sr / 450), int(sr / 95)
+    for fr in act[::2]:
+        fr0 = fr - float(np.mean(fr))
+        ac = np.correlate(fr0, fr0, mode="full")[len(fr0) - 1 :]
+        if ac[0] <= 1e-6:
+            continue
+        seg = ac[min_l:max_l]
+        if seg.size == 0:
+            continue
+        pk = int(np.argmax(seg)) + min_l
+        if ac[pk] / ac[0] > 0.32:
+            f0s.append(sr / float(pk))
+    f0_med = float(np.median(f0s)) if f0s else 0.0
+    return vec, f0_med
+
+
+def run_vocal_consistency_qc(
+    sb: Dict[str, Any],
+    series_slug: str,
+    ep_dir: Path,
+    prefer_draft: bool = False,
+) -> Tuple[List[Dict[str, Any]], List[str]]:
+    """Checks vocal MFCC cosine timbre & F0 stability against @VOICE_* refs and intra-episode medians."""
+    sdir = get_series_dir(series_slug)
+    voices_dir = sdir / "assets" / "audio_bank" / "voices"
+    ffmpeg_bin = get_ffmpeg_bin()
+
+    ref_sigs: Dict[str, Tuple[np.ndarray, float]] = {}
+    if voices_dir.exists():
+        for vf in voices_dir.glob("VOICE_*.mp3"):
+            sig = _extract_vocal_signature(vf, ffmpeg_bin)
+            if sig is not None:
+                ref_sigs[vf.stem.replace("VOICE_", "").upper()] = sig
+
+    by_speaker: Dict[str, List[Tuple[str, np.ndarray, float, str]]] = {}
+    missing_reports: List[Dict[str, Any]] = []
+    for shot in sb.get("shots", []):
+        sid = shot["shot_id"]
+        sp_chars = [c for c in shot.get("characters_left_to_right", []) if c.get("mouth_state") == "speaking"]
+        if not sp_chars:
+            continue
+        code = sp_chars[0]["id"].replace("char_", "").upper()
+        if prefer_draft:
+            src = ep_dir / "renders_draft" / f"{sid}_raw.mp4"
+        else:
+            tts_mp3 = ep_dir / "audio_tts" / f"{sid}_vocal.mp3"
+            src = tts_mp3 if tts_mp3.exists() else (ep_dir / "renders" / f"{sid}_raw.mp4")
+        if not src.exists():
+            missing_reports.append(
+                {
+                    "shot_id": sid,
+                    "speaker": code,
+                    "pass": False,
+                    "errors": [f"[04d-VOICE-MISSING] Missing audio/video source for speaking shot {sid}"],
+                    "metrics": {},
+                }
+            )
+            continue
+        sig = _extract_vocal_signature(src, ffmpeg_bin)
+        if sig is None:
+            missing_reports.append(
+                {
+                    "shot_id": sid,
+                    "speaker": code,
+                    "pass": False,
+                    "errors": [f"[04d-VOICE-SILENT] Unreadable or silent vocal stream in {src.name}"],
+                    "metrics": {"source": src.name},
+                }
+            )
+            continue
+        by_speaker.setdefault(code, []).append((sid, sig[0], sig[1], src.name))
+
+    reports: List[Dict[str, Any]] = list(missing_reports)
+    for code, items in by_speaker.items():
+        med_vec = np.median(np.stack([x[1] for x in items]), axis=0)
+        f0_vals = [x[2] for x in items if x[2] > 0]
+        med_f0 = float(np.median(f0_vals)) if f0_vals else 0.0
+        ref_tuple = ref_sigs.get(code)
+        for sid, vec, f0, src_name in items:
+            errs: List[str] = []
+            metrics: Dict[str, Any] = {"speaker": code, "source": src_name, "f0_hz": round(f0, 1)}
+            if ref_tuple is not None:
+                ref_vec, _ = ref_tuple
+                cos_ref = float(np.dot(ref_vec, vec) / (np.linalg.norm(ref_vec) * np.linalg.norm(vec) + 1e-9))
+                metrics["cos_ref"] = round(cos_ref, 3)
+                if cos_ref < -0.05:
+                    errs.append(
+                        f"[04d-VOICE-DRIFT] {code} vocal timbre inverted from @VOICE_{code} reference (cos_ref={cos_ref:+.3f} < -0.05)"
+                    )
+            if len(items) >= 2:
+                cos_ep = float(np.dot(med_vec, vec) / (np.linalg.norm(med_vec) * np.linalg.norm(vec) + 1e-9))
+                metrics["cos_ep_med"] = round(cos_ep, 3)
+                if cos_ep < 0.80:
+                    errs.append(
+                        f"[04d-VOICE-DRIFT] {code} speaker timbre drifted from episode median (cos_ep_med={cos_ep:.3f} < 0.80)"
+                    )
+                if f0 > 0.0 and med_f0 > 0.0:
+                    ratio = f0 / med_f0
+                    metrics["f0_ratio"] = round(ratio, 2)
+                    if ratio > 1.25 or ratio < 0.74:
+                        errs.append(
+                            f"[04d-VOICE-DRIFT] {code} pitch octave jump / shouting break (f0={f0:.1f}Hz vs med={med_f0:.1f}Hz, ratio={ratio:.2f}x)"
+                        )
+            reports.append({"shot_id": sid, "speaker": code, "pass": len(errs) == 0, "errors": errs, "metrics": metrics})
+
+    reports.sort(key=lambda r: r["shot_id"])
     failed_ids = [r["shot_id"] for r in reports if not r["pass"]]
     return reports, failed_ids
 
@@ -533,7 +778,7 @@ def main() -> None:
     parser.add_argument("--episode", required=True)
     parser.add_argument(
         "--mode",
-        choices=["keyframe", "video-draft", "video-final", "approve-draft", "master", "all"],
+        choices=["keyframe", "video-draft", "video-final", "approve-draft", "vocal", "master", "all"],
         required=True,
     )
     parser.add_argument("--allow-watermark", action="store_true", help="Override watermark failure (implied in video-draft & approve-draft)")
@@ -594,6 +839,25 @@ def main() -> None:
         else:
             wm_note = f" | Pro-Draft ✦ watermarks={wm_cnt} (ignored in draft)" if is_draft else f" | Clean ✦ Logos=0/{len(v_rep)}"
             console.print(f"[bold green]✔ [04d VIDEO QC PASS] ({len(v_rep)}/{len(v_rep)} in {v_subdir}/){wm_note}[/bold green]")
+
+    if args.mode in ("vocal", "video-draft", "approve-draft", "video-final", "all"):
+        is_draft_vocal = args.mode in ("video-draft", "approve-draft")
+        voc_rep, voc_fail = run_vocal_consistency_qc(sb, series_slug, ep_dir, prefer_draft=is_draft_vocal)
+        report["vocal_qc"] = {
+            "passed": len(voc_rep) - len(voc_fail),
+            "total": len(voc_rep),
+            "failed_shots": voc_fail,
+            "shots": voc_rep,
+        }
+        all_failed_shots.extend(voc_fail)
+        if voc_fail:
+            any_fail = True
+            console.print(f"[bold red]✘ [04d VOCAL QC FAILED] ({len(voc_fail)}/{len(voc_rep)}): {voc_fail}[/bold red]")
+            for r in voc_rep:
+                if not r["pass"]:
+                    console.print(f"  - {r['shot_id']}: {'; '.join(r['errors'])}")
+        else:
+            console.print(f"[bold green]✔ [04d VOCAL QC PASS] ({len(voc_rep)}/{len(voc_rep)}) — uniform @VOICE_* timbre & Northern F0 band verified![/bold green]")
 
     if args.mode in ("master", "all"):
         m_rep = check_master_deliverables(ep_dir)

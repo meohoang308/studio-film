@@ -2,40 +2,71 @@
   "series_slug": "dai-chien-chung-cu",
   "episode_id": "ep01a_khach_que_bam_chuong_802",
   "mode": "all",
-  "timestamp": "2026-12-05T03:03:13.274627+00:00",
+  "timestamp": "2026-12-05T03:33:16.907299+00:00",
   "keyframe_qc": {
-    "passed": 28,
+    "passed": 16,
     "total": 28,
-    "failed_shots": [],
+    "failed_shots": [
+      "ep01_sc01_sh02",
+      "ep01_sc01_sh03",
+      "ep01_sc01_sh04",
+      "ep01_sc02_sh13",
+      "ep01_sc04_sh20",
+      "ep01_sc04_sh21",
+      "ep01_sc04_sh22",
+      "ep01_sc04_sh23",
+      "ep01_sc04_sh24",
+      "ep01_sc04_sh25",
+      "ep01_sc04_sh26",
+      "ep01_sc04_sh27"
+    ],
     "shots": [
       {
         "shot_id": "ep01_sc01_sh02",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=90.0, val=165.0; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=90.0 vs median=113.9)"
+        ],
         "metrics": {
           "rug_area_pct": 25.7,
           "floor_hist_corr": 0.944,
           "ceil_b_minus_r": -53.8,
+          "mean_sat": 90.0,
+          "mean_val": 165.0,
+          "black_p05": 83.0,
           "muop_bbox_h_ratio": 0.273,
           "muop_aspect": 1.29
         }
       },
       {
         "shot_id": "ep01_sc01_sh03",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=89.5, val=154.7; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=89.5 vs median=113.9)"
+        ],
         "metrics": {
-          "ceil_b_minus_r": -23.56
+          "ceil_b_minus_r": -23.56,
+          "mean_sat": 89.5,
+          "mean_val": 154.7,
+          "black_p05": 67.0
         }
       },
       {
         "shot_id": "ep01_sc01_sh04",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=91.3, val=164.7; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=91.3 vs median=113.9)"
+        ],
         "metrics": {
           "rug_area_pct": 23.75,
           "floor_hist_corr": 0.948,
           "ceil_b_minus_r": -54.4,
+          "mean_sat": 91.3,
+          "mean_val": 164.7,
+          "black_p05": 83.0,
           "muop_bbox_h_ratio": 0.282,
           "muop_aspect": 0.95
         }
@@ -45,7 +76,10 @@
         "pass": true,
         "errors": [],
         "metrics": {
-          "ceil_b_minus_r": -30.87
+          "ceil_b_minus_r": -30.87,
+          "mean_sat": 109.9,
+          "mean_val": 159.1,
+          "black_p05": 66.0
         }
       },
       {
@@ -80,6 +114,9 @@
         "errors": [],
         "metrics": {
           "ceil_b_minus_r": -44.57,
+          "mean_sat": 110.5,
+          "mean_val": 177.7,
+          "black_p05": 120.0,
           "muop_bbox_h_ratio": 0.209,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.272
@@ -91,6 +128,9 @@
         "errors": [],
         "metrics": {
           "ceil_b_minus_r": -42.93,
+          "mean_sat": 109.3,
+          "mean_val": 180.0,
+          "black_p05": 121.0,
           "muop_bbox_h_ratio": 0.212,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.32
@@ -106,12 +146,18 @@
       },
       {
         "shot_id": "ep01_sc02_sh13",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=150.6, val=159.0, p05=63.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=150.6 vs median=113.9)"
+        ],
         "metrics": {
           "rug_area_pct": 13.38,
           "floor_hist_corr": 0.427,
           "ceil_b_minus_r": -80.35,
+          "mean_sat": 150.6,
+          "mean_val": 159.0,
+          "black_p05": 63.0,
           "dog_bbox_h_ratio": 0.358
         }
       },
@@ -123,6 +169,9 @@
           "rug_area_pct": 14.12,
           "floor_hist_corr": 0.877,
           "ceil_b_minus_r": -65.91,
+          "mean_sat": 118.8,
+          "mean_val": 161.1,
+          "black_p05": 86.0,
           "muop_bbox_h_ratio": 0.134,
           "muop_aspect": 1.1
         }
@@ -134,7 +183,10 @@
         "metrics": {
           "rug_area_pct": 11.11,
           "floor_hist_corr": 0.557,
-          "ceil_b_minus_r": -58.46
+          "ceil_b_minus_r": -58.46,
+          "mean_sat": 115.4,
+          "mean_val": 167.9,
+          "black_p05": 102.0
         }
       },
       {
@@ -145,6 +197,9 @@
           "rug_area_pct": 14.42,
           "floor_hist_corr": 0.951,
           "ceil_b_minus_r": -67.34,
+          "mean_sat": 108.2,
+          "mean_val": 166.1,
+          "black_p05": 93.0,
           "muop_bbox_h_ratio": 0.125,
           "muop_aspect": 0.96
         }
@@ -157,6 +212,9 @@
           "rug_area_pct": 13.64,
           "floor_hist_corr": 0.803,
           "ceil_b_minus_r": -66.87,
+          "mean_sat": 112.5,
+          "mean_val": 163.2,
+          "black_p05": 94.0,
           "muop_bbox_h_ratio": 0.109,
           "muop_aspect": 1.01,
           "dog_bbox_h_ratio": 0.129
@@ -170,6 +228,9 @@
           "rug_area_pct": 16.5,
           "floor_hist_corr": 0.981,
           "ceil_b_minus_r": -53.79,
+          "mean_sat": 99.2,
+          "mean_val": 163.1,
+          "black_p05": 80.0,
           "muop_bbox_h_ratio": 0.27,
           "muop_aspect": 1.29,
           "dog_bbox_h_ratio": 0.451
@@ -183,6 +244,9 @@
           "rug_area_pct": 13.14,
           "floor_hist_corr": 0.952,
           "ceil_b_minus_r": -67.15,
+          "mean_sat": 108.9,
+          "mean_val": 163.0,
+          "black_p05": 91.0,
           "muop_bbox_h_ratio": 0.122,
           "muop_aspect": 1.07
         }
@@ -192,16 +256,25 @@
         "pass": true,
         "errors": [],
         "metrics": {
-          "ceil_b_minus_r": -30.92
+          "ceil_b_minus_r": -30.92,
+          "mean_sat": 108.3,
+          "mean_val": 161.4,
+          "black_p05": 71.0
         }
       },
       {
         "shot_id": "ep01_sc04_sh20",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=136.1, val=138.8, p05=54.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=136.1 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.859,
           "ceil_b_minus_r": -32.56,
+          "mean_sat": 136.1,
+          "mean_val": 138.8,
+          "black_p05": 54.0,
           "muop_bbox_h_ratio": 0.215,
           "muop_aspect": 1.02,
           "dog_bbox_h_ratio": 0.275
@@ -209,11 +282,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh21",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=134.5, val=134.5, p05=52.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=134.5 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.866,
           "ceil_b_minus_r": -30.84,
+          "mean_sat": 134.5,
+          "mean_val": 134.5,
+          "black_p05": 52.0,
           "muop_bbox_h_ratio": 0.209,
           "muop_aspect": 1.0,
           "dog_bbox_h_ratio": 0.271
@@ -229,11 +308,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh22",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=149.3, val=135.6, p05=55.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=149.3 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.992,
           "ceil_b_minus_r": -57.33,
+          "mean_sat": 149.3,
+          "mean_val": 135.6,
+          "black_p05": 55.0,
           "muop_bbox_h_ratio": 0.206,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.283
@@ -241,11 +326,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh23",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.6, val=132.3, p05=54.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=148.6 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.996,
           "ceil_b_minus_r": -55.84,
+          "mean_sat": 148.6,
+          "mean_val": 132.3,
+          "black_p05": 54.0,
           "muop_bbox_h_ratio": 0.192,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.291
@@ -253,11 +344,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh24",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.4, val=131.2, p05=52.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=148.4 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.996,
           "ceil_b_minus_r": -55.28,
+          "mean_sat": 148.4,
+          "mean_val": 131.2,
+          "black_p05": 52.0,
           "muop_bbox_h_ratio": 0.206,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.277
@@ -265,11 +362,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh25",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=149.0, val=131.3, p05=53.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=149.0 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.998,
           "ceil_b_minus_r": -55.38,
+          "mean_sat": 149.0,
+          "mean_val": 131.3,
+          "black_p05": 53.0,
           "muop_bbox_h_ratio": 0.203,
           "muop_aspect": 0.95,
           "dog_bbox_h_ratio": 0.283
@@ -277,11 +380,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh26",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=146.1, val=131.8, p05=54.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=146.1 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.994,
           "ceil_b_minus_r": -55.46,
+          "mean_sat": 146.1,
+          "mean_val": 131.8,
+          "black_p05": 54.0,
           "dog_bbox_h_ratio": 0.228
         }
       },
@@ -297,11 +406,17 @@
       },
       {
         "shot_id": "ep01_sc04_sh27",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.5, val=132.3, p05=53.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=56.9 > 30.0; shot sat=148.5 vs median=113.9)"
+        ],
         "metrics": {
           "floor_hist_corr": 0.991,
           "ceil_b_minus_r": -55.33,
+          "mean_sat": 148.5,
+          "mean_val": 132.3,
+          "black_p05": 53.0,
           "muop_bbox_h_ratio": 0.128,
           "muop_aspect": 0.61
         }
@@ -312,20 +427,39 @@
     "dir": "renders",
     "allow_watermark": false,
     "sparkle_logos_seen": 0,
-    "passed": 28,
+    "passed": 16,
     "total": 28,
-    "failed_shots": [],
+    "failed_shots": [
+      "ep01_sc01_sh02",
+      "ep01_sc01_sh03",
+      "ep01_sc01_sh04",
+      "ep01_sc02_sh13",
+      "ep01_sc04_sh20",
+      "ep01_sc04_sh21",
+      "ep01_sc04_sh22",
+      "ep01_sc04_sh23",
+      "ep01_sc04_sh24",
+      "ep01_sc04_sh25",
+      "ep01_sc04_sh26",
+      "ep01_sc04_sh27"
+    ],
     "shots": [
       {
         "shot_id": "ep01_sc01_sh02",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=87.9, val=164.7; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=87.9 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc01_sh02_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 3.67,
           "internal_drift_mae": 3.67,
           "f0_mae": 4.06,
+          "video_mean_sat": 87.9,
+          "video_mean_val": 164.7,
+          "video_black_p05": 81.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 9.0,
           "video_muop_max_ar": 1.31,
@@ -334,28 +468,40 @@
       },
       {
         "shot_id": "ep01_sc01_sh03",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=88.7, val=153.5; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=88.7 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc01_sh03_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 2.83,
           "internal_drift_mae": 2.83,
           "f0_mae": 4.06,
+          "video_mean_sat": 88.7,
+          "video_mean_val": 153.5,
+          "video_black_p05": 64.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": -3.0
         }
       },
       {
         "shot_id": "ep01_sc01_sh04",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime shot washed out / too pale (sat=90.3, val=162.0; target sat>=94.0, val<=182.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=90.3 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc01_sh04_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 4.79,
           "internal_drift_mae": 4.79,
           "f0_mae": 11.49,
+          "video_mean_sat": 90.3,
+          "video_mean_val": 162.0,
+          "video_black_p05": 81.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 5.0,
           "video_muop_max_ar": 1.26,
@@ -372,6 +518,9 @@
           "max_adjacent_mae": 1.97,
           "internal_drift_mae": 1.97,
           "f0_mae": 4.57,
+          "video_mean_sat": 108.2,
+          "video_mean_val": 157.6,
+          "video_black_p05": 61.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 6.0
         }
@@ -422,6 +571,9 @@
           "max_adjacent_mae": 4.77,
           "internal_drift_mae": 4.77,
           "f0_mae": 3.75,
+          "video_mean_sat": 107.3,
+          "video_mean_val": 177.4,
+          "video_black_p05": 118.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 8.7,
           "video_muop_max_ar": 0.96,
@@ -438,6 +590,9 @@
           "max_adjacent_mae": 4.44,
           "internal_drift_mae": 4.44,
           "f0_mae": 3.81,
+          "video_mean_sat": 107.1,
+          "video_mean_val": 180.2,
+          "video_black_p05": 118.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 10.7,
           "video_muop_max_ar": 0.96,
@@ -460,14 +615,20 @@
       },
       {
         "shot_id": "ep01_sc02_sh13",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.3, val=158.3, p05=61.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=148.3 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc02_sh13_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 4.85,
           "internal_drift_mae": 4.85,
           "f0_mae": 3.34,
+          "video_mean_sat": 148.3,
+          "video_mean_val": 158.3,
+          "video_black_p05": 61.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 8.3
         }
@@ -482,6 +643,9 @@
           "max_adjacent_mae": 10.71,
           "internal_drift_mae": 10.71,
           "f0_mae": 38.28,
+          "video_mean_sat": 117.7,
+          "video_mean_val": 156.9,
+          "video_black_p05": 81.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 14.7
         }
@@ -496,6 +660,9 @@
           "max_adjacent_mae": 5.42,
           "internal_drift_mae": 5.42,
           "f0_mae": 3.9,
+          "video_mean_sat": 112.9,
+          "video_mean_val": 167.4,
+          "video_black_p05": 99.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 35.7
         }
@@ -510,6 +677,9 @@
           "max_adjacent_mae": 8.74,
           "internal_drift_mae": 8.74,
           "f0_mae": 37.38,
+          "video_mean_sat": 99.8,
+          "video_mean_val": 167.2,
+          "video_black_p05": 81.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 16.9,
           "video_muop_max_ar": 1.31,
@@ -526,6 +696,9 @@
           "max_adjacent_mae": 10.49,
           "internal_drift_mae": 10.49,
           "f0_mae": 30.26,
+          "video_mean_sat": 113.7,
+          "video_mean_val": 159.0,
+          "video_black_p05": 92.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 4.3
         }
@@ -548,6 +721,9 @@
           "max_adjacent_mae": 5.06,
           "internal_drift_mae": 5.06,
           "f0_mae": 36.62,
+          "video_mean_sat": 102.8,
+          "video_mean_val": 166.7,
+          "video_black_p05": 85.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": -3.7,
           "video_muop_max_ar": 1.36,
@@ -564,20 +740,29 @@
           "max_adjacent_mae": 2.88,
           "internal_drift_mae": 2.88,
           "f0_mae": 4.49,
+          "video_mean_sat": 107.3,
+          "video_mean_val": 159.9,
+          "video_black_p05": 68.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 2.3
         }
       },
       {
         "shot_id": "ep01_sc04_sh20",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=134.4, val=136.4, p05=51.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=134.4 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh20_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 6.78,
           "internal_drift_mae": 6.78,
           "f0_mae": 5.04,
+          "video_mean_sat": 134.4,
+          "video_mean_val": 136.4,
+          "video_black_p05": 51.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": -4.3,
           "video_muop_max_ar": 1.02,
@@ -586,14 +771,20 @@
       },
       {
         "shot_id": "ep01_sc04_sh21",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=132.9, val=132.7, p05=49.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=132.9 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh21_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 4.52,
           "internal_drift_mae": 4.52,
           "f0_mae": 4.79,
+          "video_mean_sat": 132.9,
+          "video_mean_val": 132.7,
+          "video_black_p05": 49.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": -4.7,
           "video_muop_max_ar": 1.0,
@@ -610,42 +801,60 @@
       },
       {
         "shot_id": "ep01_sc04_sh22",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.2, val=134.5, p05=52.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=148.2 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh22_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 4.28,
           "internal_drift_mae": 4.28,
           "f0_mae": 3.54,
+          "video_mean_sat": 148.2,
+          "video_mean_val": 134.5,
+          "video_black_p05": 52.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 11.8
         }
       },
       {
         "shot_id": "ep01_sc04_sh23",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=148.2, val=130.8, p05=49.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=148.2 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh23_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 4.15,
           "internal_drift_mae": 4.15,
           "f0_mae": 3.85,
+          "video_mean_sat": 148.2,
+          "video_mean_val": 130.8,
+          "video_black_p05": 49.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 7.7
         }
       },
       {
         "shot_id": "ep01_sc04_sh24",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=146.8, val=129.6, p05=48.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=146.8 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh24_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 2.77,
           "internal_drift_mae": 2.77,
           "f0_mae": 3.9,
+          "video_mean_sat": 146.8,
+          "video_mean_val": 129.6,
+          "video_black_p05": 48.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 12.3,
           "video_muop_max_ar": 0.95,
@@ -654,14 +863,20 @@
       },
       {
         "shot_id": "ep01_sc04_sh25",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=145.3, val=129.0, p05=50.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=145.3 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh25_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 3.59,
           "internal_drift_mae": 3.59,
           "f0_mae": 9.67,
+          "video_mean_sat": 145.3,
+          "video_mean_val": 129.0,
+          "video_black_p05": 50.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 11.3,
           "video_muop_max_ar": 1.2,
@@ -670,14 +885,20 @@
       },
       {
         "shot_id": "ep01_sc04_sh26",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=144.5, val=130.1, p05=49.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=144.5 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh26_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 3.38,
           "internal_drift_mae": 3.38,
           "f0_mae": 3.71,
+          "video_mean_sat": 144.5,
+          "video_mean_val": 130.1,
+          "video_black_p05": 49.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 11.3
         }
@@ -698,18 +919,331 @@
       },
       {
         "shot_id": "ep01_sc04_sh27",
-        "pass": true,
-        "errors": [],
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-OVERSAT] Daytime shot too dark / oversaturated (sat=146.4, val=131.2, p05=52.0; target sat<=134.0, val>=130.0, p05>=52.0)",
+          "[04d-COLOR-SPREAD] Episode daytime saturation spread too wide (P90-P10=57.9 > 30.0; shot sat=146.4 vs median=113.7)"
+        ],
         "metrics": {
           "video_path": "ep01_sc04_sh27_raw.mp4",
           "duration_sec": 8.0,
           "max_adjacent_mae": 3.97,
           "internal_drift_mae": 3.97,
           "f0_mae": 10.9,
+          "video_mean_sat": 146.4,
+          "video_mean_val": 131.2,
+          "video_black_p05": 52.0,
           "has_sparkle_logo": false,
           "logo_peak_diff": 9.5,
           "video_muop_max_ar": 0.88,
           "muop_height_growth": 1.26
+        }
+      }
+    ]
+  },
+  "vocal_qc": {
+    "passed": 20,
+    "total": 21,
+    "failed_shots": [
+      "ep01_sc04_sh27"
+    ],
+    "shots": [
+      {
+        "shot_id": "ep01_sc01_sh02",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc01_sh02_vocal.mp3",
+          "f0_hz": 285.7,
+          "cos_ref": 0.609,
+          "cos_ep_med": 0.897,
+          "f0_ratio": 0.97
+        }
+      },
+      {
+        "shot_id": "ep01_sc01_sh03",
+        "speaker": "XAM_DAI_CA",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "XAM_DAI_CA",
+          "source": "ep01_sc01_sh03_vocal.mp3",
+          "f0_hz": 129.0,
+          "cos_ref": 0.961,
+          "cos_ep_med": 0.995,
+          "f0_ratio": 1.0
+        }
+      },
+      {
+        "shot_id": "ep01_sc01_sh04",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc01_sh04_vocal.mp3",
+          "f0_hz": 290.9,
+          "cos_ref": 0.632,
+          "cos_ep_med": 0.881,
+          "f0_ratio": 0.99
+        }
+      },
+      {
+        "shot_id": "ep01_sc01_sh05",
+        "speaker": "XAM_DAI_CA",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "XAM_DAI_CA",
+          "source": "ep01_sc01_sh05_vocal.mp3",
+          "f0_hz": 120.3,
+          "cos_ref": 0.934,
+          "cos_ep_med": 0.975,
+          "f0_ratio": 0.93
+        }
+      },
+      {
+        "shot_id": "ep01_sc02_sh07",
+        "speaker": "BA_TRON",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "BA_TRON",
+          "source": "ep01_sc02_sh07_vocal.mp3",
+          "f0_hz": 205.1,
+          "cos_ref": 0.943,
+          "cos_ep_med": 0.98,
+          "f0_ratio": 0.94
+        }
+      },
+      {
+        "shot_id": "ep01_sc02_sh09",
+        "speaker": "ME_VUONG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "ME_VUONG",
+          "source": "ep01_sc02_sh09_vocal.mp3",
+          "f0_hz": 258.1,
+          "cos_ref": 0.755,
+          "cos_ep_med": 0.969,
+          "f0_ratio": 1.08
+        }
+      },
+      {
+        "shot_id": "ep01_sc02_sh10",
+        "speaker": "BA_TRON",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "BA_TRON",
+          "source": "ep01_sc02_sh10_vocal.mp3",
+          "f0_hz": 237.1,
+          "cos_ref": 0.977,
+          "cos_ep_med": 0.97,
+          "f0_ratio": 1.08
+        }
+      },
+      {
+        "shot_id": "ep01_sc02_sh13",
+        "speaker": "CAU_VANG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "CAU_VANG",
+          "source": "ep01_sc02_sh13_vocal.mp3",
+          "f0_hz": 301.9,
+          "cos_ref": 0.737,
+          "cos_ep_med": 0.866,
+          "f0_ratio": 1.19
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh14",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc03_sh14_vocal.mp3",
+          "f0_hz": 296.3,
+          "cos_ref": 0.317,
+          "cos_ep_med": 0.994,
+          "f0_ratio": 1.01
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh15",
+        "speaker": "CAU_VANG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "CAU_VANG",
+          "source": "ep01_sc03_sh15_vocal.mp3",
+          "f0_hz": 213.3,
+          "cos_ref": 0.938,
+          "cos_ep_med": 0.923,
+          "f0_ratio": 0.84
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh16",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc03_sh16_vocal.mp3",
+          "f0_hz": 296.3,
+          "cos_ref": 0.083,
+          "cos_ep_med": 0.959,
+          "f0_ratio": 1.01
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh17",
+        "speaker": "CAU_VANG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "CAU_VANG",
+          "source": "ep01_sc03_sh17_vocal.mp3",
+          "f0_hz": 254.0,
+          "cos_ref": 0.895,
+          "cos_ep_med": 0.967,
+          "f0_ratio": 1.0
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh18",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc03_sh18_vocal.mp3",
+          "f0_hz": 285.7,
+          "cos_ref": 0.12,
+          "cos_ep_med": 0.959,
+          "f0_ratio": 0.97
+        }
+      },
+      {
+        "shot_id": "ep01_sc03_sh19",
+        "speaker": "XAM_DAI_CA",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "XAM_DAI_CA",
+          "source": "ep01_sc03_sh19_vocal.mp3",
+          "f0_hz": 139.1,
+          "cos_ref": 0.98,
+          "cos_ep_med": 0.972,
+          "f0_ratio": 1.08
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh20",
+        "speaker": "ME_VUONG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "ME_VUONG",
+          "source": "ep01_sc04_sh20_vocal.mp3",
+          "f0_hz": 219.2,
+          "cos_ref": 0.863,
+          "cos_ep_med": 0.97,
+          "f0_ratio": 0.92
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh21",
+        "speaker": "BA_TRON",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "BA_TRON",
+          "source": "ep01_sc04_sh21_vocal.mp3",
+          "f0_hz": 219.2,
+          "cos_ref": 0.972,
+          "cos_ep_med": 0.999,
+          "f0_ratio": 1.0
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh22",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc04_sh22_vocal.mp3",
+          "f0_hz": 320.0,
+          "cos_ref": 0.253,
+          "cos_ep_med": 0.985,
+          "f0_ratio": 1.09
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh23",
+        "speaker": "CAU_VANG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "CAU_VANG",
+          "source": "ep01_sc04_sh23_vocal.mp3",
+          "f0_hz": 210.5,
+          "cos_ref": 0.916,
+          "cos_ep_med": 0.911,
+          "f0_ratio": 0.83
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh25",
+        "speaker": "MUOP_CAM",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc04_sh25_vocal.mp3",
+          "f0_hz": 290.9,
+          "cos_ref": 0.357,
+          "cos_ep_med": 0.966,
+          "f0_ratio": 0.99
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh26",
+        "speaker": "CAU_VANG",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "speaker": "CAU_VANG",
+          "source": "ep01_sc04_sh26_vocal.mp3",
+          "f0_hz": 260.2,
+          "cos_ref": 0.671,
+          "cos_ep_med": 0.812,
+          "f0_ratio": 1.02
+        }
+      },
+      {
+        "shot_id": "ep01_sc04_sh27",
+        "speaker": "MUOP_CAM",
+        "pass": false,
+        "errors": [
+          "[04d-VOICE-DRIFT] MUOP_CAM vocal timbre inverted from @VOICE_MUOP_CAM reference (cos_ref=-0.291 < -0.05)",
+          "[04d-VOICE-DRIFT] MUOP_CAM speaker timbre drifted from episode median (cos_ep_med=0.785 < 0.80)",
+          "[04d-VOICE-DRIFT] MUOP_CAM pitch octave jump / shouting break (f0=400.0Hz vs med=293.6Hz, ratio=1.36x)"
+        ],
+        "metrics": {
+          "speaker": "MUOP_CAM",
+          "source": "ep01_sc04_sh27_vocal.mp3",
+          "f0_hz": 400.0,
+          "cos_ref": -0.291,
+          "cos_ep_med": 0.785,
+          "f0_ratio": 1.36
         }
       }
     ]
@@ -743,5 +1277,18 @@
     },
     "errors": []
   },
-  "failed_shots": []
+  "failed_shots": [
+    "ep01_sc01_sh02",
+    "ep01_sc01_sh03",
+    "ep01_sc01_sh04",
+    "ep01_sc02_sh13",
+    "ep01_sc04_sh20",
+    "ep01_sc04_sh21",
+    "ep01_sc04_sh22",
+    "ep01_sc04_sh23",
+    "ep01_sc04_sh24",
+    "ep01_sc04_sh25",
+    "ep01_sc04_sh26",
+    "ep01_sc04_sh27"
+  ]
 }

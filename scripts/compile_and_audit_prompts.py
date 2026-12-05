@@ -89,17 +89,22 @@ CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
 
 COLOR_SCRIPT_PRESETS: Dict[str, str] = {
     "ACT_WARM_MORNING_BAO": (
-        "NATURAL WARM MORNING LIGHTING: inviting warm 3200K golden morning indoor illumination balanced with soft natural daylight bounce, "
-        "crisp warm rim light cleanly separating matte-clay silhouettes from cream walls, subtle warm glow on clay ears and cheeks, "
-        "and tiny crisp white specular catchlights in glossy black eyes."
+        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
+        "soft diffused warm morning window daylight eliminating white balcony glare or pastel haze washout, "
+        "crisp balanced medium honey-oak floor saturation matching every daytime room in the apartment, gentle warm rim edge lighting, "
+        "clean grounded contact shadows without dark shadow crush, and tiny crisp white specular catchlights in glossy black eyes."
     ),
     "ACT_SPARRING_CONTRAST": (
-        "NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), "
-        "clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks."
+        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
+        "consistent medium honey-oak apartment daylight matching opening scenes identically "
+        "(strictly NO washed-out glare haze, NO oversaturated heavy amber tint, NO dark shadow crush, and NO cool blue ceiling shift), "
+        "clean separation rim highlight on clay brows and props with grounded contact shadows on honey-oak wooden floor planks."
     ),
     "ACT_CRISIS_LOW_KEY": (
-        "NATURAL WARM KITCHEN LIGHTING: consistent warm golden honey-oak kitchen daylight with glowing warm pendant light above the dining table "
-        "(preserving natural warm cream walls and warm wood color matching previous kitchen shots — strictly NO dark blue/cyan tint!), "
+        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
+        "even soft-diffused warm daytime kitchen light balanced with overhead pendant illumination "
+        "(strictly matching the living room's medium honey-oak brightness and warm-cream wall saturation — "
+        "NO dark heavy under-table shadow crush, NO oversaturated dark orange tint, NO cool cyan/blue shift!), "
         "crisp specular eye catchlights heightening comic surprise."
     ),
     "ACT_MIDNIGHT_GOBO": (
@@ -216,11 +221,13 @@ BANNED_VOICE_BREAKING_TERMS = [
     r"\bsqueaky\b",
     r"\bchildlike\b",
     r"\bkhàn\b",
+    r"\bfrantic\b",
+    r"\bpanicked\b",
+    r"\bhyped\b",
+    r"\bhysterical\b",
+    r"\byelling\b",
+    r"\bshouting\b",
 ]
-BANNED_VOICE_BREAKING_RE = re.compile(
-    r"\b(scream(?:ing|s)?|shriek(?:ing|s)?|raspy|hoarse|gravelly|squeaky|childlike|high-pitched|khàn)\b",
-    flags=re.IGNORECASE,
-)
 BANNED_VOICE_BREAKING_RE = re.compile("|".join(BANNED_VOICE_BREAKING_TERMS), flags=re.IGNORECASE)
 
 # Universal `ep_01_short` Safe Prosody Map (NEVER uses pitch-warping words like screaming/shrieking/raspy/high-pitched!)
@@ -526,7 +533,8 @@ def compile_shot_prompts(
                 raw_prosody = re.sub(bad_pat, "urgent", raw_prosody, flags=re.IGNORECASE)
             veo_clauses.append(
                 f"{v_tag} ({clay_video_label} positioned {slot}): {clean_beat}, natural 3D clay jaw and cheek articulation synchronized to speech, "
-                f"speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with {v_anchor}, {raw_prosody}: \"{clean_spoken_vi}\"."
+                f"speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent from start to finish "
+                f"(100% Northern Vietnamese phonology, strictly NO Southern Vietnamese accent shift and NO sudden voice break) with {v_anchor}, {raw_prosody}: \"{clean_spoken_vi}\"."
             )
         elif ch["ensemble_tier"] == 2:
             veo_clauses.append(
@@ -640,7 +648,7 @@ def compile_shot_prompts(
         f"furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. "
         f"3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, "
         f"NO real animal fur, NO live-action human skin, NO real human faces. {solo_video_clause}"
-        f"FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. "
+        f"FIXED-STATE UNIFORM COLOR & SATURATION LOCK: preserve exact balanced medium-warm daylight exposure, uniform medium honey-oak color saturation, and clean shadow depth from Frame 0 to the final frame with zero washout and zero dark contrast shift. "
         f"{disney_motion_clause}"
         f"{' '.join(veo_clauses)} "
         f"Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
@@ -719,6 +727,8 @@ def compile_shot_prompts(
             violations.append(f"[{shot_id}] Violates Layer 3: missing verbatim immutable_vocal_anchor for {sp_code}!")
         if "comfortable unhurried pace pronouncing every syllable distinctly" not in veo_without_quotes.lower():
             violations.append(f"[{shot_id}] Violates Layer 3: missing 'comfortable unhurried pace pronouncing every syllable distinctly' articulation lock!")
+        if "strictly consistent pure hanoi northern vietnamese accent" not in veo_without_quotes.lower():
+            violations.append(f"[{shot_id}] Violates Layer 3: missing 'strictly consistent pure Hanoi Northern Vietnamese accent' phonology lock!")
         # Strip the character's own immutable_vocal_anchor before checking banned pitch-warping adjectives
         veo_minus_anchor = veo_without_quotes.replace(expected_anchor, "") if expected_anchor else veo_without_quotes
         bad_voice_m = BANNED_VOICE_BREAKING_RE.search(veo_minus_anchor)
@@ -726,10 +736,12 @@ def compile_shot_prompts(
             violations.append(f"[{shot_id}] Violates Layer 3: contains voice-breaking term '{bad_voice_m.group(0)}'!")
         if silent_chars and "listens silently with lips sealed" not in veo_without_quotes.lower():
             violations.append(f"[{shot_id}] Violates Layer 2: missing 'listens silently with lips sealed' for non-speaking characters!")
+    if "fixed-state uniform color & saturation lock" not in veo_without_quotes.lower():
+        violations.append(f"[{shot_id}] Missing 'FIXED-STATE UNIFORM COLOR & SATURATION LOCK' in video prompt!")
     if "clean dry indoor room acoustics" not in veo_without_quotes.lower() or "no background music" not in veo_without_quotes.lower():
         violations.append(f"[{shot_id}] Violates Layer 4: missing 'Clean dry indoor room acoustics, strictly NO background music' lock!")
 
-    if "3200k" not in combined_text and "k " not in combined_text:
+    if "3200k" not in combined_text and "3800k" not in combined_text and "k " not in combined_text:
         violations.append(f"[{shot_id}] Lighting lacks explicit Kelvin color temperature contrast")
 
     return shot_id, violations

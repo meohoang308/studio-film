@@ -5,17 +5,18 @@ description: Portable Dell Precision 7760 (8GB VRAM / <400MB RAM) perceptual con
 
 # 04d — Perceptual Continuity, Silhouette Scale & Master QC (`Dell 7760 8GB` + `Pro -> Ultra` Zero-Waste)
 
-Replaces the silent no-op fallback in `$0` Vision QC with **5 fast deterministic OpenCV/skimage detectors** (`scripts/verify_perceptual_and_master_qc.py`), paired with **automated targeted rerolls** (`scripts/auto_qc_and_reroll.py`) and the **Pro-Draft -> Ultra-Final Credit Protection Gate** (`scripts/flow_browser_zero_token.mjs`).
+Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic OpenCV/skimage/SciPy detectors** (`scripts/verify_perceptual_and_master_qc.py`), paired with **automated targeted rerolls** (`scripts/auto_qc_and_reroll.py`) and the **Pro-Draft -> Ultra-Final Credit Protection Gate** (`scripts/flow_browser_zero_token.mjs`).
 
 ## 1. Hardware Compatibility (`Dell Precision 7760 · 8GB VRAM` & Desktop Workstations)
-- Uses pure `cv2` (with safe `cv2.ocl.setUseOpenCL(True)` acceleration where supported) + `skimage` + `numpy`.
-- **Zero PyTorch / ONNX Runtime bloat**: peak memory **< 400 MB RAM** and **< 0.3 GB VRAM** (`0 GB VRAM` safe CPU fallback), executing a full 28-shot + 2-master audit in **~8–10 seconds**.
+- Uses pure `cv2` (with safe `cv2.ocl.setUseOpenCL(True)` acceleration where supported) + `skimage` + `scipy` + `numpy`.
+- **Zero PyTorch / ONNX Runtime bloat**: peak memory **< 400 MB RAM** and **< 0.3 GB VRAM** (`0 GB VRAM` safe CPU fallback), executing a full 28-shot + vocal + 2-master audit in **~10 seconds**.
 
-## 2. Five Deterministic QC Detectors (`scripts/verify_perceptual_and_master_qc.py`)
-1. **Cross-Shot Room, Sheepskin Rug & Wooden-Floor Continuity**:
-   - Verifies canonical oval cream-white sheepskin rug presence (`>= 5%` ROI) on daytime `SET_LIVING` floor-pet shots.
-   - Compares wood floor 2D Hue-Saturation histograms across shots in the same daytime `set_id` (excluding rug pixels in living room) to reject floor-tile swaps (`sh21` bug).
-   - Verifies daytime ceilings stay warm golden (`mean_B - mean_R <= 14.0`, catching artificial cyan-blue tints).
+## 2. Six Deterministic QC Detectors (`scripts/verify_perceptual_and_master_qc.py`)
+1. **Cross-Shot Room, Sheepskin Rug, Wooden-Floor & Daytime Color Band Continuity (`1A–1D`)**:
+   - **1A**: Verifies canonical oval cream-white sheepskin rug presence (`>= 5%` ROI) on daytime `SET_LIVING` floor-pet shots.
+   - **1B**: Compares wood floor 2D Hue-Saturation histograms across shots in the same daytime `set_id` (excluding rug pixels in living room) to reject floor-tile swaps (`sh21` bug).
+   - **1C**: Verifies daytime ceilings stay warm golden (`mean_B - mean_R <= 14.0`, catching artificial cyan-blue tints).
+   - **1D (Daytime Saturation & Exposure Uniformity Band)**: Enforces unified `HSV Saturation in [94, 134]`, `V_mean >= 130`, `Black_P05 >= 52`, non-foyer `V_mean <= 182`, and cross-scene spread `P90_sat - P10_sat <= 30.0` across BOTH Phase 1 keyframes and Phase 2 videos (flags faded backlit `nhạt` shots `< 94` and overly dark/saturated `đậm quá` shots `> 134` with `[04d-COLOR-FADED]`, `[04d-COLOR-OVERSAT]`, `[04d-COLOR-SPREAD]`).
 2. **Character Silhouette Aspect, Min-Height & `Dog > Cat` Scale Lock**:
    - Tracks `MUOP_CAM` via lime-green bib + connected orange pear silhouette and `CAU_VANG` via crimson red vest + yellow body.
    - Blocks wide solo speaking keyframes where pet height `< 17%` (prevents Omni zoom-stretching like old `sh02`/`sh04`).
@@ -29,6 +30,9 @@ Replaces the silent no-op fallback in `$0` Vision QC with **5 fast deterministic
    - **Sharpness (`Laplacian Variance >= 60.0`)**: instantly catches blurry CSS/layout compositions (such as the old Flexbox overlap on `16x9`).
    - **Color-Space Lock (`yuv420p` + `bt709`)**: prevents `yuvj420p/bt470bg` player shifts.
    - **Raw Omni RGB Match**: enforces per-channel `abs(mean_diff) <= 4.0 / 255` vs original Google Omni clips.
+6. **Vocal Timbre, Pitch & Northern Speaker Consistency (`--mode vocal` + included in `video-draft` / `video-final` / `approve-draft` / `all`)**:
+   - Decodes `16 kHz` mono speech PCM via FFmpeg (`< 50 MB` RAM) -> extracts 24-band log-Mel `12-dim` MFCC vector (`scipy.fftpack.dct`) + voiced autocorrelation `F0` median (`95–450 Hz`).
+   - Flags `[04d-VOICE-DRIFT]` if speaker timbre drops against reference `@VOICE_<CODE>` (`cos_ref < -0.05`) OR deviates from the speaker's episode median (`cos_ep_med < 0.82` or pitch jump `> 1.25x` / `< 0.74x`), catching dialect/shouting breaks like old `sh27` before `PRO_DRAFT_APPROVED.flag` can pass!
 
 ## 3. Zero-Waste `Pro-Draft -> Ultra-Final` Workflow (Watermark Policy Compliant)
 Do **NOT** strip Google `✦` watermarks with local `delogo`/inpainting (hurts texture quality and breaks untouched bitstream invariance). Instead, protect `Ultra` credits strictly in 3 steps:

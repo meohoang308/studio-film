@@ -9,8 +9,12 @@ In professional animation studios, **audio timing is recorded BEFORE visual came
 
 ## Procedure
 1. **Read Provider & Concurrency Settings**: Check `config/studio.config.json` -> `providers.tts` (`default: "gemini-tts"`, `fallback_chain`) and `concurrency.tts_async_workers`.
-2. **Prosody Acting Injection**:
+2. **Prosody Acting Injection & 100% Pure Northern Dialect Lock**:
    - Plain text produces flat robotic comedy. Enrich `prosody_tagged_vi` using the cues in [prosody_acting_tags.md](./references/prosody_acting_tags.md) and the **4-Layer Google Flow `@VOICE_*` Consistency Lock** in [veo31_vn_native_audio_prompting.md](./references/veo31_vn_native_audio_prompting.md) (for `$0` extra-cost native browser audio!).
+   - **Pure Hanoi Northern Dialect Law (Anti-Accent-Drift in Omni 1.2)**:
+     - **Ban Southern Dialect Triggers**: Never write Southern regional particles or exclamations (`má ơi`, `tía ơi`, `ủa`, `anh xám coi`, `coi kìa`, `nghen`, `hông`, `dữ vậy`, `dữ thần`, `bả`, `ổng`, `tui`, `tụi bây`, `chời ơi`, `bộ tưởng`, `mập địch`) — they cause Omni 1.2 Native Audio to switch from Northern to Saigon accent mid-episode! Always use Northern phrasing (`Ối mẹ ơi`, `Ối giời ơi`, `Ơ kìa`, `Ơ sao`, `Anh Xám nhìn này`).
+     - **Ban ALL-CAPS Shouting Lines & Voice-Breaking Prosody**: Never write `>= 4` consecutive ALL-CAPS words in `dialogue_vi` and never use voice-warping adjectives (`screaming`, `shrieking`, `raspy`, `hoarse`, `gravelly`, `high-pitched`, `squeaky`, `childlike`, `khàn`, `frantic`, `panicked`, `hyped`, `hysterical`, `yelling`, `shouting`). Use normal sentence case with `!` + `sounding startled, urgent, and expressive`.
+     - **Layer 3 Explicit Phonology Lock**: Every spoken Veo/Omni prompt MUST embed `"strictly consistent pure Hanoi Northern Vietnamese accent from start to finish (100% Northern Vietnamese phonology, strictly NO Southern Vietnamese accent shift and NO shouting voice break)"`.
 3. **Run Multi-Threaded TTS & Shot Window Lock**:
    ```powershell
    uv run python scripts/build_voice_animatic.py --series <slug> --episode <ep_id>

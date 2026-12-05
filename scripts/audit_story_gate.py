@@ -97,12 +97,14 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
 
     load_or_init_pipeline_state(series_slug, episode_id, [s.shot_id for s in sb.shots])
 
-    # Load optional series-specific banned phrases
+    # Load optional series-specific banned phrases & Northern dialect triggers
     series_slang_json = sdir / "assets" / "characters" / "vn_slang_guardrails.json"
     banned_patterns = list(BANNED_TRANSLATIONESE)
+    banned_southern_patterns: list[str] = []
     if series_slang_json.exists():
         sdata = json.loads(series_slang_json.read_text(encoding="utf-8"))
         banned_patterns.extend(sdata.get("banned_phrases", []))
+        banned_southern_patterns.extend(sdata.get("banned_southern_dialect_triggers", []))
 
     shot_id_set = {s.shot_id for s in sb.shots}
     phases_seen = set()
@@ -118,7 +120,7 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
         if not has_speech:
             silent_shots += 1
 
-        # 01a: Dialogue syllable & zero-translationese audit
+        # 01a & 01b: Dialogue syllable, zero-translationese, pure Northern dialect & anti-caps lock
         for ch in shot.characters_left_to_right:
             if ch.dialogue_vi:
                 syl = count_vietnamese_syllables(ch.dialogue_vi)
@@ -132,6 +134,19 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
                         errors.append(
                             f"[{shot.shot_id}] {ch.handle_pascal} contains banned translationese '{pat}': '{ch.dialogue_vi}'"
                         )
+                for dpat in banned_southern_patterns:
+                    if re.search(dpat, lower_line):
+                        errors.append(
+                            f"[{shot.shot_id}] [Dialect-Lock] {ch.handle_pascal} contains Southern dialect trigger '{dpat}' (hijacks Omni accent): '{ch.dialogue_vi}'"
+                        )
+                caps_words = [
+                    w for w in ch.dialogue_vi.split()
+                    if len(re.sub(r"[^\wÀ-ỹ]", "", w, flags=re.UNICODE)) >= 2 and w.isupper()
+                ]
+                if len(caps_words) >= 4:
+                    errors.append(
+                        f"[{shot.shot_id}] [Caps-Voice-Lock] {ch.handle_pascal} line has {len(caps_words)} ALL-CAPS shouting words (breaks Omni @VOICE_* timbre): '{ch.dialogue_vi}'"
+                    )
 
         # 01c: Three Physical Details & Pre-Impact Silence
         tpd = shot.three_physical_details
