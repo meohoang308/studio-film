@@ -1,6 +1,12 @@
 """
-Gate 1: Deterministic Story, Syllable Discipline, Slang Guardrail & Clue Ledger Auditor.
-Validates compiled_storyboard.json + clue_ledger.json before any TTS or 3D work starts.
+Gate 1: Deterministic Story, Syllable Discipline, Slang Guardrail, Clue Ledger & Universal Content-Skills Auditor.
+Validates compiled_storyboard.json + clue_ledger.json across ALL 6 Content Skills:
+  - 01a-series-twist-writer + series writer skill (<=20 syllables, zero translationese, double-bottom twist, 0.5s cliffhanger, chekhov_twist_tracker)
+  - 01c-cinematic-scene-expander (>=25% silent cinema shots, three_physical_details, cinematic_beat_type, >=1 pre_impact_silence_sec >= 0.8s)
+  - 03c-visual-comedy-cinematography (camera_shot_type, >=40% dynamic camera archetypes, max 2 consecutive flat single talking shots)
+  - 03d-disney-acting-and-color-script (disney_acting_3beat + color_script_lighting on 100% of shots)
+  - 04c-omni-credit-optimizer (video_render_tier routing on 100% of shots)
+  - 05b-disney-8layer-sound-and-polish (room_ambience_file + visual_polish on 100% of shots)
 """
 
 from __future__ import annotations
@@ -34,6 +40,27 @@ BANNED_TRANSLATIONESE = [
     r"không thể tin nổi",
     r"chúng ta cần nói chuyện",
 ]
+
+DYNAMIC_CAMERA_TYPES = {
+    "OTS_LOW",
+    "HIGH_ANGLE_PERCH",
+    "WORMS_EYE_LOW",
+    "MACRO_INSERT",
+    "TOP_DOWN_INSERT",
+    "DOORWAY_BACKLIT",
+    "TWO_TIER_ENSEMBLE",
+    "REACTION_CUTAWAY",
+}
+
+FLAT_RUN_BREAKER_TYPES = {
+    "OTS_LOW",
+    "HIGH_ANGLE_PERCH",
+    "MACRO_INSERT",
+    "TOP_DOWN_INSERT",
+    "TWO_TIER_ENSEMBLE",
+    "REACTION_CUTAWAY",
+    "DOORWAY_BACKLIT",
+}
 
 
 def count_vietnamese_syllables(text: str) -> int:
@@ -77,13 +104,21 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
         sdata = json.loads(series_slang_json.read_text(encoding="utf-8"))
         banned_patterns.extend(sdata.get("banned_phrases", []))
 
+    shot_id_set = {s.shot_id for s in sb.shots}
     phases_seen = set()
     silent_shots = 0
+    dynamic_cam_shots = 0
+    pre_silence_hits = 0
+    consec_flat_single = 0
+    max_consec_flat_single = 0
+
     for shot in sb.shots:
         phases_seen.add(shot.narrative_phase)
         has_speech = any(bool(ch.dialogue_vi) for ch in shot.characters_left_to_right)
         if not has_speech:
             silent_shots += 1
+
+        # 01a: Dialogue syllable & zero-translationese audit
         for ch in shot.characters_left_to_right:
             if ch.dialogue_vi:
                 syl = count_vietnamese_syllables(ch.dialogue_vi)
@@ -98,41 +133,105 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
                             f"[{shot.shot_id}] {ch.handle_pascal} contains banned translationese '{pat}': '{ch.dialogue_vi}'"
                         )
 
-    # Anti-Rush Real-Life Cinema Pacing Audit
+        # 01c: Three Physical Details & Pre-Impact Silence
+        tpd = shot.three_physical_details
+        if not tpd or not (tpd.env_pressure.strip() and tpd.body_micro_action.strip() and tpd.object_gaze_anchor.strip()):
+            errors.append(f"[{shot.shot_id}] [01c] Missing complete three_physical_details (env_pressure, body_micro_action, object_gaze_anchor)")
+
+        if float(shot.audio_direction.pre_impact_silence_sec or 0.0) >= 0.8:
+            pre_silence_hits += 1
+
+        # 03c: Visual Comedy Cinematography (Scale-Contrast Rig & anti-flat single streaks)
+        cam_type = (shot.camera_shot_type or "").upper()
+        if not cam_type:
+            errors.append(f"[{shot.shot_id}] [03c] Missing camera_shot_type")
+        elif cam_type in DYNAMIC_CAMERA_TYPES:
+            dynamic_cam_shots += 1
+
+        if has_speech and len(shot.characters_left_to_right) == 1 and cam_type not in FLAT_RUN_BREAKER_TYPES:
+            consec_flat_single += 1
+            max_consec_flat_single = max(max_consec_flat_single, consec_flat_single)
+        else:
+            consec_flat_single = 0
+
+        # 03d: Disney 3-Beat Micro-Acting & Pixar Color Script
+        d3 = shot.disney_acting_3beat
+        if not d3 or not (d3.anticipation.strip() and d3.action_overlap.strip() and d3.settle.strip()):
+            errors.append(f"[{shot.shot_id}] [03d] Missing complete disney_acting_3beat (anticipation, action_overlap, settle)")
+        if not (shot.color_script_lighting or "").strip():
+            errors.append(f"[{shot.shot_id}] [03d] Missing color_script_lighting preset")
+
+        # 04c: 4-Tier Omni Credit Routing
+        if not (shot.video_render_tier or "").strip():
+            errors.append(f"[{shot.shot_id}] [04c] Missing video_render_tier routing")
+
+        # 05b: 8-Layer Sound Bible & Zero-Color-Shift Polish
+        if not (shot.audio_direction.room_ambience_file or "").strip():
+            errors.append(f"[{shot.shot_id}] [05b] Missing audio_direction.room_ambience_file")
+        if shot.visual_polish is None:
+            errors.append(f"[{shot.shot_id}] [05b] Missing visual_polish spec")
+
+    # Anti-Rush Real-Life Cinema Pacing Audit (01a + 01c)
     cfg = load_studio_config(series_slug)
     pacing_cfg = cfg.get("pacing_standards", {})
-    min_shots = int(pacing_cfg.get("min_episode_shots", 12))
-    min_silent_ratio = float(pacing_cfg.get("min_silent_breathing_shot_ratio", 0.15))
+    min_shots = int(pacing_cfg.get("min_episode_shots", 20))
+    min_silent_ratio = float(pacing_cfg.get("min_silent_breathing_shot_ratio", 0.25))
 
     if len(sb.shots) < min_shots:
         errors.append(
-            f"Rushed Episode Pacing: Episode only has {len(sb.shots)} shots (minimum {min_shots} required for unhurried back-and-forth sparring)"
+            f"[01c] Rushed Episode Pacing: Episode only has {len(sb.shots)} shots (minimum {min_shots} required)"
         )
     silent_ratio = silent_shots / max(1, len(sb.shots))
     if silent_ratio < min_silent_ratio:
         errors.append(
-            f"Lack of Cinematic Breathing Room: Only {silent_shots}/{len(sb.shots)} ({silent_ratio:.0%}) silent reaction/establishing shots (min {min_silent_ratio:.0%})"
+            f"[01c] Lack of Cinematic Breathing Room: Only {silent_shots}/{len(sb.shots)} ({silent_ratio:.0%}) silent shots (min {min_silent_ratio:.0%})"
         )
+    if pre_silence_hits < 1:
+        errors.append("[01c/05b] Missing mandatory Tactical Pre-Impact Dead Silence (>= 0.8s) before climax/impact beat")
+
+    # 03c Episode-Level Cinematography Ratio & Flat Streak Guard
+    dyn_ratio = dynamic_cam_shots / max(1, len(sb.shots))
+    if dyn_ratio < 0.40:
+        errors.append(
+            f"[03c] Flat Cinematography: Only {dynamic_cam_shots}/{len(sb.shots)} ({dyn_ratio:.0%}) dynamic camera shots (min 40%)"
+        )
+    if max_consec_flat_single > 2:
+        errors.append(
+            f"[03c] Flat Talking-Head Streak: {max_consec_flat_single} consecutive flat single-character talking shots (max 2 allowed)"
+        )
+
+    # 03c/01a Chekhov 3-Touch Visual Twist Tracker
+    ctt = sb.chekhov_twist_tracker
+    if ctt is None:
+        errors.append("[01a/03c] Missing chekhov_twist_tracker (visual_plant_shot_id, mid_episode_reminder_shot_id, double_twist_payoff_shot_id)")
+    else:
+        for fld, val in (
+            ("visual_plant_shot_id", ctt.visual_plant_shot_id),
+            ("mid_episode_reminder_shot_id", ctt.mid_episode_reminder_shot_id),
+            ("double_twist_payoff_shot_id", ctt.double_twist_payoff_shot_id),
+        ):
+            if val not in shot_id_set:
+                errors.append(f"[03c] chekhov_twist_tracker.{fld}='{val}' not found in episode shots")
 
     # Check narrative structure
     for required_phase in ("cold_open", "false_bottom_twist", "true_payoff_cliffhanger"):
         if required_phase not in phases_seen:
-            errors.append(f"Episode missing mandatory narrative_phase '{required_phase}' (Double-Bottom Twist rule)")
+            errors.append(f"[01a] Episode missing mandatory narrative_phase '{required_phase}' (Double-Bottom Twist rule)")
 
     # Check Clue Ledger touch linkage
     clue_map = {c.clue_id: c for c in ledger.clues}
     if sb.cliffhanger.payoff_clue_id not in clue_map:
         errors.append(
-            f"Cliffhanger payoff_clue_id '{sb.cliffhanger.payoff_clue_id}' is not registered in clue_ledger.json"
+            f"[01a] Cliffhanger payoff_clue_id '{sb.cliffhanger.payoff_clue_id}' is not registered in clue_ledger.json"
         )
     else:
         payoff_clue = clue_map[sb.cliffhanger.payoff_clue_id]
         if len(payoff_clue.touches) < 1:
-            errors.append(f"Clue '{payoff_clue.clue_id}' has 0 recorded touches in clue_ledger.json")
+            errors.append(f"[01a] Clue '{payoff_clue.clue_id}' has 0 recorded touches in clue_ledger.json")
 
     # Check 0.5s Hard-Cut Cliffhanger
     if not (0.3 <= sb.cliffhanger.hard_cut_before_resolution_sec <= 0.8):
-        errors.append("Cliffhanger hard_cut_before_resolution_sec must be around 0.5s (0.3s–0.8s)")
+        errors.append("[01a] Cliffhanger hard_cut_before_resolution_sec must be around 0.5s (0.3s–0.8s)")
 
     if not errors:
         for shot in sb.shots:
@@ -149,23 +248,42 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Gate 1: Story & Twist Auditor")
+    parser = argparse.ArgumentParser(description="Gate 1: Universal Story & All-Content-Skills Auditor")
     parser.add_argument("--series", default=None)
-    parser.add_argument("--episode", required=True)
+    parser.add_argument("--episode", default=None)
+    parser.add_argument("--all", action="store_true", help="Audit all active (non-archive) episodes in the series")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
     series_slug = cfg["active_series"]
-    errors = audit_episode_story(series_slug, args.episode)
-    if errors:
-        console.print(f"[bold red]✘ GATE 1 FAILED ({len(errors)} violation(s)):[/bold red]")
-        for err in errors:
-            console.print(f"  - {err}")
-        sys.exit(1)
 
-    console.print(
-        f"[bold green]✔ GATE 1 PASSED (STORY_AUDIT_PASS) for {series_slug}/{args.episode}[/bold green]"
-    )
+    if args.all:
+        ep_root = get_series_dir(series_slug) / "episodes"
+        ep_ids = [
+            p.name
+            for p in sorted(ep_root.iterdir())
+            if p.is_dir() and not p.name.startswith("_archive") and (p / "compiled_storyboard.json").exists()
+        ]
+    elif args.episode:
+        ep_ids = [args.episode]
+    else:
+        parser.error("Provide --episode <id> or --all")
+
+    failed = 0
+    for eid in ep_ids:
+        errors = audit_episode_story(series_slug, eid)
+        if errors:
+            failed += 1
+            console.print(f"[bold red]✘ GATE 1 FAILED ({len(errors)} violation(s)) for {series_slug}/{eid}:[/bold red]")
+            for err in errors[:15]:
+                console.print(f"  - {err}")
+            if len(errors) > 15:
+                console.print(f"  ... (+{len(errors) - 15} more)")
+        else:
+            console.print(f"[bold green]✔ GATE 1 PASSED (STORY_AUDIT_PASS) for {series_slug}/{eid}[/bold green]")
+
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

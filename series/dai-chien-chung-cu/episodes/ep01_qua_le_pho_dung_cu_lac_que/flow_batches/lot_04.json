@@ -1,170 +1,192 @@
 {
   "lot_index": 4,
-  "shot_range": "ep01_sc04_sh25..ep01_sc06_sh32",
-  "subagent_instruction": "Invoke with Model='flash', open 2-3 Flow tabs, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot.",
+  "shot_range": "ep01_sc04_sh21..ep01_sc05_sh28",
+  "subagent_instruction": "Invoke with Model='flash', open 1 Flow tab, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot, SKIP any job with skipFlowVideo=true.",
   "phase1_images": [
     {
-      "shotId": "ep01_sc04_sh25",
-      "outputKeyframeName": "KF_ep01_sc04_sh25",
+      "shotId": "ep01_sc04_sh21",
+      "outputKeyframeName": "KF_ep01_sc04_sh21",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
         "REF_SET_KITCHEN",
-        "REF_CHAR_BA_TRON",
-        "REF_CHAR_ME_VUONG"
+        "REF_MUOP_CAM"
       ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #CE93D8 on the left with @BaTron (152cm short plump gourd-shaped Vietnamese grandmother with smooth soft-matte clay finish, black beauty mole near right lip, Northern black velvet hair coil, lavender traditional buttoned shirt, and bulging brown cloth crossbody bag, expression faceplate 'warm_happy'); replace dummy block #FF007F in the center-left with @MeVuong (160cm compact geometric A-line triangle-bodied young Vietnamese mom with smooth soft-matte clay finish, giant spherical matte-black garlic hair bun with diagonal pink plastic comb, and pastel-pink kitchen apron, expression faceplate 'warm_happy')."
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC WORM'S-EYE LOW-ANGLE (pet-height floor perspective): camera resting near the honey-oak floor planks tilting gently upward to emphasize the towering height difference between tiny bipedal pets in foreground and compact humans/doorway rising above. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak depicting dynamic physical slapstick action as the character lunges, leaps, and shoves toward the target prop. AUTO SCALE-CAGE [UNDER DINING TABLE]: on continuous warm honey-oak wooden floor planks (NO ceramic tiles), top of pet's head and ears stays STRICTLY BELOW the wooden chair seat and reaches ONLY 38%-42% up the oak dining table legs. NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
+    },
+    {
+      "shotId": "ep01_sc04_sh22",
+      "outputKeyframeName": "KF_ep01_sc04_sh22",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN",
+        "REF_ME_VUONG"
+      ],
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC OVER-THE-SHOULDER LOW-ANGLE (OTS): miniature lens placed low behind the foreground character's softly blurred shoulder/ear edge (shallow f/2.8 bokeh occupying 16%-20% of the foreground side) framing the rival cleanly across depth on the same floor-plank plane. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey depicting dynamic physical slapstick action as the character lunges, leaps, and shoves toward the target prop. AUTO SCALE-CAGE [CHAIR-FIT & FRIDGE-WIDTH PROPORTIONAL LOCK — NATURAL HARMONIOUS SMALL HUMAN SCALE, ZERO BLOATED HEADS]: wide full-room interior view on continuous warm honey-oak wooden floor planks (NO ceramic tiles); standing adults in mid-room depth occupy ONLY 23%-26% of vertical 9:16 image height (waist aligns with the oak dining tabletop, human hip/shoulder width matches ONE single wooden dining chair width ~12%-14% of frame width, human head width stays narrower than chair backrest, and top of hair/bun stays strictly BELOW ~78%-82% of the silver refrigerator top edge — STRICTLY NO giant bloated heads and NO tight portrait framing!). NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
+    },
+    {
+      "shotId": "ep01_sc04_sh23",
+      "outputKeyframeName": "KF_ep01_sc04_sh23",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN",
+        "REF_BA_TRON",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA",
+        "REF_MUOP_CAM"
+      ],
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey AUTO SCALE-CAGE [CHAIR-FIT & FRIDGE-WIDTH PROPORTIONAL LOCK — NATURAL HARMONIOUS SMALL HUMAN SCALE, ZERO BLOATED HEADS]: wide full-room interior view on continuous warm honey-oak wooden floor planks (NO ceramic tiles); standing adults in mid-room depth occupy ONLY 23%-26% of vertical 9:16 image height (waist aligns with the oak dining tabletop, human hip/shoulder width matches ONE single wooden dining chair width ~12%-14% of frame width, human head width stays narrower than chair backrest, and top of hair/bun stays strictly BELOW ~78%-82% of the silver refrigerator top edge — STRICTLY NO giant bloated heads and NO tight portrait framing!). Accompanying house-pet occupies ONLY 11%-13% of vertical frame height, with top of pet's head/ears strictly at human knee / lower shin level (matching the wooden stool height, NEVER reaching human waist). CANONICAL PET SCALE LOCK (MATCHING DOORWAY SH09/SH10): golden-yellow bipedal clay puppy stands visibly ~20% TALLER than the compact plump low inverted-pear orange tabby clay cat on the same floor plane. NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
+    },
+    {
+      "shotId": "ep01_sc04_sh24",
+      "outputKeyframeName": "KF_ep01_sc04_sh24",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN",
+        "REF_CAU_VANG",
+        "REF_PROP_DEP_TO_ONG_HONG"
+      ],
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC BLANK-FACED REACTION CUTAWAY: crisp expressive character reaction shot holding steady eye-line with subtle brow/ear micro-acting. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak AUTO SCALE-CAGE [UNDER DINING TABLE]: on continuous warm honey-oak wooden floor planks (NO ceramic tiles), top of pet's head and ears stays STRICTLY BELOW the wooden chair seat and reaches ONLY 38%-42% up the oak dining table legs. NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
+    },
+    {
+      "shotId": "ep01_sc04_sh25",
+      "outputKeyframeName": "KF_ep01_sc04_sh25",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN",
+        "REF_BA_TRON",
+        "REF_ME_VUONG"
+      ],
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC OVER-THE-SHOULDER LOW-ANGLE (OTS): miniature lens placed low behind the foreground character's softly blurred shoulder/ear edge (shallow f/2.8 bokeh occupying 16%-20% of the foreground side) framing the rival cleanly across depth on the same floor-plank plane. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey AUTO SCALE-CAGE [CHAIR-FIT & FRIDGE-WIDTH PROPORTIONAL LOCK — NATURAL HARMONIOUS SMALL HUMAN SCALE, ZERO BLOATED HEADS]: wide full-room interior view on continuous warm honey-oak wooden floor planks (NO ceramic tiles); standing adults in mid-room depth occupy ONLY 23%-26% of vertical 9:16 image height (waist aligns with the oak dining tabletop, human hip/shoulder width matches ONE single wooden dining chair width ~12%-14% of frame width, human head width stays narrower than chair backrest, and top of hair/bun stays strictly BELOW ~78%-82% of the silver refrigerator top edge — STRICTLY NO giant bloated heads and NO tight portrait framing!). NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
     },
     {
       "shotId": "ep01_sc04_sh26",
       "outputKeyframeName": "KF_ep01_sc04_sh26",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_XAM_DAI_CA"
+        "REF_SET_LIVING_V2",
+        "REF_XAM_DAI_CA",
+        "REF_BINH_GOM_THAP"
       ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @XamDaiCa (28cm solid rectangular cube-shaped blue-grey British Shorthair cat shaped like a boxy brick speaker, permanent half-closed horizontal eyelids, tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows leaving eyes and mouth 100% unobstructed, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC ELEVATED HIGH-ANGLE PERCH (30-degree downward angle): camera positioned high atop the oak TV cabinet beside the compact short-necked celadon vase, looking diagonally downward across the honey-oak living room arena below. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak AUTO SCALE-CAGE [ELEVATED PET CLOSEUP]: perched atop the warm-oak TV cabinet shelf beside the pale-green celadon vase (cat height roughly matches the celadon vase against clean warm cream wall). NATURAL WARM INDOOR LIGHTING: consistent warm golden honey-oak apartment daylight matching the opening scene (strictly NO blue ceiling tint, NO cold color shift), clean separation rim highlight emphasizing expressive clay brows and props, rich grounded contact shadows on honey-oak wooden floor planks. Motivated practical lighting: 3200K warm morning indoor spotlight bouncing off continuous honey-oak wooden floor planks contrasting against 5600K soft crisp daylight fill from living room balcony direction, plus soft warm rim light highlighting smooth soft-matte vinyl-clay contours. Foreground repoussoir: blurred wooden furniture edge occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths."
     },
     {
       "shotId": "ep01_sc05_sh27",
       "outputKeyframeName": "KF_ep01_sc05_sh27",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_MUOP_CAM",
-        "REF_CHAR_CAU_VANG"
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG",
+        "REF_BINH_GOM_THAP"
       ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MuopCam (30cm inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), ultra-short 2cm stubby legs, flat airplane-wing ears, glossy black bead eyes without white sclera, wearing a bright lime-green baby bib, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @CauVang (38cm peanut-shaped golden-yellow Vietnamese rural puppy with a boxy shoebox-shaped snout, one prominent white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest exposing belly button, and beige cloth neck amulet pouch, expression faceplate 'warm_happy'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC BLANK-FACED REACTION CUTAWAY: crisp expressive character reaction shot holding steady eye-line with subtle brow/ear micro-acting. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling AUTO SCALE-CAGE [WIDE PET ROOM LOCK]: continuous warm honey-oak wooden floor planks (NO ceramic tiles); floor pet occupies ONLY 11%-14% of frame height with head/ears strictly BELOW the wooden stool seat and sofa cushion. CANONICAL PET SCALE LOCK (MATCHING DOORWAY SH09/SH10): golden-yellow bipedal clay puppy stands visibly ~20% TALLER than the compact plump low inverted-pear orange tabby clay cat on the same floor plane. UNIFIED LIVING-ROOM RUG LOCK: both floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug beside the round wooden stool on continuous warm honey-oak planks. PIXAR COLOR SCRIPT [MIDNIGHT MOONLIT GOBO]: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths."
     },
     {
       "shotId": "ep01_sc05_sh28",
       "outputKeyframeName": "KF_ep01_sc05_sh28",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
       "skip_due_to_tail_chain": false,
       "chainSourceShotId": null,
       "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_MUOP_CAM"
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_BINH_GOM_THAP"
       ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MuopCam (30cm inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), ultra-short 2cm stubby legs, flat airplane-wing ears, glossy black bead eyes without white sclera, wearing a bright lime-green baby bib, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
-    },
-    {
-      "shotId": "ep01_sc05_sh29",
-      "outputKeyframeName": "KF_ep01_sc05_sh29",
-      "skip_due_to_tail_chain": false,
-      "chainSourceShotId": null,
-      "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_XAM_DAI_CA"
-      ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @XamDaiCa (28cm solid rectangular cube-shaped blue-grey British Shorthair cat shaped like a boxy brick speaker, permanent half-closed horizontal eyelids, tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows leaving eyes and mouth 100% unobstructed, expression faceplate 'smug_side_eye')."
-    },
-    {
-      "shotId": "ep01_sc05_sh30",
-      "outputKeyframeName": "KF_ep01_sc05_sh30",
-      "skip_due_to_tail_chain": false,
-      "chainSourceShotId": null,
-      "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_MUOP_CAM"
-      ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MuopCam (30cm inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), ultra-short 2cm stubby legs, flat airplane-wing ears, glossy black bead eyes without white sclera, wearing a bright lime-green baby bib, expression faceplate 'smug_side_eye'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
-    },
-    {
-      "shotId": "ep01_sc05_sh31",
-      "outputKeyframeName": "KF_ep01_sc05_sh31",
-      "skip_due_to_tail_chain": false,
-      "chainSourceShotId": null,
-      "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_XAM_DAI_CA"
-      ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 50mm prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #00E5FF on the left with @XamDaiCa (28cm solid rectangular cube-shaped blue-grey British Shorthair cat shaped like a boxy brick speaker, permanent half-closed horizontal eyelids, tiny round black sunglasses pushed up resting on flat boxy forehead above eyebrows leaving eyes and mouth 100% unobstructed, expression faceplate 'smug_side_eye')."
-    },
-    {
-      "shotId": "ep01_sc06_sh32",
-      "outputKeyframeName": "KF_ep01_sc06_sh32",
-      "skip_due_to_tail_chain": false,
-      "chainSourceShotId": null,
-      "chips": [
-        "REF_SET_LIVING",
-        "REF_CHAR_MUOP_CAM",
-        "REF_CHAR_CAU_VANG"
-      ],
-      "prompt": "Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. 35mm wide miniature prime lens, f/4 natural depth of field keeping room geometry crisp. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Strictly preserve exact room floor grid perspective and furniture scale from the 3D layout guide without adding or removing background furniture. Left-to-right staging: replace dummy block #FF6D00 on the left with @MuopCam (30cm inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), ultra-short 2cm stubby legs, flat airplane-wing ears, glossy black bead eyes without white sclera, wearing a bright lime-green baby bib, expression faceplate 'smug_side_eye'); replace dummy block #FFD600 in the center-left with @CauVang (38cm peanut-shaped golden-yellow Vietnamese rural puppy with a boxy shoebox-shaped snout, one prominent white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest exposing belly button, and beige cloth neck amulet pouch, expression faceplate 'warm_happy'); replace green prop block #00FF66 with tactile matte-clay 30cm pale-green crackle-glaze celadon ceramic vase hiding thirty sky-blue '500K' paper slips and one folded yellow heart note."
+      "prompt": "Handcrafted 3D stylized soft-matte clay and designer vinyl toy miniature film frame, silky-smooth rounded soft-matte clay finish (strictly NO rough bumpy thumbprint dents on faces, NO realistic skin, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC OVER-THE-SHOULDER LOW-ANGLE (OTS): miniature lens placed low behind the foreground character's softly blurred shoulder/ear edge (shallow f/2.8 bokeh occupying 16%-20% of the foreground side) framing the rival cleanly across depth on the same floor-plank plane. Handcrafted 3D stop-motion matte-clay miniature film frame with subtle thumbprint clay micro-texture and soft subsurface scattering on edges. prime lens, f/2.8 natural shallow depth of field with tactile miniature bokeh. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamp AUTO SCALE-CAGE [TRIPLE-TIER STOOL-HORIZON LOCK: PET < STOOL < SOFA ARMREST]: on continuous warm honey-oak wooden floor planks (NO ceramic tiles), the round wooden stool on the left stays STRICTLY 25%-30% LOWER than the beige sofa armrest behind it; the pet stands/sits on the EXACT SAME floor-plank depth line right beside the right leg of the wooden stool (NEVER closer to camera in front of the stool!), and 100% of the pet's head AND upright ear tips MUST stay STRICTLY BELOW the round wooden stool tabletop. UNIFIED LIVING-ROOM RUG LOCK: both floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug beside the round wooden stool on continuous warm honey-oak planks. PIXAR COLOR SCRIPT [MIDNIGHT MOONLIT GOBO]: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint moonlit practical shadow (#0F1E36 indoor night lock, ceiling lamps OFF) contrasting against 5600K cool deep-blue night window bounce across honey-oak planks, plus crisp cool moonlight rim highlight separating matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths."
     }
   ],
   "phase2_videos": [
     {
+      "shotId": "ep01_sc04_sh21",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 8,
+      "chips": [
+        "KF_ep01_sc04_sh21",
+        "VOICE_MUOP_CAM"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. SOLO SINGLE-CHARACTER FRAME (strictly ONLY one clay cartoon character in the entire shot, clean empty frame corners with zero other creatures or human heads). FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (glossy eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking); main overlapping action (Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with); smooth settle (exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line). Subtle living background: warm afternoon sunlight streams through the bright kitchen window across continuous honey-oak wooden floor planks with faint gentle foliage movement outside. @VOICE_MUOP_CAM (the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green cloth bib) positioned on the left): Starts with a dismissive scoff then jolts backward with pinpoint pupils flailing both paws upward before springing out of frame, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation, sounding smug, cheeky, and lively: \"Gián chung cư làm gì biết... Á MÁ ƠI NÓ XÒE CÁNH BAY THẬT! CỨU THÁI TỬ VỚI!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
+    },
+    {
+      "shotId": "ep01_sc04_sh22",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 8,
+      "chips": [
+        "KF_ep01_sc04_sh22",
+        "VOICE_ME_VUONG"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. SOLO SINGLE-CHARACTER FRAME (strictly ONLY one clay cartoon character in the entire shot, clean empty frame corners with zero other creatures or human heads). FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (glossy eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking); main overlapping action (Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with); smooth settle (exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line). Subtle living background: warm afternoon sunlight streams through the bright kitchen window across continuous honey-oak wooden floor planks with faint gentle foliage movement outside. @VOICE_ME_VUONG (the compact geometric A-line triangle-bodied cartoon clay young mom with smooth rounded soft-matte clay and designer vinyl toy finish matching Grandma and the clay pets (silky-smooth molded soft-matte clay-vinyl skin and pastel-pink apron, strictly ZERO live-action human face or real skin, smooth spherical matte-black top hair bun with diagonal pink comb) positioned on the left): Freezes in disbelief touching her exploded bird-nest hair bun while the crooked pink comb wobbles sideways, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation, sounding warm, cheerful, and lively: \"Trời ơi Mướp Cam! Sợ gián nhảy lên cào tung quả đầu củ tỏi của tao hả?!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
+    },
+    {
       "shotId": "ep01_sc04_sh25",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh25",
         "VOICE_BA_TRON"
       ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @BaTron on the left (Tier 1 speaker): @BaTron smiles warmly holding up the pork roll slice while @MeVuong keeps lips sealed nodding decisively as she straightens her pink comb. (Immutable Voice Lock: @VOICE_BA_TRON — warm loving 70-year-old Northern Vietnamese grandmother voice, gentle mellow female pitch, clear affectionate articulation), speaks animatedly in Vietnamese: \"Đấy con dâu thấy chưa! Chó quê một đòn gọn ghẽ! Tối nay thưởng con Vàng nằm đệm lông cừu!\". @MeVuong in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'warm_happy' for 2.2s, eyes darting 0.5s before a double micro-blink into 'warm_happy' (listens attentively in-place with lips sealed tight, natural staggered blink at 0.9s)."
+      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (glossy eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking); main overlapping action (Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with); smooth settle (exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line). Subtle living background: warm afternoon sunlight streams through the bright kitchen window across continuous honey-oak wooden floor planks with faint gentle foliage movement outside. @VOICE_BA_TRON (the compact plump rounded cartoon clay Vietnamese grandmother with smooth rounded soft-matte clay and designer vinyl toy finish (silky-smooth molded soft-matte clay-vinyl skin, strictly ZERO live-action human skin, black beauty mole near right lip, Northern black velvet hair coil, lavender buttoned shirt, and brown cloth crossbody bag) positioned on the left): the plump clay grandmother smiles warmly holding up the pork roll slice while the A-line clay young mom keeps lips sealed nodding decisively as she straightens her pink comb, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with warm loving 70-year-old Northern Vietnamese grandmother voice, gentle mellow female pitch, clear affectionate articulation, sounding warm, cheerful, and lively: \"Đấy con dâu thấy chưa! Chó quê một đòn gọn ghẽ! Tối nay thưởng con Vàng nằm đệm lông cừu!\". While the other character in the center-left (the compact geometric A-line triangle-bodied cartoon clay young mom with smooth rounded soft-matte clay and designer vinyl toy finish matching Grandma and the clay pets (silky-smooth molded soft-matte clay-vinyl skin and pastel-pink apron, strictly ZERO live-action human face or real skin, smooth spherical matte-black top hair bun with diagonal pink comb)) listens silently with lips sealed and keeps mouth tightly closed (listens attentively in-place with lips sealed tight, natural staggered blink at). Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     },
     {
       "shotId": "ep01_sc04_sh26",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc04_sh26",
         "VOICE_XAM_DAI_CA"
       ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @XamDaiCa on the left (Tier 1 speaker): Gives two unhurried, deadpan sarcastic claps over 0.9s right next to the celadon vase before speaking in calm baritone. (Immutable Voice Lock: @VOICE_XAM_DAI_CA — calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation), speaks animatedly in Vietnamese: \"Chúc mừng cao thủ săn mồi châu Âu. Pha dọn ổ chim trên đầu bà chủ mười điểm tròn trĩnh.\"."
-    },
-    {
-      "shotId": "ep01_sc05_sh27",
-      "durationBucketSec": 6,
-      "chips": [
-        "KF_ep01_sc05_sh27"
-      ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @MuopCam on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 2.2s, eyes darting 0.5s before a double micro-blink into 'shock_meme' (listens attentively in-place with lips sealed tight, natural staggered blink at 0.9s). @CauVang in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'warm_happy' for 2.2s, eyes darting 0.5s before a double micro-blink into 'shock_meme' (listens attentively in-place with lips sealed tight, natural staggered blink at 0.9s)."
+      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. SOLO SINGLE-CHARACTER FRAME (strictly ONLY one clay cartoon character in the entire shot, clean empty frame corners with zero other creatures or human heads). FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (glossy eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking); main overlapping action (Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with); smooth settle (exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line). Subtle living background: potted green balcony plants and sheer white curtains outside the closed glass door sway gently in a light warm breeze while architecture remains 100% locked. @VOICE_XAM_DAI_CA (the compact rectangular cube-bodied blue-grey cartoon clay cat with smooth soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, solid square-block clay torso with tiny round black sunglasses resting flat on his boxy clay forehead above eyebrows) positioned on the left): Gives two unhurried, deadpan sarcastic claps over right next to the celadon vase before speaking in calm baritone, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation, sounding smug, cheeky, and lively: \"Chúc mừng cao thủ săn mồi châu Âu. Pha dọn ổ chim trên đầu bà chủ mười điểm tròn trĩnh.\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     },
     {
       "shotId": "ep01_sc05_sh28",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
       "durationBucketSec": 8,
       "chips": [
         "KF_ep01_sc05_sh28",
         "VOICE_MUOP_CAM"
       ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @MuopCam on the left (Tier 1 speaker): Holds an indignant glare downward for 0.85s in cool moonlight, tugging his green bib with stubby paws in whispered frustration. (Immutable Voice Lock: @VOICE_MUOP_CAM — playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation), speaks animatedly in Vietnamese: \"Tức nổ cả yếm xanh anh Xám ạ! Nó ôm đệm lông cừu ngáy khò, bắt em nằm thảm gai!\"."
-    },
-    {
-      "shotId": "ep01_sc05_sh29",
-      "durationBucketSec": 8,
-      "chips": [
-        "KF_ep01_sc05_sh29",
-        "VOICE_XAM_DAI_CA"
-      ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @XamDaiCa on the left (Tier 1 speaker): Tilts boxy grey head 5 degrees after 0.8s, eyeing @MuopCam's paws near the vase with quiet suspicion. (Immutable Voice Lock: @VOICE_XAM_DAI_CA — calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation), speaks animatedly in Vietnamese: \"Ai bảo mày cào đầu chủ. Mà hai giờ sáng mày mò lên sát bình gốm làm trò gì đấy?\"."
-    },
-    {
-      "shotId": "ep01_sc05_sh30",
-      "durationBucketSec": 8,
-      "chips": [
-        "KF_ep01_sc05_sh30",
-        "VOICE_MUOP_CAM"
-      ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera executes one imperceptibly slow dolly push-in aligned with the character's breathing beat. @MuopCam on the left (Tier 1 speaker): Rubs two stubby paws together slyly for 0.8s then presses one paw lightly against the celadon vase near the shelf edge. (Immutable Voice Lock: @VOICE_MUOP_CAM — playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation), speaks animatedly in Vietnamese: \"Em chỉ hẩy nhẹ bình hoa này rơi cạnh mõm nó, sáng mai Mẹ Vuông trả nó về quê ngay!\"."
-    },
-    {
-      "shotId": "ep01_sc05_sh31",
-      "durationBucketSec": 8,
-      "chips": [
-        "KF_ep01_sc05_sh31",
-        "VOICE_XAM_DAI_CA"
-      ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @XamDaiCa on the left (Tier 1 speaker): Leans forward abruptly raising one grey paw in urgent hushed warning. (Immutable Voice Lock: @VOICE_XAM_DAI_CA — calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation), speaks animatedly in Vietnamese: \"Rút chân lại ngay Mướp! Cái bình đấy nặng ba cân, tuần nào lão Bố Còi cũng lén nhét...\"."
-    },
-    {
-      "shotId": "ep01_sc06_sh32",
-      "durationBucketSec": 4,
-      "chips": [
-        "KF_ep01_sc06_sh32"
-      ],
-      "prompt": "Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with zero pan or zoom. @MuopCam on the left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'smug_side_eye' for 2.2s, eyes darting 0.5s before a double micro-blink into 'shock_meme' (listens attentively in-place with lips sealed tight, natural staggered blink at 0.9s). @CauVang in the center-left (Tier 2 reactor): keeps mouth tightly closed, lips sealed still; holds 'warm_happy' for 2.2s, eyes darting 0.5s before a double micro-blink into 'shock_meme' (listens attentively in-place with lips sealed tight, natural staggered blink at 0.9s)."
+      "prompt": "STRICT START-FRAME & SCALE LOCK: use the attached 9:16 cartoon image as the exact 1:1 pixel-locked starting frame (Frame 0 MUST match the attached image 100%) with 100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters); keep the entire room architecture, background walls, furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. 3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, NO real animal fur, NO live-action human skin, NO real human faces. SOLO SINGLE-CHARACTER FRAME (strictly ONLY one clay cartoon character in the entire shot, clean empty frame corners with zero other creatures or human heads). FIXED-STATE LIGHTING LOCK: indoor illumination, warm rim light, and shadow contrast remain constant with zero brightness flicker. DISNEY MICRO-ACTING CADENCE (smooth weight & follow-through while keeping feet planted and clay proportions 100% locked): Opening anticipation (glossy eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking); main overlapping action (Tactile 24fps Aardman/Laika matte-clay animation interpolating smoothly from Start Frame to End Frame. Camera remains 100% locked-off on a static Wes Anderson tripod wide framing with); smooth settle (exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line). Subtle living background: subtle moonlit terracotta breeze-block shadows hold steady across dark honey-oak planks while distant city lights twinkle faintly outside the balcony. @VOICE_MUOP_CAM (the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green cloth bib) positioned on the left): Holds an indignant glare downward for in cool moonlight, tugging his green bib with stubby paws in whispered frustration, natural 3D clay jaw and cheek articulation synchronized to speech, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in natural Northern Vietnamese with playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation, sounding smug, cheeky, and lively: \"Tức nổ cả yếm xanh anh Xám ạ! Nó ôm đệm lông cừu ngáy khò, bắt em nằm thảm gai!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     }
   ]
 }

@@ -130,7 +130,7 @@ CHAR_CLEAN_LABELS: Dict[str, str] = {
         "with a broad rectangular square-jawed clay head and boxy snout, single white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright pointed right ear"
     ),
     "CUC_BOT": (
-        "the tiny round-headed toddler with smooth rounded soft-matte clay and designer vinyl toy finish, single question-mark hair curl, and smooth matte-yellow duckling onesie"
+        "the tiny round-headed chibi clay kid with smooth rounded soft-matte clay and designer vinyl toy finish, single question-mark hair curl, and smooth matte-yellow duckling onesie"
     ),
     "BO_COI": (
         "the tall slender C-curved matchstick dad with smooth soft-matte clay and designer vinyl toy finish, small oval head, oversized round matte-black glasses, and clean matte sky-blue duck T-shirt"
@@ -172,7 +172,7 @@ CLAY_VIDEO_CHAR_LABELS: Dict[str, str] = {
         "moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, short red molded wool vest over smooth yellow tummy, beige cloth charm pouch)"
     ),
     "CUC_BOT": (
-        "the tiny round-headed cartoon clay toddler with smooth rounded soft-matte clay and designer vinyl toy finish "
+        "the tiny round-headed cartoon chibi clay kid with smooth rounded soft-matte clay and designer vinyl toy finish "
         "(strictly ZERO live-action human skin, single question-mark hair curl, smooth matte-yellow duckling onesie)"
     ),
     "BO_COI": (
@@ -199,7 +199,7 @@ VOICE_LOCK_MAP: Dict[str, Tuple[str, str]] = {
     "MUOP_CAM": ("@VOICE_MUOP_CAM", "playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation"),
     "XAM_DAI_CA": ("@VOICE_XAM_DAI_CA", "calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation"),
     "CAU_VANG": ("@VOICE_CAU_VANG", "honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation"),
-    "CUC_BOT": ("@VOICE_CUC_BOT", "adorable tiny cartoon chibi toddler Vietnamese voice, ultra-sweet soft bell-like high pitch, cheerful baby-talk articulation"),
+    "CUC_BOT": ("@VOICE_CUC_BOT", "adorable tiny cartoon chibi kid Vietnamese voice, ultra-sweet soft bell-like bright pitch, cheerful baby-talk articulation"),
     "BO_COI": ("@VOICE_BO_COI", "gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation"),
     "ME_VUONG": ("@VOICE_ME_VUONG", "crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation"),
     "BA_TRON": ("@VOICE_BA_TRON", "warm loving 70-year-old Northern Vietnamese grandmother voice, gentle mellow female pitch, clear affectionate articulation"),
@@ -257,11 +257,24 @@ METAPHOR_REPLACEMENTS = [
     (r"\bshoebox(?:-shaped)?\b", "broad square-jawed"),
     (r"\bbrick\s+speaker\b", "solid square-block torso"),
     (r"\bstone\s+speaker\b", "solid square-block statue"),
-    (r"\bgarlic\s+hair\s+bun\b", "spherical top hair bun"),
+    (r"\bgarlic\s+(?:hair\s+)?bun\b", "spherical top hair bun"),
     (r"\bpebbles?\b", "dry kibble pellets"),
     (r"\bdurian\b", "spiky"),
     (r"\bpeanut-shaped\b", "compact"),
     (r"\bgourd-shaped\b", "plump rounded"),
+    (r"\bcockroach(?:es)?\b", "tiny glossy dark-brown clay beetle"),
+    (r"\bbaby\s+bib\b", "cloth bib"),
+    (r"\b(?:cartoon|clay)\s+toddler\b|\btoddler\b", "tiny round chibi clay kid"),
+    (r"\bexposing\s+(?:his\s+)?(?:round\s+)?belly\s+button\b", "wearing his short red wool vest"),
+    (r"\bbare\s+yellow\b", "smooth yellow"),
+    (r"\bsniper\b", "elevated observer"),
+    (r"\bintimate\b", "warm cozy"),
+    (r"\bon\s+all\s+(?:fours|paws)\b", "standing upright on two short hind legs"),
+    (r"\bhunter\s+crouch\b", "excited forward lean on two stubby hind legs"),
+    (r"\b(?:kneads|lies\s+sprawled|lies\s+sulking|lounges)\b", "stands upright on two stubby hind legs"),
+    (r"\b(?:perk|perks|perking|stretch|stretches|stretching)\s+((?:his\s+|its\s+|both\s+)?(?:flat\s+|airplane-wing\s+)?ears)\b", r"tilts head keeping \1 steady"),
+    (r"\b(?:bright|cinematic)\s+lighting\b", "warm natural practical 3200K indoor daylight"),
+    (r"\b(?:extremely\s+sad|very\s+angry|feels\s+nervous|looks\s+happy)\b", "expressive matte-clay micro-acting"),
 ]
 
 
@@ -296,7 +309,7 @@ def sanitize_video_motion_text(text: str, present_codes: List[str]) -> str:
         "MUOP_CAM": "the pear-shaped orange clay cat",
         "XAM_DAI_CA": "the boxy grey clay cat",
         "CAU_VANG": "the bipedal yellow clay puppy",
-        "CUC_BOT": "the clay toddler",
+        "CUC_BOT": "the tiny chibi clay kid",
         "BO_COI": "the slender clay dad",
         "ME_VUONG": "the A-line clay young mom",
         "BA_TRON": "the plump clay grandmother",
@@ -377,6 +390,15 @@ def build_scale_cage(present_codes: List[str], set_id: str, action_text: str, le
                 "(head well below Door 802 top lintel, shoulder narrower than Door 802), while the bipedal rural puppy stands strictly ankle-high on TWO short hind legs beside her sandals (~11%-12% of frame height, top of puppy ears strictly below grandmother's knee, ZERO leash)."
             )
         return "AUTO SCALE-CAGE [DEEP LONG CORRIDOR]: deep perspective apartment corridor with elevator far down the hall away from wooden door '802'."
+
+    if set_id in ("SET_BALCONY", "SET_SPA", "SET_NEIGHBOR", "SET_BATHROOM"):
+        set_notes = {
+            "SET_BALCONY": "8th-floor sunlit/moonlit apartment balcony with vertical steel railings, potted green plants, and terracotta breeze-block divider (compact bipedal pets well below railing mid-bar; yellow clay puppy ~20% taller than compact plump pear orange cat)",
+            "SET_SPA": "bright pastel boutique pet spa salon with glossy grooming tables, cream tiled walls, and glass display shelves (Chair-fit human proportions; yellow clay puppy visibly taller than compact plump pear orange cat)",
+            "SET_NEIGHBOR": "narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces)",
+            "SET_BATHROOM": "compact clean cream-tiled modern apartment bathroom with white ceramic sink, mirror, and white toilet bowl (compact bipedal pets standing low on tiled floor below sink rim, chibi clay kid compact and stylized)",
+        }
+        return f"AUTO SCALE-CAGE [{set_id} LOCK]: {set_notes[set_id]}."
 
     if has_pet and not has_human:
         if len(present_codes) == 1 and lens_mm >= 50:
@@ -546,10 +568,31 @@ def compile_shot_prompts(
         f"plus {light['rim_light']}. Foreground repoussoir: {light['foreground_repoussoir']}."
     )
 
+    if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
+        scale_cage += (
+            " CANONICAL PET SCALE LOCK (MATCHING DOORWAY SH09/SH10): golden-yellow bipedal clay puppy stands visibly ~20% TALLER "
+            "than the compact plump low inverted-pear orange tabby clay cat on the same floor plane."
+        )
+    if set_id == "SET_LIVING" and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and "XAM_DAI_CA" not in present_codes:
+        scale_cage += (
+            " UNIFIED LIVING-ROOM RUG LOCK: both floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug "
+            "beside the round wooden stool on continuous warm honey-oak planks."
+        )
+
     raw_start_prompt = (
         f"{style_header} {lens_desc}.{shot_type_clause} {expanded_action}{prop_sentence} "
         f"{scale_cage}{color_script_clause} {lighting_clause} All characters in this resting start frame have relaxed closed mouths."
     )
+    has_human_present = any(c in HUMAN_CODES for c in present_codes)
+    if has_human_present and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+        raw_start_prompt = re.sub(
+            r"\b(close-up|medium-wide|medium-full|upper body from waist up)\b",
+            "full-room interior view",
+            raw_start_prompt,
+            flags=re.IGNORECASE,
+        )
+    if "CAU_VANG" in present_codes and len(present_codes) >= 2:
+        raw_start_prompt = re.sub(r"\b(winged|wing-cases|wings|feathers)\b", "buzzing", raw_start_prompt, flags=re.IGNORECASE)
     start_prompt = strip_cm_and_metaphors_for_visual(raw_start_prompt)
     end_prompt = start_prompt
     guide_prompt = strip_cm_and_metaphors_for_visual(f"{start_prompt} 3D guide mapping: {'; '.join(guide_clauses)}.")
@@ -602,6 +645,8 @@ def compile_shot_prompts(
         f"{' '.join(veo_clauses)} "
         f"Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. NO text, NO numbers, NO Vietnamese words, NO labels on walls."
     )
+    if "CAU_VANG" in present_codes and len(present_codes) >= 2:
+        veo_prompt = re.sub(r"\b(winged|wing-cases|wings|feathers)\b", "buzzing", veo_prompt, flags=re.IGNORECASE)
 
     shot["prompts"] = {
         "nano_banana_start_prompt": start_prompt,
@@ -690,16 +735,9 @@ def compile_shot_prompts(
     return shot_id, violations
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Stage 3 & Gate 2 Prompt Compiler and Dramaturgy Auditor")
-    parser.add_argument("--series", default=None)
-    parser.add_argument("--episode", required=True)
-    args = parser.parse_args()
-
-    cfg = load_studio_config(args.series)
-    series_slug = cfg["active_series"]
+def compile_single_episode(series_slug: str, episode_id: str, cfg: Dict[str, Any]) -> bool:
     sdir = get_series_dir(series_slug)
-    ep_dir = get_episode_dir(series_slug, args.episode)
+    ep_dir = get_episode_dir(series_slug, episode_id)
     sb_path = ep_dir / "compiled_storyboard.json"
 
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
@@ -728,7 +766,7 @@ def main() -> None:
         else:
             update_pipeline_gate(
                 series_slug,
-                args.episode,
+                episode_id,
                 shot_id=sid,
                 shot_gate="DRAMATURGY_AUDIT_PASS",
                 new_status="DRAMATURGY_AUDIT_PASS",
@@ -737,21 +775,56 @@ def main() -> None:
     sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if all_errors:
-        console.print(f"[bold red]✘ GATE 2 FAILED ({len(all_errors)} violation(s)):[/bold red]")
-        for e in all_errors:
+        console.print(f"[bold red]✘ GATE 2 FAILED ({len(all_errors)} violation(s)) for {series_slug}/{episode_id}:[/bold red]")
+        for e in all_errors[:15]:
             console.print(f"  - {e}")
-        sys.exit(1)
+        return False
 
-    update_pipeline_gate(series_slug, args.episode, episode_gate="DRAMATURGY_AUDIT_PASS")
+    update_pipeline_gate(series_slug, episode_id, episode_gate="DRAMATURGY_AUDIT_PASS")
     console.print(
-        f"[bold green]✔ GATE 2 PASSED (DRAMATURGY_AUDIT_PASS) — Compiled & audited {len(sb['shots'])} shots in parallel[/bold green]"
+        f"[bold green]✔ GATE 2 PASSED (DRAMATURGY_AUDIT_PASS) — {episode_id} ({len(sb['shots'])} shots)[/bold green]"
     )
 
-    # Default AI-Director Causal Continuity & 2x2/3x3 Master Grid Export (enabled globally for all series)
     if cfg.get("director_and_grid_defaults", {}).get("enabled_for_all_series", True):
         from scripts.ai_director_continuity_engine import compile_master_grids
 
-        compile_master_grids(series_slug, args.episode)
+        compile_master_grids(series_slug, episode_id)
+    return True
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Stage 3 & Gate 2 Prompt Compiler and Dramaturgy Auditor")
+    parser.add_argument("--series", default=None)
+    parser.add_argument("--episode", default=None)
+    parser.add_argument("--all", action="store_true", help="Compile & Gate 2 audit all active episodes")
+    parser.add_argument("--skip", default="", help="Comma-separated episode IDs to skip when using --all")
+    args = parser.parse_args()
+
+    cfg = load_studio_config(args.series)
+    series_slug = cfg["active_series"]
+    skip_set = {x.strip() for x in args.skip.split(",") if x.strip()}
+
+    if args.all:
+        ep_root = get_series_dir(series_slug) / "episodes"
+        ep_ids = [
+            p.name
+            for p in sorted(ep_root.iterdir())
+            if p.is_dir()
+            and not p.name.startswith("_archive")
+            and p.name not in skip_set
+            and (p / "compiled_storyboard.json").exists()
+        ]
+    elif args.episode:
+        ep_ids = [args.episode]
+    else:
+        parser.error("Provide --episode <id> or --all")
+
+    failed = 0
+    for eid in ep_ids:
+        if not compile_single_episode(series_slug, eid, cfg):
+            failed += 1
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

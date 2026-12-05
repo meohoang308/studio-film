@@ -1,31 +1,38 @@
 {
   "series_slug": "dai-chien-chung-cu",
   "stillness_signatures": {
-    "MUOP_CAM": "lies sprawled or puffs lime-green bib out, stubby orange tail tip flicking rhythmically against oak floor while glossy black bead eyes dart sideways",
-    "XAM_DAI_CA": "sits 100% motionless like a rectangular blue-grey stone speaker atop elevated wooden shelves, half-closed eyelids blinking once every 3 seconds, sunglasses resting flat on forehead",
-    "CAU_VANG": "stands slightly pigeon-toed with honest rural posture, left floppy ear soft while right pointed ear pivots toward sounds, white snaggletooth peeking from sealed lip",
+    "MUOP_CAM": "stands upright puffing lime-green cloth bib out, stubby orange tail tip flicking rhythmically while glossy black bead eyes dart sideways",
+    "XAM_DAI_CA": "sits 100% motionless like a rectangular blue-grey block atop elevated wooden shelves, half-closed eyelids blinking once slowly, sunglasses resting flat on forehead",
+    "CAU_VANG": "stands upright slightly pigeon-toed with honest rural posture, left floppy ear soft while right pointed ear pivots toward sounds, white snaggletooth peeking from sealed lip",
     "BA_TRON": "hands resting warmly over brown cloth crossbody bag, gentle reassuring nod with soft closed-lip grandmotherly smile",
     "ME_VUONG": "crisp upright A-line posture with hands on pastel-pink apron waist, quick decisive head turns",
     "BO_COI": "slight C-curve stooped shoulders, fingers nervously adjusting oversized round black glasses whenever money or chores are mentioned",
     "CUC_BOT": "rocks gently in yellow highchair clutching plastic-wrapped TV remote, question-mark hair curl bobbing",
-    "GA_NHON": "leans sideways showing off chunky matte-gold chain, smoothing spiky durian hair with smug narrowed eyes"
+    "GA_NHON": "leans sideways showing off chunky matte-gold chain, smoothing spiky black hair with smug narrowed eyes"
   },
   "relationship_arcs": [
     {
       "pair": ["MUOP_CAM", "CAU_VANG"],
       "progression": [
-        { "episode": "ep01a", "score": -55, "state": "Turf Guard vs. Naive Country Newcomer (Cậu Vàng disarms Mướp Cam with innocent pumpkin compliments)" },
+        { "episode": "ep01a", "score": -55, "state": "Turf Guard vs. Naive Country Newcomer (Cậu Vàng disarms Mướp Cam with innocent compliments)" },
         { "episode": "ep01b", "score": -80, "state": "Dethroned Prince vs. Accidental Cushion Winner (Mướp Cam plots midnight vase frame-up)" },
         { "episode": "ep02", "score": -35, "state": "Reluctant Secret Keepers (Cậu Vàng covers Bố Còi's 15M stash; Mướp Cam begrudgingly impressed)" },
-        { "episode": "ep06_09", "score": 50, "state": "Trench Comrades against Gã Nhọn's 2-tael gold theft" },
-        { "episode": "ep10", "score": 90, "state": "Sworn Apartment 802 Brothers sharing the white sheepskin cushion 50/50" }
+        { "episode": "ep03", "score": -15, "state": "Spa Day Rivals witnessing Gã Nhọn's cloned black keycard scheme" },
+        { "episode": "ep04", "score": -40, "state": "Wrongful Framing Crisis (Cậu Vàng blamed for Bà Tròn's missing red velvet gold box)" },
+        { "episode": "ep05", "score": 10, "state": "Midnight Truce (Mướp Cam realizes Cậu Vàng is innocent with 4 hours before the 6 AM bus)" },
+        { "episode": "ep06", "score": 35, "state": "Infiltration Partners raiding Gã Nhọn's Unit 804 with Bluetooth speaker" },
+        { "episode": "ep07", "score": 70, "state": "Life-or-Death Brothers (Mướp Cam clings to Cậu Vàng's red wool vest on the 8th-floor railing)" },
+        { "episode": "ep08", "score": 80, "state": "Trench Comrades exposing Gã Nhọn's cactus-spine scam & purple phone" },
+        { "episode": "ep09", "score": 85, "state": "Co-Detectives racing to stop Cục Bột's bathroom flush crisis" },
+        { "episode": "ep10", "score": 95, "state": "Sworn Apartment 802 Brothers sharing the white sheepskin rug 50/50" }
       ]
     },
     {
       "pair": ["ME_VUONG", "BA_TRON"],
       "progression": [
         { "episode": "ep01_02", "score": 35, "state": "Loving Generational Friction (300k Organic Kibble / 0% Salt Meter vs. Braised Fish / Bone Broth)" },
-        { "episode": "ep08_10", "score": 95, "state": "United Family Front (Bà Tròn exposes Gã Nhọn's cactus spines; mutual respect)" }
+        { "episode": "ep03_05", "score": 55, "state": "Shared Family Worry over Unit 802 security and lost gold heirloom" },
+        { "episode": "ep08_10", "score": 95, "state": "United Family Front (Bà Tròn exposes Gã Nhọn's scam; warm mutual respect over Bánh Tét)" }
       ]
     }
   ]
