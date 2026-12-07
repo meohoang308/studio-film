@@ -81,22 +81,22 @@
             },
             {
               "id": "acc2",
-              "label": "saodoingoi13@gmail.com",
+              "label": "Pro Account 2 (port 9224)",
               "tier": "pro",
               "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9224",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
-              "project_url": "https://flow.google.com/project/2bc6a1ea-3f45-4063-ae02-ac250c464569",
+              "project_url": "https://flow.google.com/u/1/project/d8537fec-7d60-488e-8066-853f348e3e1c",
               "enabled": true
             },
             {
               "id": "acc3",
-              "label": "saodoingoi53@gmail.com",
+              "label": "Pro Account 3 (port 9225)",
               "tier": "pro",
               "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9225",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
-              "project_url": "https://flow.google.com/project/e4bfb98d-4852-4179-bc84-aa6c7eecce34",
+              "project_url": "https://flow.google.com/u/1/project/36b27347-34c3-4d09-951d-17c7fb32fdbc",
               "enabled": true
             }
           ],
@@ -197,6 +197,18 @@
     "parallel_youtube_deliverables": true
   },
   "audio_standards": {
+    "voice_timbre_lock": {
+      "enabled": true,
+      "engine": "rvc-v2-40k-rmvpe-bsroformer",
+      "venv_python": ".venv-voice/Scripts/python.exe",
+      "max_vram_mb": 3800,
+      "diffusion_steps": 20,
+      "cfg_rate": 0.7,
+      "length_adjust": 1.0,
+      "enable_whisper_asr_qc": true,
+      "whisper_model": "small",
+      "whisper_compute_type": "int8"
+    },
     "dialogue_target_lufs": -15.5,
     "music_bed_base_db": -18.5,
     "music_bed_ducked_db": -27.0,

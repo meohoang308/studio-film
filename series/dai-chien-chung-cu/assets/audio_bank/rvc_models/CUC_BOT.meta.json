@@ -1,0 +1,15 @@
+{
+  "character": "CUC_BOT",
+  "model_name": "dccc_cuc_bot_40k",
+  "sample_rate": 40000,
+  "f0_method": "rmvpe",
+  "epochs": 250,
+  "batch_size": 8,
+  "dataset_wavs": 18,
+  "dataset_minutes": 9.4,
+  "median_f0_hz": 214.0,
+  "source_pth": "dccc_cuc_bot_40k_250e_7750s.pth",
+  "pth_path": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\assets\\audio_bank\\rvc_models\\CUC_BOT.pth",
+  "index_path": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\assets\\audio_bank\\rvc_models\\CUC_BOT.index",
+  "train_minutes": 48.7
+}

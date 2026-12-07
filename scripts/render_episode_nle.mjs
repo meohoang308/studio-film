@@ -21,12 +21,14 @@ const WORKSPACE_ROOT = path.resolve(__dirname, "..");
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { series: null, episode: null, mode: "animatic-master", resume: false };
+  const out = { series: null, episode: null, mode: "animatic-master", resume: false, fromDraft: false, only9x16: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--series") out.series = args[++i];
     if (args[i] === "--episode") out.episode = args[++i];
     if (args[i] === "--mode") out.mode = args[++i];
     if (args[i] === "--resume") out.resume = true;
+    if (args[i] === "--from-draft") out.fromDraft = true;
+    if (args[i] === "--only-9x16") out.only9x16 = true;
   }
   if (!out.episode) {
     console.error("Usage: node scripts/render_episode_nle.mjs [--series <slug>] --episode <ep_id>");
@@ -35,10 +37,13 @@ function parseArgs() {
   return out;
 }
 
+const SYNC_SKIP_DIRS = new Set(["golden_rvc_dataset", "rvc_models", "_prev_backup"]);
+
 function syncDirFast(srcDir, dstDir) {
   if (!fs.existsSync(srcDir)) return;
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && SYNC_SKIP_DIRS.has(entry.name)) continue;
     const s = path.join(srcDir, entry.name);
     const d = path.join(dstDir, entry.name);
     if (entry.isDirectory()) {
@@ -79,6 +84,9 @@ async function main() {
   const pubDir = path.join(epDir, ".remotion_public");
   fs.rmSync(pubDir, { recursive: true, force: true });
   syncDirFast(path.join(epDir, "renders"), path.join(pubDir, "renders"));
+  if (cli.fromDraft) {
+    syncDirFast(path.join(epDir, "renders_draft"), path.join(pubDir, "renders"));
+  }
   syncDirFast(path.join(epDir, "guides_3d"), path.join(pubDir, "guides_3d"));
   syncDirFast(path.join(epDir, "audio_tts"), path.join(pubDir, "audio_tts"));
   syncDirFast(path.join(seriesDir, "assets", "audio_bank"), path.join(pubDir, "audio_bank"));
@@ -112,7 +120,8 @@ async function main() {
   };
 
   async function renderVerticalEpisode() {
-    const outPath = path.join(distDir, "nle_unmastered_9x16.mp4");
+    const outName = cli.fromDraft ? "nle_prodraft_unmastered_9x16.mp4" : "nle_unmastered_9x16.mp4";
+    const outPath = path.join(distDir, outName);
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
@@ -220,9 +229,11 @@ async function main() {
   }
 
   await renderVerticalEpisode();
-  await renderMainEpisode();
-  await renderShortsTeaser();
-  await renderThumbnails();
+  if (!cli.only9x16) {
+    await renderMainEpisode();
+    await renderShortsTeaser();
+    await renderThumbnails();
+  }
 
   // Clean temporary staging folder
   fs.rmSync(pubDir, { recursive: true, force: true });

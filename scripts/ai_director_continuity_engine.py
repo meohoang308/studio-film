@@ -107,8 +107,9 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
                         f"but shot depicts an open door crack or corridor floor shadow!"
                     )
 
-        # 1b. Ban Solo Pet Walk-Toward-Camera Scale Inflation + Require Shared 2-Char Rivalry Frame
-        if len(present_codes) == 1 and present_codes[0] in ("MUOP_CAM", "CAU_VANG", "XAM_DAI_CA"):
+        # 1b. Ban Solo Pet Walk-Toward-Camera Scale Inflation (check active Tier 1/2 foreground chars)
+        fg_codes = [c["id"].replace("char_", "").upper() for c in chars if int(c.get("ensemble_tier", 1)) != 3]
+        if len(fg_codes) == 1 and fg_codes[0] in ("MUOP_CAM", "CAU_VANG", "XAM_DAI_CA"):
             if re.search(r"\b(walks?\s+(?:forward|into|toward)|approaches?\s+camera|steps?\s+closer)\b", low_act):
                 violations.append(
                     f"[{sid}] Solo Pet Walk-Inflation Violation: Solo pet shot contains forward-walk motion ('{raw_action[:70]}...') "

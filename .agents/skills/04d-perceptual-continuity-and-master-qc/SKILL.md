@@ -21,8 +21,9 @@ Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic
    - Tracks `MUOP_CAM` via lime-green bib + connected orange pear silhouette and `CAU_VANG` via crimson red vest + yellow body.
    - Blocks wide solo speaking keyframes where pet height `< 17%` (prevents Omni zoom-stretching like old `sh02`/`sh04`).
    - Detects mid-clip cat vertical stretching (`h/w > 1.78` or `growth > 1.62x`) and upright height inversion where `CAU_VANG < MUOP_CAM`.
-3. **Temporal Background Stability & Mid-Clip Scene-Swap Detector**:
-   - Samples `0.0s, 0.4s, 2.2s, 4.5s, 6.8s` to flag room-swap hallucinations (`F0_MAE > 48`) and mid-clip camera cuts (`internal_mae > 38`).
+3. **Temporal Background Stability, Strict Frame-0 Pixel Lock & Cross-Shot Matrix (`04d-v2`)**:
+   - Samples `0.0s, 0.4s, 2.2s, 4.5s, 6.8s` to block Frame-0 zoom/reframes (`F0_MAE > 9.5` -> `[04d-F0-REFRAME]`, triggering `04e` `Frames-to-Video` fallback), mid-clip camera cuts (`internal_mae > 42`), intra-clip color fade/darken (`|ΔS| > 7, |ΔV| > 8`), and same-setup pet height-% inflation (`max/min > 1.45x`).
+   - Enforces All-Zone Color Continuity (`SET_HALLWAY`, `SET_FOYER`, `SET_LIVING`, `SET_KITCHEN`, including `MACRO_INSERT` & `HIGH_ANGLE_PERCH`) and pairwise consecutive same-set color smoothness (`|ΔS| <= 8, |ΔV| <= 9, |Δ(R-B)| <= 7`).
 4. **Google `✦` Sparkle Watermark Detector**:
    - Scans bottom-right `✦` zone scaled to `720x1280` (`peak_diff > 55` and `bright_px >= 18`).
    - Allowed in `video-draft` (`renders_draft/` on Pro accounts), **strictly forbidden** in `video-final` (`renders/` on Ultra `acc1`).

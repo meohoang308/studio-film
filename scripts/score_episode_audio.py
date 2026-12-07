@@ -404,6 +404,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 5B: Exact doi-thuong-veo-studio Audio & Word-Timing Sync")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
+    parser.add_argument("--skip-timbre-lock", action="store_true", help="Skip Skill 05c Seed-VC/RVC local timbre lock")
+    parser.add_argument("--from-draft", action="store_true", help="Read *_raw.mp4 and write *_trimmed.mp4 in renders_draft/")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -425,10 +427,11 @@ def main() -> None:
         is_last = idx == len(shots) - 1
 
         # Read untouched raw/graded source so re-scoring is 100% idempotent
-        src_mp4 = ep_dir / "renders" / f"{sid}_raw.mp4"
+        vid_dir = ep_dir / ("renders_draft" if args.from_draft else "renders")
+        src_mp4 = vid_dir / f"{sid}_raw.mp4"
         if not src_mp4.exists():
-            src_mp4 = ep_dir / "renders" / f"{sid}_graded.mp4"
-        trimmed_mp4 = ep_dir / "renders" / f"{sid}_trimmed.mp4"
+            src_mp4 = vid_dir / f"{sid}_graded.mp4"
+        trimmed_mp4 = vid_dir / f"{sid}_trimmed.mp4"
 
         speaker = next((c for c in shot["characters_left_to_right"] if c["mouth_state"] == "speaking"), None)
         sfx = [c for c in shot.get("audio_direction", {}).get("sfx_cues", []) if "laugh" not in c.get("file", "").lower()]
@@ -436,6 +439,10 @@ def main() -> None:
         tts_entry = None
         if speaker and speaker.get("dialogue_vi"):
             vocal_mp3 = tts_dir / f"{sid}_vocal.mp3"
+            # Clear stale pre-VC backup whenever re-extracting fresh vocal directly from _raw.mp4
+            stale_pre_vc = tts_dir / f"{sid}_vocal_pre_vc.mp3"
+            if stale_pre_vc.exists():
+                stale_pre_vc.unlink()
             pause_sec = 0.40 if is_last else (0.16 if "sh19" in next_sid else 0.24)
             sfx_hint = " ".join(c.get("file", "") for c in sfx)
             res = trim_and_extract_doi_thuong_style(
@@ -527,6 +534,42 @@ def main() -> None:
             "sfx_cues": cleaned_sfx,
         }
         update_pipeline_gate(series_slug, args.episode, shot_id=sid, shot_gate="SCORED", new_status="SCORED")
+
+    # Skill 05c: Local 8GB-VRAM Flow Native -> BS-RoFormer -> RVC v2 40 kHz (RMVPE) Voice Timbre Lock -> preserves 0ms lip-sync!
+    vlock_cfg = cfg.get("audio_standards", {}).get("voice_timbre_lock", {})
+    venv_voice_py = Path(__file__).resolve().parent.parent / str(vlock_cfg.get("venv_python", ".venv-voice/Scripts/python.exe"))
+    timbre_script = Path(__file__).resolve().parent / "local_voice_timbre_lock.py"
+    if not args.skip_timbre_lock and vlock_cfg.get("enabled", False) and aligned_count > 0 and venv_voice_py.exists() and timbre_script.exists():
+        console.print("[cyan]▶ Running Skill 05c Flow Native → BS-RoFormer → RVC v2 40 kHz (RMVPE) Voice Lock (0ms lip-sync)...[/cyan]")
+        vc_proc = subprocess.run(
+            [str(venv_voice_py), str(timbre_script), "--series", series_slug, "--episode", args.episode],
+            check=False,
+        )
+        if vc_proc.returncode == 0:
+            vrep_path = ep_dir / ".harness" / "voice_timbre_lock_report.json"
+            vrep_engines = {}
+            if vrep_path.exists():
+                try:
+                    vrep_data = json.loads(vrep_path.read_text(encoding="utf-8"))
+                    vrep_engines = {it["shot_id"]: it.get("engine", "") for it in vrep_data.get("items", [])}
+                except Exception:
+                    pass
+            for shot in shots:
+                ad = shot.get("audio_direction") or {}
+                dt = ad.get("dialogue_tts")
+                if not dt:
+                    continue
+                v_file = ep_dir / dt["file"]
+                sp = next((c for c in shot["characters_left_to_right"] if c["mouth_state"] == "speaking"), None)
+                if sp and v_file.exists():
+                    sfx_h = " ".join(c.get("file", "") for c in ad.get("sfx_cues", []))
+                    dt["word_timings"] = align_vietnamese_words_to_audio(
+                        v_file, sp["dialogue_vi"], sfx_hint=sfx_h, strip_tail_repeats=False
+                    )
+                    eng = vrep_engines.get(shot["shot_id"], "")
+                    dt["provider_used"] = "doi-thuong-flow-native-rvc40k-locked" if "rvc" in eng else "doi-thuong-flow-native-seedvc-locked"
+        else:
+            console.print("[yellow]⚠ Skill 05c Voice Lock exited non-zero — keeping raw aligned vocals.[/yellow]")
 
     sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     update_pipeline_gate(series_slug, args.episode, episode_gate="SCORED")

@@ -55,8 +55,9 @@ CAMERA_MOTION_PHRASES = {
 
 CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
     "OTS_LOW": (
-        "CINEMATIC OVER-THE-SHOULDER LOW-ANGLE (OTS): miniature lens placed low behind the foreground character's softly blurred shoulder/ear edge "
-        "(shallow f/2.8 bokeh occupying 16%-20% of the foreground side) framing the rival cleanly across depth on the same floor-plank plane."
+        "TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): "
+        "camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane "
+        "(strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!)."
     ),
     "HIGH_ANGLE_PERCH": (
         "CINEMATIC ELEVATED HIGH-ANGLE PERCH (30-degree downward angle): camera positioned high atop the oak TV cabinet beside the compact short-necked celadon vase, "
@@ -89,22 +90,18 @@ CAMERA_SHOT_TYPE_DIRECTIVES: Dict[str, str] = {
 
 COLOR_SCRIPT_PRESETS: Dict[str, str] = {
     "ACT_WARM_MORNING_BAO": (
-        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
-        "soft diffused warm morning window daylight eliminating white balcony glare or pastel haze washout, "
-        "crisp balanced medium honey-oak floor saturation matching every daytime room in the apartment, gentle warm rim edge lighting, "
-        "clean grounded contact shadows without dark shadow crush, and tiny crisp white specular catchlights in glossy black eyes."
+        "BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: warm golden-cream sunlit apartment walls and medium-rich honey-oak floor planks "
+        "(strictly matching Scene 3 living-room warmth — NO pale bleached white walls, NO milky glare washout, NO dark under-table shadow crush, and NO heavy dark mahogany cast), "
+        "soft warm rim light cleanly separating matte-clay silhouettes, and tiny crisp white specular catchlights in glossy black eyes."
     ),
     "ACT_SPARRING_CONTRAST": (
-        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
-        "consistent medium honey-oak apartment daylight matching opening scenes identically "
-        "(strictly NO washed-out glare haze, NO oversaturated heavy amber tint, NO dark shadow crush, and NO cool blue ceiling shift), "
-        "clean separation rim highlight on clay brows and props with grounded contact shadows on honey-oak wooden floor planks."
+        "BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% "
+        "(strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), "
+        "clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows."
     ),
     "ACT_CRISIS_LOW_KEY": (
-        "BALANCED UNIFORM DAYTIME COLOR LOCK (3800K MEDIUM-WARM APARTMENT DAYLIGHT): "
-        "even soft-diffused warm daytime kitchen light balanced with overhead pendant illumination "
-        "(strictly matching the living room's medium honey-oak brightness and warm-cream wall saturation — "
-        "NO dark heavy under-table shadow crush, NO oversaturated dark orange tint, NO cool cyan/blue shift!), "
+        "BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% "
+        "(strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), "
         "crisp specular eye catchlights heightening comic surprise."
     ),
     "ACT_MIDNIGHT_GOBO": (
@@ -132,7 +129,7 @@ CHAR_CLEAN_LABELS: Dict[str, str] = {
         "(two front paws free like little arms, wearing a short red knitted wool vest over his smooth round yellow tummy, beige cloth charm pouch around neck, "
         "plain smooth yellow clay back with STRICTLY NO backpack and NO bag, "
         "STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), "
-        "with a broad rectangular square-jawed clay head and boxy snout, single white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright pointed right ear"
+        "with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black caterpillar eyebrows, floppy left ear and upright pointed right ear"
     ),
     "CUC_BOT": (
         "the tiny round-headed chibi clay kid with smooth rounded soft-matte clay and designer vinyl toy finish, single question-mark hair curl, and smooth matte-yellow duckling onesie"
@@ -163,8 +160,8 @@ CLAY_VIDEO_CHAR_LABELS: Dict[str, str] = {
         "the compact bipedal inverted-pear-shaped orange striped cartoon clay tabby cat STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS "
         "with smooth rounded soft-matte clay and designer vinyl toy finish (strictly ZERO real animal fur, NEVER on four legs, NO white muzzle pads, "
         "keeping his tiny round clay cat head SMALL and COMPACT strictly one-third the width of his massive wide spherical orange striped clay belly, "
-        "short flat horizontal clay ears 100% rigid and fixed in length with ZERO ear stretching, solid glossy black bead eyes without white sclera, "
-        "NEVER enlarge his head into a big chibi head, wearing a smooth molded lime-green cloth bib)"
+        "short flat horizontal clay ears 100% rigid and fixed in length, tiny solid glossy black bead eyes, strictly preserving his exact Frame-0 compact tiny head and chubby pear clay silhouette from start to end, "
+        "wearing a smooth molded lime-green cloth bib)"
     ),
     "XAM_DAI_CA": (
         "the compact rectangular cube-bodied blue-grey cartoon clay cat with smooth soft-matte clay and designer vinyl toy finish "
@@ -173,7 +170,7 @@ CLAY_VIDEO_CHAR_LABELS: Dict[str, str] = {
     "CAU_VANG": (
         "the compact bipedal anthropomorphic golden-yellow cartoon clay puppy figurine with smooth rounded soft-matte clay and designer vinyl toy finish "
         "STANDING UPRIGHT ON TWO SHORT HIND LEGS (strictly ZERO real dog fur, NEVER on four legs, ZERO leash or cord, plain smooth yellow back with ZERO backpack or bag, "
-        "broad rectangular square-jawed clay head and boxy snout, "
+        "broad rectangular square-jawed clay head and cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle, strictly NO long protruding snout), "
         "moderate jaw opening preserving single white snaggletooth shape, thick black clay eyebrows, floppy left ear and upright right ear, short red molded wool vest over smooth yellow tummy, beige cloth charm pouch)"
     ),
     "CUC_BOT": (
@@ -230,19 +227,19 @@ BANNED_VOICE_BREAKING_TERMS = [
 ]
 BANNED_VOICE_BREAKING_RE = re.compile("|".join(BANNED_VOICE_BREAKING_TERMS), flags=re.IGNORECASE)
 
-# Universal `ep_01_short` Safe Prosody Map (NEVER uses pitch-warping words like screaming/shrieking/raspy/high-pitched!)
+# Universal `ep_01_short` Safe Prosody Map (NEVER uses pitch-warping words like screaming/shrieking/raspy/high-pitched/startled!)
 EXPR_TO_PROSODY: Dict[str, str] = {
-    "smug_side_eye": "sounding smug, cheeky, and lively",
-    "deadpan_blink": "sounding calm, dry, and deadpan",
-    "shocked_jaw_drop": "sounding startled, urgent, and dramatic",
-    "shock_meme": "sounding startled, urgent, and expressive",
-    "panic_sweat": "sounding urgent, flustered, and lively",
-    "angry_pout": "sounding indignant, teasing, and lively",
-    "crying_comic": "sounding dramatically aggrieved and urgent",
-    "evil_grin": "sounding mischievous, smug, and lively",
-    "warm_happy": "sounding warm, cheerful, and lively",
-    "frozen_stone": "sounding hushed, dry, and understated",
-    "neutral": "sounding warm, natural, and lively",
+    "smug_side_eye": "sounding smug, cheeky, and lively in a steady consistent pitch",
+    "deadpan_blink": "sounding calm, dry, and deadpan in a steady consistent pitch",
+    "shocked_jaw_drop": "sounding surprised, earnest, and animated in a steady consistent natural pitch (NO pitch spike)",
+    "shock_meme": "sounding surprised, comically flustered, and expressive in a steady consistent natural pitch (NO pitch spike)",
+    "panic_sweat": "sounding flustered, animated, and expressive in a steady consistent natural pitch (NO pitch spike)",
+    "angry_pout": "sounding indignant, teasing, and lively in a steady consistent pitch",
+    "crying_comic": "sounding comically flustered and dramatically expressive in a steady consistent natural pitch (NO pitch spike)",
+    "evil_grin": "sounding mischievous, playful, and lively in a steady consistent pitch",
+    "warm_happy": "sounding warm, cheerful, and lively in a steady consistent pitch",
+    "frozen_stone": "sounding hushed, dry, and understated in a steady consistent pitch",
+    "neutral": "sounding warm, natural, and lively in a steady consistent pitch",
 }
 
 HANDLE_TO_CODE = {
@@ -333,6 +330,9 @@ def sanitize_video_motion_text(text: str, present_codes: List[str]) -> str:
 
     out = re.sub(r"\binspecting the newcomer\b", "narrowing eyes forward", out, flags=re.IGNORECASE)
     out = re.sub(r"\bnewcomer\b", "doorway direction", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bcrouches(?:\s+slightly)?(?:\s+on\s+his\s+two\s+stubby\s+hind\s+legs)?(?:\s+preparing\s+to\s+pounce)?\b", "stands tall and 100% upright on two short stubby hind legs puffing his round chest proudly (NEVER crouching, NEVER dropping onto four legs)", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bpounces\s+and\s+slams\b", "swipes downward in place without stepping forward or growing larger, tapping", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bpreparing\s+to\s+pounce\b", "standing 100% upright on two short stubby hind legs without crouching or lunging forward", out, flags=re.IGNORECASE)
     out = strip_cm_and_metaphors_for_visual(out)
     out = re.sub(r"\b\d+(?:\.\d+)?\s*(?:s|sec|seconds)\b", "", out, flags=re.IGNORECASE)
     out = re.sub(r"\b1:3\b", "pear-shaped", out)
@@ -495,7 +495,14 @@ def compile_shot_prompts(
     ingredients_start: List[str] = [f"assets/room_anchors/{shot['room_anchor_id']}.png"]
     ingredients_end = list(ingredients_start)
 
-    pos_labels = ["on the left", "in the center-left", "in the center-right", "on the right"]
+    if len(chars) == 1:
+        pos_labels = ["in the center"]
+    elif len(chars) == 2:
+        pos_labels = ["on the left", "on the right"]
+    elif len(chars) == 3:
+        pos_labels = ["on the left", "in the center", "on the right"]
+    else:
+        pos_labels = ["on the left", "in the center-left", "in the center-right", "on the right"]
     guide_clauses = []
     veo_clauses = []
 
@@ -530,20 +537,39 @@ def compile_shot_prompts(
             ch["dialogue_vi"] = clean_spoken_vi
             raw_prosody = ch.get("vocal_prosody") or EXPR_TO_PROSODY.get(ch.get("start_expr", "neutral"), "sounding warm, natural, and lively")
             for bad_pat in BANNED_VOICE_BREAKING_TERMS:
-                raw_prosody = re.sub(bad_pat, "urgent", raw_prosody, flags=re.IGNORECASE)
+                raw_prosody = re.sub(bad_pat, "animated", raw_prosody, flags=re.IGNORECASE)
+            raw_prosody = re.sub(r"\bcondescending\b", "playful, bright, and bouncy (strictly NO deep low bass voice)", raw_prosody, flags=re.IGNORECASE)
+            raw_prosody = re.sub(r"\bstartled,\s*urgent\b|\burgent,\s*startled\b", "surprised, animated, and steady-pitched (strictly NO sudden pitch spike)", raw_prosody, flags=re.IGNORECASE)
             veo_clauses.append(
                 f"{v_tag} ({clay_video_label} positioned {slot}): {clean_beat}, natural 3D clay jaw and cheek articulation synchronized to speech, "
                 f"speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent from start to finish "
-                f"(100% Northern Vietnamese phonology, strictly NO Southern Vietnamese accent shift and NO sudden voice break) with {v_anchor}, {raw_prosody}: \"{clean_spoken_vi}\"."
+                f"(100% Northern Vietnamese phonology, strictly NO Southern Vietnamese accent shift and NO sudden voice break or pitch jump) with {v_anchor}, {raw_prosody}: \"{clean_spoken_vi}\"."
             )
         elif ch["ensemble_tier"] == 2:
             veo_clauses.append(
                 f"While the other character {slot} ({clay_video_label}) listens silently with lips sealed and keeps mouth tightly closed ({clean_beat})."
             )
-        else:
+        # Track Tier-3 Persistent Background Cast (Method A) so background room occupants stay crisp and static at exact Frame-0 spot without cloning
+        elif ch["ensemble_tier"] == 3:
             veo_clauses.append(
-                f"Background clay character {slot} ({clay_video_label}) listens silently with lips sealed and keeps mouth tightly closed, static soft-matte clay posture with subtle micro-blink only."
+                f"STRICTLY ONLY ONE persistent background occupant at exact Frame-0 background position ({clean_beat}; {clay_video_label}) remains calm in the background with lips sealed and keeps mouth tightly closed, static subtle breathing only (strictly NEVER duplicate this character elsewhere in the room)."
             )
+        else:
+            raw_act_low_chk = (shot.get("raw_action_detail") or "").lower()
+            is_lower_paw_macro = (
+                (shot.get("camera_shot_type") or "").upper() == "MACRO_INSERT"
+                and any(k in raw_act_low_chk for k in ("paw", "foot", "step", "plank", "floor"))
+                and not any(k in raw_act_low_chk for k in ("face", "head", "eyes", "snout", "beetle", "insect"))
+            )
+            if is_lower_paw_macro:
+                veo_clauses.append(
+                    f"Lower-body macro framing ONLY {slot}: keep camera 100% locked on the exact lower torso and short stubby clay hind legs/paws from Frame 0 "
+                    f"(strictly DO NOT zoom out or reveal face/head; character listens silently with lips sealed and keeps mouth tightly closed)."
+                )
+            else:
+                veo_clauses.append(
+                    f"Background clay character {slot} ({clay_video_label}) listens silently with lips sealed and keeps mouth tightly closed, static soft-matte clay posture with subtle micro-blink only."
+                )
 
     prop_descs = []
     raw_low = raw_action.lower()
@@ -578,13 +604,14 @@ def compile_shot_prompts(
 
     if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
         scale_cage += (
-            " CANONICAL PET SCALE LOCK (MATCHING DOORWAY SH09/SH10): golden-yellow bipedal clay puppy stands visibly ~20% TALLER "
-            "than the compact plump low inverted-pear orange tabby clay cat on the same floor plane."
+            " CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller "
+            "than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!)."
         )
-    if set_id == "SET_LIVING" and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and "XAM_DAI_CA" not in present_codes:
+    has_tier3_bg = any(c.get("ensemble_tier") == 3 for c in chars)
+    if set_id == "SET_LIVING" and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and (not "XAM_DAI_CA" in present_codes or has_tier3_bg):
         scale_cage += (
-            " UNIFIED LIVING-ROOM RUG LOCK: both floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug "
-            "beside the round wooden stool on continuous warm honey-oak planks."
+            " UNIFIED LIVING-ROOM RUG LOCK: floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug "
+            "beside the round wooden stool on continuous warm honey-oak planks (TV cabinet stays strictly flush against the right wall with the celadon vase)."
         )
 
     raw_start_prompt = (
@@ -612,10 +639,21 @@ def compile_shot_prompts(
     )
     cam_motion = cam["camera_motion"]
     strict_cam_lock = (
-        "100% stationary locked camera (STRICTLY NO zoom-in, NO camera push-in, NO cropping, NO reframing, NO enlarging characters)"
-        if cam_motion == "locked_static_wes_anderson"
+        "100% stationary locked camera (STRICTLY NO zoom-in, NO zoom-out, NO camera push-in, NO dolly move, NO cropping, NO reframing, NO enlarging characters)"
+        if (cam_motion == "locked_static_wes_anderson" or shot_type_key == "MACRO_INSERT")
         else CAMERA_MOTION_PHRASES[cam_motion]
     )
+    pet_video_scale_lock = ""
+    if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
+        pet_video_scale_lock = (
+            "TWO-PET RELATIVE SCALE & POSTURE LOCK: keep the orange cat on the floor compact and slightly SHORTER than the yellow puppy at their EXACT Frame-0 sizes "
+            "from start to end (STRICTLY NEVER enlarge the orange cat, NEVER shrink the yellow puppy, NEVER drop either pet onto four legs, keep feet planted on the exact same floor plank!). "
+        )
+    elif "MUOP_CAM" in present_codes:
+        pet_video_scale_lock = (
+            "BIPEDAL PEAR SILHOUETTE & SIZE LOCK: keep the orange cat 100% UPRIGHT on two short stubby hind legs at his exact compact short Frame-0 height and width "
+            "(STRICTLY ZERO vertical stretching, ZERO elongating legs/torso, NEVER crouching or dropping onto four legs, NEVER walking forward toward camera to enlarge!). "
+        )
 
     # 3-Beat Micro-Disney Acting (12 Principles: Anticipation -> Weighted Squash/Stretch & Overlapping -> Smooth Settle) + Living Background
     acting_3beat = shot.get("disney_acting_3beat") or {}
@@ -647,7 +685,7 @@ def compile_shot_prompts(
         f"(Frame 0 MUST match the attached image 100%) with {strict_cam_lock}; keep the entire room architecture, background walls, "
         f"furniture distance, wooden floor planks, and compact small clay character heights 100% locked to their exact positions and sizes in the attached image from start to end. "
         f"3D stylized soft-matte clay and designer vinyl toy caricature animation, smooth molded clay-vinyl surfaces, strictly ZERO photorealism, "
-        f"NO real animal fur, NO live-action human skin, NO real human faces. {solo_video_clause}"
+        f"NO real animal fur, NO live-action human skin, NO real human faces. {solo_video_clause}{pet_video_scale_lock}"
         f"FIXED-STATE UNIFORM COLOR & SATURATION LOCK: preserve exact balanced medium-warm daylight exposure, uniform medium honey-oak color saturation, and clean shadow depth from Frame 0 to the final frame with zero washout and zero dark contrast shift. "
         f"{disney_motion_clause}"
         f"{' '.join(veo_clauses)} "

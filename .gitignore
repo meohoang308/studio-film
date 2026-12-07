@@ -1,9 +1,21 @@
 # Dependencies & Virtual Environments
 node_modules/
 .venv/
+.venv-voice/
+.tools/
+*.pth
+*.onnx
+*.index
+*.safetensors
+*.ckpt
 __pycache__/
 *.pyc
 *.pyo
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
 
 # Environment & Secrets
 .env
@@ -29,8 +41,27 @@ __pycache__/
 *.mpeg
 *.3gp
 
+# Heavy Datasets, Voice Auditions, Drafts, Archives & Backups
+golden_rvc_dataset/
+**/assets/voice_samples/
+_prev_backup/
+**/episodes/_archive*/
+**/renders_draft/
+**/renders/grids/
+**/audio_tts/*.wav
+*_vocal_pre_vc.mp3
+.vc_sha1_cache.json
+*_backup.png
+**/dist/contact_sheet_*.png
+**/dist/contact_sheet_*.html
+**/dist/video_audit_*.png
+
+# Unrelated Root Docs & Orphan Scratch Assets
+/Tạo video AI cổ trang.pdf
+/assets/shared_color_ref_sh26.jpg
+
 # Temp, Cache & Logs
 .tmp/
 *.log
-.DS_Store
-Thumbs.db
+*.bak
+*.tmp
