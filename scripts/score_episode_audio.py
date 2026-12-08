@@ -110,7 +110,13 @@ def detect_native_speech_window(video_path: Path) -> Optional[Tuple[float, float
         return (raw_dur, 0.0, raw_dur)
 
     speech_start = round(active_indices[0] * 0.04, 3)
-    speech_end = round(min(raw_dur, (active_indices[-1] + 1) * 0.04), 3)
+    # Walk forward past final active bin while vowel tail stays above -41 dB (up to 0.48s) so soft falling/hỏi
+    # Vietnamese final syllables ('chửi', 'cừu', 'làng') are NEVER clipped mid-vowel!
+    tail_idx = active_indices[-1]
+    max_tail_idx = min(len(rms_db_bins) - 1, tail_idx + 12)
+    while tail_idx < max_tail_idx and rms_db_bins[tail_idx + 1] >= -41.0:
+        tail_idx += 1
+    speech_end = round(min(raw_dur, (tail_idx + 1) * 0.04 + 0.08), 3)
     return (raw_dur, speech_start, round(min(raw_dur, max(speech_start + 1.0, speech_end)), 3))
 
 

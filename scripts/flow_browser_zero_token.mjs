@@ -926,30 +926,41 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       return;
     }
     // Fall back to full-res UI menu Download (`Tuỳ chọn khác` -> `Tải xuống` -> `1K`) — strictly preserves full 1K resolution!
+    // Uses real Playwright mouse.move + mouse.click so Radix/Material submenus (`1K Kích thước gốc`) open reliably!
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
         await dismissOverlays(page);
         const opened = await clickCardMoreBtnDom();
         if (!opened) throw new Error("Could not open 'Tuỳ chọn khác' on image card");
-        await sleep(450);
-        const dlPromise = page.waitForEvent("download", { timeout: 25000 }).catch(() => null);
-        await page.evaluate(() => {
-          const dl = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
+        await sleep(500);
+        const dlBox = await page.evaluate(() => {
+          const dl = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button')).find((i) =>
             /Tải xuống|Download/i.test(i.innerText || "")
           );
-          dl?.click();
+          if (!dl) return null;
+          const r = dl.getBoundingClientRect();
+          return r.width > 10 ? { cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
         });
-        await sleep(500);
-        await page.evaluate(() => {
-          const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
-          for (const kw of ["1K", "Gốc", "Original", "2K"]) {
-            const hit = items.find((i) => (i.innerText || "").toUpperCase().includes(kw.toUpperCase()));
-            if (hit) {
-              hit.click();
-              break;
-            }
+        if (!dlBox) throw new Error("Could not find 'Tải xuống'/'Download' menuitem");
+        const dlPromise = page.waitForEvent("download", { timeout: 25000 }).catch(() => null);
+        await page.mouse.move(dlBox.cx, dlBox.cy);
+        await sleep(350);
+        await page.mouse.click(dlBox.cx, dlBox.cy);
+        await sleep(550);
+        const subBox = await page.evaluate(() => {
+          const items = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button, .cdk-overlay-pane button')).map((el) => {
+            const r = el.getBoundingClientRect();
+            return { text: (el.innerText || "").trim(), cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width };
+          }).filter((x) => x.w > 10 && x.text);
+          for (const rx of [/\b1K\b/i, /Gốc|Original/i, /\b2K\b/i]) {
+            const hit = items.find((i) => rx.test(i.text));
+            if (hit) return { cx: hit.cx, cy: hit.cy };
           }
+          return null;
         });
+        if (subBox) {
+          await page.mouse.click(subBox.cx, subBox.cy);
+        }
         const dl = await dlPromise;
         if (dl) {
           await dl.saveAs(destFile);

@@ -745,7 +745,13 @@ def main() -> None:
             j["out_audio"] = out_audio
             j["cache_key"] = cache_key
 
-            if not args.force and not demo_set and out_audio.exists() and sha_cache.get(sid, {}).get("key") == cache_key:
+            if (
+                not args.force
+                and not demo_set
+                and out_audio.exists()
+                and sha_cache.get(sid, {}).get("key") == cache_key
+                and sha_cache.get(sid, {}).get("out_sha1") == sha1_file(out_audio)
+            ):
                 cached_row = sha_cache[sid]["row"]
                 report_items.append(cached_row)
                 asr_inputs.append((sid, out_audio, j["dialogue_vi"]))
@@ -807,7 +813,7 @@ def main() -> None:
                 row = _build_row(j, "rvc_v2_40k_rmvpe", pitch_shift, raw_drift_ms, final_drift_ms, ref_sigs, ffmpeg_bin, bool(demo_set))
                 report_items.append(row)
                 asr_inputs.append((sid, j["out_audio"], j["dialogue_vi"]))
-                sha_cache[sid] = {"key": j["cache_key"], "row": row}
+                sha_cache[sid] = {"key": j["cache_key"], "out_sha1": sha1_file(j["out_audio"]), "row": row}
                 _print_row(row)
             peak_rvc_mb = rvc_locker.get_peak_vram_mb()
             rvc_locker.unload()
@@ -829,7 +835,7 @@ def main() -> None:
                 row = _build_row(j, "seedvc_44k_rmvpe_f0", 0, raw_drift_ms, final_drift_ms, ref_sigs, ffmpeg_bin, bool(demo_set))
                 report_items.append(row)
                 asr_inputs.append((sid, j["out_audio"], j["dialogue_vi"]))
-                sha_cache[sid] = {"key": j["cache_key"], "row": row}
+                sha_cache[sid] = {"key": j["cache_key"], "out_sha1": sha1_file(j["out_audio"]), "row": row}
                 _print_row(row)
             peak_seedvc_mb = fb_locker.get_peak_vram_mb()
             fb_locker.unload()
