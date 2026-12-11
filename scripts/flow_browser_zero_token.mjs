@@ -39,7 +39,11 @@ function parseArgs() {
     accountTier: "auto",
     onlyAccounts: null,
     videoMode: "auto",
+    gridMode: "auto",
     skipProDraftGate: false,
+    imageModel: null,
+    genRes: null,
+    dlRes: null,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -55,11 +59,15 @@ function parseArgs() {
     else if (a === "--workers") out.workers = Math.max(1, Math.min(3, Number(args[++i] || 1)));
     else if (a === "--account-tier") out.accountTier = String(args[++i] || "auto").toLowerCase();
     else if (a === "--video-mode") out.videoMode = String(args[++i] || "auto").toLowerCase();
+    else if (a === "--grid-mode") out.gridMode = String(args[++i] || "auto").toLowerCase();
     else if (a === "--skip-pro-draft-gate") out.skipProDraftGate = true;
+    else if (a === "--image-model") out.imageModel = String(args[++i] || "").trim().toLowerCase();
+    else if (a === "--gen-res") out.genRes = String(args[++i] || "").trim().toLowerCase();
+    else if (a === "--dl-res") out.dlRes = String(args[++i] || "").trim().toLowerCase();
   }
   if (!out.episode) {
     console.error(
-      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--account-tier auto|pro-only|pro-draft|ultra-final|all] [--skip-pro-draft-gate] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
+      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--grid-mode auto|hybrid|solo] [--account-tier auto|pro-only|pro-draft|ultra-final|all] [--skip-pro-draft-gate] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
     );
     process.exit(1);
   }
@@ -213,8 +221,15 @@ async function checkAntiBotOrRateLimit(page) {
     }
     const visibleCaptcha = Array.from(document.querySelectorAll('iframe[src*="recaptcha"], iframe[src*="captcha"]')).some(
       (el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity || "1") <= 0.05) {
+          return false;
+        }
         const r = el.getBoundingClientRect();
-        return r.width > 120 && r.height > 60;
+        if (r.width <= 120 || r.height <= 65) return false;
+        const src = (el.getAttribute("src") || "").toLowerCase();
+        if (src.includes("/anchor") && r.height < 75) return false;
+        return true;
       }
     );
     if (visibleCaptcha) {
@@ -264,7 +279,7 @@ async function ensureDirectStudioMode(page) {
   }
 }
 
-const isFlowProjectUrl = (u) => /^https:\/\/flow\.google\.com\/(u\/\d+\/)?project\//.test(String(u || ""));
+const isFlowProjectUrl = (u) => /^https:\/\/flow\.google\.com\/(u\/\d+\/)?project\/[^/?#]+\/?([?#].*)?$/.test(String(u || ""));
 
 async function ensureSignedInAndProjectReady(page, projectUrl) {
   if (!isFlowProjectUrl(page.url())) {
@@ -300,8 +315,14 @@ function prepareJobForVideoMode(job, phase, videoMode = "auto") {
 }
 
 function assertPreFlightCreditShield(job, phase, optCfg = {}) {
-  if (phase !== "videos") return;
   const chips = job.chips || [];
+  if (phase === "images") {
+    if (chips.length > 6) {
+      throw new Error(`[CREDIT SHIELD ABORT] ${job.shotId}: Phase 1 image exceeds 6-chip Flow ceiling (${chips.length} chips)`);
+    }
+    return;
+  }
+  if (phase !== "videos") return;
   const tier = job.videoRenderTier || (chips.length === 1 ? "VEO_FAST_SILENT" : "OMNI_FLASH_DIALOGUE");
 
   if (chips.some((c) => c.startsWith("REF_"))) {
@@ -346,7 +367,165 @@ function assertPreFlightCreditShield(job, phase, optCfg = {}) {
         `[CREDIT SHIELD ABORT] ${job.shotId}: Cross-entity 'wing' keyword alongside pet causes temporal morph — remove before burning credits!`
       );
     }
+    const quadrupedMatch = p.match(/\b(sniffs?|sniffing|crouch(?:es|ing)?|kneads?|crawls?|crawling)\b/i);
+    if (
+      quadrupedMatch &&
+      /(Cau\s*Vang|Muop\s*Cam|@CauVang|@MuopCam|orange\s+tabby|yellow\s+(?:puppy|dog)|bipedal)/i.test(p)
+    ) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] ${job.shotId}: Quadruped trigger verb '${quadrupedMatch[0]}' alongside bipedal pet causes 4-legged morph — remove before burning credits!`
+      );
+    }
   }
+}
+
+export function isPaidUpscaleOption(rawText) {
+  const txt = String(rawText || "").replace(/\s+/g, " ").trim();
+  if (!txt) return false;
+  if (/\b(4k|2160p)\b/i.test(txt)) return true;
+  if (/\b(upgrade|nâng cấp|subscribe|đăng ký)\b/i.test(txt)) return true;
+  const stripped = txt
+    .replace(/\b(360|480|720|1080|1440|2160)p\b/gi, " ")
+    .replace(/\b[1248]k\b/gi, " ")
+    .replace(/\b\d+\s*(?:fps|giây|sec|s)\b/gi, " ")
+    .replace(/\b0\s*(?:credits?|tín dụng|xu)?\b/gi, " ");
+  const nums = stripped.match(/\b\d+\b/g) || [];
+  return nums.some((n) => Number(n) >= 1);
+}
+
+export function selectBestFreeDownloadOption(items, preferredOrder = ["1080p", "720p", "Gốc", "Original", "360p"], forbidPaid = true) {
+  const skippedPaid = [];
+  const eligible = [];
+  for (const item of items || []) {
+    if (!item || item.disabled) continue;
+    if (forbidPaid !== false && isPaidUpscaleOption(item.text)) {
+      skippedPaid.push(item.text);
+      continue;
+    }
+    eligible.push(item);
+  }
+  for (const pref of preferredOrder) {
+    const pUp = String(pref || "").toUpperCase();
+    if (!pUp) continue;
+    const hit = eligible.find((i) => String(i.text || "").toUpperCase().includes(pUp));
+    if (hit) {
+      return { chosen: hit, skippedPaid };
+    }
+  }
+  return { chosen: eligible[0] || null, skippedPaid };
+}
+
+export function selectBestFreeImageDownloadOption(
+  items,
+  preferredOrder = ["2K", "Gốc", "Original", "1K"],
+  forbidPaid = true
+) {
+  return selectBestFreeDownloadOption(items, preferredOrder, forbidPaid);
+}
+
+export function resolvePhase1ImageJobs(manifest, cli, studioCfg = {}) {
+  const soloJobs = Array.isArray(manifest?.phase1_image_jobs) ? manifest.phase1_image_jobs : [];
+  const hybridJobs = Array.isArray(manifest?.phase1_hybrid_image_jobs) ? manifest.phase1_hybrid_image_jobs : [];
+  const gridJobs = Array.isArray(manifest?.phase1_grid_jobs) ? manifest.phase1_grid_jobs : [];
+  const reqMode = String(cli?.gridMode || "auto").toLowerCase();
+
+  // Surgical `--only` reroll rule: if targeting specific shot IDs (not explicit GRID_* IDs),
+  // ALWAYS use solo image jobs so fixing 1 bad panel NEVER re-renders or overwrites 3 good panels!
+  if (cli?.onlyShots && cli.onlyShots.size > 0) {
+    const wantsGridIds = Array.from(cli.onlyShots).every((id) => /^GRID_/i.test(id));
+    if (wantsGridIds && gridJobs.length > 0) {
+      return {
+        effectiveGridMode: "grid-only",
+        jobs: gridJobs.filter((j) => cli.onlyShots.has(j.shotId) || cli.onlyShots.has(j.gridId)),
+      };
+    }
+    return {
+      effectiveGridMode: "solo-surgical",
+      jobs: soloJobs.filter((j) => cli.onlyShots.has(j.shotId)),
+    };
+  }
+
+  if (reqMode === "solo" || reqMode === "off" || reqMode === "none") {
+    return { effectiveGridMode: "solo", jobs: soloJobs };
+  }
+
+  const cfgMode = String(studioCfg?.director_and_grid_defaults?.grid_execution_mode || "hybrid-2x2").toLowerCase();
+  const useHybrid = reqMode === "hybrid" || reqMode === "hybrid-2x2" || (reqMode === "auto" && cfgMode.includes("hybrid"));
+  if (useHybrid && hybridJobs.length > 0) {
+    return { effectiveGridMode: "hybrid-2x2", jobs: hybridJobs };
+  }
+  return { effectiveGridMode: "solo", jobs: soloJobs };
+}
+
+function readPngDimensions(buf) {
+  if (!buf || buf.length < 24) return null;
+  if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  return null;
+}
+
+async function runSliceGridScript(seriesSlug, episodeId, gridId, skipExisting = false) {
+  const args = [
+    "run",
+    "python",
+    "scripts/slice_storyboard_grids.py",
+    "--series",
+    seriesSlug,
+    "--episode",
+    episodeId,
+    "--grid-id",
+    gridId,
+  ];
+  if (skipExisting) args.push("--skip-existing");
+  return await new Promise((resolve, reject) => {
+    const child = spawn("uv", args, {
+      cwd: WORKSPACE_ROOT,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let out = "";
+    let err = "";
+    child.stdout.on("data", (d) => {
+      out += d.toString();
+    });
+    child.stderr.on("data", (d) => {
+      err += d.toString();
+    });
+    child.on("error", (e) => reject(e));
+    child.on("close", (code) => {
+      if (code === 0) resolve(out.trim());
+      else reject(new Error(`slice_storyboard_grids.py (${gridId}) exited with code ${code}: ${(err || out).slice(0, 300)}`));
+    });
+  });
+}
+
+function resolveKeyframeModelSpec(modelKey) {
+  const key = String(modelKey || "nano-banana-pro").trim().toLowerCase();
+  if (key === "nano-banana-3" || key === "banana-3") {
+    return {
+      key: "nano-banana-3",
+      label: "Nano Banana 3",
+      matchTokens: ["banana 3"],
+      optionSelector:
+        '[role="option"]:has-text("Nano Banana 3"), [role="menuitem"]:has-text("Nano Banana 3"), [role="menuitemradio"]:has-text("Nano Banana 3"), [role="option"]:has-text("Banana 3")',
+    };
+  }
+  if (key === "nano-banana-2" || key === "banana-2") {
+    return {
+      key: "nano-banana-2",
+      label: "Nano Banana 2",
+      matchTokens: ["banana 2"],
+      optionSelector:
+        '[role="option"]:has-text("Nano Banana 2"), [role="menuitem"]:has-text("Nano Banana 2"), [role="menuitemradio"]:has-text("Nano Banana 2"), [role="option"]:has-text("Banana 2")',
+    };
+  }
+  return {
+    key: "nano-banana-pro",
+    label: "Nano Banana Pro",
+    matchTokens: ["banana pro"],
+    optionSelector:
+      '[role="option"]:has-text("Nano Banana Pro"), [role="menuitem"]:has-text("Nano Banana Pro"), [role="menuitemradio"]:has-text("Nano Banana Pro"), [role="option"]:has-text("Banana Pro")',
+  };
 }
 
 async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false, optCfg = {}) {
@@ -356,10 +535,12 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
 
   const labelNow = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
   const wantAspectToken = aspectRatio === "9:16" ? "9_16" : "16_9";
+  const primarySpec = resolveKeyframeModelSpec(optCfg.keyframe_model || "nano-banana-pro");
+  const fallbackSpec = resolveKeyframeModelSpec(optCfg.keyframe_model_fallback || "nano-banana-pro");
 
   if (
     phase === "images" &&
-    labelNow.includes("banana pro") &&
+    primarySpec.matchTokens.some((tok) => labelNow.includes(tok)) &&
     (labelNow.includes(wantAspectToken) || labelNow.includes("9:16")) &&
     labelNow.includes("x1")
   ) {
@@ -409,21 +590,31 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
-    // Enforce Nano Banana Pro model in image mode (never let secondary accounts fall back to Imagen!)
-    const imgModelDrop = page
-      .locator('.cdk-overlay-pane button:has-text("Imagen"), .cdk-overlay-pane button:has-text("Banana"), .cdk-overlay-pane [role="combobox"]')
+    // Enforce configured Nano Banana model in image mode (with automatic fallback, never falling back to Imagen!)
+    let imgModelDrop = page
+      .locator('.cdk-overlay-pane button[aria-label="Select model family"], .cdk-overlay-pane button:has-text("Banana"), .cdk-overlay-pane button:has-text("Imagen")')
       .first();
+    if ((await imgModelDrop.count()) === 0) {
+      imgModelDrop = page.locator('.cdk-overlay-pane [role="combobox"]').first();
+    }
     if ((await imgModelDrop.count()) > 0) {
       const mTxt = ((await imgModelDrop.innerText().catch(() => "")) || "").toLowerCase();
-      if (!mTxt.includes("banana pro")) {
+      if (!primarySpec.matchTokens.some((tok) => mTxt.includes(tok))) {
         await imgModelDrop.click({ timeout: 3000 }).catch(() => {});
         await sleep(350);
-        const nbPro = page
-          .locator('[role="option"]:has-text("Nano Banana Pro"), [role="menuitem"]:has-text("Nano Banana Pro"), [role="option"]:has-text("Banana Pro")')
-          .first();
-        if ((await nbPro.count()) > 0) {
-          await nbPro.click({ timeout: 3000 }).catch(() => {});
+        const primaryOpt = page.locator(primarySpec.optionSelector).first();
+        if ((await primaryOpt.count()) > 0) {
+          await primaryOpt.click({ timeout: 3000 }).catch(() => {});
           await sleep(300);
+        } else if (fallbackSpec.key !== primarySpec.key) {
+          console.log(
+            `ℹ Image model '${primarySpec.label}' unavailable in Flow dropdown; falling back to '${fallbackSpec.label}'`
+          );
+          const fallbackOpt = page.locator(fallbackSpec.optionSelector).first();
+          if ((await fallbackOpt.count()) > 0) {
+            await fallbackOpt.click({ timeout: 3000 }).catch(() => {});
+            await sleep(300);
+          }
         }
       }
     }
@@ -472,30 +663,57 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
-    const res720 = page.locator('.cdk-overlay-pane [role="radio"]:has-text("720p")').first();
-    if ((await res720.count()) > 0) {
-      await res720.click({ timeout: 3000 }).catch(() => {});
-      await sleep(200);
-    }
-    // Enforce Fast / Flash model (`Omni 1.2 Flash` for Ingredients, `Veo 3.1 - Fast` or `Omni 1.2 Flash` for Frames — NEVER Quality/Pro!)
+    // Enforce Fast / Flash model FIRST (`Omni 1.2 Flash` supports 360p + 720p; NEVER Quality/Pro!)
+    const targetGenRes = String(optCfg.video_generation_resolution || "360p").trim().toLowerCase();
+    const preferOmni = targetGenRes === "360p" || !isSilentVideo || optCfg.prefer_omni_for_360p_silent !== false;
     if (optCfg.enforce_fast_flash_model_only !== false) {
-      const modelDrop = page
+      let modelDrop = page
         .locator(
-          '.cdk-overlay-pane button:has-text("Veo"), .cdk-overlay-pane button:has-text("Omni"), .cdk-overlay-pane button:has-text("Quality"), .cdk-overlay-pane [role="combobox"]'
+          '.cdk-overlay-pane button[aria-label="Select model family"], .cdk-overlay-pane button:has-text("Omni"), .cdk-overlay-pane button:has-text("Veo"), .cdk-overlay-pane button:has-text("Quality")'
         )
         .first();
+      if ((await modelDrop.count()) === 0) {
+        modelDrop = page.locator('.cdk-overlay-pane [role="combobox"]').first();
+      }
       if ((await modelDrop.count()) > 0) {
         const dropTxt = ((await modelDrop.innerText().catch(() => "")) || "").toLowerCase();
-        const wantModel = isSilentVideo ? "veo 3.1 - fast" : "omni 1.2 flash";
+        const wantModel = preferOmni ? "omni 1.2 flash" : "veo 3.1 - fast";
         if (!dropTxt.includes(wantModel)) {
           await modelDrop.click({ timeout: 3000 }).catch(() => {});
           await sleep(350);
-          const preferredOpt = isSilentVideo
-            ? page.locator('[role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="option"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Omni 1.2 Flash")').first()
-            : page.locator('[role="menuitem"]:has-text("Omni 1.2 Flash"), [role="option"]:has-text("Omni 1.2 Flash")').first();
+          const preferredOpt = preferOmni
+            ? page.locator('[role="menuitem"]:has-text("Omni 1.2 Flash"), [role="option"]:has-text("Omni 1.2 Flash"), [role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Veo 3.1 - Lite")').first()
+            : page.locator('[role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="option"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Omni 1.2 Flash")').first();
           if ((await preferredOpt.count()) > 0) {
             await preferredOpt.click({ timeout: 3000 }).catch(() => {});
             await sleep(300);
+          }
+        }
+      }
+    }
+    // Select target generation resolution (default 360p -> 1 credit/sec vs 3 credits/sec at 720p)
+    let genResControlPresent = false;
+    const resRadio = page.locator(`.cdk-overlay-pane [role="radio"]:has-text("${targetGenRes}")`).first();
+    if ((await resRadio.count()) > 0) {
+      genResControlPresent = true;
+      await resRadio.click({ timeout: 3000 }).catch(() => {});
+      await sleep(250);
+    } else {
+      const resDrop = page
+        .locator('.cdk-overlay-pane button:has-text("360p"), .cdk-overlay-pane button:has-text("720p"), .cdk-overlay-pane button:has-text("1080p"), .cdk-overlay-pane button[aria-label*="Độ phân giải"], .cdk-overlay-pane button[aria-label*="Resolution"]')
+        .first();
+      if ((await resDrop.count()) > 0) {
+        genResControlPresent = true;
+        const rTxt = ((await resDrop.innerText().catch(() => "")) || "").toLowerCase();
+        if (!rTxt.includes(targetGenRes)) {
+          await resDrop.click({ timeout: 3000 }).catch(() => {});
+          await sleep(350);
+          const rOpt = page
+            .locator(`[role="option"]:has-text("${targetGenRes}"), [role="menuitem"]:has-text("${targetGenRes}"), [role="menuitemradio"]:has-text("${targetGenRes}")`)
+            .first();
+          if ((await rOpt.count()) > 0) {
+            await rOpt.click({ timeout: 3000 }).catch(() => {});
+            await sleep(250);
           }
         }
       }
@@ -510,27 +728,48 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await durOpt.click({ timeout: 3000 }).catch(() => {});
       await sleep(250);
     }
+
+    await dismissOverlays(page);
+
+    // Post-configuration HARD CREDIT SHIELD VERIFICATION before clicking Generate!
+    const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
+    console.log(`  🎬 Phase 2 Settings verified: ${verifiedLabel}`);
+    if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
+      throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
+    }
+    if (!verifiedLabel.includes(wantAspectToken) && !verifiedLabel.includes(aspectRatio)) {
+      throw new Error(`[CREDIT SHIELD ABORT] Flow aspect ratio mismatch! Wanted '${aspectRatio}' (${wantAspectToken}), got '${verifiedLabel}'`);
+    }
+    if (
+      optCfg.abort_on_quality_or_pro_model !== false &&
+      /\b(quality|pro)\b/i.test(verifiedLabel) &&
+      !/\b(fast|flash)\b/i.test(verifiedLabel)
+    ) {
+      throw new Error(
+        `[CREDIT SHIELD ABORT] Video model is '${verifiedLabel}' (Quality/Pro burns 4x-5x credits!). Switch to Fast/Flash first!`
+      );
+    }
+    if (optCfg.enforce_360p_generation !== false && targetGenRes === "360p") {
+      if (/\b(1080p|4k|2160p)\b/i.test(verifiedLabel)) {
+        throw new Error(`[CREDIT SHIELD ABORT] Video generation resolution is '${verifiedLabel}' instead of 360p!`);
+      }
+      if (genResControlPresent && /\b720p\b/i.test(verifiedLabel) && !verifiedLabel.includes("360p")) {
+        throw new Error(`[CREDIT SHIELD ABORT] Settings remained on 720p ('${verifiedLabel}') instead of 360p!`);
+      }
+    }
+    return;
   }
 
   await dismissOverlays(page);
 
-  // Post-configuration HARD CREDIT SHIELD VERIFICATION before clicking Generate!
+  // Post-configuration HARD CREDIT SHIELD VERIFICATION for Phase 1 Images!
   const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
+  console.log(`  🎨 Phase 1 Settings verified: ${verifiedLabel}`);
   if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
     throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
   }
   if (!verifiedLabel.includes(wantAspectToken) && !verifiedLabel.includes(aspectRatio)) {
     throw new Error(`[CREDIT SHIELD ABORT] Flow aspect ratio mismatch! Wanted '${aspectRatio}' (${wantAspectToken}), got '${verifiedLabel}'`);
-  }
-  if (
-    phase === "videos" &&
-    optCfg.abort_on_quality_or_pro_model !== false &&
-    /\b(quality|pro)\b/i.test(verifiedLabel) &&
-    !/\b(fast|flash)\b/i.test(verifiedLabel)
-  ) {
-    throw new Error(
-      `[CREDIT SHIELD ABORT] Video model is '${verifiedLabel}' (Quality/Pro burns 4x-5x credits!). Switch to Fast/Flash first!`
-    );
   }
 }
 
@@ -644,9 +883,44 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
   if ((await agreeBtn.count().catch(() => 0)) > 0) {
     await agreeBtn.click({ force: true, timeout: 3000 }).catch(() => {});
   }
-  // Wait calmly for Flow to finish transcoding/indexing the uploaded .png / .mp4 by its exact filename (no blind btns[0] rename!)
-  await sleep(wantVideoOnly ? 13500 : 6500);
+  // Wait actively until Flow finishes indexing the uploaded .png / .mp4 inside .cdk-overlay-pane AND mounts its feed card!
+  await sleep(wantVideoOnly ? 9000 : 4000);
   await dismissOverlays(page);
+  for (let idxTry = 0; idxTry < 8; idxTry++) {
+    const pickerOk = await openAssetPicker(page, useFramesStartSlot);
+    let foundInPicker = false;
+    if (pickerOk) {
+      const pInput = page.locator(".cdk-overlay-pane input").first();
+      if ((await pInput.count()) > 0) {
+        await pInput.fill(chipName).catch(() => {});
+        await sleep(850);
+        foundInPicker = await page.evaluate(({ target, videoOnly }) => {
+          const pane = document.querySelector(".cdk-overlay-pane");
+          if (!pane) return false;
+          const upper = target.toUpperCase();
+          const escaped = upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const re = new RegExp(`(^|[^A-Z0-9_])${escaped}([^A-Z0-9_]|\\.(PNG|MP4)|$)`);
+          return Array.from(pane.querySelectorAll("button")).some((b) => {
+            const txt = (b.innerText || b.getAttribute("aria-label") || "").trim().toUpperCase();
+            if (!re.test(txt)) return false;
+            if (txt.includes("TẢI NỘI DUNG") || txt.includes("UPLOAD") || txt.includes("THÊM VÀO") || txt.includes("ADD TO")) return false;
+            if (videoOnly && (txt.includes("HÌNH ẢNH") || txt.includes("IMAGE"))) return false;
+            return true;
+          });
+        }, { target: chipName, videoOnly: wantVideoOnly });
+      }
+      await dismissOverlays(page);
+    }
+    if (foundInPicker) break;
+    await sleep(2500);
+  }
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.scrollTop > 0) el.scrollTop = 0;
+    });
+  });
+  await sleep(1500);
   uploadedRegistry.set(chipName, true);
   return true;
 }
@@ -755,6 +1029,19 @@ function validateSavedMp4Integrity(mp4Path) {
   if (head.subarray(4, 8).toString("ascii") !== "ftyp") {
     return `Downloaded file lacks valid ISO MP4 'ftyp' header (got ${head.subarray(4, 8).toString("hex")})`;
   }
+  try {
+    const sha = crypto.createHash("sha1").update(fs.readFileSync(mp4Path)).digest("hex");
+    const parentDir = path.dirname(mp4Path);
+    const selfBase = path.basename(mp4Path);
+    for (const f of fs.readdirSync(parentDir)) {
+      if (f === selfBase || !f.endsWith("_raw.mp4")) continue;
+      const otherPath = path.join(parentDir, f);
+      const otherSha = crypto.createHash("sha1").update(fs.readFileSync(otherPath)).digest("hex");
+      if (otherSha === sha) {
+        return `[DUPLICATE VIDEO GUARD] Downloaded MP4 matches existing ${f} (sha1=${sha.slice(0, 12)}) — refusing duplicate save!`;
+      }
+    }
+  } catch {}
   return null;
 }
 
@@ -787,25 +1074,66 @@ async function waitForDownloadedMp4Fallback(dirs, dlStartMs, destFile) {
   return true;
 }
 
-async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase, workerDlDir = null) {
+async function waitForDownloadedImageFallback(dirs, dlStartMs, destFile) {
+  const candidates = [];
+  for (const dir of dirs.filter(Boolean)) {
+    if (!fs.existsSync(dir)) continue;
+    for (const f of fs.readdirSync(dir)) {
+      if (!/\.(png|jpe?g|webp)$/i.test(f) || f.endsWith(".crdownload") || f.endsWith(".tmp")) continue;
+      const fp = path.join(dir, f);
+      const st = fs.statSync(fp);
+      if (st.mtimeMs >= dlStartMs - 3000 && st.size >= 150_000) {
+        candidates.push({ fp, mtimeMs: st.mtimeMs, size: st.size });
+      }
+    }
+  }
+  if (candidates.length === 0) return false;
+  candidates.sort((a, b) => b.mtimeMs - a.mtimeMs);
+  const newest = candidates[0];
+  await sleep(600);
+  if (!fs.existsSync(newest.fp)) return false;
+  const st2 = fs.statSync(newest.fp);
+  if (st2.size !== newest.size) {
+    await sleep(1000);
+  }
+  fs.copyFileSync(newest.fp, destFile);
+  if (dirs[0] && newest.fp.startsWith(dirs[0])) {
+    try { fs.unlinkSync(newest.fp); } catch {}
+  }
+  return true;
+}
+
+async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase, workerDlDir = null, optCfg = {}, jobMeta = {}) {
   // Hover the target card first so Flow reveals its own 'Tuỳ chọn khác'/'More options' button (prevents sibling-card fallback!)
   const clickCardMoreBtnDom = async () => {
+    let hoverBox = null;
     if (newAsbSrc) {
-      const box = await page.evaluate((targetSrc) => {
+      hoverBox = await page.evaluate((targetSrc) => {
+        document.querySelectorAll('[data-flow-dl-target]').forEach((el) => el.removeAttribute("data-flow-dl-target"));
         const mediaEl =
           Array.from(document.querySelectorAll("video")).find((v) => (v.currentSrc || v.src || v.poster) === targetSrc) ||
           Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
         if (!mediaEl) return null;
+        let cur = mediaEl;
+        for (let d = 0; d < 10 && cur; d++) {
+          const allMore = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]') || [];
+          if (allMore.length > 1) break;
+          if (allMore.length === 1) {
+            cur.setAttribute("data-flow-dl-target", "1");
+            break;
+          }
+          cur = cur.parentElement;
+        }
         mediaEl.scrollIntoView({ block: "center", inline: "center" });
         const r = mediaEl.getBoundingClientRect();
         return r.width > 10 && r.height > 10 ? { cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
       }, newAsbSrc);
-      if (box) {
-        await page.mouse.move(box.cx, box.cy).catch(() => {});
+      if (hoverBox) {
+        await page.mouse.move(hoverBox.cx, hoverBox.cy).catch(() => {});
         await sleep(350);
       }
     }
-    return await page.evaluate(({ targetSrc, isVid }) => {
+    return await page.evaluate(({ targetSrc, isVid, boxPt }) => {
       const cardHasVideoBadge = (el) => {
         if (!el) return false;
         if (el.querySelector("video")) return true;
@@ -823,6 +1151,14 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         }
         return null;
       };
+      const tagged = document.querySelector('[data-flow-dl-target="1"]');
+      if (tagged) {
+        const btn = tagged.querySelector('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]');
+        if (btn && btn.getBoundingClientRect().width > 4 && (!isVid || cardHasVideoBadge(tagged))) {
+          btn.click();
+          return true;
+        }
+      }
       if (targetSrc) {
         const mediaEl =
           Array.from(document.querySelectorAll("video")).find((v) => (v.currentSrc || v.src || v.poster) === targetSrc) ||
@@ -835,6 +1171,19 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           }
         }
       }
+      if (boxPt) {
+        const atPt = document.elementsFromPoint(boxPt.cx, boxPt.cy);
+        for (const node of atPt) {
+          const hit = findCardContainer(node);
+          if (hit && (!isVid || cardHasVideoBadge(hit.card))) {
+            hit.btn.click();
+            return true;
+          }
+        }
+      }
+      if (isVid && targetSrc) {
+        return false;
+      }
       const moreBtns = Array.from(
         document.querySelectorAll('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')
       ).filter((b) => b.getBoundingClientRect().width > 4 && b.getBoundingClientRect().y > 70);
@@ -846,7 +1195,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         }
       }
       return false;
-    }, { targetSrc: newAsbSrc, isVid: phase === "videos" });
+    }, { targetSrc: newAsbSrc, isVid: phase === "videos", boxPt: hoverBox });
   };
 
   // 1. Rename Start-Frame card to `KF_<shotId>` ONLY if we find 'Tuỳ chọn khác'/'More options' strictly inside that card's own ancestor!
@@ -895,8 +1244,17 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
 
   fs.mkdirSync(path.dirname(destFile), { recursive: true });
 
-  // 2A. For Phase 1 Images: try direct `/asb/` fetch first; if Flow returns 403, fall through cleanly to full-res UI Download (`1K`/`Gốc`)!
+  // 2A. For Phase 1 Images: prefer native 2K via `/asb/=s0` (if already >= 1400px wide),
+  // otherwise use UI Download (`Tuỳ chọn khác -> Tải xuống -> 2K > Gốc > Original > 1K`, blocking paid 4K!)
+  // and fall back cleanly to the fetched `/asb/=s0` buffer so a valid generated image is never lost!
   if (phase === "images" && newAsbSrc) {
+    const imgDlOrder = Array.isArray(optCfg.image_download_resolution_order) && optCfg.image_download_resolution_order.length > 0
+      ? optCfg.image_download_resolution_order
+      : ["2K", "Gốc", "Original", "1K"];
+    const forbidPaid = optCfg.forbid_paid_upscale !== false;
+    const needs2K = Boolean(jobMeta?.isGridJob) || String(jobMeta?.targetDownloadResolution || "").toUpperCase() === "2K" || String(imgDlOrder[0] || "").toUpperCase() === "2K";
+
+    let asbBuf = null;
     const b64 = await page.evaluate(async (rawUrl) => {
       const fullUrl = rawUrl.replace(/=s\d+[^/]*$/, "=s0");
       for (const u of fullUrl !== rawUrl ? [fullUrl, rawUrl] : [rawUrl]) {
@@ -904,7 +1262,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           const res = await fetch(u, { credentials: "include" });
           if (res.ok) {
             const buf = new Uint8Array(await res.arrayBuffer());
-            if (buf.length > 250_000) {
+            if (buf.length > 200_000) {
               let bin = "";
               const chunk = 0x8000;
               for (let i = 0; i < buf.length; i += chunk) {
@@ -918,16 +1276,28 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       return null;
     }, newAsbSrc);
     if (b64) {
-      fs.writeFileSync(destFile, Buffer.from(b64, "base64"));
-      const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
-      const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
-      curMap[path.basename(destFile)] = newAsbSrc;
-      fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
-      return;
+      asbBuf = Buffer.from(b64, "base64");
+      const dims = readPngDimensions(asbBuf);
+      // Fast path: if direct `/asb/=s0` is already 2K (>=1400px wide or >=2400px tall) OR 2K isn't required, save immediately!
+      if (!needs2K || (dims && (dims.width >= 1400 || dims.height >= 2400))) {
+        fs.writeFileSync(destFile, asbBuf);
+        const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
+        const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
+        curMap[path.basename(destFile)] = newAsbSrc;
+        fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
+        return;
+      }
     }
-    // Fall back to full-res UI menu Download (`Tuỳ chọn khác` -> `Tải xuống` -> `1K`) — strictly preserves full 1K resolution!
-    // Uses real Playwright mouse.move + mouse.click so Radix/Material submenus (`1K Kích thước gốc`) open reliably!
+
+    // Try UI menu Download (`Tuỳ chọn khác` -> `Tải xuống` -> highest FREE image res: `2K` -> `Gốc` -> `1K`, blocking paid 4K!)
+    const searchDirs = [workerDlDir, path.join(os.homedir(), "Downloads")];
     for (let attempt = 1; attempt <= 3; attempt++) {
+      if (workerDlDir && fs.existsSync(workerDlDir)) {
+        for (const f of fs.readdirSync(workerDlDir)) {
+          try { fs.unlinkSync(path.join(workerDlDir, f)); } catch {}
+        }
+      }
+      const dlStartMs = Date.now();
       try {
         await dismissOverlays(page);
         const opened = await clickCardMoreBtnDom();
@@ -942,48 +1312,80 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           return r.width > 10 ? { cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
         });
         if (!dlBox) throw new Error("Could not find 'Tải xuống'/'Download' menuitem");
-        const dlPromise = page.waitForEvent("download", { timeout: 25000 }).catch(() => null);
+        const dlPromise = page.waitForEvent("download", { timeout: 75000 }).catch(() => null);
         await page.mouse.move(dlBox.cx, dlBox.cy);
         await sleep(350);
         await page.mouse.click(dlBox.cx, dlBox.cy);
         await sleep(550);
-        const subBox = await page.evaluate(() => {
-          const items = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button, .cdk-overlay-pane button')).map((el) => {
-            const r = el.getBoundingClientRect();
-            return { text: (el.innerText || "").trim(), cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width };
-          }).filter((x) => x.w > 10 && x.text);
-          for (const rx of [/\b1K\b/i, /Gốc|Original/i, /\b2K\b/i]) {
-            const hit = items.find((i) => rx.test(i.text));
-            if (hit) return { cx: hit.cx, cy: hit.cy };
-          }
-          return null;
+        const subItems = await page.evaluate(() => {
+          return Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button, .cdk-overlay-pane button'))
+            .map((el) => {
+              const r = el.getBoundingClientRect();
+              const disabled = el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true";
+              return {
+                text: (el.innerText || "").trim().replace(/\s+/g, " "),
+                cx: r.left + r.width / 2,
+                cy: r.top + r.height / 2,
+                w: r.width,
+                disabled,
+              };
+            })
+            .filter((x) => x.w > 10 && x.text && !/^(Tải xuống|Download|Đổi tên|Rename|Xóa|Delete)$/i.test(x.text));
         });
-        if (subBox) {
-          await page.mouse.click(subBox.cx, subBox.cy);
+        const { chosen, skippedPaid } = selectBestFreeImageDownloadOption(subItems, imgDlOrder, forbidPaid);
+        if (skippedPaid.length > 0) {
+          console.log(`    🛡 Blocked paid image upscale option(s): ${skippedPaid.join(" | ")}`);
+        }
+        if (chosen) {
+          console.log(`    ⬇ Chosen FREE image download: '${chosen.text}'`);
+          await page.mouse.click(chosen.cx, chosen.cy);
         }
         const dl = await dlPromise;
+        let savedOk = false;
         if (dl) {
           await dl.saveAs(destFile);
-          if (fs.existsSync(destFile) && fs.statSync(destFile).size > 200_000) {
-            const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
-            const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
-            curMap[path.basename(destFile)] = newAsbSrc;
-            fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
-            await dismissOverlays(page);
-            return;
+          savedOk = fs.existsSync(destFile) && fs.statSync(destFile).size > 150_000;
+        }
+        if (!savedOk) {
+          for (let w = 0; w < 20 && !savedOk; w++) {
+            savedOk = await waitForDownloadedImageFallback(searchDirs, dlStartMs, destFile);
+            if (!savedOk) await sleep(1000);
           }
+        }
+        if (savedOk) {
+          const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
+          const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
+          curMap[path.basename(destFile)] = newAsbSrc;
+          fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
+          await dismissOverlays(page);
+          return;
         }
       } catch (e) {
         await dismissOverlays(page);
         await sleep(1000);
       }
     }
+    if (asbBuf && asbBuf.length > 200_000) {
+      console.warn(`    ⚠ UI 2K download unavailable for ${path.basename(destFile)} — falling back cleanly to fetched /asb/=s0 image.`);
+      fs.writeFileSync(destFile, asbBuf);
+      const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
+      const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
+      curMap[path.basename(destFile)] = newAsbSrc;
+      fs.writeFileSync(mapPath, JSON.stringify(curMap, null, 2));
+      return;
+    }
     throw new Error(`Failed full-res image download for ${destFile} after 3 attempts`);
   }
 
-  // 2B. For Phase 2 Videos: download via exact video card 'Tuỳ chọn khác' -> 'Tải xuống' -> '720p' + CDP folder fallback + MP4 ftyp guard
+  // 2B. For Phase 2 Videos: download via exact video card 'Tuỳ chọn khác' -> 'Tải xuống' -> highest FREE resolution (1080p -> 720p -> Original -> 360p)
   let lastDlErr = null;
   const searchDirs = [workerDlDir, path.join(os.homedir(), "Downloads")];
+  const dlOrder = Array.isArray(optCfg.video_download_resolution_order) && optCfg.video_download_resolution_order.length > 0
+    ? optCfg.video_download_resolution_order
+    : ["1080p", "720p", "Gốc", "Original", "360p"];
+  const forbidPaid = optCfg.forbid_paid_upscale !== false;
+  const dlTimeoutMs = Math.max(45000, Number(optCfg.video_upscale_download_timeout_ms || 150000));
+
   for (let attempt = 1; attempt <= 3; attempt++) {
     if (workerDlDir && fs.existsSync(workerDlDir)) {
       for (const f of fs.readdirSync(workerDlDir)) {
@@ -991,7 +1393,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       }
     }
     const dlStartMs = Date.now();
-    const dlPromise = page.waitForEvent("download", { timeout: 28000 }).catch(() => null);
+    const dlPromise = page.waitForEvent("download", { timeout: dlTimeoutMs }).catch(() => null);
     try {
       await dismissOverlays(page);
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -1000,25 +1402,46 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       if (!opened) throw new Error("Could not locate 'Tuỳ chọn khác' button on generated video card");
       await sleep(500);
 
-      await page.evaluate(() => {
-        const dl = Array.from(document.querySelectorAll('[role="menuitem"]')).find((i) =>
+      const dlBox = await page.evaluate(() => {
+        const dl = Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button')).find((i) =>
           /Tải xuống|Download/i.test(i.innerText || "")
         );
-        dl?.click();
+        if (!dl) return null;
+        const r = dl.getBoundingClientRect();
+        return r.width > 10 ? { cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
       });
-      await sleep(500);
+      if (!dlBox) throw new Error("Could not find 'Tải xuống'/'Download' menuitem");
+      await page.mouse.move(dlBox.cx, dlBox.cy);
+      await sleep(300);
+      await page.mouse.click(dlBox.cx, dlBox.cy);
+      await sleep(600);
 
-      const subChoice = ["720p", "1080p", "Gốc", "Original"];
-      await page.evaluate((choices) => {
-        const items = Array.from(document.querySelectorAll('[role="menuitem"]'));
-        for (const c of choices) {
-          const hit = items.find((i) => (i.innerText || "").toUpperCase().includes(c.toUpperCase()));
-          if (hit) {
-            hit.click();
-            break;
-          }
-        }
-      }, subChoice);
+      const subItems = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll('[role="menuitem"], [role="menu"] button, .cdk-overlay-pane button'))
+          .map((el) => {
+            const r = el.getBoundingClientRect();
+            const disabled = el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true";
+            return {
+              text: (el.innerText || "").trim().replace(/\s+/g, " "),
+              cx: r.left + r.width / 2,
+              cy: r.top + r.height / 2,
+              w: r.width,
+              disabled,
+            };
+          })
+          .filter((x) => x.w > 10 && x.text && !/^(Tải xuống|Download|Đổi tên|Rename|Xóa|Delete)$/i.test(x.text));
+      });
+
+      const { chosen, skippedPaid } = selectBestFreeDownloadOption(subItems, dlOrder, forbidPaid);
+      if (skippedPaid.length > 0) {
+        console.log(`    🛡 Blocked paid upscale option(s): ${skippedPaid.join(" | ")}`);
+      }
+      if (chosen) {
+        console.log(`    ⬇ Chosen FREE download: '${chosen.text}' (waiting up to ${Math.round(dlTimeoutMs / 1000)}s for server upscale)...`);
+        await page.mouse.click(chosen.cx, chosen.cy);
+      } else if (subItems.length > 0) {
+        throw new Error(`No FREE download option available (options seen: ${subItems.map((i) => i.text).join(", ")})`);
+      }
 
       const download = await dlPromise;
       let savedOk = false;
@@ -1031,7 +1454,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         }
       }
       if (!savedOk) {
-        for (let w = 0; w < 14 && !savedOk; w++) {
+        for (let w = 0; w < 30 && !savedOk; w++) {
           savedOk = await waitForDownloadedMp4Fallback(searchDirs, dlStartMs, destFile);
           if (!savedOk) await sleep(1000);
         }
@@ -1063,49 +1486,6 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, optCfg);
   await clearComposer(page);
 
-  // Force feed scroll to top (scrollTop = 0) before snapshotting so virtualized bottom cards never mount mid-poll!
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    document.querySelectorAll("*").forEach((el) => {
-      if (el.scrollTop > 0) el.scrollTop = 0;
-    });
-  });
-  await sleep(300);
-
-  // Snapshot ONLY matching media type (`play_circle` / `video` for Phase 2 videos; `/asb/` imgs for Phase 1 images!)
-  const prevAsbUrls = new Set(
-    await page.evaluate((isVid) => {
-      const urls = [];
-      if (!isVid) {
-        return Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src);
-      }
-      for (const v of document.querySelectorAll("video")) {
-        const s = v.currentSrc || v.src || v.poster || "";
-        if (s) urls.push(s);
-      }
-      const playBadges = Array.from(document.querySelectorAll("*")).filter(
-        (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
-      );
-      for (const badge of playBadges) {
-        let cur = badge;
-        for (let d = 0; d < 6 && cur; d++) {
-          if (cur.querySelectorAll('img[src*="/asb/"]').length > 1) break;
-          const img = cur.querySelector('img[src*="/asb/"]');
-          if (img?.src) {
-            urls.push(img.src);
-            break;
-          }
-          cur = cur.parentElement;
-        }
-      }
-      return urls;
-    }, phase === "videos")
-  );
-  const prevRejectCount = await page.evaluate(() => {
-    const txt = document.body?.innerText || "";
-    return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách/gi) || []).length;
-  });
-
   // Attach each required chip cleanly (in Frames mode, attach the single KF_* chip via the `Bắt đầu`/`Start` slot!)
   for (const chip of job.chips || []) {
     await attachIngredientChip(page, chip, useFramesMode);
@@ -1127,6 +1507,65 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     }, job.prompt);
   });
   await sleep(800);
+
+  // Move mouse away from grid & force scroll to top AFTER chip upload+attach & prompt entry so hover doesn't swap cards!
+  await page.mouse.move(8, 8).catch(() => {});
+  await sleep(450);
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.scrollTop > 0) el.scrollTop = 0;
+    });
+  });
+  await sleep(400);
+
+  // Snapshot ALL matching media URLs + portrait video card count right BEFORE clicking Generate
+  const baseSnapshot = await page.evaluate((isVid) => {
+    if (!isVid) {
+      return {
+        urls: Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src).filter(Boolean),
+        portraitVideoCount: 0,
+      };
+    }
+    const urls = [];
+    for (const v of document.querySelectorAll("video")) {
+      const s = v.currentSrc || v.src || v.poster || "";
+      if (s) urls.push(s);
+    }
+    const playBadges = Array.from(document.querySelectorAll("*")).filter(
+      (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
+    );
+    let portraitVideoCount = 0;
+    for (const badge of playBadges) {
+      let cur = badge;
+      let matchedCard = null;
+      for (let d = 0; d < 10 && cur; d++) {
+        const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
+        if (m > 1) break;
+        const img = cur.querySelector('img[src*="/asb/"]');
+        const vid = cur.querySelector("video");
+        if (img?.src) urls.push(img.src);
+        if (vid) {
+          const vs = vid.currentSrc || vid.src || vid.poster || "";
+          if (vs) urls.push(vs);
+        }
+        if (m === 1 || img || vid) matchedCard = cur;
+        if (m === 1) break;
+        cur = cur.parentElement;
+      }
+      if (matchedCard && !(matchedCard.innerText || "").includes("VOICE_")) {
+        const mr = (matchedCard.querySelector("video") || matchedCard.querySelector('img[src*="/asb/"]') || matchedCard).getBoundingClientRect();
+        if (mr.height > mr.width * 1.1) portraitVideoCount++;
+      }
+    }
+    return { urls, portraitVideoCount };
+  }, phase === "videos");
+  const prevAsbUrls = new Set(baseSnapshot.urls);
+  const prevPortraitVideoCount = baseSnapshot.portraitVideoCount || 0;
+  const prevRejectCount = await page.evaluate(() => {
+    const txt = document.body?.innerText || "";
+    return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
+  });
 
   // Guard before clicking Generate: check visible low-credit (<15) or disabled generate button
   const genGuard = await page.evaluate(() => {
@@ -1158,6 +1597,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     await genBtn.click({ timeout: 5000 }).catch(() => {});
     console.log(`  ↻ [${job.shotId}] Re-clicked Generate (composer had not cleared yet).`);
   }
+  await sleep(phase === "videos" ? 15000 : 3000);
 
   // Poll DOM cleanly (0 screenshots, 0 LLM tokens) until a NEW loaded card appears (video-only in videos mode!)
   const timeoutMs = phase === "images" ? 150000 : 300000;
@@ -1168,53 +1608,107 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     await sleep(3000);
     await checkAntiBotOrRateLimit(page);
     const pollState = await page.evaluate(
-      ({ knownList, baseRejects, isVid }) => {
+      ({ knownList, baseRejects, basePortraitCount, isVid, isPortrait }) => {
         window.scrollTo(0, 0);
         const known = new Set(knownList);
         if (isVid) {
-          const vids = Array.from(document.querySelectorAll("video")).slice(0, 8);
+          const isVoiceCard = (node) => {
+            if (!node || node.closest?.(".cdk-overlay-pane") || node.closest?.("form")) return true;
+            const r = node.getBoundingClientRect();
+            if (isPortrait && r.width > 10 && r.height > 10 && r.width > r.height * 1.15) return true;
+            let cur = node;
+            for (let d = 0; d < 6 && cur; d++) {
+              if ((cur.innerText || "").includes("VOICE_")) return true;
+              if (cur.querySelectorAll?.('img[src*="/asb/"], video').length > 1) break;
+              cur = cur.parentElement;
+            }
+            return false;
+          };
+          const playBadgesAll = Array.from(document.querySelectorAll("*")).filter(
+            (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
+          );
+          let curPortraitCount = 0;
+          for (const badge of playBadgesAll) {
+            let cur = badge;
+            let card = null;
+            for (let d = 0; d < 10 && cur; d++) {
+              const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
+              if (m > 1) break;
+              if (m === 1) { card = cur; break; }
+              cur = cur.parentElement;
+            }
+            if (!card || (card.innerText || "").includes("VOICE_")) continue;
+            const mr = (card.querySelector("video") || card.querySelector('img[src*="/asb/"]') || card).getBoundingClientRect();
+            if (mr.height > mr.width * 1.1) curPortraitCount++;
+          }
+          const acceptRect = (rect) => curPortraitCount > basePortraitCount || (rect && rect.top < 320);
+
+          const vids = Array.from(document.querySelectorAll("video"));
           for (const v of vids) {
+            if (isVoiceCard(v)) continue;
             const src = v.currentSrc || v.src || v.poster || "";
-            if (src && !known.has(src)) {
+            if (src && !known.has(src) && acceptRect(v.getBoundingClientRect())) {
               return { foundSrc: src, rejected: false };
             }
           }
-          const playBadges = Array.from(document.querySelectorAll("*"))
-            .filter((n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle")
-            .slice(0, 8);
-          for (const badge of playBadges) {
+          for (const badge of playBadgesAll) {
             let cur = badge;
-            for (let d = 0; d < 6 && cur; d++) {
+            for (let d = 0; d < 8 && cur; d++) {
               if (cur.querySelectorAll('img[src*="/asb/"]').length > 1) break;
               const img = cur.querySelector('img[src*="/asb/"]');
-              if (img && img.src && !known.has(img.src) && img.complete && img.naturalWidth > 140) {
+              if (img && img.src && !known.has(img.src) && img.complete && img.naturalWidth > 140 && !isVoiceCard(img) && acceptRect(img.getBoundingClientRect())) {
                 return { foundSrc: img.src, rejected: false };
               }
               cur = cur.parentElement;
             }
           }
         } else {
-          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 8);
+          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 20);
           for (const img of imgs) {
+            if (img.closest(".cdk-overlay-pane") || img.closest("form")) continue;
+            const r = img.getBoundingClientRect();
+            if (r.height < 110) continue;
             if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
               return { foundSrc: img.src, rejected: false };
             }
           }
         }
         const txt = document.body?.innerText || "";
-        const rejNow = (txt.match(/Không thành công|violate our policies|vi phạm các chính sách/gi) || []).length;
+        const rejNow = (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
         if (rejNow > baseRejects) {
           return { foundSrc: null, rejected: true };
         }
         return { foundSrc: null, rejected: false };
       },
-      { knownList: Array.from(prevAsbUrls), baseRejects: prevRejectCount, isVid: phase === "videos" }
+      { knownList: Array.from(prevAsbUrls), baseRejects: prevRejectCount, basePortraitCount: prevPortraitVideoCount, isVid: phase === "videos", isPortrait: aspectRatio === "9:16" }
     );
 
     if (pollState.rejected) {
       throw new Error(`[POLICY REJECT] [${job.shotId}] Google Flow rejected prompt (0 credits charged) — sanitize sensitive words!`);
     }
     if (pollState.foundSrc) {
+      if (phase === "images") {
+        const probe = await page.evaluate(async (rawUrl) => {
+          const fullUrl = rawUrl.replace(/=s\d+[^/]*$/, "=s0");
+          try {
+            const res = await fetch(fullUrl, { credentials: "include" });
+            if (!res.ok) return { ok: false, status: res.status };
+            const buf = new Uint8Array(await res.arrayBuffer());
+            const isPng = buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+            const isJpeg = buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+            return { ok: true, size: buf.length, isPng, isJpeg };
+          } catch {
+            return { ok: false, status: 0 };
+          }
+        }, pollState.foundSrc);
+        if (probe.ok && probe.isJpeg && probe.size < 1_500_000) {
+          console.log(
+            `  ⏭ [${job.shotId}] Ignoring mounted uploaded JPEG asset (${Math.round(probe.size / 1024)} KB) — still waiting for Nano Banana 3 PNG...`
+          );
+          prevAsbUrls.add(pollState.foundSrc);
+          continue;
+        }
+      }
       newAsbSrc = pollState.foundSrc;
       await sleep(1500);
       break;
@@ -1230,8 +1724,8 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     throw new Error(`[${job.shotId}] Timed out after ${timeoutMs / 1000}s waiting for new /asb/ card on Google Flow. diag=${JSON.stringify(diag)}`);
   }
 
-  const renameTarget = phase === "images" ? job.outputKeyframeName || `KF_${job.shotId}` : null;
-  await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir);
+  const renameTarget = phase === "images" ? job.outputKeyframeName || (job.isGridJob ? job.gridId : `KF_${job.shotId}`) : null;
+  await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir, optCfg, job);
   const sizeKb = Math.round(fs.statSync(destFile).size / 1024);
   console.log(`  ✔ [${job.shotId}] Saved (${sizeKb} KB) -> ${path.relative(WORKSPACE_ROOT, destFile)}`);
 }
@@ -1250,13 +1744,40 @@ async function main() {
   }
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-  let jobs = cli.phase === "images" ? manifest.phase1_image_jobs : manifest.phase2_video_jobs;
-  if (cli.onlyShots) {
-    jobs = jobs.filter((j) => cli.onlyShots.has(j.shotId));
+  let effectiveGridMode = "n/a";
+  let jobs;
+  if (cli.phase === "images") {
+    const resolved = resolvePhase1ImageJobs(manifest, cli, studioCfg);
+    effectiveGridMode = resolved.effectiveGridMode;
+    jobs = resolved.jobs;
+  } else {
+    jobs = manifest.phase2_video_jobs;
+    if (cli.onlyShots) {
+      jobs = jobs.filter((j) => cli.onlyShots.has(j.shotId));
+    }
   }
 
   const flowOpts = studioCfg.providers.video_image.options["google-flow-cdp"];
-  const optCfg = studioCfg.omni_credit_optimizer || {};
+  const baseDlOrder = Array.isArray(flowOpts.video_download_resolution_order)
+    ? flowOpts.video_download_resolution_order
+    : ["1080p", "720p", "Gốc", "Original", "360p"];
+  const dlOrder = cli.dlRes
+    ? [cli.dlRes, ...baseDlOrder.filter((r) => String(r).toLowerCase() !== cli.dlRes)]
+    : baseDlOrder;
+  const imgDlOrder = Array.isArray(flowOpts.image_download_resolution_order)
+    ? flowOpts.image_download_resolution_order
+    : ["2K", "Gốc", "Original", "1K"];
+  const optCfg = {
+    ...(studioCfg.omni_credit_optimizer || {}),
+    keyframe_model: cli.imageModel || flowOpts.keyframe_model || "nano-banana-pro",
+    keyframe_model_fallback: flowOpts.keyframe_model_fallback || "nano-banana-pro",
+    image_download_resolution_order: imgDlOrder,
+    video_generation_resolution: cli.genRes || flowOpts.video_generation_resolution || "360p",
+    video_download_resolution_order: dlOrder,
+    forbid_paid_upscale: flowOpts.forbid_paid_upscale !== false && (studioCfg.omni_credit_optimizer?.forbid_paid_upscale !== false),
+    prefer_omni_for_360p_silent: flowOpts.prefer_omni_for_360p_silent !== false,
+    video_upscale_download_timeout_ms: Number(flowOpts.video_upscale_download_timeout_ms || 150000),
+  };
   const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
   const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
   const aspectRatio = flowOpts.aspect_ratio || "9:16";
@@ -1300,9 +1821,33 @@ async function main() {
     }
     const rep = manifest.credit_budget_report || {};
     const draftFlagPath = path.join(epDir, ".harness", "PRO_DRAFT_APPROVED.flag");
+    const activeDlPreview =
+      cli.phase === "images"
+        ? (optCfg.image_download_resolution_order || []).slice(0, 2).join(">")
+        : (optCfg.video_download_resolution_order || []).slice(0, 2).join(">");
     console.log(
-      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}' | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | RequestedWorkers=${cli.workers} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}'${cli.phase === "images" ? ` | GridMode='${effectiveGridMode}'` : ""} | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | GenRes=${optCfg.video_generation_resolution} | DlOrder=${activeDlPreview} | FreeUpscaleOnly=${optCfg.forbid_paid_upscale !== false} | RequestedWorkers=${cli.workers} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
     );
+    if (cli.phase === "images") {
+      const gridJobsNow = activeJobs.filter((j) => j.isGridJob);
+      const soloJobsNow = activeJobs.filter((j) => !j.isGridJob);
+      const coveredShots = gridJobsNow.reduce((acc, j) => acc + (j.shotIds?.length || 0), 0);
+      const totalEpShots = manifest.total_shots || (manifest.phase1_image_jobs || []).length || activeJobs.length;
+      const p1RedPct = totalEpShots > 0 ? Math.round((1 - activeJobs.length / totalEpShots) * 1000) / 10 : 0;
+      console.log(
+        `  🧩 Phase 1 Grid Plan: ${gridJobsNow.length} Grid(s) (${coveredShots} shots) + ${soloJobsNow.length} Solo 2K = ${activeJobs.length}/${totalEpShots} image calls (${p1RedPct}% reduction)`
+      );
+      if (gridJobsNow.length > 0) {
+        console.log(
+          `  📦 Grids: ${gridJobsNow.map((g) => `${g.gridId}[${g.layout}:${(g.shotIds || []).length}sh,${(g.chips || []).length}ch]`).join(" | ")}`
+        );
+      }
+      if (soloJobsNow.length > 0 && gridJobsNow.length > 0) {
+        console.log(
+          `  🎯 Solo 2K Exceptions: ${soloJobsNow.map((s) => `${s.shotId}(${s.soloReason || "solo"})`).join(", ")}`
+        );
+      }
+    }
     if (requireDraftGate && !cli.skipProDraftGate) {
       console.log(
         `  🛡 Pro-Draft Gate Status: ${fs.existsSync(draftFlagPath) ? "APPROVED (ready for clean Ultra Final render)" : "LOCKED (run '--phase videos --account-tier pro-draft' + 'verify_perceptual_and_master_qc.py --mode approve-draft' first, or pass '--skip-pro-draft-gate')"}`
@@ -1362,15 +1907,44 @@ async function main() {
   const ext = cli.phase === "images" ? "_start.png" : "_raw.mp4";
   const outputSubdir = isProDraftMode ? "renders_draft" : "renders";
   fs.mkdirSync(path.join(epDir, outputSubdir), { recursive: true });
+  if (cli.phase === "images") {
+    fs.mkdirSync(path.join(epDir, "renders", "grids"), { recursive: true });
+  }
   const pendingJobs = [];
+  const cachedGridsToSlice = [];
   for (let i = 0; i < activeJobs.length; i++) {
     const job = activeJobs[i];
+    if (cli.phase === "images" && job.isGridJob) {
+      const destFile = path.join(epDir, "renders", "grids", `${job.gridId}.png`);
+      const memberFiles = (job.shotIds || []).map((sid) => path.join(epDir, "renders", `${sid}_start.png`));
+      const allPanelsExist =
+        memberFiles.length > 0 && memberFiles.every((p) => fs.existsSync(p) && fs.statSync(p).size > 25000);
+      if (!cli.force && allPanelsExist) {
+        console.log(
+          `  ⏭ [${i + 1}/${activeJobs.length}] ${job.gridId} (${job.shotIds.join(", ")}) — all ${memberFiles.length} sliced panels already exist, skipping.`
+        );
+        continue;
+      }
+      if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 100000) {
+        console.log(
+          `  ✂ [${i + 1}/${activeJobs.length}] ${job.gridId} already exists in renders/grids/ (${Math.round(fs.statSync(destFile).size / 1024)} KB) — slicing locally (0 Flow credits)!`
+        );
+        cachedGridsToSlice.push(job);
+        continue;
+      }
+      pendingJobs.push({ job, destFile, idx: i + 1 });
+      continue;
+    }
     const destFile = path.join(epDir, outputSubdir, `${job.shotId}${ext}`);
     if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
       console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists in ${outputSubdir}/ (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
       continue;
     }
     pendingJobs.push({ job, destFile, idx: i + 1 });
+  }
+  for (const gJob of cachedGridsToSlice) {
+    const sliceOut = await runSliceGridScript(seriesSlug, cli.episode, gJob.gridId, true);
+    if (sliceOut) console.log(`  ${sliceOut}`);
   }
   if (pendingJobs.length === 0) {
     console.log(`✔ All ${activeJobs.length} '${cli.phase}' files already exist in ${outputSubdir}/ — nothing to render!`);
@@ -1603,6 +2177,13 @@ async function main() {
 
           const effectiveJob = { ...runJob, chips: effectiveChips };
           await executeShotOnPage(worker.page, effectiveJob, cli.phase, destFile, aspectRatio, optCfg, worker.dlDir);
+          if (cli.phase === "images" && job.isGridJob) {
+            const sliceOut = await runSliceGridScript(seriesSlug, cli.episode, job.gridId, false);
+            console.log(
+              `  ✂ [${worker.id}] [${job.gridId}] Auto-sliced into ${(job.shotIds || []).length} Start-Frames: ${(job.shotIds || []).join(", ")}`
+            );
+            if (sliceOut) console.log(`    ${sliceOut}`);
+          }
           shotOk = true;
           completedCount++;
           break;
@@ -1643,7 +2224,9 @@ async function main() {
   process.exit(0);
 }
 
-main().catch((e) => {
-  console.error("✘ flow_browser_zero_token.mjs error:", e.message || e);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error("✘ flow_browser_zero_token.mjs error:", e.message || e);
+    process.exit(1);
+  });
+}

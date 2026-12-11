@@ -1,0 +1,237 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "Wan2.2-S2V-14B-Q4_K_M.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "Load Wan 2.2 S2V 14B GGUF"
+    }
+  },
+  "2": {
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+      "strength_model": 1.0
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LightX2V 4-Step LoRA (S2V)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "model": [
+        "2",
+        0
+      ],
+      "shift": 8.0
+    },
+    "class_type": "ModelSamplingSD3",
+    "_meta": {
+      "title": "ModelSamplingSD3 (S2V)"
+    }
+  },
+  "4": {
+    "inputs": {
+      "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "type": "wan",
+      "device": "cpu"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load UMT5-XXL FP8 (CPU Offload)"
+    }
+  },
+  "5": {
+    "inputs": {
+      "vae_name": "Wan2.1_VAE.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load Wan 2.1 VAE"
+    }
+  },
+  "6": {
+    "inputs": {
+      "audio_encoder_name": "wav2vec2_large_english_fp16.safetensors"
+    },
+    "class_type": "AudioEncoderLoader",
+    "_meta": {
+      "title": "Load Wav2Vec2 Audio Encoder"
+    }
+  },
+  "7": {
+    "inputs": {
+      "audio": "__AUDIO_FILE__"
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "Load Vietnamese Dialogue WAV"
+    }
+  },
+  "8": {
+    "inputs": {
+      "audio_encoder": [
+        "6",
+        0
+      ],
+      "audio": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "AudioEncoderEncode",
+    "_meta": {
+      "title": "Encode Audio Embeddings"
+    }
+  },
+  "9": {
+    "inputs": {
+      "image": "__START_IMAGE__"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Start Keyframe"
+    }
+  },
+  "10": {
+    "inputs": {
+      "text": "__POSITIVE_PROMPT__",
+      "clip": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive Prompt"
+    }
+  },
+  "11": {
+    "inputs": {
+      "text": "__NEGATIVE_PROMPT__",
+      "clip": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative Prompt"
+    }
+  },
+  "12": {
+    "inputs": {
+      "positive": [
+        "10",
+        0
+      ],
+      "negative": [
+        "11",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ],
+      "width": 480,
+      "height": 832,
+      "length": 77,
+      "batch_size": 1,
+      "audio_encoder_output": [
+        "8",
+        0
+      ],
+      "ref_image": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "WanSoundImageToVideo",
+    "_meta": {
+      "title": "Wan 2.2 S2V Conditioning"
+    }
+  },
+  "13": {
+    "inputs": {
+      "model": [
+        "3",
+        0
+      ],
+      "seed": 42,
+      "steps": 4,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "12",
+        1
+      ],
+      "latent_image": [
+        "12",
+        2
+      ],
+      "denoise": 1.0
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (S2V)"
+    }
+  },
+  "14": {
+    "inputs": {
+      "samples": [
+        "13",
+        0
+      ],
+      "vae": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "15": {
+    "inputs": {
+      "images": [
+        "14",
+        0
+      ],
+      "audio": [
+        "7",
+        0
+      ],
+      "fps": 16.0
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video with Audio"
+    }
+  },
+  "16": {
+    "inputs": {
+      "video": [
+        "15",
+        0
+      ],
+      "filename_prefix": "studio_film/__SHOT_ID__",
+      "format": "mp4",
+      "codec": "h264"
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video"
+    }
+  }
+}

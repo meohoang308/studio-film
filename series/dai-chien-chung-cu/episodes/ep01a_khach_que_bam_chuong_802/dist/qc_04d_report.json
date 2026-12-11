@@ -2,27 +2,32 @@
   "series_slug": "dai-chien-chung-cu",
   "episode_id": "ep01a_khach_que_bam_chuong_802",
   "mode": "master",
-  "timestamp": "2026-12-07T16:47:10.667591+00:00",
+  "timestamp": "2026-12-11T04:43:27.779212+00:00",
   "master_qc": {
     "pass": true,
     "masters": {
       "episode_master_9x16.mp4": {
-        "size_mb": 60.93,
+        "size_mb": 72.57,
         "resolution": "1080x1920",
-        "duration_sec": 148.73,
+        "duration_sec": 150.2,
         "yuv420p_clean": true,
         "bt709": true,
-        "laplacian_sharpness_mean": 126.5,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 3235 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+        "laplacian_sharpness_mean": 268.5,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 3852 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+        "raw_omni_rgb_delta": {
+          "R": 1.39,
+          "G": 0.48,
+          "B": 2.17
+        }
       },
       "episode_master_16x9.mp4": {
-        "size_mb": 37.92,
+        "size_mb": 42.21,
         "resolution": "1920x1080",
-        "duration_sec": 148.73,
+        "duration_sec": 150.2,
         "yuv420p_clean": true,
         "bt709": true,
-        "laplacian_sharpness_mean": 167.0,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 1938 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+        "laplacian_sharpness_mean": 930.8,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2156 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
       }
     },
     "errors": []

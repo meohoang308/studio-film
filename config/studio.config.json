@@ -15,9 +15,33 @@
     "enabled_for_all_series": true,
     "causal_continuity_engine": "ai-director-world-state",
     "storyboard_grid_mode": "nano-banana-2x2-or-3x3-master-grid",
+    "grid_execution_mode": "hybrid-2x2",
     "default_grid_layout": "2x2",
     "dense_scene_grid_layout": "3x3",
     "grid_download_resolution": "2K",
+    "hybrid_grid_rules": {
+      "keep_solo_motion_stills": true,
+      "keep_solo_dense_ensemble_min_chars": 4,
+      "keep_solo_anchor_edit_shots": true,
+      "keep_solo_cached_reuse": true,
+      "keep_solo_hero_prop_macros": true,
+      "keep_solo_climax_and_thumbnail": true,
+      "prefer_same_room_grouping": true,
+      "forbid_cross_room_grid": true,
+      "max_chips_per_grid": 6,
+      "max_unique_chars_per_grid": 3,
+      "max_grid_prompt_chars": 3600,
+      "min_panels_for_2x2": 4,
+      "require_strict_grid_dividers": true,
+      "sliced_panel_output_size": [
+        756,
+        1344
+      ],
+      "high_res_panel_output_size": [
+        1080,
+        1920
+      ]
+    },
     "enable_multi_character_two_tier_ensembles": true,
     "require_physical_action_payoff_chain": true,
     "dialogue_and_voice_style": "ep_01_short_4layer_immutable_vocal_lock",
@@ -57,6 +81,7 @@
       "default": "google-flow-cdp",
       "fallback_chain": [
         "google-flow-cdp",
+        "local-comfy-wan22",
         "animatic-3d"
       ],
       "options": {
@@ -71,37 +96,64 @@
           "flow_account_pool": [
             {
               "id": "acc1",
-              "label": "quytat.qt@gmail.com (Primary)",
+              "label": "saodoingoi53@gmail.com (port 9223)",
               "tier": "ultra",
               "has_video_watermark": false,
               "cdp_url": "http://127.0.0.1:9223",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
-              "project_url": "https://flow.google.com/project/cc676596-0ffc-444c-9fe0-cb9e9a0fe113",
+              "project_url": "https://flow.google.com/project/1eeaf14b-c9e3-45bf-b9b8-3891c900d937",
               "enabled": true
             },
             {
               "id": "acc2",
-              "label": "Pro Account 2 (port 9224)",
+              "label": "quytat.ftu@gmail.com (port 9224)",
               "tier": "pro",
               "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9224",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
-              "project_url": "https://flow.google.com/u/1/project/d8537fec-7d60-488e-8066-853f348e3e1c",
+              "project_url": "https://flow.google.com/project/4dbe97ee-17e9-4e55-b881-a94cffc0471b",
               "enabled": true
             },
             {
               "id": "acc3",
-              "label": "Pro Account 3 (port 9225)",
+              "label": "saodoingoi73@gmail.com (port 9225)",
               "tier": "pro",
               "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9225",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
-              "project_url": "https://flow.google.com/u/1/project/36b27347-34c3-4d09-951d-17c7fb32fdbc",
+              "project_url": "https://flow.google.com/project/9f598cac-5254-48c2-a20c-dd64df998b3d",
               "enabled": true
             }
           ],
-          "keyframe_model": "nano-banana-pro",
+          "keyframe_model": "nano-banana-3",
+          "keyframe_model_fallback": "nano-banana-pro",
+          "allowed_keyframe_models": [
+            "nano-banana-3",
+            "nano-banana-pro",
+            "nano-banana-2"
+          ],
+          "image_download_resolution_order": [
+            "2K",
+            "Gốc",
+            "Original",
+            "1K"
+          ],
           "video_model": "veo-3.1-fast-omni-native-audio",
+          "video_generation_resolution": "360p",
+          "allowed_video_generation_resolutions": [
+            "360p",
+            "720p"
+          ],
+          "video_download_resolution_order": [
+            "1080p",
+            "720p",
+            "Gốc",
+            "Original",
+            "360p"
+          ],
+          "forbid_paid_upscale": true,
+          "prefer_omni_for_360p_silent": true,
+          "video_upscale_download_timeout_ms": 150000,
           "aspect_ratio": "9:16",
           "longform_youtube_export": "16:9-and-9:16",
           "allowed_durations_sec": [
@@ -111,6 +163,82 @@
           ],
           "video_two_chip_lock": true,
           "use_flash_browser_subagent_on_dom_change": true
+        },
+        "local-comfy-wan22": {
+          "description": "100% local PA1 Wan 2.2 Dual-Engine (I2V-A14B + S2V-14B GGUF Q4_K_M + LightX2V 4-step) via isolated ComfyUI API, tuned for RTX A4000 8GB VRAM + 64GB RAM",
+          "comfy_url": "http://127.0.0.1:8188",
+          "comfy_root": "E:\\CK\\ai-video-server\\ComfyUI",
+          "models_root": "E:\\CK\\ai-video-server\\models",
+          "venv_python": "E:\\CK\\ai-video-server\\.venv\\Scripts\\python.exe",
+          "launcher_cmd": "scripts\\start_comfyui_local.cmd",
+          "setup_script": "scripts\\setup_local_wan22.ps1",
+          "auto_launch_comfyui": false,
+          "hardware_profile": "rtx-a4000-laptop-8gb-vram-64gb-ram",
+          "keyframes_delegate": "google-flow-cdp",
+          "models": {
+            "i2v_high_noise_gguf": "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+            "i2v_low_noise_gguf": "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf",
+            "i2v_high_lora": "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+            "i2v_low_lora": "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+            "s2v_gguf": "Wan2.2-S2V-14B-Q4_K_M.gguf",
+            "s2v_lora": "wan2.2_t2v_lightx2v_4steps_lora_v1.1_low_noise.safetensors",
+            "s2v_use_4step_lora": true,
+            "text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+            "text_encoder_device": "cpu",
+            "vae": "Wan2.1_VAE.safetensors",
+            "audio_encoder": "wav2vec2_large_english_fp16.safetensors"
+          },
+          "generation": {
+            "aspect_ratio": "9:16",
+            "base_width": 480,
+            "base_height": 832,
+            "native_fps": 16,
+            "output_width": 720,
+            "output_height": 1280,
+            "output_fps": 24,
+            "max_frames_cap": 129,
+            "i2v_steps": 4,
+            "i2v_split_step": 2,
+            "i2v_cfg": 1.0,
+            "i2v_shift": 5.0,
+            "i2v_sampler": "euler",
+            "i2v_scheduler": "simple",
+            "s2v_steps_fast": 4,
+            "s2v_cfg_fast": 1.0,
+            "s2v_steps_quality": 20,
+            "s2v_cfg_quality": 6.0,
+            "s2v_shift": 8.0,
+            "s2v_sampler_fast": "euler",
+            "s2v_sampler_quality": "uni_pc",
+            "s2v_scheduler": "simple",
+            "poll_timeout_sec": 1800,
+            "negative_prompt": "photorealistic real fur, live action human skin, blurry, watermark, logo, text overlay, distorted mouth, extra limbs, morphing ears, low quality, jpeg artifacts, static frozen image"
+          },
+          "tts_pipeline": {
+            "preferred_engine": "vieneu-rvc-local",
+            "fallback_engine": "edge-tts",
+            "apply_rvc_v2_cast_lock": true,
+            "pre_speech_lead_sec": 0.65,
+            "post_speech_pad_sec": 0.45
+          }
+        },
+        "hybrid-local-omni": {
+          "description": "Smart per-shot router: silent & simple dialogue shots run on Local Wan 2.2 ($0), complex multi-character/slapstick hero shots run on Google Flow Omni (100% quality)",
+          "keyframes_provider": "google-flow-cdp",
+          "silent_shot_provider": "local-comfy-wan22",
+          "simple_dialogue_provider": "local-comfy-wan22",
+          "hero_shot_provider": "google-flow-cdp",
+          "hero_cinematic_beat_types": [
+            "physical_slapstick",
+            "cliffhanger_payoff",
+            "true_payoff_cliffhanger",
+            "ensemble_chaos"
+          ],
+          "hero_narrative_phases": [
+            "true_payoff_cliffhanger"
+          ],
+          "hero_min_characters_for_omni": 3,
+          "per_shot_overrides": {}
         },
         "animatic-3d": {
           "description": "100% free local 3D Leica Reel preview before running Google Flow Web"
@@ -134,6 +262,13 @@
           "default_male_voice": "vi-VN-NamMinhNeural",
           "default_female_voice": "vi-VN-HoaiMyNeural",
           "rate": "-6%"
+        },
+        "vieneu-rvc-local": {
+          "description": "100% local Vietnamese 48kHz TTS (VieNeu-TTS v3 Turbo + optional cast RVC v2 lock from series audio_bank/rvc_models) for Local Wan 2.2 S2V",
+          "fallback_engine": "edge-tts",
+          "sample_rate": 48000,
+          "use_cast_reference_voices": true,
+          "apply_rvc_v2": true
         }
       }
     },
@@ -178,6 +313,9 @@
     "enforce_fast_flash_model_only": true,
     "abort_on_quality_or_pro_model": true,
     "enforce_x1_output_count": true,
+    "enforce_360p_generation": true,
+    "forbid_paid_upscale": true,
+    "preferred_free_download_resolution": "1080p",
     "enable_zero_credit_motion_stills": true,
     "auto_min_duration_bucket": true,
     "short_dialogue_max_syllables_for_4s": 9,
@@ -235,7 +373,7 @@
       1920
     ],
     "film_grain_opacity": 0.03,
-    "j_cut_min_offset_sec": -0.30,
+    "j_cut_min_offset_sec": -0.3,
     "l_cut_max_offset_sec": 0.35
   },
   "pacing_standards": {

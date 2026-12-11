@@ -196,7 +196,9 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
         p1_jobs.append(
             {
                 "shotId": sid,
+                "isGridJob": False,
                 "outputKeyframeName": kf_name,
+                "targetDownloadResolution": "2K",
                 "videoRenderTier": tier,
                 "skip_due_to_cached_reuse": tier == "REUSE_CACHED_VIDEO_0CREDIT",
                 "skip_due_to_tail_chain": False,
@@ -246,11 +248,86 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             optimized_units += 0.55 if d == 4 else (0.78 if d == 6 else 1.0)
     weighted_savings_pct = round((1.0 - (optimized_units / max(0.01, baseline_units))) * 100.0, 1)
 
+    # Build Smart Hybrid 2x2 Master Grid Phase 1 Plan (2x2 2K grids + crisp 2K solo exceptions for Motion-Stills & >=4-char ensembles)
+    from scripts.ai_director_continuity_engine import plan_hybrid_2x2_grids
+
+    series_dir = ep_dir.parent.parent
+    grid_manifest_path = out_dir / "master_grids_manifest.json"
+    hybrid_plan = plan_hybrid_2x2_grids(sb, cfg, series_dir=series_dir)
+    prev_status = "AUTO_PLANNED_BY_MACRO_EXPORTER"
+    if grid_manifest_path.exists():
+        try:
+            existing_gm = json.loads(grid_manifest_path.read_text(encoding="utf-8"))
+            if existing_gm.get("continuity_status"):
+                prev_status = existing_gm["continuity_status"]
+        except Exception:
+            pass
+    grid_manifest_path.write_text(
+        json.dumps(
+            {
+                "series_slug": series_slug,
+                "episode_id": episode_id,
+                "continuity_status": prev_status,
+                **hybrid_plan,
+            },
+            indent=2,
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    p1_by_id = {j["shotId"]: j for j in p1_jobs}
+    p1_grid_jobs: List[Dict[str, Any]] = []
+    grid_member_ids: set[str] = set()
+    for g in hybrid_plan.get("grids", []):
+        gid = g["grid_id"]
+        sids = list(g.get("shot_ids", []))
+        grid_member_ids.update(sids)
+        p1_grid_jobs.append(
+            {
+                "shotId": gid,
+                "isGridJob": True,
+                "gridId": gid,
+                "layout": g.get("layout", "2x2"),
+                "shotIds": sids,
+                "roomAnchors": g.get("room_anchors", []),
+                "outputKeyframeName": gid,
+                "outputGridRelPath": f"renders/grids/{gid}.png",
+                "targetDownloadResolution": str(g.get("resolution") or "2K").upper(),
+                "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+                "skip_due_to_cached_reuse": False,
+                "chips": list(g.get("chips", []))[:6],
+                "prompt": g["prompt"],
+            }
+        )
+
+    solo_reasons = hybrid_plan.get("solo_reasons", {})
+    p1_hybrid_solo_jobs: List[Dict[str, Any]] = []
+    for sid in hybrid_plan.get("solo_shot_ids", []):
+        if sid in p1_by_id and sid not in grid_member_ids:
+            sj = dict(p1_by_id[sid])
+            sj["soloReason"] = solo_reasons.get(sid, "solo_2k")
+            p1_hybrid_solo_jobs.append(sj)
+
+    p1_hybrid_jobs = p1_grid_jobs + p1_hybrid_solo_jobs
+    p1_hybrid_summary = {
+        "planning_mode": hybrid_plan.get("planning_mode", "hybrid-2x2"),
+        "total_shots": total_shots,
+        "grid_count": len(p1_grid_jobs),
+        "grid_covered_shots": sum(len(g["shotIds"]) for g in p1_grid_jobs),
+        "solo_count": len(p1_hybrid_solo_jobs),
+        "cached_skipped_count": len(hybrid_plan.get("cached_reuse_shot_ids", [])),
+        "total_phase1_calls": len(p1_hybrid_jobs),
+        "phase1_call_reduction_pct": round((1.0 - (len(p1_hybrid_jobs) / max(1, total_shots))) * 100.0, 1),
+        "solo_reasons": solo_reasons,
+    }
+
     manifest = {
         "series_slug": series_slug,
         "episode_id": episode_id,
         "total_shots": total_shots,
         "tail_chained_image_savings": sum(1 for j in p1_jobs if j["skip_due_to_tail_chain"]),
+        "phase1_hybrid_summary": p1_hybrid_summary,
         "credit_budget_report": {
             "total_shots": total_shots,
             "flow_video_calls_needed": flow_video_calls,
@@ -261,6 +338,8 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             "zero_credit_motion_still_ids": motion_still_ids,
             "zero_credit_cached_reuse_ids": cached_reuse_ids,
         },
+        "phase1_grid_jobs": p1_grid_jobs,
+        "phase1_hybrid_image_jobs": p1_hybrid_jobs,
         "phase1_image_jobs": p1_jobs,
         "phase2_video_jobs": p2_jobs,
     }
@@ -298,9 +377,12 @@ def main() -> None:
     mdata = json.loads(mp.read_text(encoding="utf-8"))
     rep = mdata["credit_budget_report"]
     tb = rep["tier_breakdown"]
+    p1h = mdata.get("phase1_hybrid_summary", {})
     console.print(
         f"[bold green]✔ Exported Zero-Token & Credit-Optimized Flow Manifest -> {mp.parent}[/bold green]\n"
-        f"  • Total Shots={rep['total_shots']} | Flow Video Calls Needed={rep['flow_video_calls_needed']} | 0-Credit Video Saved={rep['zero_credit_video_shots_saved']} ({rep['direct_call_reduction_pct']}% calls / ~{rep['weighted_credit_savings_pct']}% est. credit burn)\n"
+        f"  • Phase 1 Hybrid 2x2: {p1h.get('grid_count', 0)} Grid(s) ({p1h.get('grid_covered_shots', 0)} shots) + {p1h.get('solo_count', 0)} Solo 2K "
+        f"= {p1h.get('total_phase1_calls', rep['total_shots'])}/{rep['total_shots']} image calls ({p1h.get('phase1_call_reduction_pct', 0.0)}% Phase 1 call reduction)\n"
+        f"  • Phase 2 Videos: Total Shots={rep['total_shots']} | Flow Video Calls Needed={rep['flow_video_calls_needed']} | 0-Credit Video Saved={rep['zero_credit_video_shots_saved']} ({rep['direct_call_reduction_pct']}% calls / ~{rep['weighted_credit_savings_pct']}% est. credit burn)\n"
         f"  • Tiers: OMNI_FLASH_DIALOGUE={tb['OMNI_FLASH_DIALOGUE']} | VEO_FAST_SILENT={tb['VEO_FAST_SILENT']} | REMOTION_MOTION_STILL_0CREDIT={tb['REMOTION_MOTION_STILL_0CREDIT']} {rep['zero_credit_motion_still_ids']} | REUSE_CACHED_VIDEO_0CREDIT={tb['REUSE_CACHED_VIDEO_0CREDIT']}"
     )
 

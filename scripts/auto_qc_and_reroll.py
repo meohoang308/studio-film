@@ -44,10 +44,13 @@ def main() -> None:
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--stage", choices=["images", "pro-draft", "ultra-final"], required=True)
+    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="auto", help="Phase 1 image batching mode (hybrid 2x2 + solo 2K exceptions vs all solo)")
     parser.add_argument("--max-retries", type=int, default=2)
     parser.add_argument("--workers", type=int, default=None, help="Override worker count (default: 2 for pro-*, 1 for ultra-final)")
     parser.add_argument("--only", default=None, help="Optional comma-separated shot IDs")
     parser.add_argument("--skip-render", action="store_true", help="Only run QC + targeted rerolls on existing outputs")
+    parser.add_argument("--skip-pro-draft-gate", action="store_true", help="Pass --skip-pro-draft-gate through on ultra-final")
+    parser.add_argument("--dry-check", action="store_true", help="Validate Flow manifest & credit shield without rendering or mutating state")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -74,6 +77,8 @@ def main() -> None:
     flow_base = [
         "node",
         "scripts/flow_browser_zero_token.mjs",
+        "--series",
+        series_slug,
         "--episode",
         args.episode,
         "--phase",
@@ -83,6 +88,18 @@ def main() -> None:
         "--workers",
         str(workers),
     ]
+    if phase == "images":
+        flow_base.extend(["--grid-mode", args.grid_mode])
+    if args.stage == "ultra-final" and args.skip_pro_draft_gate:
+        flow_base.append("--skip-pro-draft-gate")
+
+    if args.dry_check:
+        cmd = list(flow_base) + ["--dry-check"]
+        if args.only:
+            cmd.extend(["--only", args.only])
+        _run(cmd)
+        return
+
     if not args.skip_render:
         cmd = list(flow_base)
         if args.only:
@@ -94,6 +111,8 @@ def main() -> None:
         "run",
         "python",
         "scripts/verify_perceptual_and_master_qc.py",
+        "--series",
+        series_slug,
         "--episode",
         args.episode,
         "--mode",
@@ -116,7 +135,11 @@ def main() -> None:
         console.print(
             f"[yellow]↻ Auto-Reroll Attempt {attempt}/{args.max_retries} on [{tier}] for {len(failed_shots)} failed shot(s): {csv}[/yellow]"
         )
-        _run(list(flow_base) + ["--only", csv, "--force"])
+        reroll_cmd = list(flow_base) + ["--only", csv, "--force"]
+        if phase == "images":
+            # Surgical solo reroll: never overwrite 3 good grid panels when fixing 1 failed shot!
+            reroll_cmd.extend(["--grid-mode", "solo"])
+        _run(reroll_cmd)
         rc = _run(qc_cmd, check_fail=False)
 
     if rc != 0:
@@ -138,6 +161,8 @@ def main() -> None:
                 "run",
                 "python",
                 "scripts/verify_perceptual_and_master_qc.py",
+                "--series",
+                series_slug,
                 "--episode",
                 args.episode,
                 "--mode",

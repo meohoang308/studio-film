@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from rich.console import Console
 from rich.table import Table
 
+from scripts.local_video_driver import check_local_wan22_setup
 from scripts.media_utils import (
     WORKSPACE_ROOT,
     compute_world_lock_hash,
@@ -58,6 +59,28 @@ def cmd_status(args: argparse.Namespace) -> None:
         provs["video_image"]["default"],
         " -> ".join(provs["video_image"]["fallback_chain"]),
     )
+    flow_opts = provs["video_image"].get("options", {}).get("google-flow-cdp", {})
+    table.add_row(
+        "Keyframe Image Model",
+        str(flow_opts.get("keyframe_model", "nano-banana-pro")),
+        f"fallback: {flow_opts.get('keyframe_model_fallback', 'nano-banana-pro')} | allowed: {', '.join(flow_opts.get('allowed_keyframe_models', ['nano-banana-3', 'nano-banana-pro', 'nano-banana-2']))}",
+    )
+    dl_ord = flow_opts.get("video_download_resolution_order", ["1080p", "720p"])
+    dl_pair = "/".join(dl_ord[:2]) if len(dl_ord) >= 2 else "/".join(dl_ord)
+    table.add_row(
+        "Omni Video Pipeline",
+        f"{flow_opts.get('video_generation_resolution', '360p')} -> {dl_pair}",
+        f"forbid_paid_upscale={flow_opts.get('forbid_paid_upscale', True)} | timeout={int(flow_opts.get('video_upscale_download_timeout_ms', 150000))//1000}s",
+    )
+    wan_opts = provs["video_image"].get("options", {}).get("local-comfy-wan22")
+    if wan_opts:
+        wrep = check_local_wan22_setup(wan_opts)
+        srv_lbl = "ONLINE" if wrep["comfy_online"] else "OFFLINE"
+        table.add_row(
+            "Local Wan 2.2 (PA1)",
+            f"{srv_lbl} ({wrep['models_present']}/{wrep['models_total']} models)",
+            f"Root={wrep['comfy_root']} | Available: google-flow-cdp, local-comfy-wan22, hybrid-local-omni, animatic-3d",
+        )
     table.add_row(
         "Voice TTS Engine",
         provs["tts"]["default"],
@@ -234,6 +257,48 @@ def cmd_crystallize_skill(args: argparse.Namespace) -> None:
     console.print(f"[bold green]✔ Crystallized '{skill_name}' ({args.scope}) -> {target_dir / 'SKILL.md'}[/bold green]")
 
 
+def cmd_switch_provider(args: argparse.Namespace) -> None:
+    """Switch active video_image provider globally or per-series while leaving all provider option blocks intact."""
+    provider = args.provider
+    if args.scope == "series":
+        cfg = load_studio_config(args.series)
+        slug = cfg["active_series"]
+        scfg_path = get_series_dir(slug) / "series.config.json"
+        if not scfg_path.exists():
+            console.print(f"[red]✘ Series config not found: {scfg_path}[/red]")
+            sys.exit(1)
+        scfg = json.loads(scfg_path.read_text(encoding="utf-8"))
+        overrides = scfg.setdefault("providers_override", {})
+        if args.clear_series_override:
+            overrides.pop("video_image", None)
+            scfg_path.write_text(json.dumps(scfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            console.print(f"[green]✔ Cleared series '{slug}' video_image override (inherits studio.config.json)[/green]")
+            return
+        overrides["video_image"] = {"default": provider}
+        scfg_path.write_text(json.dumps(scfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        console.print(f"[green]✔ Series '{slug}' video_image provider set to '{provider}'[/green]")
+        return
+
+    cfg_path = WORKSPACE_ROOT / "config" / "studio.config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    cfg["providers"]["video_image"]["default"] = provider
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    console.print(f"[green]✔ Global studio video_image default switched to '{provider}' (Omni config untouched)[/green]")
+
+
+def cmd_switch_image_model(args: argparse.Namespace) -> None:
+    """Switch active Google Flow Phase 1 keyframe_model in studio.config.json."""
+    cfg_path = WORKSPACE_ROOT / "config" / "studio.config.json"
+    cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+    flow_opts = cfg["providers"]["video_image"]["options"]["google-flow-cdp"]
+    flow_opts["keyframe_model"] = args.model
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    console.print(
+        f"[green]✔ Google Flow keyframe_model switched to '{args.model}' "
+        f"(fallback: {flow_opts.get('keyframe_model_fallback', 'nano-banana-pro')})[/green]"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="3D Claymation Studio Control CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -266,6 +331,23 @@ def main() -> None:
     p_crys.add_argument("--fix-steps", required=True, help="Steps separated by '||'")
     p_crys.add_argument("--verify-cmd", default="")
     p_crys.set_defaults(func=cmd_crystallize_skill)
+
+    p_switch_prov = sub.add_parser("switch-provider", help="Toggle video_image default between Omni, Local Wan 2.2, and Hybrid")
+    p_switch_prov.add_argument(
+        "provider",
+        choices=["google-flow-cdp", "local-comfy-wan22", "hybrid-local-omni", "animatic-3d"],
+    )
+    p_switch_prov.add_argument("--scope", choices=["global", "series"], default="global")
+    p_switch_prov.add_argument("--series", default=None)
+    p_switch_prov.add_argument("--clear-series-override", action="store_true")
+    p_switch_prov.set_defaults(func=cmd_switch_provider)
+
+    p_switch_img = sub.add_parser("switch-image-model", help="Switch Google Flow keyframe_model (nano-banana-3 / nano-banana-pro / nano-banana-2)")
+    p_switch_img.add_argument(
+        "model",
+        choices=["nano-banana-3", "nano-banana-pro", "nano-banana-2"],
+    )
+    p_switch_img.set_defaults(func=cmd_switch_image_model)
 
     args = parser.parse_args()
     args.func(args)

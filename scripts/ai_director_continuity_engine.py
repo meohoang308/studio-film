@@ -19,7 +19,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -198,12 +198,83 @@ SHORT_CAST_DEFS = {
 }
 
 
-def build_grid_prompt(grid_id: str, layout: str, grid_shots: List[Dict[str, Any]]) -> Tuple[str, List[str]]:
+def _resolve_shot_prop_chips(shot: Dict[str, Any]) -> List[str]:
+    """Mirror `export_flow_dom_macros.py` hero-prop chip mapping so Grid jobs never miss canonical prop refs."""
+    prop_chips: List[str] = []
+    raw_act_low = (shot.get("raw_action_detail") or "").lower()
+    for pid in shot.get("active_prop_ids", []):
+        if pid == "prop_dep_to_ong_hong":
+            prop_chips.append("REF_PROP_DEP_TO_ONG_HONG")
+        elif pid == "prop_binh_gom_quy_den_15cu":
+            prop_chips.append("REF_BINH_GOM_THAP")
+        elif any(kw in raw_act_low for kw in ("bracelet", "jewelry", "banknotes", "duck ring", "vàng", "vòng vịt")):
+            prop_chips.append("REF_HERO_PROPS")
+    if "banknotes" in raw_act_low and "REF_HERO_PROPS" not in prop_chips:
+        prop_chips.append("REF_HERO_PROPS")
+    return list(dict.fromkeys(prop_chips))
+
+
+def _resolve_lighting_zone(shot: Dict[str, Any]) -> str:
+    """Classify shot lighting zone so daytime interior, cool hallway/outdoor, and night/moonlight never bleed in a Grid."""
+    room = str(shot.get("room_anchor_id") or "SET_UNKNOWN").upper()
+    blob = " ".join(
+        [
+            str(shot.get("lighting_mood") or ""),
+            str(shot.get("time_of_day") or ""),
+            str(shot.get("raw_action_detail") or ""),
+        ]
+    ).lower()
+    if any(k in blob for k in ("moonlight", "midnight", "nighttime", "dark room", "dim night", "gobo shadow")):
+        tod = "NIGHT"
+    else:
+        tod = "DAY"
+    return f"{room}::{tod}"
+
+
+def _collect_grid_chips(
+    grid_shots: List[Dict[str, Any]],
+    series_dir: Optional[Path] = None,
+) -> Tuple[List[str], List[str]]:
+    """Collect deduplicated room + character + hero-prop chips for a candidate grid, preserving order."""
+    chips: List[str] = []
+    cast_codes: List[str] = []
+    for s in grid_shots:
+        set_chip = f"REF_{s['room_anchor_id'].upper()}"
+        if (
+            set_chip == "REF_SET_LIVING"
+            and series_dir is not None
+            and (series_dir / "flow_upload_refs" / "REF_SET_LIVING_V2.png").exists()
+        ):
+            set_chip = "REF_SET_LIVING_V2"
+        if set_chip not in chips:
+            chips.append(set_chip)
+    for s in grid_shots:
+        for c in s["characters_left_to_right"]:
+            code = c["id"].replace("char_", "").upper()
+            if code not in cast_codes:
+                cast_codes.append(code)
+            c_chip = f"REF_{code}"
+            if c_chip not in chips:
+                chips.append(c_chip)
+    for s in grid_shots:
+        for p_chip in _resolve_shot_prop_chips(s):
+            if p_chip not in chips:
+                chips.append(p_chip)
+    return chips, cast_codes
+
+
+def build_grid_prompt(
+    grid_id: str,
+    layout: str,
+    grid_shots: List[Dict[str, Any]],
+    series_dir: Optional[Path] = None,
+    max_prompt_chars: int = 3600,
+) -> Tuple[str, List[str]]:
     """
     Builds a concise, high-adherence single-canvas Nano Banana Pro `2x2` (4-panel) or `3x3` (9-panel)
     Master Storyboard Grid prompt (~1,800-2,400 chars): defines Cast & Set Lock ONCE at top, then crisp per-panel staging!
     """
-    from scripts.compile_and_audit_prompts import HANDLE_TO_CODE, strip_cm_and_metaphors_for_visual
+    from scripts.compile_and_audit_prompts import strip_cm_and_metaphors_for_visual
 
     rows, cols = (2, 2) if layout == "2x2" else (3, 3)
     n_panels = rows * cols
@@ -222,20 +293,8 @@ def build_grid_prompt(grid_id: str, layout: str, grid_shots: List[Dict[str, Any]
     ]
     pos_names = pos_names_2x2 if layout == "2x2" else pos_names_3x3
 
-    chips: List[str] = []
-    cast_codes: List[str] = []
-    for s in grid_shots:
-        set_chip = f"REF_{s['room_anchor_id'].upper()}"
-        if set_chip not in chips:
-            chips.append(set_chip)
-    for s in grid_shots:
-        for c in s["characters_left_to_right"]:
-            code = c["id"].replace("char_", "").upper()
-            if code not in cast_codes:
-                cast_codes.append(code)
-            c_chip = f"REF_{code}"
-            if c_chip not in chips and len(chips) < 6:
-                chips.append(c_chip)
+    raw_chips, cast_codes = _collect_grid_chips(grid_shots, series_dir=series_dir)
+    chips = raw_chips[:6]
 
     short_handle_map = {
         "@MuopCam": "the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs)",
@@ -268,12 +327,274 @@ def build_grid_prompt(grid_id: str, layout: str, grid_shots: List[Dict[str, Any]
         f"CAST SCALE LOCK: {cast_block}. "
     )
     full_prompt = header + " ".join(panel_clauses)
+    # Keep prompt within Nano Banana Pro high-adherence length budget by condensing verbose panel text if needed
+    if max_prompt_chars > 0 and len(full_prompt) > max_prompt_chars:
+        budget_per_panel = max(240, (max_prompt_chars - len(header) - 40) // n_panels)
+        trimmed_clauses: List[str] = []
+        for clause in panel_clauses:
+            if len(clause) > budget_per_panel:
+                cut = clause[: budget_per_panel - 1]
+                # Break cleanly at sentence/clause boundary when possible
+                last_sep = max(cut.rfind("."), cut.rfind(";"), cut.rfind(","))
+                if last_sep > int(budget_per_panel * 0.65):
+                    cut = cut[: last_sep + 1]
+                trimmed_clauses.append(cut.strip())
+            else:
+                trimmed_clauses.append(clause)
+        full_prompt = header + " ".join(trimmed_clauses)
     return full_prompt, chips
+
+
+def _pack_chunks_within_chip_limit(
+    candidate_shots: List[Dict[str, Any]],
+    chunk_size: int,
+    max_chips: int,
+    max_unique_chars: int = 3,
+    series_dir: Optional[Path] = None,
+) -> Tuple[List[List[Dict[str, Any]]], List[Dict[str, Any]]]:
+    """
+    Greedily packs `candidate_shots` into `chunk_size`-shot chunks whose combined unique
+    `REF_*` chips never exceed `max_chips` (6) and distinct cast count never exceeds
+    `max_unique_chars` (3), preserving chronological shot order with zero dropped shots.
+    """
+    packed: List[List[Dict[str, Any]]] = []
+    pool = list(candidate_shots)
+    leftover: List[Dict[str, Any]] = []
+
+    while len(pool) >= chunk_size:
+        seed = pool.pop(0)
+        seed_chips, seed_cast = _collect_grid_chips([seed], series_dir=series_dir)
+        if len(seed_chips) > max_chips or (max_unique_chars > 0 and len(seed_cast) > max_unique_chars):
+            leftover.append(seed)
+            continue
+        chunk = [seed]
+        deferred: List[Dict[str, Any]] = []
+        while len(chunk) < chunk_size and pool:
+            cand = pool.pop(0)
+            chips_if_added, cast_if_added = _collect_grid_chips(chunk + [cand], series_dir=series_dir)
+            if len(chips_if_added) <= max_chips and (max_unique_chars <= 0 or len(cast_if_added) <= max_unique_chars):
+                chunk.append(cand)
+            else:
+                deferred.append(cand)
+        if len(chunk) == chunk_size:
+            packed.append(chunk)
+            pool = deferred + pool
+        else:
+            # Seed could not complete a valid chunk within chip/cast ceilings; defer ONLY seed and retry remaining pool
+            leftover.append(seed)
+            pool = chunk[1:] + deferred + pool
+
+    leftover.extend(pool)
+    return packed, leftover
+
+
+def plan_hybrid_2x2_grids(
+    sb: Dict[str, Any],
+    cfg: Dict[str, Any],
+    series_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """
+    Smart Hybrid 2K `2x2` Master Grid Planner:
+      - Keeps `REMOTION_MOTION_STILL_0CREDIT` shots solo `2K` (crisp static zoom texture).
+      - Keeps dense `>= 4`-character ensemble shots solo `2K` (protects small faces & 1:3 pet silhouettes).
+      - Keeps hero-prop `MACRO_INSERT` / `TOP_DOWN_INSERT` shots solo `2K` (protects tiny prop/text details).
+      - Keeps final cliffhanger payoff / climax impact / thumbnail hero shots solo `2K`.
+      - Keeps explicit `anchor_chips` / `anchor_keyframe_shot_id` / `solo_image_only` shots solo.
+      - Excludes `REUSE_CACHED_VIDEO_0CREDIT` shots (`0` image calls).
+      - Strictly forbids cross-room & cross-lighting-zone mixing (`forbid_cross_room_grid=True`).
+      - Packs remaining eligible shots per `(room_anchor_id, day/night)` into `2x2` grids strictly within
+        `<= 6` chips (including `REF_PROP_*`) and `<= 3` unique characters, routing remainders cleanly to solo `2K`.
+    """
+    from scripts.export_flow_dom_macros import classify_video_tier
+
+    dir_cfg = cfg.get("director_and_grid_defaults", {})
+    rules = dir_cfg.get("hybrid_grid_rules", {})
+    opt_cfg = cfg.get("omni_credit_optimizer", {})
+
+    keep_solo_stills = bool(rules.get("keep_solo_motion_stills", True))
+    dense_min_chars = int(rules.get("keep_solo_dense_ensemble_min_chars", 4))
+    keep_solo_anchors = bool(rules.get("keep_solo_anchor_edit_shots", True))
+    keep_solo_cached = bool(rules.get("keep_solo_cached_reuse", True))
+    keep_solo_prop_macros = bool(rules.get("keep_solo_hero_prop_macros", True))
+    keep_solo_climax_thumb = bool(rules.get("keep_solo_climax_and_thumbnail", True))
+    prefer_same_room = bool(rules.get("prefer_same_room_grouping", True))
+    forbid_cross_room = bool(rules.get("forbid_cross_room_grid", True))
+    max_chips = int(rules.get("max_chips_per_grid", 6))
+    max_unique_chars = int(rules.get("max_unique_chars_per_grid", 3))
+    max_prompt_chars = int(rules.get("max_grid_prompt_chars", 3600))
+    grid_res = str(dir_cfg.get("grid_download_resolution") or "2K").upper()
+
+    shots = sb.get("shots", [])
+    explicit_groups: Dict[str, List[Dict[str, Any]]] = {}
+    for s in shots:
+        gid = s.get("grid_group_id")
+        if gid:
+            explicit_groups.setdefault(gid, []).append(s)
+
+    grids: List[Dict[str, Any]] = []
+    solo_shot_ids: List[str] = []
+    solo_reasons: Dict[str, str] = {}
+    cached_reuse_shot_ids: List[str] = []
+
+    if explicit_groups:
+        grouped_ids: set[str] = set()
+        for gid, g_shots in explicit_groups.items():
+            layout = "3x3" if len(g_shots) == 9 else "2x2"
+            if len(g_shots) in (4, 9):
+                prompt, chips = build_grid_prompt(
+                    gid, layout, g_shots, series_dir=series_dir, max_prompt_chars=max_prompt_chars
+                )
+                grids.append(
+                    {
+                        "grid_id": gid,
+                        "layout": layout,
+                        "resolution": "4K" if layout == "3x3" else grid_res,
+                        "aspect_ratio": "9:16",
+                        "room_anchors": sorted({x["room_anchor_id"] for x in g_shots}),
+                        "lighting_zones": sorted({_resolve_lighting_zone(x) for x in g_shots}),
+                        "shot_ids": [x["shot_id"] for x in g_shots],
+                        "chips": chips,
+                        "prompt_chars": len(prompt),
+                        "prompt": prompt,
+                    }
+                )
+                grouped_ids.update(x["shot_id"] for x in g_shots)
+        for s in shots:
+            sid = s["shot_id"]
+            if sid not in grouped_ids:
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = "ungrouped_explicit_solo"
+    else:
+        eligible: List[Dict[str, Any]] = []
+        last_idx = len(shots) - 1
+        for idx, s in enumerate(shots):
+            sid = s["shot_id"]
+            speaker = next((c for c in s.get("characters_left_to_right", []) if c.get("mouth_state") == "speaking"), None)
+            tier, _, _, _ = classify_video_tier(s, speaker, opt_cfg)
+            n_chars = len(s.get("characters_left_to_right", []))
+            shot_type = (s.get("camera_shot_type") or "").upper()
+            beat_type = (s.get("cinematic_beat_type") or "").lower()
+            nav_phase = (s.get("narrative_phase") or "").lower()
+            has_hero_prop = bool(s.get("active_prop_ids")) or bool(_resolve_shot_prop_chips(s))
+
+            if keep_solo_cached and tier == "REUSE_CACHED_VIDEO_0CREDIT":
+                cached_reuse_shot_ids.append(sid)
+                continue
+            if keep_solo_stills and tier == "REMOTION_MOTION_STILL_0CREDIT":
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = "motion_still_0credit"
+                continue
+            if dense_min_chars > 0 and n_chars >= dense_min_chars:
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = f"dense_ensemble_{n_chars}chars"
+                continue
+            if keep_solo_anchors and (s.get("anchor_chips") or s.get("anchor_keyframe_shot_id") or s.get("solo_image_only")):
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = "anchor_or_explicit_solo"
+                continue
+            if keep_solo_prop_macros and shot_type in ("MACRO_INSERT", "TOP_DOWN_INSERT") and has_hero_prop:
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = "hero_prop_macro_insert"
+                continue
+            if keep_solo_climax_thumb and (
+                s.get("is_thumbnail_candidate")
+                or s.get("is_hero_climax_shot")
+                or idx == last_idx
+                or (nav_phase == "true_payoff_cliffhanger" and beat_type in ("impact_payoff", "cliffhanger_payoff"))
+            ):
+                solo_shot_ids.append(sid)
+                solo_reasons[sid] = "climax_payoff_or_thumbnail"
+                continue
+            eligible.append(s)
+
+        chunks: List[List[Dict[str, Any]]] = []
+        cross_room_leftover: List[Dict[str, Any]] = []
+        shot_pos = {s["shot_id"]: i for i, s in enumerate(shots)}
+
+        if prefer_same_room or forbid_cross_room:
+            zone_order: List[str] = []
+            by_zone: Dict[str, List[Dict[str, Any]]] = {}
+            for s in eligible:
+                zkey = _resolve_lighting_zone(s)
+                if zkey not in by_zone:
+                    zone_order.append(zkey)
+                    by_zone[zkey] = []
+                by_zone[zkey].append(s)
+            for zkey in zone_order:
+                r_chunks, r_left = _pack_chunks_within_chip_limit(
+                    by_zone[zkey], 4, max_chips, max_unique_chars=max_unique_chars, series_dir=series_dir
+                )
+                chunks.extend(r_chunks)
+                cross_room_leftover.extend(r_left)
+            if forbid_cross_room:
+                final_leftover = cross_room_leftover
+            else:
+                cross_room_leftover.sort(key=lambda x: shot_pos.get(x["shot_id"], 0))
+                extra_chunks, final_leftover = _pack_chunks_within_chip_limit(
+                    cross_room_leftover, 4, max_chips, max_unique_chars=max_unique_chars, series_dir=series_dir
+                )
+                chunks.extend(extra_chunks)
+        else:
+            chunks, final_leftover = _pack_chunks_within_chip_limit(
+                eligible, 4, max_chips, max_unique_chars=max_unique_chars, series_dir=series_dir
+            )
+
+        # Keep grids ordered chronologically by their earliest shot index
+        chunks.sort(key=lambda ch: min(shot_pos.get(x["shot_id"], 0) for x in ch))
+
+        for g_idx, chunk in enumerate(chunks, start=1):
+            gid = f"GRID_{g_idx:02d}"
+            prompt, chips = build_grid_prompt(
+                gid, "2x2", chunk, series_dir=series_dir, max_prompt_chars=max_prompt_chars
+            )
+            _, unique_cast = _collect_grid_chips(chunk, series_dir=series_dir)
+            grids.append(
+                {
+                    "grid_id": gid,
+                    "layout": "2x2",
+                    "resolution": grid_res,
+                    "aspect_ratio": "9:16",
+                    "room_anchors": sorted({x["room_anchor_id"] for x in chunk}),
+                    "lighting_zones": sorted({_resolve_lighting_zone(x) for x in chunk}),
+                    "unique_cast_count": len(unique_cast),
+                    "shot_ids": [x["shot_id"] for x in chunk],
+                    "chips": chips,
+                    "prompt_chars": len(prompt),
+                    "prompt": prompt,
+                }
+            )
+
+        for rem in final_leftover:
+            sid = rem["shot_id"]
+            solo_shot_ids.append(sid)
+            solo_reasons[sid] = "same_room_remainder_or_limit"
+
+        # Preserve storyboard chronological order for solo_shot_ids
+        solo_shot_ids.sort(key=lambda sid: shot_pos.get(sid, 0))
+
+    grid_covered = sum(len(g["shot_ids"]) for g in grids)
+    total_shots = len(shots)
+    total_calls = len(grids) + len(solo_shot_ids)
+    reduction_pct = round((1.0 - (total_calls / max(1, total_shots))) * 100.0, 1)
+
+    return {
+        "planning_mode": "hybrid-2x2",
+        "total_shots": total_shots,
+        "total_grids": len(grids),
+        "grid_covered_shots": grid_covered,
+        "solo_shot_ids": solo_shot_ids,
+        "solo_reasons": solo_reasons,
+        "cached_reuse_shot_ids": cached_reuse_shot_ids,
+        "estimated_phase1_calls": total_calls,
+        "phase1_call_reduction_pct": reduction_pct,
+        "grids": grids,
+    }
 
 
 def compile_master_grids(series_slug: str, episode_id: str) -> Path:
     cfg = load_studio_config(series_slug)
     ep_dir = get_episode_dir(series_slug, episode_id)
+    series_dir = ep_dir.parent.parent
     sb = json.loads((ep_dir / "compiled_storyboard.json").read_text(encoding="utf-8"))
 
     violations, world_ledger = audit_causal_world_state(sb)
@@ -289,63 +610,19 @@ def compile_master_grids(series_slug: str, episode_id: str) -> Path:
             console.print(f"  - {v}", markup=False)
         sys.exit(1)
 
-    # Group shots by explicit `grid_group_id` if present, otherwise auto-chunk same-room consecutive blocks into 2x2 grids!
-    explicit_groups: Dict[str, List[Dict[str, Any]]] = {}
-    ungrouped: List[Dict[str, Any]] = []
-    for s in sb["shots"]:
-        gid = s.get("grid_group_id")
-        if gid:
-            explicit_groups.setdefault(gid, []).append(s)
-        else:
-            ungrouped.append(s)
-
-    grids: List[Dict[str, Any]] = []
-    if explicit_groups:
-        for gid, g_shots in explicit_groups.items():
-            layout = "3x3" if len(g_shots) == 9 else "2x2"
-            if len(g_shots) in (4, 9):
-                prompt, chips = build_grid_prompt(gid, layout, g_shots)
-                grids.append(
-                    {
-                        "grid_id": gid,
-                        "layout": layout,
-                        "resolution": "4K" if layout == "3x3" else "2K",
-                        "aspect_ratio": "9:16",
-                        "shot_ids": [x["shot_id"] for x in g_shots],
-                        "chips": chips,
-                        "prompt": prompt,
-                    }
-                )
-    else:
-        # Automatic chunking into 2x2 grids of 4 consecutive shots
-        shots = sb["shots"]
-        for i in range(0, len(shots) - 3, 4):
-            chunk = shots[i : i + 4]
-            gid = f"GRID_{(i // 4) + 1:02d}"
-            prompt, chips = build_grid_prompt(gid, "2x2", chunk)
-            grids.append(
-                {
-                    "grid_id": gid,
-                    "layout": "2x2",
-                    "resolution": "2K",
-                    "aspect_ratio": "9:16",
-                    "shot_ids": [x["shot_id"] for x in chunk],
-                    "chips": chips,
-                    "prompt": prompt,
-                }
-            )
-
+    plan = plan_hybrid_2x2_grids(sb, cfg, series_dir=series_dir)
     manifest = {
         "series_slug": series_slug,
         "episode_id": episode_id,
         "continuity_status": "CAUSAL_WORLD_STATE_PASS",
-        "total_grids": len(grids),
-        "grids": grids,
+        **plan,
     }
     out_path = out_dir / "master_grids_manifest.json"
     out_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
     console.print(
-        f"[bold green]✔ AI-Director Continuity PASS & Compiled {len(grids)} Master Storyboard Grid(s) -> {out_path.name}[/bold green]"
+        f"[bold green]✔ AI-Director Continuity PASS & Hybrid 2x2 Plan -> {out_path.name}[/bold green]\n"
+        f"  • Grids={plan['total_grids']} ({plan['grid_covered_shots']} shots) + Solo 2K={len(plan['solo_shot_ids'])} + Cached={len(plan['cached_reuse_shot_ids'])} "
+        f"-> {plan['estimated_phase1_calls']}/{plan['total_shots']} Phase 1 calls ({plan['phase1_call_reduction_pct']}% reduction)"
     )
     return out_path
 

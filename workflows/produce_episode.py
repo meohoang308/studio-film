@@ -1,71 +1,116 @@
 """
-Antigravity Dynamic Workflow Orchestrator (`workflows/produce_episode.py`).
+Zero-LLM-Token Antigravity Workflow Orchestrator (`workflows/produce_episode.py`).
+
 Run via Antigravity's `run_workflow` tool:
-  run_workflow(ScriptPath="f:/VCB/ck/studio-film/workflows/produce_episode.py", Args={"episode": "ep01_chiec_dep_to_ong"})
-Fans out specialized subagents and multi-threaded pipeline gates cleanly across all 7 stages!
+  run_workflow(
+      ScriptPath="e:/CK/studio-film/workflows/produce_episode.py",
+      Args={"episode": "ep01a_khach_que_bam_chuong_802", "grid_mode": "hybrid", "dry_run": False},
+  )
+
+IMPORTANT (Zero-Token Improvement #4):
+  Instead of spawning 6 redundant LLM `await agent(...)` subagents just to shell out
+  deterministic CLI commands, this workflow delegates directly to `scripts/run_episode_pipeline.py`
+  phase-by-phase inside the workflow Python process — consuming **0 LLM coordination tokens**
+  while still surfacing clean phase cards and logs in the Workflow UI!
 """
 
-series = args.get("series", "dai-chien-chung-cu")
+import subprocess
+
+series = args.get("series", None)
 episode = args.get("episode", "ep01_chiec_dep_to_ong")
 provider = args.get("provider", None)
-provider_flag = f" --provider {provider}" if provider else ""
+grid_mode = args.get("grid_mode", "auto")
+flow_orchestrator = args.get("flow_orchestrator", "auto-reroll-04d")
+workers = args.get("workers", None)
+max_retries = args.get("max_retries", 2)
+skip_pro_draft = bool(args.get("skip_pro_draft", False))
+skip_master_qc = bool(args.get("skip_master_qc", False))
+upscale_4k = bool(args.get("upscale_4k", False))
+dry_run = bool(args.get("dry_run", False))
+from_stage = args.get("from_stage", None)
+to_stage = args.get("to_stage", None)
 
-phase("1. Story Audit & Pre-Production Lock")
-story_res = await agent(
-    f"Audit story, syllable discipline, and 3-touch clue ledger for series='{series}', episode='{episode}' "
-    f"by running `uv run python scripts/audit_story_gate.py --series {series} --episode {episode}`. "
-    f"Return PASS summary.",
-    schema={"type": "string"},
-    role="Showrunner Story Gate",
-)
-log(story_res)
-
-phase("2. Parallel Pre-Vis (Voice Animatic + Sound Kit)")
-previs_tasks = [
-    ("Voice Animatic", f"uv run python scripts/build_voice_animatic.py --series {series} --episode {episode}"),
-    ("Season Sound Kit", f"uv run python scripts/generate_sound_kit.py --series {series}"),
+STAGE_GROUPS = [
+    ("1. Story, Pre-Vis & 3D Blockout", "story", "blockout"),
+    ("2. Clay Prompts, Hybrid 2x2 Grid & Macro Export", "prompts", "director-grid"),
+    ("3. Phase 1 Hybrid 2x2 Keyframes & 04d Auto-Reroll", "keyframes", "keyframes"),
+    ("4. Phase 2 Videos (Pro-Draft -> Ultra-Final / Local Hybrid)", "video-draft", "video-final"),
+    ("5. Acoustic Scoring, Remotion NLE & -14 LUFS Master", "audio", "master"),
 ]
-await parallel(
-    previs_tasks,
-    lambda item: agent(
-        f"Execute `{item[1]}` and report concise completion metrics.",
-        schema={"type": "string"},
-        role=item[0],
-    ),
-)
 
-phase("3. 3D Euclidean Blockout & Clay Cinematography Prompts")
-dir_res = await agent(
-    f"Run `node scripts/render_3d_layout.mjs --series {series} --episode {episode}` followed by "
-    f"`uv run python scripts/compile_and_audit_prompts.py --series {series} --episode {episode}`. "
-    f"Confirm BLOCKOUT_3D_READY and DRAMATURGY_AUDIT_PASS.",
-    schema={"type": "string"},
-    role="3D & Clay Director",
-)
-log(dir_res)
+ALL_STAGES = [
+    "story",
+    "previs",
+    "blockout",
+    "prompts",
+    "director-grid",
+    "keyframes",
+    "video-draft",
+    "video-final",
+    "audio",
+    "nle",
+    "master",
+]
 
-phase("4. Keyframes, Gate 3 Vision QC, Video & LAB Color Match")
-render_res = await agent(
-    f"Execute in sequence for series='{series}' episode='{episode}':\n"
-    f"1. `uv run python scripts/flow_driver.py --series {series} --episode {episode} --stage keyframes{provider_flag}`\n"
-    f"2. `uv run python scripts/verify_continuity_gate.py --series {series} --episode {episode} --mode keyframe`\n"
-    f"3. `uv run python scripts/flow_driver.py --series {series} --episode {episode} --stage veo{provider_flag}`\n"
-    f"4. `uv run python scripts/verify_continuity_gate.py --series {series} --episode {episode} --mode video`\n"
-    f"Report provider used and QC results.",
-    schema={"type": "string"},
-    role="Flow & Continuity QC",
-)
-log(render_res)
+start_bound = ALL_STAGES.index(from_stage) if from_stage in ALL_STAGES else 0
+end_bound = ALL_STAGES.index(to_stage) if to_stage in ALL_STAGES else len(ALL_STAGES) - 1
 
-phase("5. Acoustic Scoring, Parallel Remotion NLE & YouTube Mastering")
-post_res = await agent(
-    f"Execute post-production for series='{series}' episode='{episode}':\n"
-    f"1. `uv run python scripts/score_episode_audio.py --series {series} --episode {episode}`\n"
-    f"2. `node scripts/render_episode_nle.mjs --series {series} --episode {episode}`\n"
-    f"3. `uv run python scripts/master_and_package_yt.py --series {series} --episode {episode}`\n"
-    f"Return final paths and -14 LUFS loudness verification.",
-    schema={"type": "string"},
-    role="Sound & Remotion NLE",
-)
-log(post_res)
-print(post_res)
+
+def _run_pipeline_slice(g_from: str, g_to: str) -> str:
+    cmd = [
+        "uv",
+        "run",
+        "python",
+        "scripts/run_episode_pipeline.py",
+        "--episode",
+        str(episode),
+        "--grid-mode",
+        str(grid_mode),
+        "--flow-orchestrator",
+        str(flow_orchestrator),
+        "--max-retries",
+        str(max_retries),
+        "--from-stage",
+        g_from,
+        "--to-stage",
+        g_to,
+    ]
+    if series:
+        cmd.extend(["--series", str(series)])
+    if provider:
+        cmd.extend(["--provider", str(provider)])
+    if workers is not None:
+        cmd.extend(["--workers", str(workers)])
+    if skip_pro_draft:
+        cmd.append("--skip-pro-draft")
+    if skip_master_qc:
+        cmd.append("--skip-master-qc")
+    if upscale_4k:
+        cmd.append("--upscale-4k")
+    if dry_run:
+        cmd.append("--dry-run")
+
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"Pipeline slice {g_from}..{g_to} failed (exit={proc.returncode}):\nSTDOUT:\n{out}\nSTDERR:\n{err}"
+        )
+    return out
+
+
+summary_lines = []
+for label, g_start, g_end in STAGE_GROUPS:
+    i0 = max(start_bound, ALL_STAGES.index(g_start))
+    i1 = min(end_bound, ALL_STAGES.index(g_end))
+    if i0 > i1:
+        continue
+    eff_from, eff_to = ALL_STAGES[i0], ALL_STAGES[i1]
+    phase(label)
+    res_text = _run_pipeline_slice(eff_from, eff_to)
+    log(f"✔ {label} ({eff_from}..{eff_to}) completed [0 LLM tokens]")
+    if res_text:
+        summary_lines.append(res_text)
+
+print("\n".join(summary_lines[-2:]) if summary_lines else "✔ Zero-LLM-Token workflow completed.")

@@ -925,10 +925,14 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
             first_shot = next((s for s in sb.get("shots", []) if (renders_dir / f"{s['shot_id']}_raw.mp4").exists()), None)
             if first_shot:
                 raw_clip = renders_dir / f"{first_shot['shot_id']}_raw.mp4"
+                arts = first_shot.get("artifacts", {}) or {}
+                trim_start_ms = float(arts.get("trim_start_sec", 0.0) or 0.0) * 1000.0
+                actual_dur_ms = float(arts.get("actual_duration_sec", 4.0) or 4.0) * 1000.0
+                sample_ms = min(2000.0, max(500.0, actual_dur_ms - 500.0))
                 c_raw = cv2.VideoCapture(str(raw_clip))
                 c_m9 = cv2.VideoCapture(str(mp4))
-                c_raw.set(cv2.CAP_PROP_POS_MSEC, 2000.0)
-                c_m9.set(cv2.CAP_PROP_POS_MSEC, 2000.0)
+                c_raw.set(cv2.CAP_PROP_POS_MSEC, sample_ms + trim_start_ms)
+                c_m9.set(cv2.CAP_PROP_POS_MSEC, sample_ms)
                 ok1, r_f = c_raw.read()
                 ok2, m_f = c_m9.read()
                 c_raw.release()

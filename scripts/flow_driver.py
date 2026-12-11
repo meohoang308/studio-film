@@ -18,7 +18,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import cv2
 import httpx
@@ -27,6 +27,12 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from rich.console import Console
+from rich.table import Table
+
+from scripts.local_video_driver import (
+    classify_hybrid_shot,
+    run_local_comfy_wan22_stage,
+)
 
 from scripts.media_utils import (
     get_episode_dir,
@@ -155,6 +161,9 @@ async def run_google_flow_cdp_stage(
     ep_dir: Path,
     sdir: Path,
     stage: str,
+    only_shots: Optional[List[str]] = None,
+    force: bool = False,
+    grid_mode: str = "auto",
 ) -> None:
     """
     Delegates directly to `scripts/flow_browser_zero_token.mjs` over Chrome CDP port 9222
@@ -174,6 +183,12 @@ async def run_google_flow_cdp_stage(
         "--phase",
         phase,
     ]
+    if phase == "images" and grid_mode:
+        cmd.extend(["--grid-mode", grid_mode])
+    if only_shots:
+        cmd.extend(["--only", ",".join(only_shots)])
+    if force:
+        cmd.append("--force")
     env = dict(os.environ)
     env["FLOW_CDP_URL"] = cdp_url
     res = await asyncio.to_thread(subprocess.run, cmd, env=env)
@@ -284,12 +299,19 @@ async def orchestrate_flow_stage(
     stage: str,
     override_provider: str | None,
     strict_provider: bool,
+    only_shots_arg: str | None = None,
+    force: bool = False,
+    dry_run: bool = False,
+    grid_mode: str = "auto",
 ) -> None:
     cfg = load_studio_config(series_slug)
     sdir = get_series_dir(series_slug)
     ep_dir = get_episode_dir(series_slug, episode_id)
     sb_path = ep_dir / "compiled_storyboard.json"
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
+
+    only_set = {s.strip() for s in only_shots_arg.split(",") if s.strip()} if only_shots_arg else None
+    only_list = [s["shot_id"] for s in sb["shots"] if s["shot_id"] in only_set] if only_set else None
 
     vid_cfg = cfg["providers"]["video_image"]
     chain = [override_provider] if override_provider else list(vid_cfg["fallback_chain"])
@@ -309,6 +331,10 @@ async def orchestrate_flow_stage(
             if prov == "google-flow-cdp":
                 flow_opts = vid_cfg["options"]["google-flow-cdp"]
                 cdp_url = os.getenv("FLOW_CDP_URL") or flow_opts["cdp_url"]
+                if dry_run:
+                    console.print(f"[cyan]🧪 Dry-run google-flow-cdp ({stage}): {len(only_list or sb['shots'])} shots[/cyan]")
+                    chosen = "google-flow-cdp"
+                    break
                 if not await is_cdp_reachable(cdp_url) and not flow_opts.get("auto_launch_isolated_chrome", True):
                     raise RuntimeError(f"Chrome CDP port not open at {cdp_url}; run scripts\\open_chrome_flow.cmd")
                 await run_google_flow_cdp_stage(
@@ -318,8 +344,126 @@ async def orchestrate_flow_stage(
                     ep_dir,
                     sdir,
                     stage,
+                    only_shots=only_list,
+                    force=force,
+                    grid_mode=grid_mode,
                 )
                 chosen = "google-flow-cdp"
+                break
+            elif prov == "local-comfy-wan22":
+                wan_opts = vid_cfg["options"]["local-comfy-wan22"]
+                if stage == "keyframes":
+                    renders_dir = ep_dir / "renders"
+                    target_shots = [s for s in sb["shots"] if not only_set or s["shot_id"] in only_set]
+                    missing = [s["shot_id"] for s in target_shots if not (renders_dir / f"{s['shot_id']}_start.png").exists()]
+                    if missing and wan_opts.get("keyframes_delegate") == "google-flow-cdp" and not dry_run:
+                        flow_opts = vid_cfg["options"]["google-flow-cdp"]
+                        cdp_url = os.getenv("FLOW_CDP_URL") or flow_opts["cdp_url"]
+                        await run_google_flow_cdp_stage(
+                            cdp_url,
+                            int(conc.get("flow_cdp_parallel_tabs", 2)),
+                            sb["shots"],
+                            ep_dir,
+                            sdir,
+                            stage,
+                            only_shots=only_list,
+                            force=force,
+                            grid_mode=grid_mode,
+                        )
+                        chosen = "local-comfy-wan22 (keyframes via google-flow-cdp)"
+                        break
+                await asyncio.to_thread(
+                    run_local_comfy_wan22_stage,
+                    wan_opts,
+                    sb["shots"],
+                    ep_dir,
+                    sdir,
+                    stage,
+                    only_shots=only_set,
+                    force=force,
+                    dry_run=dry_run,
+                )
+                chosen = "local-comfy-wan22"
+                break
+            elif prov == "hybrid-local-omni":
+                hybrid_opts = vid_cfg["options"]["hybrid-local-omni"]
+                if stage == "keyframes":
+                    kf_prov = hybrid_opts.get("keyframes_provider", "google-flow-cdp")
+                    if dry_run:
+                        console.print(f"[cyan]🧪 Dry-run hybrid-local-omni keyframes -> {kf_prov}[/cyan]")
+                        chosen = f"hybrid-local-omni ({kf_prov})"
+                        break
+                    flow_opts = vid_cfg["options"][kf_prov]
+                    cdp_url = os.getenv("FLOW_CDP_URL") or flow_opts["cdp_url"]
+                    await run_google_flow_cdp_stage(
+                        cdp_url,
+                        int(conc.get("flow_cdp_parallel_tabs", 2)),
+                        sb["shots"],
+                        ep_dir,
+                        sdir,
+                        stage,
+                        only_shots=only_list,
+                        force=force,
+                        grid_mode=grid_mode,
+                    )
+                    chosen = "hybrid-local-omni"
+                    break
+
+                target_shots = [s for s in sb["shots"] if not only_set or s["shot_id"] in only_set]
+                local_ids: List[str] = []
+                omni_ids: List[str] = []
+                route_tbl = Table(title=f"🔀 Hybrid Local + Omni Routing ({episode_id})")
+                route_tbl.add_column("Shot", style="cyan")
+                route_tbl.add_column("Provider", style="bold")
+                route_tbl.add_column("Reason", style="dim")
+
+                for shot in target_shots:
+                    target_prov, reason = classify_hybrid_shot(shot, hybrid_opts)
+                    sid = shot["shot_id"]
+                    if target_prov == "local-comfy-wan22":
+                        local_ids.append(sid)
+                        route_tbl.add_row(sid, "[green]local-comfy-wan22 ($0)[/green]", reason)
+                    else:
+                        omni_ids.append(sid)
+                        route_tbl.add_row(sid, "[magenta]google-flow-cdp (Omni)[/magenta]", reason)
+
+                console.print(route_tbl)
+                total_t = max(1, len(target_shots))
+                saved_pct = (len(local_ids) / float(total_t)) * 100.0
+                console.print(
+                    f"[bold cyan]📊 Hybrid Split:[/bold cyan] {len(local_ids)}/{len(target_shots)} local Wan 2.2 ({saved_pct:.1f}% Omni credit saved) | "
+                    f"{len(omni_ids)}/{len(target_shots)} Omni Hero shots"
+                )
+
+                if local_ids:
+                    await asyncio.to_thread(
+                        run_local_comfy_wan22_stage,
+                        vid_cfg["options"]["local-comfy-wan22"],
+                        sb["shots"],
+                        ep_dir,
+                        sdir,
+                        stage,
+                        only_shots=set(local_ids),
+                        force=force,
+                        dry_run=dry_run,
+                    )
+                if omni_ids:
+                    if dry_run:
+                        console.print(f"[magenta]🧪 Dry-run Omni subset (--only): {','.join(omni_ids)}[/magenta]")
+                    else:
+                        flow_opts = vid_cfg["options"]["google-flow-cdp"]
+                        cdp_url = os.getenv("FLOW_CDP_URL") or flow_opts["cdp_url"]
+                        await run_google_flow_cdp_stage(
+                            cdp_url,
+                            int(conc.get("flow_cdp_parallel_tabs", 2)),
+                            sb["shots"],
+                            ep_dir,
+                            sdir,
+                            stage,
+                            only_shots=omni_ids,
+                            force=force,
+                        )
+                chosen = "hybrid-local-omni"
                 break
             elif prov == "gemini-api":
                 await run_gemini_api_stage(
@@ -351,24 +495,43 @@ async def orchestrate_flow_stage(
     if not chosen:
         raise RuntimeError(f"All video/image providers failed for stage '{stage}'")
 
-    sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not dry_run:
+        sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     console.print(
-        f"[bold green]✔ Stage 4 ({stage}) completed across {len(sb['shots'])} shots via provider '{chosen}'[/bold green]"
+        f"[bold green]✔ Stage 4 ({stage}) completed across {len(only_list or sb['shots'])} shots via provider '{chosen}'[/bold green]"
     )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Multi-threaded Google Flow CDP / Gemini / 3D Animatic Driver")
+    parser = argparse.ArgumentParser(description="Multi-threaded Google Flow CDP / Local Wan 2.2 / Hybrid / Gemini / 3D Animatic Driver")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--stage", choices=["keyframes", "veo"], required=True)
-    parser.add_argument("--provider", default=None, choices=["google-flow-cdp", "gemini-api", "animatic-3d"])
+    parser.add_argument(
+        "--provider",
+        default=None,
+        choices=["google-flow-cdp", "local-comfy-wan22", "hybrid-local-omni", "gemini-api", "animatic-3d"],
+    )
+    parser.add_argument("--only", default=None, help="Comma-separated shot IDs")
+    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="auto", help="Phase 1 image batching mode when using google-flow-cdp")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--strict-provider", action="store_true")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
     asyncio.run(
-        orchestrate_flow_stage(cfg["active_series"], args.episode, args.stage, args.provider, args.strict_provider)
+        orchestrate_flow_stage(
+            cfg["active_series"],
+            args.episode,
+            args.stage,
+            args.provider,
+            args.strict_provider,
+            only_shots_arg=args.only,
+            force=args.force,
+            dry_run=args.dry_run,
+            grid_mode=args.grid_mode,
+        )
     )
 
 

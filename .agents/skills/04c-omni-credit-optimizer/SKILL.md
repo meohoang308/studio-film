@@ -44,6 +44,7 @@ Before `scripts/flow_browser_zero_token.mjs` clicks `Bắt đầu tạo` on any 
 ## 3. Additional Credit-Saving Techniques
 
 - **2-in-1 Multi-Beat Tail Reuse**: When a speaking `6s/8s` Omni clip ends with `>= 1.8s` of clean silent reaction, slice that tail in Remotion instead of burning a separate reaction video call.
+- **Omni `360p` Generation -> Free `<= 10s` `1080p/720p` Upscale (`0 credits`, ~66.7% savings)**: Always generate `Omni 1.2 Flash` clips (`4s | 6s | 8s`, strictly `<= 10s`) at **`360p`** (`1 credit/sec` instead of `3 credits/sec` at `720p`), then download via the **highest FREE (`0-credit`) upscale option** (`1080p` -> `720p` -> `Gốc`/`Original` -> `360p`). `forbid_paid_upscale: true` hard-blocks `4K`/`2160p` or any paid credit badge before clicking Download.
 - **Phase 1 `2x2` Master Grid Compression (`slice_storyboard_grids.py`)**: Group up to 4 same-room shots into 1 `Nano Banana Pro 2K` `2x2` grid generation to cut Phase 1 image calls by up to **75%** while locking lighting & character scale identically across all 4 panels.
 - **Selective Cache Reuse CLI**:
   ```powershell
