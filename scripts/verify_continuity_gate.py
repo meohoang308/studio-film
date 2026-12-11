@@ -459,7 +459,7 @@ def run_video_qc_parallel(series_slug: str, episode_id: str) -> None:
     # Run 04d temporal pear-shape, Dog>Cat ratio & strict 0-watermark audit
     from scripts.verify_perceptual_and_master_qc import run_video_perceptual_qc
 
-    v_rep_04d, v_fail_04d = run_video_perceptual_qc(sb, ep_dir, "renders", allow_watermark=False, workers=workers)
+    v_rep_04d, v_fail_04d, _ = run_video_perceptual_qc(sb, ep_dir, "renders", allow_watermark=False, workers=workers)
     if v_fail_04d:
         console.print(f"[bold red]✘ GATE 3B [04d VIDEO QC] FAILED ({len(v_fail_04d)} shot(s)): {v_fail_04d}[/bold red]")
         for item in v_rep_04d:

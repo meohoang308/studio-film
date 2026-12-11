@@ -7,11 +7,15 @@ description: Portable Dell Precision 7760 (8GB VRAM / <400MB RAM) perceptual con
 
 Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic OpenCV/skimage/SciPy detectors** (`scripts/verify_perceptual_and_master_qc.py`), paired with **automated targeted rerolls** (`scripts/auto_qc_and_reroll.py`) and the **Pro-Draft -> Ultra-Final Credit Protection Gate** (`scripts/flow_browser_zero_token.mjs`).
 
-## 1. Hardware Compatibility (`Dell Precision 7760 · 8GB VRAM` & Desktop Workstations)
-- Uses pure `cv2` (with safe `cv2.ocl.setUseOpenCL(True)` acceleration where supported) + `skimage` + `scipy` + `numpy`.
-- **Zero PyTorch / ONNX Runtime bloat**: peak memory **< 400 MB RAM** and **< 0.3 GB VRAM** (`0 GB VRAM` safe CPU fallback), executing a full 28-shot + vocal + 2-master audit in **~10 seconds**.
+## 1. Hardware Compatibility (`Dell Precision 7760 · 8GB VRAM SM 8.6` & `PC GTX 1080 Ti · 11GB VRAM SM 6.1`)
+- Core detectors run in pure `cv2` + `scipy` + `numpy` + FFmpeg (`< 400 MB` RAM).
+- Upgraded neural QC checks (`vinai/PhoWhisper-medium`, `facebook/dinov2-small`, `google/owlv2-base-patch16-ensemble`) run sequentially inside isolated `.venv-voice` with SM-aware dtype selection:
+  - **SM >= 7.0 (Laptop RTX A4000 8GB)**: `torch.float16`
+  - **SM < 7.0 (Desktop GTX 1080 Ti 11GB SM 6.1)**: `torch.float32` (never `bfloat16` or `flash_attn`, preventing Pascal NaN)
+  - Strict model-by-model load -> `del` + `gc.collect()` + `torch.cuda.empty_cache()` keeps peak VRAM **<= 3.8 GB** on both machines, with automatic fallback to `faster-whisper-small` / CPU if offline or uncached.
+- HuggingFace QC weights cache locally inside `.tools/qc_models/hf_cache/` (excluded from Git via `.tools/`, optional USB copy between PC & laptop).
 
-## 2. Six Deterministic QC Detectors (`scripts/verify_perceptual_and_master_qc.py`)
+## 2. Nine Deterministic + Dual-GPU QC Detectors (`scripts/verify_perceptual_and_master_qc.py` + `scripts/local_vision_physics_qc.py`)
 1. **Cross-Shot Room, Sheepskin Rug, Wooden-Floor & Daytime Color Band Continuity (`1A–1D`)**:
    - **1A**: Verifies canonical oval cream-white sheepskin rug presence (`>= 5%` ROI) on daytime `SET_LIVING` floor-pet shots.
    - **1B**: Compares wood floor 2D Hue-Saturation histograms across shots in the same daytime `set_id` (excluding rug pixels in living room) to reject floor-tile swaps (`sh21` bug).
@@ -21,19 +25,28 @@ Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic
    - Tracks `MUOP_CAM` via lime-green bib + connected orange pear silhouette and `CAU_VANG` via crimson red vest + yellow body.
    - Blocks wide solo speaking keyframes where pet height `< 17%` (prevents Omni zoom-stretching like old `sh02`/`sh04`).
    - Detects mid-clip cat vertical stretching (`h/w > 1.78` or `growth > 1.62x`) and upright height inversion where `CAU_VANG < MUOP_CAM`.
-3. **Temporal Background Stability, Strict Frame-0 Pixel Lock & Cross-Shot Matrix (`04d-v2`)**:
-   - Samples `0.0s, 0.4s, 2.2s, 4.5s, 6.8s` to block Frame-0 zoom/reframes (`F0_MAE > 9.5` -> `[04d-F0-REFRAME]`, triggering `04e` `Frames-to-Video` fallback), mid-clip camera cuts (`internal_mae > 42`), intra-clip color fade/darken (`|ΔS| > 7, |ΔV| > 8`), and same-setup pet height-% inflation (`max/min > 1.45x`).
-   - Enforces All-Zone Color Continuity (`SET_HALLWAY`, `SET_FOYER`, `SET_LIVING`, `SET_KITCHEN`, including `MACRO_INSERT` & `HIGH_ANGLE_PERCH`) and pairwise consecutive same-set color smoothness (`|ΔS| <= 8, |ΔV| <= 9, |Δ(R-B)| <= 7`).
+3. **Temporal Background Stability, Frame-0 Pixel Lock & Cross-Shot Matrix (`04d-v2`)**:
+   - Samples `0%, 25%, 50%, 75%, 96%` timestamps (`F0_MAE <= 9.5` native / `<= 22.0` in `360p->720p/1080p` upscaled mode), blocking mid-clip cuts (`internal_mae > 42`), intra-clip color drift (`|ΔS| > 8, |ΔV| > 9`), and same-setup pet height-% inflation (`max/min > 1.45x`).
+   - Enforces All-Zone Color Continuity (`SET_HALLWAY`, `SET_FOYER`, `SET_LIVING`, `SET_KITCHEN`) and pairwise consecutive same-set color smoothness (`|ΔS| <= 8, |ΔV| <= 9, |Δ(R-B)| <= 7`).
 4. **Google `✦` Sparkle Watermark Detector**:
    - Scans bottom-right `✦` zone scaled to `720x1280` (`peak_diff > 55` and `bright_px >= 18`).
    - Allowed in `video-draft` (`renders_draft/` on Pro accounts), **strictly forbidden** in `video-final` (`renders/` on Ultra `acc1`).
 5. **Gate 4 Master Delivery QC (`episode_master_9x16.mp4` & `episode_master_16x9.mp4`)**:
-   - **Sharpness (`Laplacian Variance >= 60.0`)**: instantly catches blurry CSS/layout compositions (such as the old Flexbox overlap on `16x9`).
-   - **Color-Space Lock (`yuv420p` + `bt709`)**: prevents `yuvj420p/bt470bg` player shifts.
+   - **Sharpness (`Laplacian Variance >= 60.0`)** & **Color-Space Lock (`yuv420p` + `bt709`)**.
+   - **FFmpeg EBU R128 Forensic Audio (`-14.0 ± 2.0 LUFS`, `True Peak <= -0.8 dBTP`)** + `freezedetect` segment check.
    - **Raw Omni RGB Match**: enforces per-channel `abs(mean_diff) <= 4.0 / 255` vs original Google Omni clips.
-6. **Vocal Timbre, Pitch & Northern Speaker Consistency (`--mode vocal` + included in `video-draft` / `video-final` / `approve-draft` / `all`)**:
-   - Decodes `16 kHz` mono speech PCM via FFmpeg (`< 50 MB` RAM) -> extracts 24-band log-Mel `12-dim` MFCC vector (`scipy.fftpack.dct`) + voiced autocorrelation `F0` median (`95–450 Hz`).
-   - Flags `[04d-VOICE-DRIFT]` if speaker timbre drops against reference `@VOICE_<CODE>` (`cos_ref < -0.05`) OR deviates from the speaker's episode median (`cos_ep_med < 0.82` or pitch jump `> 1.25x` / `< 0.74x`), catching dialect/shouting breaks like old `sh27` before `PRO_DRAFT_APPROVED.flag` can pass!
+6. **Vocal Timbre, Pitch, Silence & BS-RoFormer SNR (`--mode vocal`)**:
+   - Decodes `16 kHz` mono speech PCM -> 12-dim MFCC + `F0` median (`[04d-VOICE-DRIFT]`).
+   - FFmpeg `silencedetect` rejects dead/muted spoken clips (`[04d-VOICE-DEAD-SILENCE]`) and checks BS-RoFormer stem `vocal_snr_db` (`[04d-VOICE-BGM-BLEED]`).
+7. **PhoWhisper-medium Vietnamese ASR Hard Gate (`scripts/local_voice_timbre_lock.py`)**:
+   - Runs `vinai/PhoWhisper-medium` (with automatic `faster-whisper-small` fallback) over locked `*_vocal.mp3` clips (`--asr-only` supported).
+   - Flags severe script divergence (`[04d-VOICE-ASR-MISMATCH]` when `word_overlap < 0.45`) and tail-repeat hallucinations (`[04d-VOICE-ASR-REPEAT]` when `len_ratio > 1.55`).
+8. **FFmpeg `freezedetect` + Speaking Visual Motion Check**:
+   - Flags stuck/frozen tails (`>= 2.0s`, `[04d-VIDEO-FREEZE]`) and zero-motion speaking clips (`speech_motion_mae < 0.8`, `[04d-STATIC-SPEAKER]`).
+9. **Dual-GPU DINOv2 Clay-Drift + OWLv2 Physical Object Counter + `4×4` Visual Audit Strips (`--mode video-physics` / `all`)**:
+   - `facebook/dinov2-small` catches mid-clip style/morph jumps (`[04d-CLAY-DRIFT]`).
+   - `google/owlv2-base-patch16-ensemble` counts expected physical props (`vase == 1`, cast counts) across sampled frames to catch prop duplication (`[04d-OBJ-DUPLICATE]`, e.g. 2 celadon vases).
+   - Exports compact `4-clip × 4-frame` visual strips to `dist/video_audit_all_p*.png` (and `dist/video_audit_flagged.png` when warnings/errors occur).
 
 ## 3. Zero-Waste `Pro-Draft -> Ultra-Final` Workflow (Watermark Policy Compliant)
 Do **NOT** strip Google `✦` watermarks with local `delogo`/inpainting (hurts texture quality and breaks untouched bitstream invariance). Instead, protect `Ultra` credits strictly in 3 steps:

@@ -290,7 +290,7 @@
       ],
       "options": {
         "local-cv-qc": {
-          "description": "Zero-token local OpenCV Scale/Exposure check + Laplacian Chain-Frame + Contact Sheet (100% untouched raw Veo video color)",
+          "description": "Zero-token Dual-GPU (GTX 1080 Ti SM 6.1 + Dell 7760 RTX A4000 8GB SM 8.6) OpenCV + FFmpeg freeze/silence/True-Peak + PhoWhisper ASR + DINOv2 clay-drift + OWLv2 object-count + 4x4 visual strips (100% untouched raw Veo video color)",
           "enable_lab_histogram_match": false,
           "temporal_fps_sample": 2.0,
           "tail_artifact_window_sec": 0.45
@@ -344,6 +344,12 @@
       "cfg_rate": 0.7,
       "length_adjust": 1.0,
       "enable_whisper_asr_qc": true,
+      "asr_engine": "phowhisper-medium",
+      "phowhisper_model_id": "vinai/PhoWhisper-medium",
+      "asr_min_word_overlap": 0.72,
+      "asr_max_len_ratio": 1.55,
+      "min_vocal_snr_db": 2.0,
+      "qc_cache_dir": ".tools/qc_models",
       "whisper_model": "small",
       "whisper_compute_type": "int8"
     },
@@ -357,6 +363,34 @@
     "final_true_peak_dbtp": -1.0,
     "safe_playback_rate_min": 0.94,
     "safe_playback_rate_max": 1.0
+  },
+  "vision_physics_qc": {
+    "enabled": true,
+    "venv_python": ".venv-voice/Scripts/python.exe",
+    "qc_cache_dir": ".tools/qc_models",
+    "max_vram_mb": 3800,
+    "sample_fracs": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      0.96
+    ],
+    "f0_mae_max_native": 9.5,
+    "f0_mae_max_360p_upscaled": 22.0,
+    "enable_dinov2_clay_drift": true,
+    "dinov2_model_id": "facebook/dinov2-small",
+    "dinov2_warn_cosine": 0.76,
+    "dinov2_fail_cosine": 0.68,
+    "enable_owlv2_object_count": true,
+    "owlv2_model_id": "google/owlv2-base-patch16-ensemble",
+    "owlv2_score_threshold": 0.26,
+    "enable_mouth_activity_check": true,
+    "enable_ffmpeg_freeze_silence": true,
+    "freeze_min_duration_sec": 2.0,
+    "silence_noise_db": -38.0,
+    "max_silence_ratio_spoken": 0.78,
+    "export_visual_audit_strips": true
   },
   "video_standards": {
     "fps": 24,

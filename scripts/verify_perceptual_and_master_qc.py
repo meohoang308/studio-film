@@ -28,6 +28,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -517,36 +518,118 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
 
 
 # ---------------------------------------------------------------------------
-# Phase 2 Video Continuity + Watermark QC (Detectors 2 + 3 + 4)
+# Phase 2 Video Continuity + Watermark + FFmpeg Forensics QC
 # ---------------------------------------------------------------------------
-def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool]) -> Dict[str, Any]:
-    shot, ep_dir, video_dir, allow_watermark = args_tuple
+def _probe_ffmpeg_freeze(mp4: Path, ffmpeg_bin: str, min_dur: float = 2.0) -> List[float]:
+    """Detects frozen video segments >= min_dur using FFmpeg freezedetect."""
+    proc = subprocess.run(
+        [
+            ffmpeg_bin, "-hide_banner", "-nostats", "-i", str(mp4),
+            "-vf", f"freezedetect=n=-60dB:d={min_dur:.2f}",
+            "-an", "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="ignore",
+        check=False,
+    )
+    return [round(float(m), 2) for m in re.findall(r"freeze_duration:\s*([0-9]+(?:\.[0-9]+)?)", proc.stderr or "")]
+
+
+def _probe_ffmpeg_silence(media: Path, ffmpeg_bin: str, noise_db: float = -38.0, min_dur: float = 0.35) -> Dict[str, float]:
+    """Measures duration, total silence duration, and silence ratio via FFmpeg silencedetect."""
+    proc = subprocess.run(
+        [
+            ffmpeg_bin, "-hide_banner", "-nostats", "-i", str(media),
+            "-vn", "-af", f"silencedetect=n={noise_db:.1f}dB:d={min_dur:.2f}",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="ignore",
+        check=False,
+    )
+    stderr = proc.stderr or ""
+    dur_sec = 0.0
+    m_dur = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", stderr)
+    if m_dur:
+        dur_sec = int(m_dur.group(1)) * 3600 + int(m_dur.group(2)) * 60 + float(m_dur.group(3))
+    sil_durs = [float(x) for x in re.findall(r"silence_duration:\s*([0-9]+(?:\.[0-9]+)?)", stderr)]
+    # Handle trailing silence still open at EOF (silence_start without matching silence_duration)
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9]+(?:\.[0-9]+)?)", stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9]+(?:\.[0-9]+)?)", stderr)]
+    total_sil = sum(sil_durs)
+    if len(starts) > len(ends) and dur_sec > starts[-1]:
+        total_sil += max(0.0, dur_sec - starts[-1])
+    total_sil = min(dur_sec, total_sil) if dur_sec > 0 else total_sil
+    sil_ratio = (total_sil / dur_sec) if dur_sec > 0.05 else 0.0
+    return {
+        "duration_sec": round(dur_sec, 2),
+        "silence_sec": round(total_sil, 2),
+        "silence_ratio": round(sil_ratio, 3),
+        "active_speech_sec": round(max(0.0, dur_sec - total_sil), 2),
+    }
+
+
+def _probe_ffmpeg_loudness_true_peak(mp4: Path, ffmpeg_bin: str) -> Dict[str, Optional[float]]:
+    """Measures EBU R128 Integrated Loudness (LUFS) & True Peak (dBTP)."""
+    proc = subprocess.run(
+        [
+            ffmpeg_bin, "-hide_banner", "-nostats", "-i", str(mp4),
+            "-vn", "-filter_complex", "ebur128=peak=true",
+            "-f", "null", "-",
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="ignore",
+        check=False,
+    )
+    stderr = proc.stderr or ""
+    # Parse final Summary section (last match of I: ... LUFS and Peak: ... dBFS)
+    m_i = re.findall(r"Summary:[\s\S]*?\bI:\s*(-?\d+(?:\.\d+)?)\s*LUFS", stderr)
+    m_tp = re.findall(r"True peak:[\s\S]*?\bPeak:\s*(-?\d+(?:\.\d+)?)\s*dBFS", stderr)
+    return {
+        "integrated_lufs": round(float(m_i[-1]), 2) if m_i else None,
+        "true_peak_dbtp": round(float(m_tp[-1]), 2) if m_tp else None,
+    }
+
+
+def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, Dict[str, Any]]) -> Dict[str, Any]:
+    shot, ep_dir, video_dir, allow_watermark, f0_mae_max, vphys_cfg = args_tuple
     sid = shot["shot_id"]
     tier = shot.get("video_render_tier") or ""
     if tier in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT"):
-        return {"shot_id": sid, "pass": True, "skipped": True, "tier": tier, "errors": [], "metrics": {}}
+        return {"shot_id": sid, "pass": True, "skipped": True, "tier": tier, "errors": [], "warnings": [], "metrics": {}}
 
     mp4 = video_dir / f"{sid}_raw.mp4"
     kf_path = ep_dir / "renders" / f"{sid}_start.png"
     errs: List[str] = []
+    warns: List[str] = []
     metrics: Dict[str, Any] = {"video_path": str(mp4.name)}
 
     if not mp4.exists():
-        return {"shot_id": sid, "pass": False, "errors": [f"Missing video file {mp4.name}"], "metrics": metrics}
+        return {"shot_id": sid, "pass": False, "errors": [f"Missing video file {mp4.name}"], "warnings": [], "metrics": metrics}
 
     if mp4.stat().st_size < 400_000:
-        return {"shot_id": sid, "pass": False, "errors": [f"[04d-CORRUPT-MP4] {mp4.name} too small ({mp4.stat().st_size // 1024} KB < 400 KB — likely image/truncated download)"], "metrics": metrics}
+        return {"shot_id": sid, "pass": False, "errors": [f"[04d-CORRUPT-MP4] {mp4.name} too small ({mp4.stat().st_size // 1024} KB < 400 KB — likely image/truncated download)"], "warnings": [], "metrics": metrics}
 
     cap = cv2.VideoCapture(str(mp4))
     if not cap.isOpened():
-        return {"shot_id": sid, "pass": False, "errors": [f"Cannot open {mp4.name}"], "metrics": metrics}
+        return {"shot_id": sid, "pass": False, "errors": [f"Cannot open {mp4.name}"], "warnings": [], "metrics": metrics}
 
     fps = float(cap.get(cv2.CAP_PROP_FPS) or 24.0)
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or int(fps * 4))
     dur = total_frames / max(1.0, fps)
     metrics["duration_sec"] = round(dur, 2)
 
-    sample_times = [min(max(0.0, dur - 0.15), t) for t in (0.0, 0.4, 2.2, 4.5, 6.8)]
+    fracs = vphys_cfg.get("sample_fracs") or [0.0, 0.25, 0.5, 0.75, 0.96]
+    sample_times = [
+        min(max(0.0, dur - 0.15), (max(0.35 if dur > 1.2 else 0.0, dur * float(fr)) if idx == 1 else dur * float(fr)))
+        for idx, fr in enumerate(fracs)
+    ]
     sampled_small: List[np.ndarray] = []
     sampled_full: List[Tuple[float, np.ndarray]] = []
     for t_sec in sample_times:
@@ -558,7 +641,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool]) -> Dic
     cap.release()
 
     if len(sampled_full) < 2:
-        return {"shot_id": sid, "pass": False, "errors": ["Too few readable frames in video clip"], "metrics": metrics}
+        return {"shot_id": sid, "pass": False, "errors": ["Too few readable frames in video clip"], "warnings": [], "metrics": metrics}
 
     # 3A. Temporal Stability & Frame-0 Drift
     adj_maes = [float(np.abs(sampled_small[i + 1] - sampled_small[i]).mean()) for i in range(len(sampled_small) - 1)]
@@ -580,13 +663,27 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool]) -> Dic
         f0_dval = abs(float(f0_hsv[:, :, 2].mean()) - float(kf_hsv[:, :, 2].mean()))
         metrics["f0_dsat"] = round(f0_dsat, 1)
         metrics["f0_dval"] = round(f0_dval, 1)
-        # Skill 04e Strict Frame-0 Pixel-Lock (`F0_MAE <= 9.5`, catches Omni stochastic zoom/reframe!)
-        if f0_mae > 9.5:
-            errs.append(f"[04d-F0-REFRAME] Frame-0 pixel-lock broken vs start.png (F0_MAE={f0_mae:.1f} > 9.5 — reroll or use Frames mode!)")
+        # Skill 04e Strict Frame-0 Pixel-Lock (`<= f0_mae_max`: 9.5 native, 22.0 360p-upscaled)
+        if f0_mae > f0_mae_max:
+            errs.append(f"[04d-F0-REFRAME] Frame-0 pixel-lock broken vs start.png (F0_MAE={f0_mae:.1f} > {f0_mae_max:.1f} — reroll or use Frames mode!)")
         if f0_dsat > 7.5 or f0_dval > 8.5:
             errs.append(f"[04d-F0-COLOR] Frame-0 color shifted vs start.png (dSat={f0_dsat:.1f}, dVal={f0_dval:.1f})")
 
     ct = (shot.get("camera_shot_type") or "").upper()
+    if bool(vphys_cfg.get("enable_ffmpeg_freeze_silence", True)) and ct not in ("TOP_DOWN_INSERT",):
+        min_frz = float(vphys_cfg.get("freeze_min_duration_sec", 2.0))
+        frz_durs = _probe_ffmpeg_freeze(mp4, get_ffmpeg_bin(), min_dur=min_frz)
+        metrics["freeze_durations_sec"] = frz_durs
+        metrics["max_freeze_sec"] = max(frz_durs) if frz_durs else 0.0
+        if frz_durs and max(frz_durs) >= min_frz:
+            errs.append(f"[04d-VIDEO-FREEZE] Frozen video segment detected ({max(frz_durs):.2f}s >= {min_frz:.1f}s)")
+
+    has_speaker = any(c.get("mouth_state") == "speaking" for c in shot.get("characters_left_to_right", []))
+    if has_speaker and bool(vphys_cfg.get("enable_mouth_activity_check", True)) and len(adj_maes) >= 2:
+        speech_motion = max(adj_maes[1:])
+        metrics["speech_motion_mae"] = round(speech_motion, 2)
+        if speech_motion < 0.8:
+            errs.append(f"[04d-STATIC-SPEAKER] Speaking shot shows virtually zero visual motion (speech_motion_mae={speech_motion:.2f} < 0.8)")
     rz = (shot.get("room_zone") or "").lower()
     set_id = (shot.get("set_id") or "").upper()
     cut_thresh = 52.0 if set_id == "SET_HALLWAY" else 42.0
@@ -657,7 +754,225 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool]) -> Dic
                 if db[1] > mb[1] + int(0.03 * fh) and db[3] < mb[3] * 0.92:
                     errs.append(f"[04d-SCALE] Video t={t_s:.1f}s CAU_VANG lower & shorter than MUOP_CAM ({db[3]/fh:.1%} < {mb[3]/fh:.1%})")
 
-    return {"shot_id": sid, "pass": len(errs) == 0, "errors": errs, "metrics": metrics}
+    return {"shot_id": sid, "pass": len(errs) == 0, "errors": errs, "warnings": warns, "metrics": metrics}
+
+
+def _infer_expected_objects(shot: Dict[str, Any]) -> Dict[str, int]:
+    """Infers expected physical objects/characters per shot for zero-shot OWLv2 counting."""
+    prompt_txt = " ".join(
+        str(shot.get(k) or "") for k in ("nano_banana_start_prompt", "veo_prompt", "raw_action_detail")
+    ).lower()
+    props = [str(p).lower() for p in shot.get("active_prop_ids", [])]
+    is_broken_vase = any(k in prompt_txt for k in ("shatter", "broken", "shards", "smashed", "falling", "tipping", "mid-air", "crashes"))
+    has_vase = (not is_broken_vase) and (
+        ("prop_binh_gom" in props)
+        or ("celadon" in prompt_txt and "vase" in prompt_txt)
+        or ("ceramic vase" in prompt_txt)
+        or ("binh gom" in prompt_txt)
+    )
+    expected: Dict[str, int] = {}
+    if has_vase:
+        expected["vase"] = 1
+    chars = shot.get("characters_left_to_right", [])
+    cats = sum(1 for c in chars if c.get("id") in ("char_muop_cam", "char_xam_dai_ca"))
+    dogs = sum(1 for c in chars if c.get("id") == "char_cau_vang")
+    people = sum(1 for c in chars if c.get("id") in ("char_ba_noi", "char_me_vuong", "char_bo_coi"))
+    if cats > 0:
+        expected["cat"] = cats
+    if dogs > 0:
+        expected["dog"] = dogs
+    if people > 0:
+        expected["person"] = people
+    return expected
+
+
+def export_video_audit_strips(
+    shots: List[Dict[str, Any]],
+    reports_by_sid: Dict[str, Dict[str, Any]],
+    ep_dir: Path,
+    video_dir: Path,
+) -> Dict[str, Any]:
+    """Renders compact 4-clip x 4-frame visual audit sheets into dist/video_audit_*.png."""
+    dist_dir = ep_dir / "dist"
+    dist_dir.mkdir(parents=True, exist_ok=True)
+    panel_w, panel_h, header_h, pad = 270, 480, 42, 8
+    cols = 4  # 4 frames per clip: 0%, 33%, 66%, 96%
+
+    rendered_rows: List[Tuple[str, np.ndarray, bool]] = []
+    for sh in shots:
+        sid = sh["shot_id"]
+        rep = reports_by_sid.get(sid)
+        if not rep or rep.get("skipped"):
+            continue
+        mp4 = video_dir / f"{sid}_raw.mp4"
+        if not mp4.exists():
+            continue
+        cap = cv2.VideoCapture(str(mp4))
+        if not cap.isOpened():
+            continue
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 24.0)
+        tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or int(fps * 4))
+        dur = tot / max(1.0, fps)
+        panels: List[np.ndarray] = []
+        for fr in (0.0, 0.33, 0.66, 0.96):
+            t_sec = min(max(0.0, dur - 0.15), dur * fr)
+            cap.set(cv2.CAP_PROP_POS_MSEC, t_sec * 1000.0)
+            ok, frm = cap.read()
+            if ok and frm is not None:
+                panels.append(cv2.resize(frm, (panel_w, panel_h), interpolation=cv2.INTER_AREA))
+            else:
+                panels.append(np.zeros((panel_h, panel_w, 3), dtype=np.uint8))
+        cap.release()
+
+        row_w = cols * panel_w + (cols + 1) * pad
+        row_img = np.full((header_h + panel_h + pad, row_w, 3), 24, dtype=np.uint8)
+        for ci, p in enumerate(panels):
+            x0 = pad + ci * (panel_w + pad)
+            row_img[header_h : header_h + panel_h, x0 : x0 + panel_w] = p
+
+        m = rep.get("metrics", {})
+        status = "FAIL" if not rep.get("pass") else ("WARN" if rep.get("warnings") else "PASS")
+        color = (60, 60, 240) if status == "FAIL" else ((0, 200, 255) if status == "WARN" else (80, 220, 120))
+        dino_s = f"{m['dino_min_cos_vs_f0']:.2f}" if "dino_min_cos_vs_f0" in m else "-"
+        vase_c = (m.get("owl_max_counts") or {}).get("vase", "-")
+        f0_s = f"{m['f0_mae']:.1f}" if "f0_mae" in m else "-"
+        hdr = f"{sid} | {status} | F0_MAE={f0_s} | DINO={dino_s} | vase_max={vase_c}"
+        cv2.putText(row_img, hdr[:82], (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2, cv2.LINE_AA)
+        is_flagged = (not rep.get("pass")) or bool(rep.get("warnings"))
+        rendered_rows.append((sid, row_img, is_flagged))
+
+    pages: List[str] = []
+    for p_idx in range(0, len(rendered_rows), 4):
+        chunk = rendered_rows[p_idx : p_idx + 4]
+        sheet = np.vstack([r[1] for r in chunk])
+        out_p = dist_dir / f"video_audit_all_p{(p_idx // 4) + 1:02d}.png"
+        cv2.imwrite(str(out_p), sheet)
+        pages.append(str(out_p.name))
+
+    flagged_rows = [r[1] for r in rendered_rows if r[2]]
+    flagged_file = None
+    if flagged_rows:
+        out_f = dist_dir / "video_audit_flagged.png"
+        cv2.imwrite(str(out_f), np.vstack(flagged_rows[:8]))
+        flagged_file = str(out_f.name)
+
+    return {"strip_pages": pages, "flagged_strip": flagged_file, "total_clips": len(rendered_rows)}
+
+
+def run_vision_physics_subcheck(
+    sb: Dict[str, Any],
+    ep_dir: Path,
+    video_dir: Path,
+    reports: List[Dict[str, Any]],
+    cfg: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Invokes Dual-GPU DINOv2 + OWLv2 helper in .venv-voice on 5 sampled frames per clip."""
+    vphys = cfg.get("vision_physics_qc", {})
+    venv_rel = str(vphys.get("venv_python", ".venv-voice/Scripts/python.exe"))
+    venv_py = Path(venv_rel) if Path(venv_rel).is_absolute() else (Path(__file__).resolve().parent.parent / venv_rel)
+    helper_py = Path(__file__).resolve().parent / "local_vision_physics_qc.py"
+    if not venv_py.exists() or not helper_py.exists():
+        return {"status": "skipped_missing_venv_or_helper"}
+
+    cache_rel = str(vphys.get("qc_cache_dir", ".tools/qc_models"))
+    cache_dir = (Path(cache_rel) if Path(cache_rel).is_absolute() else (Path(__file__).resolve().parent.parent / cache_rel)) / "hf_cache"
+    fracs = vphys.get("sample_fracs") or [0.0, 0.25, 0.5, 0.75, 0.96]
+    shot_map = {s["shot_id"]: s for s in sb.get("shots", [])}
+    rep_map = {r["shot_id"]: r for r in reports}
+
+    with tempfile.TemporaryDirectory(prefix="vphys_qc_") as tmp:
+        tmp_dir = Path(tmp)
+        clips_payload: List[Dict[str, Any]] = []
+        for rep in reports:
+            sid = rep["shot_id"]
+            if rep.get("skipped"):
+                continue
+            mp4 = video_dir / f"{sid}_raw.mp4"
+            if not mp4.exists() or mp4.stat().st_size < 400_000:
+                continue
+            cap = cv2.VideoCapture(str(mp4))
+            if not cap.isOpened():
+                continue
+            fps = float(cap.get(cv2.CAP_PROP_FPS) or 24.0)
+            tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or int(fps * 4))
+            dur = tot / max(1.0, fps)
+            frame_paths: List[str] = []
+            for fi, fr in enumerate(fracs):
+                t_sec = min(max(0.0, dur - 0.15), dur * float(fr))
+                cap.set(cv2.CAP_PROP_POS_MSEC, t_sec * 1000.0)
+                ok, frm = cap.read()
+                if ok and frm is not None:
+                    fp = tmp_dir / f"{sid}_f{fi}.jpg"
+                    cv2.imwrite(str(fp), frm, [int(cv2.IMWRITE_JPEG_QUALITY), 92])
+                    frame_paths.append(str(fp))
+            cap.release()
+            if len(frame_paths) >= 2:
+                clips_payload.append({
+                    "shot_id": sid,
+                    "frame_paths": frame_paths,
+                    "expected_counts": _infer_expected_objects(shot_map[sid]),
+                })
+
+        if not clips_payload:
+            return {"status": "no_clips"}
+
+        in_json = tmp_dir / "vphys_in.json"
+        out_json = tmp_dir / "vphys_out.json"
+        in_json.write_text(json.dumps({"clips": clips_payload}, indent=2), encoding="utf-8")
+        cmd = [
+            str(venv_py),
+            str(helper_py),
+            "--input-json", str(in_json),
+            "--output-json", str(out_json),
+            "--cache-dir", str(cache_dir),
+            "--dinov2-model", str(vphys.get("dinov2_model_id", "facebook/dinov2-small")),
+            "--owlv2-model", str(vphys.get("owlv2_model_id", "google/owlv2-base-patch16-ensemble")),
+            "--owl-threshold", str(vphys.get("owlv2_score_threshold", 0.26)),
+            "--max-vram-mb", str(vphys.get("max_vram_mb", 3800)),
+        ]
+        if not bool(vphys.get("enable_dinov2_clay_drift", True)):
+            cmd.append("--no-dinov2")
+        if not bool(vphys.get("enable_owlv2_object_count", True)):
+            cmd.append("--no-owlv2")
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.stdout:
+            print(proc.stdout.strip())
+        if proc.returncode != 0 or not out_json.exists():
+            return {"status": f"error_rc_{proc.returncode}", "stderr": (proc.stderr or "")[-400:]}
+
+        phys = json.loads(out_json.read_text(encoding="utf-8"))
+        dino_fail = float(vphys.get("dinov2_fail_cosine", 0.68))
+        dino_warn = float(vphys.get("dinov2_warn_cosine", 0.76))
+        for sid, pdata in (phys.get("clips") or {}).items():
+            rep = rep_map.get(sid)
+            if not rep:
+                continue
+            met = rep.setdefault("metrics", {})
+            errs = rep.setdefault("errors", [])
+            warns = rep.setdefault("warnings", [])
+            for k in (
+                "dino_cos_vs_f0", "dino_min_cos_vs_f0", "dino_min_adj_cos",
+                "expected_counts", "owl_frame_counts", "owl_max_counts",
+                "owl_frames_exceeding", "owl_top_scores", "owl_anomalies",
+            ):
+                if k in pdata:
+                    met[k] = pdata[k]
+            ct = (shot_map[sid].get("camera_shot_type") or "").upper()
+            d_min = pdata.get("dino_min_cos_vs_f0")
+            if d_min is not None and ct not in ("DOORWAY_BACKLIT",):
+                if float(d_min) < dino_fail and ct not in ("MACRO_INSERT",):
+                    errs.append(f"[04d-CLAY-DRIFT] DINOv2 mid-clip appearance/clay drift (min_cos={d_min:.3f} < {dino_fail:.2f})")
+                elif float(d_min) < dino_warn:
+                    warns.append(f"[04d-CLAY-WARN] DINOv2 mild scene/pose shift (min_cos={d_min:.3f} < {dino_warn:.2f})")
+            exp_v = (pdata.get("expected_counts") or {}).get("vase", 0)
+            exc_v = (pdata.get("owl_frames_exceeding") or {}).get("vase", 0)
+            if exp_v == 1 and exc_v >= 2:
+                vmax = (pdata.get("owl_max_counts") or {}).get("vase", 0)
+                errs.append(f"[04d-OBJ-DUPLICATE] OWLv2 detected duplicated vase (expected=1, max_seen={vmax} across {exc_v} frames)")
+            rep["pass"] = len(errs) == 0
+
+        phys.pop("clips", None)
+        return phys
 
 
 def run_video_perceptual_qc(
@@ -666,10 +981,17 @@ def run_video_perceptual_qc(
     video_subdir: str,
     allow_watermark: bool,
     workers: int = 6,
-) -> Tuple[List[Dict[str, Any]], List[str]]:
+    cfg: Optional[Dict[str, Any]] = None,
+    with_vision_physics: bool = False,
+) -> Tuple[List[Dict[str, Any]], List[str], Dict[str, Any]]:
+    cfg = cfg or load_studio_config()
+    vphys_cfg = cfg.get("vision_physics_qc", {})
+    enforce_360p = bool(cfg.get("omni_credit_optimizer", {}).get("enforce_360p_generation", False))
+    f0_mae_max = float(vphys_cfg.get("f0_mae_max_360p_upscaled", 22.0)) if enforce_360p else float(vphys_cfg.get("f0_mae_max_native", 9.5))
+
     video_dir = ep_dir / video_subdir
     shots = sb.get("shots", [])
-    tasks = [(s, ep_dir, video_dir, allow_watermark) for s in shots]
+    tasks = [(s, ep_dir, video_dir, allow_watermark, f0_mae_max, vphys_cfg) for s in shots]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         reports = list(pool.map(_audit_one_video, tasks))
     day_v_sats = [
@@ -681,8 +1003,16 @@ def run_video_perceptual_qc(
         r.get("metrics", {}).pop("_is_daytime_color_checked", None)
     apply_daytime_spread_guard(reports, day_v_sats, metric_prefix="video_")
     apply_cross_shot_matrix_guards(reports, shots, metric_prefix="video_")
+
+    extra_meta: Dict[str, Any] = {"f0_mae_max_used": f0_mae_max}
+    if with_vision_physics and bool(vphys_cfg.get("enabled", True)):
+        extra_meta["vision_physics"] = run_vision_physics_subcheck(sb, ep_dir, video_dir, reports, cfg)
+    if (with_vision_physics or bool(vphys_cfg.get("export_visual_audit_strips", True))) and any(not r.get("skipped") for r in reports):
+        rep_map = {r["shot_id"]: r for r in reports}
+        extra_meta["visual_strips"] = export_video_audit_strips(shots, rep_map, ep_dir, video_dir)
+
     failed_ids = [r["shot_id"] for r in reports if not r["pass"]]
-    return reports, failed_ids
+    return reports, failed_ids, extra_meta
 
 
 # ---------------------------------------------------------------------------
@@ -748,11 +1078,30 @@ def run_vocal_consistency_qc(
     series_slug: str,
     ep_dir: Path,
     prefer_draft: bool = False,
+    cfg: Optional[Dict[str, Any]] = None,
 ) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """Checks vocal MFCC cosine timbre & F0 stability against @VOICE_* refs and intra-episode medians."""
+    """Checks vocal MFCC cosine timbre, F0 stability, FFmpeg silence, BS-RoFormer SNR, and PhoWhisper ASR Gate."""
+    cfg = cfg or load_studio_config()
+    vtl_cfg = cfg.get("audio_standards", {}).get("voice_timbre_lock", {})
+    vphys_cfg = cfg.get("vision_physics_qc", {})
+    asr_min_ov = float(vtl_cfg.get("asr_min_word_overlap", 0.72))
+    asr_max_ratio = float(vtl_cfg.get("asr_max_len_ratio", 1.55))
+    min_snr_db = float(vtl_cfg.get("min_vocal_snr_db", 2.0))
+    sil_noise_db = float(vphys_cfg.get("silence_noise_db", -38.0))
+    max_sil_ratio = float(vphys_cfg.get("max_silence_ratio_spoken", 0.78))
+
     sdir = get_series_dir(series_slug)
     voices_dir = sdir / "assets" / "audio_bank" / "voices"
     ffmpeg_bin = get_ffmpeg_bin()
+
+    timbre_by_sid: Dict[str, Dict[str, Any]] = {}
+    timbre_rep_path = ep_dir / ".harness" / "voice_timbre_lock_report.json"
+    if timbre_rep_path.exists():
+        try:
+            t_rep = json.loads(timbre_rep_path.read_text(encoding="utf-8"))
+            timbre_by_sid = {it["shot_id"]: it for it in t_rep.get("items", []) if "shot_id" in it}
+        except Exception:
+            timbre_by_sid = {}
 
     ref_sigs: Dict[str, Tuple[np.ndarray, float]] = {}
     if voices_dir.exists():
@@ -761,7 +1110,7 @@ def run_vocal_consistency_qc(
             if sig is not None:
                 ref_sigs[vf.stem.replace("VOICE_", "").upper()] = sig
 
-    by_speaker: Dict[str, List[Tuple[str, np.ndarray, float, str]]] = {}
+    by_speaker: Dict[str, List[Tuple[str, np.ndarray, float, Path]]] = {}
     missing_reports: List[Dict[str, Any]] = []
     for shot in sb.get("shots", []):
         sid = shot["shot_id"]
@@ -788,6 +1137,7 @@ def run_vocal_consistency_qc(
                     "speaker": code,
                     "pass": False,
                     "errors": [f"[04d-VOICE-MISSING] Missing audio/video source for speaking shot {sid}"],
+                    "warnings": [],
                     "metrics": {},
                 }
             )
@@ -800,11 +1150,12 @@ def run_vocal_consistency_qc(
                     "speaker": code,
                     "pass": False,
                     "errors": [f"[04d-VOICE-SILENT] Unreadable or silent vocal stream in {src.name}"],
+                    "warnings": [],
                     "metrics": {"source": src.name},
                 }
             )
             continue
-        by_speaker.setdefault(code, []).append((sid, sig[0], sig[1], src.name))
+        by_speaker.setdefault(code, []).append((sid, sig[0], sig[1], src))
 
     reports: List[Dict[str, Any]] = list(missing_reports)
     for code, items in by_speaker.items():
@@ -812,9 +1163,10 @@ def run_vocal_consistency_qc(
         f0_vals = [x[2] for x in items if x[2] > 0]
         med_f0 = float(np.median(f0_vals)) if f0_vals else 0.0
         ref_tuple = ref_sigs.get(code)
-        for sid, vec, f0, src_name in items:
+        for sid, vec, f0, src_path in items:
             errs: List[str] = []
-            metrics: Dict[str, Any] = {"speaker": code, "source": src_name, "f0_hz": round(f0, 1)}
+            warns: List[str] = []
+            metrics: Dict[str, Any] = {"speaker": code, "source": src_path.name, "f0_hz": round(f0, 1)}
             if ref_tuple is not None:
                 ref_vec, _ = ref_tuple
                 cos_ref = float(np.dot(ref_vec, vec) / (np.linalg.norm(ref_vec) * np.linalg.norm(vec) + 1e-9))
@@ -833,13 +1185,47 @@ def run_vocal_consistency_qc(
                 if f0 > 0.0 and med_f0 > 0.0:
                     ratio = f0 / med_f0
                     metrics["f0_ratio"] = round(ratio, 2)
-                    # Allow up to 1.34x expressive climax lift ONLY when speaker timbre matches both ref & episode median
                     max_f0_ratio = 1.34 if not errs else 1.25
                     if ratio > max_f0_ratio or ratio < 0.74:
                         errs.append(
                             f"[04d-VOICE-DRIFT] {code} pitch octave jump / shouting break (f0={f0:.1f}Hz vs med={med_f0:.1f}Hz, ratio={ratio:.2f}x)"
                         )
-            reports.append({"shot_id": sid, "speaker": code, "pass": len(errs) == 0, "errors": errs, "metrics": metrics})
+
+            sil_info = _probe_ffmpeg_silence(src_path, ffmpeg_bin, noise_db=sil_noise_db, min_dur=0.35)
+            metrics["silence_ratio"] = sil_info["silence_ratio"]
+            metrics["active_speech_sec"] = sil_info["active_speech_sec"]
+            if sil_info["duration_sec"] > 0.4 and (sil_info["silence_ratio"] > max_sil_ratio or sil_info["active_speech_sec"] < 0.35):
+                errs.append(
+                    f"[04d-VOICE-DEAD-SILENCE] {src_path.name} mostly silent (sil_ratio={sil_info['silence_ratio']:.2f}, active={sil_info['active_speech_sec']:.2f}s)"
+                )
+
+            t_item = timbre_by_sid.get(sid) or {}
+            if t_item.get("vocal_snr_db") is not None:
+                snr_db = float(t_item["vocal_snr_db"])
+                metrics["vocal_snr_db"] = snr_db
+                if snr_db < min_snr_db:
+                    warns.append(f"[04d-VOICE-BGM-BLEED] Low BS-RoFormer vocal/BGM SNR ({snr_db:.2f} dB < {min_snr_db:.1f} dB)")
+            asr_info = t_item.get("asr")
+            if isinstance(asr_info, dict):
+                metrics["asr_engine"] = asr_info.get("asr_engine")
+                metrics["asr_text"] = asr_info.get("asr_text")
+                ov = asr_info.get("word_overlap")
+                lr = asr_info.get("len_ratio")
+                exp_w = int(asr_info.get("expected_words", 0) or 0)
+                got_w = int(asr_info.get("asr_words", 0) or 0)
+                metrics["word_overlap"] = ov
+                if lr is not None:
+                    metrics["len_ratio"] = lr
+                if ov is not None:
+                    eff_min = 0.55 if exp_w <= 4 else asr_min_ov
+                    if float(ov) < 0.45 and exp_w >= 3:
+                        errs.append(f"[04d-VOICE-ASR-MISMATCH] Speech diverges severely from script (overlap={ov:.2f} < 0.45, got='{asr_info.get('asr_text', '')[:50]}')")
+                    elif float(ov) < eff_min:
+                        warns.append(f"[04d-VOICE-ASR-WARN] Word overlap below target (overlap={ov:.2f} < {eff_min:.2f}, got='{asr_info.get('asr_text', '')[:50]}')")
+                if lr is not None and float(lr) > asr_max_ratio and got_w >= exp_w + 4:
+                    errs.append(f"[04d-VOICE-ASR-REPEAT] Tail repeat / hallucinated extra speech (len_ratio={lr:.2f} > {asr_max_ratio:.2f})")
+
+            reports.append({"shot_id": sid, "speaker": code, "pass": len(errs) == 0, "errors": errs, "warnings": warns, "metrics": metrics})
 
     reports.sort(key=lambda r: r["shot_id"])
     failed_ids = [r["shot_id"] for r in reports if not r["pass"]]
@@ -901,6 +1287,8 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
                     lap_vars.append(float(cv2.Laplacian(gray, cv2.CV_64F).var()))
             cap.release()
         mean_sharp = float(np.mean(lap_vars)) if lap_vars else 0.0
+        ffmpeg_bin = get_ffmpeg_bin()
+        ebur = _probe_ffmpeg_loudness_true_peak(mp4, ffmpeg_bin)
 
         info: Dict[str, Any] = {
             "size_mb": round(mp4.stat().st_size / (1024 * 1024), 2),
@@ -909,6 +1297,8 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
             "yuv420p_clean": has_yuv420p,
             "bt709": has_bt709,
             "laplacian_sharpness_mean": round(mean_sharp, 1),
+            "integrated_lufs": ebur.get("integrated_lufs"),
+            "true_peak_dbtp": ebur.get("true_peak_dbtp"),
             "stream_info": stream_line,
         }
 
@@ -918,9 +1308,20 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
         if mean_sharp < 60.0:
             results["pass"] = False
             results["errors"].append(f"[GATE4-BLUR] {fname} failed sharpness check (Laplacian var={mean_sharp:.1f} < 60.0)!")
+        if ebur.get("true_peak_dbtp") is not None and float(ebur["true_peak_dbtp"]) > -0.8:
+            results["pass"] = False
+            results["errors"].append(f"[GATE4-TRUEPEAK] {fname} True Peak too hot ({ebur['true_peak_dbtp']} dBTP > -0.8 dBTP)")
+        if ebur.get("integrated_lufs") is not None and abs(float(ebur["integrated_lufs"]) - (-14.0)) > 2.0:
+            results["pass"] = False
+            results["errors"].append(f"[GATE4-LOUDNESS] {fname} loudness out of YouTube -14 LUFS band ({ebur['integrated_lufs']} LUFS)")
 
         # 3. Raw Google Omni RGB color delta check on first non-trimmed spoken raw clip vs 9:16 master
         if not is_16x9:
+            frz_master = _probe_ffmpeg_freeze(mp4, ffmpeg_bin, min_dur=2.8)
+            info["freeze_segments_ge_2_8s"] = frz_master
+            if frz_master and max(frz_master) >= 4.5:
+                results["pass"] = False
+                results["errors"].append(f"[GATE4-FREEZE] {fname} frozen segment >= 4.5s ({frz_master})")
             sb = json.loads((ep_dir / "compiled_storyboard.json").read_text(encoding="utf-8"))
             first_shot = next((s for s in sb.get("shots", []) if (renders_dir / f"{s['shot_id']}_raw.mp4").exists()), None)
             if first_shot:
@@ -960,11 +1361,13 @@ def main() -> None:
     parser.add_argument("--episode", required=True)
     parser.add_argument(
         "--mode",
-        choices=["keyframe", "video-draft", "video-final", "approve-draft", "vocal", "master", "all"],
+        choices=["keyframe", "video-draft", "video-final", "video-physics", "approve-draft", "vocal", "master", "all"],
         required=True,
     )
     parser.add_argument("--allow-watermark", action="store_true", help="Override watermark failure (implied in video-draft & approve-draft)")
     parser.add_argument("--forbid-watermark", action="store_true", help="Enforce 0 watermark (implied in video-final & all)")
+    parser.add_argument("--with-vision-physics", action="store_true", help="Also run DINOv2 + OWLv2 during video-draft/video-final")
+    parser.add_argument("--skip-vision-physics", action="store_true", help="Skip DINOv2 + OWLv2 during video-physics/all")
     parser.add_argument("--emit-reroll-list", action="store_true", help="Print comma-separated failed shot IDs")
     args = parser.parse_args()
 
@@ -996,12 +1399,22 @@ def main() -> None:
         else:
             console.print(f"[bold green]✔ [04d KEYFRAME QC PASS] ({len(kf_rep)}/{len(kf_rep)}) — rug, floor, warm color & pet proportions verified![/bold green]")
 
-    if args.mode in ("video-draft", "approve-draft", "video-final", "all"):
+    if args.mode in ("video-draft", "approve-draft", "video-final", "video-physics", "all"):
         is_draft = args.mode in ("video-draft", "approve-draft")
         v_subdir = "renders_draft" if is_draft else "renders"
         allow_wm = (is_draft or args.allow_watermark) and not args.forbid_watermark
-        v_rep, v_fail = run_video_perceptual_qc(sb, ep_dir, v_subdir, allow_wm, workers=workers)
+        run_phys = (args.mode in ("video-physics", "all") or args.with_vision_physics) and not args.skip_vision_physics
+        v_rep, v_fail, v_meta = run_video_perceptual_qc(
+            sb,
+            ep_dir,
+            v_subdir,
+            allow_wm,
+            workers=workers,
+            cfg=cfg,
+            with_vision_physics=run_phys,
+        )
         wm_cnt = sum(1 for r in v_rep if r.get("metrics", {}).get("has_sparkle_logo"))
+        v_warns = [r for r in v_rep if r.get("warnings")]
         report["video_qc"] = {
             "dir": v_subdir,
             "allow_watermark": allow_wm,
@@ -1010,6 +1423,7 @@ def main() -> None:
             "total": len(v_rep),
             "failed_shots": v_fail,
             "shots": v_rep,
+            **v_meta,
         }
         all_failed_shots.extend(v_fail)
         if v_fail:
@@ -1021,10 +1435,14 @@ def main() -> None:
         else:
             wm_note = f" | Pro-Draft ✦ watermarks={wm_cnt} (ignored in draft)" if is_draft else f" | Clean ✦ Logos=0/{len(v_rep)}"
             console.print(f"[bold green]✔ [04d VIDEO QC PASS] ({len(v_rep)}/{len(v_rep)} in {v_subdir}/){wm_note}[/bold green]")
+        if v_warns:
+            for r in v_warns:
+                console.print(f"[yellow]  ⚠ {r['shot_id']}: {'; '.join(r['warnings'])}[/yellow]")
 
     if args.mode in ("vocal", "video-draft", "approve-draft", "video-final", "all"):
         is_draft_vocal = args.mode in ("video-draft", "approve-draft")
-        voc_rep, voc_fail = run_vocal_consistency_qc(sb, series_slug, ep_dir, prefer_draft=is_draft_vocal)
+        voc_rep, voc_fail = run_vocal_consistency_qc(sb, series_slug, ep_dir, prefer_draft=is_draft_vocal, cfg=cfg)
+        voc_warns = [r for r in voc_rep if r.get("warnings")]
         report["vocal_qc"] = {
             "passed": len(voc_rep) - len(voc_fail),
             "total": len(voc_rep),
@@ -1039,7 +1457,10 @@ def main() -> None:
                 if not r["pass"]:
                     console.print(f"  - {r['shot_id']}: {'; '.join(r['errors'])}")
         else:
-            console.print(f"[bold green]✔ [04d VOCAL QC PASS] ({len(voc_rep)}/{len(voc_rep)}) — uniform @VOICE_* timbre & Northern F0 band verified![/bold green]")
+            console.print(f"[bold green]✔ [04d VOCAL QC PASS] ({len(voc_rep)}/{len(voc_rep)}) — uniform @VOICE_* timbre, ASR gate & silence verified![/bold green]")
+        if voc_warns:
+            for r in voc_warns:
+                console.print(f"[yellow]  ⚠ {r['shot_id']}: {'; '.join(r['warnings'])}[/yellow]")
 
     if args.mode in ("master", "all"):
         m_rep = check_master_deliverables(ep_dir)
@@ -1050,10 +1471,10 @@ def main() -> None:
             for e in m_rep["errors"]:
                 console.print(f"  - {e}")
         else:
-            console.print("[bold green]✔ [GATE 4 MASTER QC PASS] Both 9x16 & 16x9 are crisp (Laplacian>=60), yuv420p/bt709, and match Raw Omni RGB![/bold green]")
+            console.print("[bold green]✔ [GATE 4 MASTER QC PASS] Both 9x16 & 16x9 pass sharpness, bt709, True-Peak/LUFS & Raw Omni RGB![/bold green]")
             for k, v in m_rep["masters"].items():
                 console.print(
-                    f"  • {k}: {v['resolution']} | {v['size_mb']}MB | sharpness={v['laplacian_sharpness_mean']} | bt709={v['bt709']} | delta={v.get('raw_omni_rgb_delta', 'N/A')}"
+                    f"  • {k}: {v['resolution']} | {v['size_mb']}MB | sharp={v['laplacian_sharpness_mean']} | bt709={v['bt709']} | LUFS={v.get('integrated_lufs')} | TP={v.get('true_peak_dbtp')} dBTP | delta={v.get('raw_omni_rgb_delta', 'N/A')}"
                 )
 
     dedup_failed = list(dict.fromkeys(all_failed_shots))

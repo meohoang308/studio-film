@@ -574,17 +574,155 @@ class LocalSeedVC44kF0Fallback:
 
 
 # ---------------------------------------------------------------------------
-# Stage 5: Faster-Whisper Vietnamese ASR Quality Check (Sequential -> Low VRAM!)
+# Stage 5: PhoWhisper-medium / Faster-Whisper Vietnamese ASR Quality Check
 # ---------------------------------------------------------------------------
+def _select_safe_torch_dtype() -> Tuple[str, torch.dtype]:
+    """Dual-GPU safe dtype selector: SM>=7.0 (RTX A4000) -> fp16; SM<7.0 (GTX 1080 Ti) -> fp32; else CPU fp32."""
+    if not torch.cuda.is_available():
+        return "cpu", torch.float32
+    major, _ = torch.cuda.get_device_capability(0)
+    return ("cuda", torch.float16) if major >= 7 else ("cuda", torch.float32)
+
+
+def _decode_audio_16k_f32(audio_path: Path, ffmpeg_bin: str) -> np.ndarray:
+    proc = subprocess.run(
+        [ffmpeg_bin, "-y", "-hide_banner", "-v", "error", "-t", "20", "-i", str(audio_path), "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0 or len(proc.stdout) < 64:
+        return np.zeros(0, dtype=np.float32)
+    return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+
+
+def measure_vocal_snr_db(before_wav: Path, clean_wav: Path, ffmpeg_bin: str) -> Optional[float]:
+    """Measures BS-RoFormer vocal-to-residual SNR (dB) between raw trimmed audio and clean separated stem."""
+    if not before_wav.exists() or not clean_wav.exists():
+        return None
+    y_bef = _decode_audio_16k_f32(before_wav, ffmpeg_bin)
+    y_cln = _decode_audio_16k_f32(clean_wav, ffmpeg_bin)
+    n = min(len(y_bef), len(y_cln))
+    if n < 1600:
+        return None
+    v = y_cln[:n]
+    noise = y_bef[:n] - v
+    rms_v = float(np.sqrt(np.mean(v * v) + 1e-12))
+    rms_n = float(np.sqrt(np.mean(noise * noise) + 1e-12))
+    return round(20.0 * math.log10(max(rms_v, 1e-6) / max(rms_n, 1e-6)), 2)
+
+
+def _compute_asr_metrics(
+    expected_vi: str,
+    text_out: str,
+    audio_16k: np.ndarray,
+    engine_name: str,
+    min_overlap: float,
+    max_len_ratio: float,
+) -> Dict[str, Any]:
+    exp_tokens = re.sub(r"[^\w\sÀ-ỹ]", " ", expected_vi.lower()).split()
+    got_tokens = re.sub(r"[^\w\sÀ-ỹ]", " ", text_out.lower()).split()
+    exp_set = set(exp_tokens)
+    got_set = set(got_tokens)
+    overlap = len(exp_set & got_set) / max(1, len(exp_set))
+    len_ratio = len(got_tokens) / max(1, len(exp_tokens))
+
+    speech_start = 0.0
+    speech_end = 0.0
+    if len(audio_16k) >= 320:
+        hop = 160  # 10ms @ 16kHz
+        n_hops = len(audio_16k) // hop
+        if n_hops > 0:
+            framed = audio_16k[: n_hops * hop].reshape(n_hops, hop)
+            rms = np.sqrt(np.mean(framed * framed, axis=1) + 1e-12)
+            thr = max(float(np.percentile(rms, 60)) * 0.4, 0.012)
+            act = np.where(rms > thr)[0]
+            if len(act) > 0:
+                speech_start = round(float(act[0]) * 0.01, 2)
+                speech_end = round(float(act[-1] + 1) * 0.01, 2)
+
+    eff_min = 0.55 if len(exp_tokens) <= 4 else min_overlap
+    warnings_list: List[str] = []
+    if not text_out.strip():
+        warnings_list.append("empty_asr_transcript")
+    elif overlap < eff_min:
+        warnings_list.append(f"low_word_overlap:{overlap:.2f}<{eff_min:.2f}")
+    if len_ratio > max_len_ratio and len(got_tokens) >= len(exp_tokens) + 4:
+        warnings_list.append(f"tail_repeat_hallucination:ratio={len_ratio:.2f}>{max_len_ratio:.2f}")
+
+    return {
+        "asr_engine": engine_name,
+        "asr_text": text_out.strip(),
+        "word_overlap": round(overlap, 2),
+        "len_ratio": round(len_ratio, 2),
+        "expected_words": len(exp_tokens),
+        "asr_words": len(got_tokens),
+        "speech_start_sec": speech_start,
+        "speech_end_sec": speech_end,
+        "asr_pass": len(warnings_list) == 0,
+        "asr_warnings": warnings_list,
+    }
+
+
 def run_whisper_asr_check(
     items: List[Tuple[str, Path, str]],
+    ffmpeg_bin: str = "ffmpeg",
+    asr_engine: str = "phowhisper-medium",
+    phowhisper_model_id: str = "vinai/PhoWhisper-medium",
     model_size: str = "small",
     compute_type: str = "int8",
-) -> Tuple[Dict[str, Dict[str, Any]], float]:
+    qc_cache_dir: Optional[Path] = None,
+    min_overlap: float = 0.72,
+    max_len_ratio: float = 1.55,
+) -> Tuple[Dict[str, Dict[str, Any]], float, str]:
+    hf_cache = (qc_cache_dir or (WORKSPACE_ROOT / ".tools" / "qc_models")) / "hf_cache"
+    hf_cache.mkdir(parents=True, exist_ok=True)
+    results: Dict[str, Dict[str, Any]] = {}
+
+    if "phowhisper" in asr_engine.lower():
+        dev, dtype = _select_safe_torch_dtype()
+        processor = None
+        model = None
+        try:
+            from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+            if dev == "cuda":
+                torch.cuda.reset_peak_memory_stats()
+            processor = AutoProcessor.from_pretrained(phowhisper_model_id, cache_dir=str(hf_cache))
+            model = AutoModelForSpeechSeq2Seq.from_pretrained(
+                phowhisper_model_id,
+                torch_dtype=dtype,
+                cache_dir=str(hf_cache),
+            ).to(dev).eval()
+            for sid, apath, expected_vi in items:
+                audio_16k = _decode_audio_16k_f32(apath, ffmpeg_bin)
+                if len(audio_16k) < 320:
+                    results[sid] = _compute_asr_metrics(expected_vi, "", audio_16k, phowhisper_model_id, min_overlap, max_len_ratio)
+                    continue
+                inputs = processor(audio_16k, sampling_rate=16000, return_tensors="pt")
+                feats = inputs["input_features"].to(device=dev, dtype=dtype)
+                with torch.inference_mode():
+                    pred_ids = model.generate(feats, max_new_tokens=160)
+                text_out = processor.batch_decode(pred_ids, skip_special_tokens=True)[0].strip()
+                results[sid] = _compute_asr_metrics(expected_vi, text_out, audio_16k, phowhisper_model_id, min_overlap, max_len_ratio)
+
+            peak_mb = round(torch.cuda.max_memory_allocated() / (1024 * 1024), 1) if dev == "cuda" else 0.0
+            del model, processor
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            return results, peak_mb, phowhisper_model_id
+        except Exception as exc:
+            print(f"[05c] PhoWhisper unavailable/error ({exc}) — falling back to faster-whisper-{model_size}...")
+            results.clear()
+            del model, processor
+            gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        return {}, 0.0
+        return {}, 0.0, "unavailable"
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     if device == "cuda":
@@ -592,18 +730,16 @@ def run_whisper_asr_check(
     else:
         compute_type = "int8"
 
-    ckpt_cache = str(SEED_VC_DIR / "checkpoints" / "hf_cache")
-    results: Dict[str, Dict[str, Any]] = {}
+    ckpt_cache = str(hf_cache)
     asr = None
+    engine_label = f"faster-whisper-{model_size}"
     try:
         asr = WhisperModel(model_size, device=device, compute_type=compute_type, download_root=ckpt_cache)
         for sid, apath, expected_vi in items:
             segs, _ = asr.transcribe(str(apath), language="vi", initial_prompt="Phim hoạt hình tiếng Việt giọng Hà Nội chuẩn.", beam_size=5)
             text_out = " ".join(s.text.strip() for s in segs).strip()
-            exp_words = set(re.sub(r"[^\w\sÀ-ỹ]", " ", expected_vi.lower()).split())
-            got_words = set(re.sub(r"[^\w\sÀ-ỹ]", " ", text_out.lower()).split())
-            overlap = len(exp_words & got_words) / max(1, len(exp_words))
-            results[sid] = {"asr_text": text_out, "word_overlap": round(overlap, 2)}
+            audio_16k = _decode_audio_16k_f32(apath, ffmpeg_bin)
+            results[sid] = _compute_asr_metrics(expected_vi, text_out, audio_16k, engine_label, min_overlap, max_len_ratio)
     except Exception as exc:
         if device == "cuda":
             print(f"[05c] Whisper CUDA unavailable ({exc}) — falling back cleanly to CPU int8...")
@@ -613,10 +749,8 @@ def run_whisper_asr_check(
             for sid, apath, expected_vi in items:
                 segs, _ = asr.transcribe(str(apath), language="vi", initial_prompt="Phim hoạt hình tiếng Việt giọng Hà Nội chuẩn.", beam_size=5)
                 text_out = " ".join(s.text.strip() for s in segs).strip()
-                exp_words = set(re.sub(r"[^\w\sÀ-ỹ]", " ", expected_vi.lower()).split())
-                got_words = set(re.sub(r"[^\w\sÀ-ỹ]", " ", text_out.lower()).split())
-                overlap = len(exp_words & got_words) / max(1, len(exp_words))
-                results[sid] = {"asr_text": text_out, "word_overlap": round(overlap, 2)}
+                audio_16k = _decode_audio_16k_f32(apath, ffmpeg_bin)
+                results[sid] = _compute_asr_metrics(expected_vi, text_out, audio_16k, f"{engine_label}-cpu", min_overlap, max_len_ratio)
         else:
             raise
 
@@ -625,7 +759,7 @@ def run_whisper_asr_check(
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
-    return results, peak_mb
+    return results, peak_mb, engine_label
 
 
 # ---------------------------------------------------------------------------
@@ -645,6 +779,7 @@ def main() -> None:
     parser.add_argument("--no-stem-sep", action="store_true", help="Disable BS-RoFormer vocal stem separation")
     parser.add_argument("--force", action="store_true", help="Ignore SHA-1 conversion cache")
     parser.add_argument("--no-asr", action="store_true")
+    parser.add_argument("--asr-only", action="store_true", help="Only run PhoWhisper/Whisper ASR check on existing audio_tts *_vocal.mp3 without re-converting")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -723,6 +858,62 @@ def main() -> None:
         f"{len(jobs)} shot(s): RVC_40k={n_rvc}, SeedVC_44kF0={n_fb} | StemSep={'ON (BS-RoFormer)' if not args.no_stem_sep else 'OFF'}"
     )
     t0_all = time.time()
+    qc_cache_rel = str(vcfg.get("qc_cache_dir", ".tools/qc_models"))
+    qc_cache_dir = Path(qc_cache_rel) if Path(qc_cache_rel).is_absolute() else (WORKSPACE_ROOT / qc_cache_rel)
+    asr_engine = str(vcfg.get("asr_engine", "phowhisper-medium"))
+    pho_model_id = str(vcfg.get("phowhisper_model_id", "vinai/PhoWhisper-medium"))
+    asr_min_overlap = float(vcfg.get("asr_min_word_overlap", 0.72))
+    asr_max_len_ratio = float(vcfg.get("asr_max_len_ratio", 1.55))
+
+    if args.asr_only:
+        rep_path = ep_dir / ".harness" / "voice_timbre_lock_report.json"
+        existing = json.loads(rep_path.read_text(encoding="utf-8")) if rep_path.exists() else {}
+        by_sid = {it["shot_id"]: dict(it) for it in existing.get("items", []) if "shot_id" in it}
+        asr_inputs_only: List[Tuple[str, Path, str]] = []
+        for j in jobs:
+            sid = j["shot_id"]
+            ap = out_dir / f"{sid}_vocal.mp3"
+            if not ap.exists():
+                continue
+            asr_inputs_only.append((sid, ap, j["dialogue_vi"]))
+            if sid not in by_sid:
+                by_sid[sid] = {"shot_id": sid, "speaker": j["code"], "locked_file": str(ap)}
+        if not asr_inputs_only:
+            print("[05c --asr-only] No existing audio_tts/*_vocal.mp3 files found.")
+            return
+        print(f"[05c --asr-only] Running {asr_engine} on {len(asr_inputs_only)} vocal clip(s) on {gpu_name}...")
+        asr_res, peak_whisper_mb, engine_used = run_whisper_asr_check(
+            asr_inputs_only,
+            ffmpeg_bin=ffmpeg_bin,
+            asr_engine=asr_engine,
+            phowhisper_model_id=pho_model_id,
+            model_size=str(vcfg.get("whisper_model", "small")),
+            compute_type=str(vcfg.get("whisper_compute_type", "int8")),
+            qc_cache_dir=qc_cache_dir,
+            min_overlap=asr_min_overlap,
+            max_len_ratio=asr_max_len_ratio,
+        )
+        for sid, ar in asr_res.items():
+            if sid in by_sid:
+                by_sid[sid]["asr"] = ar
+            mark = "OK" if ar["asr_pass"] else "WARN"
+            print(f"  {mark:4s} {sid:16s} | ov={ar['word_overlap']:.2f} | len={ar['len_ratio']:.2f}x | {ar['asr_text'][:70]}")
+        ordered_items = [by_sid[s["shot_id"]] for s in sb.get("shots", []) if s["shot_id"] in by_sid]
+        merged_rep = {
+            **existing,
+            "episode_id": args.episode,
+            "gpu": gpu_name,
+            "asr_engine_used": engine_used,
+            "peak_whisper_vram_mb": peak_whisper_mb,
+            "peak_total_vram_mb": max(float(existing.get("peak_total_vram_mb", 0.0)), peak_whisper_mb),
+            "fits_dell_7760_8gb_vram": peak_whisper_mb <= 7600.0,
+            "under_target_budget_mb": peak_whisper_mb <= float(vcfg.get("max_vram_mb", 3800)),
+            "items": ordered_items,
+        }
+        rep_path.parent.mkdir(parents=True, exist_ok=True)
+        rep_path.write_text(json.dumps(merged_rep, indent=2, ensure_ascii=False), encoding="utf-8")
+        print(f"[05c --asr-only DONE] engine={engine_used} | Peak VRAM={peak_whisper_mb:.1f} MB | elapsed={round(time.time() - t0_all, 1)}s -> {rep_path}")
+        return
 
     report_items: List[Dict[str, Any]] = []
     asr_inputs: List[Tuple[str, Path, str]] = []
@@ -779,6 +970,7 @@ def main() -> None:
                 clean_wav = tmp_dir / f"{j['shot_id']}_stem_vocal.wav"
                 sep.separate_vocals(j["before_wav"], clean_wav)
                 j["clean_wav"] = clean_wav
+                j["vocal_snr_db"] = measure_vocal_snr_db(j["before_wav"], clean_wav, ffmpeg_bin)
             peak_stem_mb = sep.get_peak_vram_mb()
             sep.unload()
             print(f"  ✔ BS-RoFormer done | Peak VRAM={peak_stem_mb:.0f} MB (unloaded)")
@@ -842,13 +1034,20 @@ def main() -> None:
 
     cache_path.write_text(json.dumps(sha_cache, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    # Phase 4: Sequential Faster-Whisper Vietnamese ASR Check
+    # Phase 4: Sequential PhoWhisper-medium / Faster-Whisper Vietnamese ASR Check
     peak_whisper_mb = 0.0
+    asr_engine_used = "disabled"
     if not args.no_asr and vcfg.get("enable_whisper_asr_qc", True):
-        asr_res, peak_whisper_mb = run_whisper_asr_check(
+        asr_res, peak_whisper_mb, asr_engine_used = run_whisper_asr_check(
             asr_inputs,
+            ffmpeg_bin=ffmpeg_bin,
+            asr_engine=asr_engine,
+            phowhisper_model_id=pho_model_id,
             model_size=str(vcfg.get("whisper_model", "small")),
             compute_type=str(vcfg.get("whisper_compute_type", "int8")),
+            qc_cache_dir=qc_cache_dir,
+            min_overlap=asr_min_overlap,
+            max_len_ratio=asr_max_len_ratio,
         )
         for row in report_items:
             ar = asr_res.get(row["shot_id"])
@@ -863,6 +1062,7 @@ def main() -> None:
     summary = {
         "episode_id": args.episode,
         "gpu": gpu_name,
+        "asr_engine_used": asr_engine_used,
         "peak_stem_vram_mb": peak_stem_mb,
         "peak_rvc_vram_mb": peak_rvc_mb,
         "peak_seedvc_vram_mb": peak_vc_mb,
@@ -918,6 +1118,7 @@ def _build_row(
         "speech_dur_sec": j["dur_s"],
         "raw_seedvc_drift_ms": raw_drift_ms,
         "final_lip_drift_ms": final_drift_ms,
+        "vocal_snr_db": j.get("vocal_snr_db"),
         "before": {
             "cos_ref": c_ref_b,
             "f0_med": round(sig_before[1], 1) if sig_before else 0.0,
