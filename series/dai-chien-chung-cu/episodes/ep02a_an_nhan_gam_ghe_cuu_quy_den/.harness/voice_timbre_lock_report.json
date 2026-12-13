@@ -1,0 +1,663 @@
+{
+  "episode_id": "ep02a_an_nhan_gam_ghe_cuu_quy_den",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "asr_engine_used": "vinai/PhoWhisper-medium",
+  "peak_stem_vram_mb": 1238.9,
+  "peak_rvc_vram_mb": 2107.2,
+  "peak_seedvc_vram_mb": 2107.2,
+  "peak_whisper_vram_mb": 3225.5,
+  "peak_total_vram_mb": 3225.5,
+  "fits_dell_7760_8gb_vram": true,
+  "under_target_budget_mb": true,
+  "elapsed_sec": 318.3,
+  "items": [
+    {
+      "shot_id": "ep02_sc01_sh02",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -4,
+      "speech_dur_sec": 7.2027,
+      "raw_seedvc_drift_ms": -22.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.66,
+      "before": {
+        "cos_ref": 0.95,
+        "f0_med": 268.9,
+        "f0_swing": -35.1
+      },
+      "after": {
+        "cos_ref": 0.957,
+        "f0_med": 213.3,
+        "f0_1st": 228.6,
+        "f0_2nd": 195.1,
+        "f0_swing": -33.4
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh02_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "ơ kìa bình hoa cũ vỡ tan rồi chắc còn mướp cam rượt rán ban đêm làm đẩu đây mà hừm.",
+        "word_overlap": 0.85,
+        "len_ratio": 1.05,
+        "expected_words": 20,
+        "asr_words": 21,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 7.02,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh03",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 4,
+      "speech_dur_sec": 6.2427,
+      "raw_seedvc_drift_ms": -22.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.951,
+        "f0_med": 160.0,
+        "f0_swing": 27.1
+      },
+      "after": {
+        "cos_ref": 0.918,
+        "f0_med": 200.0,
+        "f0_1st": 183.9,
+        "f0_2nd": 222.2,
+        "f0_swing": 38.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh03_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "khuê rồi em vào ngủ mảnh sành sắc lắm để anh tự quét dọn sạch cho cấm ai bước ra.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.17,
+        "speech_end_sec": 6.11,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh04",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -7,
+      "speech_dur_sec": 6.3427,
+      "raw_seedvc_drift_ms": -22.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.779,
+        "f0_med": 285.7,
+        "f0_swing": 39.6
+      },
+      "after": {
+        "cos_ref": 0.986,
+        "f0_med": 190.5,
+        "f0_1st": 165.8,
+        "f0_2nd": 201.3,
+        "f0_swing": 35.5
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh04_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "phù bụng cháu nhỏ mà đè muốn lòi rốn mới che hết đống giấy xanh cho ông chủ đấy hư.",
+        "word_overlap": 1.0,
+        "len_ratio": 1.05,
+        "expected_words": 19,
+        "asr_words": 20,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 6.26,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh05",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 6.315,
+      "raw_seedvc_drift_ms": -15.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.924,
+        "f0_med": 195.1,
+        "f0_swing": -13.0
+      },
+      "after": {
+        "cos_ref": 0.951,
+        "f0_med": 190.5,
+        "f0_1st": 197.5,
+        "f0_2nd": 179.8,
+        "f0_swing": -17.8
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh05_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "huynh đệ cứu mạng quý mười lăm củ anh góp mua ghế massage tặng mẹ và vợ suýt lộ.",
+        "word_overlap": 0.85,
+        "len_ratio": 0.95,
+        "expected_words": 20,
+        "asr_words": 19,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.87,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh07",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -12,
+      "speech_dur_sec": 6.9877,
+      "raw_seedvc_drift_ms": -7.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.66,
+      "before": {
+        "cos_ref": 0.283,
+        "f0_med": 340.4,
+        "f0_swing": -7.4
+      },
+      "after": {
+        "cos_ref": 0.89,
+        "f0_med": 173.9,
+        "f0_1st": 175.8,
+        "f0_2nd": 170.2,
+        "f0_swing": -5.6
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh07_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "ờ bất công em mới là đứa đạp vỡ bình giải phóng đồng tiền cơ công lý đâu anh xám hừ.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.05,
+        "expected_words": 20,
+        "asr_words": 21,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.62,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh08",
+      "speaker": "XAM_DAI_CA",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 4,
+      "speech_dur_sec": 6.3277,
+      "raw_seedvc_drift_ms": -7.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.952,
+        "f0_med": 127.0,
+        "f0_swing": -2.0
+      },
+      "after": {
+        "cos_ref": 0.989,
+        "f0_med": 160.0,
+        "f0_1st": 160.0,
+        "f0_2nd": 158.4,
+        "f0_swing": -1.6
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh08_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "công lý đang nhai xúc xích bò kìa kìa em gậy ông đập nát cái bụng quả le rồi.",
+        "word_overlap": 0.89,
+        "len_ratio": 1.0,
+        "expected_words": 19,
+        "asr_words": 19,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 5.94,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc01_sh09",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 3,
+      "speech_dur_sec": 5.1577,
+      "raw_seedvc_drift_ms": -17.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.882,
+        "f0_med": 173.9,
+        "f0_swing": -1.9
+      },
+      "after": {
+        "cos_ref": 0.904,
+        "f0_med": 202.5,
+        "f0_1st": 210.5,
+        "f0_2nd": 201.3,
+        "f0_swing": -9.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc01_sh09_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "sẵn sạc đầy lại pin dự phòng cho cam góc bếp trên kệ đềm ai mò ra biết ngay.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 19,
+        "asr_words": 19,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 4.78,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh11",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 6.5877,
+      "raw_seedvc_drift_ms": -7.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.967,
+        "f0_med": 238.8,
+        "f0_swing": 17.6
+      },
+      "after": {
+        "cos_ref": 0.976,
+        "f0_med": 210.5,
+        "f0_1st": 202.5,
+        "f0_2nd": 222.2,
+        "f0_swing": 19.7
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh11_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "mẹ nhớ nhé trẻ mười bốn tháng thận non cháo dây mịn tuyệt đối cấm nem một giọt mắm muối.",
+        "word_overlap": 0.9,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.13,
+        "speech_end_sec": 6.56,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh12",
+      "speaker": "BA_TRON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 4.2,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.929,
+        "f0_med": 207.8,
+        "f0_swing": -9.4
+      },
+      "after": {
+        "cos_ref": 0.959,
+        "f0_med": 207.8,
+        "f0_1st": 210.5,
+        "f0_2nd": 200.0,
+        "f0_swing": -10.5
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh12_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "nhạt như nước ốc nuốt sao nổi hả con.",
+        "word_overlap": 1.0,
+        "len_ratio": 1.0,
+        "expected_words": 9,
+        "asr_words": 9,
+        "speech_start_sec": 0.11,
+        "speech_end_sec": 4.18,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh13",
+      "speaker": "BA_TRON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 6.8227,
+      "raw_seedvc_drift_ms": -22.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.921,
+        "f0_med": 207.8,
+        "f0_swing": 36.8
+      },
+      "after": {
+        "cos_ref": 0.981,
+        "f0_med": 207.8,
+        "f0_1st": 192.8,
+        "f0_2nd": 231.9,
+        "f0_swing": 39.1
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh13_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "xưa tôi nuôi thằng còi bằng cơm mắm cốt vẫn cao mét tám hư hư hư hư.",
+        "word_overlap": 1.0,
+        "len_ratio": 1.31,
+        "expected_words": 13,
+        "asr_words": 17,
+        "speech_start_sec": 0.1,
+        "speech_end_sec": 6.72,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh14",
+      "speaker": "XAM_DAI_CA",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 3,
+      "speech_dur_sec": 6.7977,
+      "raw_seedvc_drift_ms": -17.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.957,
+        "f0_med": 131.7,
+        "f0_swing": -8.8
+      },
+      "after": {
+        "cos_ref": 0.964,
+        "f0_med": 160.0,
+        "f0_1st": 159.2,
+        "f0_2nd": 156.9,
+        "f0_swing": -2.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh14_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "cao mét tám mà đầu bé bằng quả trứng sợ vợ sun vòi thì bà đừng mang ra quảng cáo.",
+        "word_overlap": 1.0,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.16,
+        "speech_end_sec": 6.39,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh16",
+      "speaker": "CUC_BOT",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -9,
+      "speech_dur_sec": 5.52,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.567,
+        "f0_med": 363.6,
+        "f0_swing": -53.4
+      },
+      "after": {
+        "cos_ref": 0.861,
+        "f0_med": 219.2,
+        "f0_1st": 228.6,
+        "f0_2nd": 207.8,
+        "f0_swing": -20.8
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh16_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "măm măm cháo cháo bố còi ăn vội hưu hà.",
+        "word_overlap": 0.83,
+        "len_ratio": 1.25,
+        "expected_words": 8,
+        "asr_words": 10,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 5.4,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh17",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 2,
+      "speech_dur_sec": 7.7,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.933,
+        "f0_med": 175.8,
+        "f0_swing": 9.6
+      },
+      "after": {
+        "cos_ref": 0.931,
+        "f0_med": 197.5,
+        "f0_1st": 188.2,
+        "f0_2nd": 206.5,
+        "f0_swing": 18.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh17_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "ấy suyết cục bột bố chỉ chấm ké miếng thịt bò kho rim mặn còn thừa tối qua thôi mà.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.05,
+        "speech_end_sec": 7.53,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh18",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 6.185,
+      "raw_seedvc_drift_ms": -5.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.61,
+      "before": {
+        "cos_ref": 0.953,
+        "f0_med": 235.3,
+        "f0_swing": -3.5
+      },
+      "after": {
+        "cos_ref": 0.964,
+        "f0_med": 210.5,
+        "f0_1st": 210.5,
+        "f0_2nd": 210.5,
+        "f0_swing": 0.0
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh18_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "để con lấy bút điện tử đo độ mặn bát cháo xem mẹ có lén dưới nước mắm không nhá.",
+        "word_overlap": 0.9,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 5.7,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh19",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -8,
+      "speech_dur_sec": 6.52,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.658,
+        "f0_med": 266.7,
+        "f0_swing": 30.2
+      },
+      "after": {
+        "cos_ref": 0.946,
+        "f0_med": 164.9,
+        "f0_1st": 156.9,
+        "f0_2nd": 181.8,
+        "f0_swing": 25.0
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh19_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "cơ hội lập công chuộc tội đây rồi hẩy cái đĩa nước mặn sang cho bà cháu cãi nhau chơi.",
+        "word_overlap": 1.0,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.34,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh21",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -3,
+      "speech_dur_sec": 7.1027,
+      "raw_seedvc_drift_ms": -22.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.952,
+        "f0_med": 219.2,
+        "f0_swing": -38.8
+      },
+      "after": {
+        "cos_ref": 0.97,
+        "f0_med": 180.8,
+        "f0_1st": 197.5,
+        "f0_2nd": 164.9,
+        "f0_swing": -32.6
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh21_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "khoan bác bí ngô ơi cái đĩa sẫm màu kia là nước thịt bò kho ăn vụng của bố cày hư.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.05,
+        "expected_words": 20,
+        "asr_words": 21,
+        "speech_start_sec": 0.07,
+        "speech_end_sec": 6.9,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh23",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -6,
+      "speech_dur_sec": 6.74,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.927,
+        "f0_med": 296.3,
+        "f0_swing": 29.2
+      },
+      "after": {
+        "cos_ref": 0.973,
+        "f0_med": 210.5,
+        "f0_1st": 205.1,
+        "f0_2nd": 225.4,
+        "f0_swing": 20.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh23_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "bíp đỏ lòm mặn gấp mười lần ơ sao cháo có mùi mũ vị hương hừm.",
+        "word_overlap": 0.93,
+        "len_ratio": 1.07,
+        "expected_words": 15,
+        "asr_words": 16,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.64,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep02_sc02_sh24",
+      "speaker": "BA_TRON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 6.495,
+      "raw_seedvc_drift_ms": -15.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.907,
+        "f0_med": 231.9,
+        "f0_swing": -24.7
+      },
+      "after": {
+        "cos_ref": 0.959,
+        "f0_med": 223.8,
+        "f0_1st": 238.8,
+        "f0_2nd": 213.3,
+        "f0_swing": -25.5
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep02a_an_nhan_gam_ghe_cuu_quy_den\\audio_tts\\ep02_sc02_sh24_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "vinai/PhoWhisper-medium",
+        "asr_text": "quan thị kính đĩa nước thịt bò diêm tiêu của thằng còi giấu sau bình trà ai đẩy ra chứ.",
+        "word_overlap": 0.9,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.47,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    }
+  ]
+}

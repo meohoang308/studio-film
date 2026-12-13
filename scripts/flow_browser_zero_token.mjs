@@ -1330,9 +1330,14 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
                 disabled,
               };
             })
-            .filter((x) => x.w > 10 && x.text && !/^(Tải xuống|Download|Đổi tên|Rename|Xóa|Delete)$/i.test(x.text));
+            .filter((x) => x.w > 10 && x.text && !/^(Tải xuống|Download|Đổi tên|Rename|Xóa|Delete|Đóng|Close)$/i.test(x.text));
         });
-        const { chosen, skippedPaid } = selectBestFreeImageDownloadOption(subItems, imgDlOrder, forbidPaid);
+        const imgChoiceItems = subItems.filter((x) => /\b([124]K|Gốc|Original)\b/i.test(x.text));
+        const { chosen, skippedPaid } = selectBestFreeImageDownloadOption(
+          imgChoiceItems.length > 0 ? imgChoiceItems : [],
+          imgDlOrder,
+          forbidPaid
+        );
         if (skippedPaid.length > 0) {
           console.log(`    🛡 Blocked paid image upscale option(s): ${skippedPaid.join(" | ")}`);
         }
@@ -1340,17 +1345,36 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           console.log(`    ⬇ Chosen FREE image download: '${chosen.text}'`);
           await page.mouse.click(chosen.cx, chosen.cy);
         }
-        const dl = await dlPromise;
         let savedOk = false;
-        if (dl) {
-          await dl.saveAs(destFile);
+        let stopPoll = false;
+        const pollDiskPromise = (async () => {
+          for (let w = 0; w < 55 && !stopPoll; w++) {
+            const ok = await waitForDownloadedImageFallback(searchDirs, dlStartMs, destFile);
+            if (ok) return { kind: "disk" };
+            await sleep(1000);
+          }
+          return { kind: "timeout" };
+        })();
+        const eventDlPromise = dlPromise.then(async (dl) => {
+          if (!dl) return { kind: "null" };
+          try {
+            await dl.saveAs(destFile);
+            if (fs.existsSync(destFile) && fs.statSync(destFile).size > 150_000) {
+              return { kind: "event" };
+            }
+          } catch {}
+          return { kind: "event_err" };
+        });
+        const firstRes = await Promise.race([
+          pollDiskPromise,
+          eventDlPromise.then((r) => (r.kind === "event" ? r : sleep(55000).then(() => ({ kind: "timeout" })))),
+        ]);
+        stopPoll = true;
+        if (firstRes.kind === "disk" || firstRes.kind === "event") {
           savedOk = fs.existsSync(destFile) && fs.statSync(destFile).size > 150_000;
         }
         if (!savedOk) {
-          for (let w = 0; w < 20 && !savedOk; w++) {
-            savedOk = await waitForDownloadedImageFallback(searchDirs, dlStartMs, destFile);
-            if (!savedOk) await sleep(1000);
-          }
+          savedOk = await waitForDownloadedImageFallback(searchDirs, dlStartMs, destFile);
         }
         if (savedOk) {
           const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
@@ -1486,9 +1510,30 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, optCfg);
   await clearComposer(page);
 
-  // Attach each required chip cleanly (in Frames mode, attach the single KF_* chip via the `Bắt đầu`/`Start` slot!)
+  // Attach each required chip cleanly (in Frames mode, attach the single KF_* chip via the `Bắt đầu`/`Start` slot and verify attachment!)
   for (const chip of job.chips || []) {
     await attachIngredientChip(page, chip, useFramesMode);
+  }
+  if (useFramesMode && (job.chips || []).length > 0) {
+    const verifyStartAttached = async () =>
+      page.evaluate(() => {
+        const btns = Array.from(document.querySelectorAll("button")).filter((b) => {
+          const r = b.getBoundingClientRect();
+          const t = (b.innerText || "").trim();
+          return r.width > 10 && r.y > window.innerHeight * 0.45 && (t === "Bắt đầu" || t === "Start" || /^Bắt đầu$/i.test(t));
+        });
+        // Attached start-frame replaces bare "Bắt đầu" text pill with a thumbnail slot containing an <img>
+        if (btns.length === 0) return true;
+        return btns.some((b) => Boolean(b.querySelector("img")));
+      });
+    if (!(await verifyStartAttached())) {
+      console.warn(`  ↻ [${job.shotId}] Start-frame slot still empty after attach — retrying Start-frame bind once...`);
+      await attachIngredientChip(page, job.chips[0], true);
+      await sleep(800);
+      if (!(await verifyStartAttached())) {
+        throw new Error(`Start-frame KF chip '${job.chips[0]}' failed to dock in Frames slot — aborting to protect credits!`);
+      }
+    }
   }
 
   // Enter prompt into ProseMirror editor (VI or EN)
@@ -1506,7 +1551,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
       }
     }, job.prompt);
   });
-  await sleep(800);
+  await sleep(2500);
 
   // Move mouse away from grid & force scroll to top AFTER chip upload+attach & prompt entry so hover doesn't swap cards!
   await page.mouse.move(8, 8).catch(() => {});
@@ -1663,11 +1708,12 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             }
           }
         } else {
-          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 20);
+          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 24);
           for (const img of imgs) {
             if (img.closest(".cdk-overlay-pane") || img.closest("form")) continue;
             const r = img.getBoundingClientRect();
             if (r.height < 110) continue;
+            if (isPortrait && r.width > r.height * 1.15) continue;
             if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
               return { foundSrc: img.src, rejected: false };
             }
@@ -1688,29 +1734,52 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     }
     if (pollState.foundSrc) {
       if (phase === "images") {
-        const probe = await page.evaluate(async (rawUrl) => {
-          const fullUrl = rawUrl.replace(/=s\d+[^/]*$/, "=s0");
-          try {
-            const res = await fetch(fullUrl, { credentials: "include" });
-            if (!res.ok) return { ok: false, status: res.status };
-            const buf = new Uint8Array(await res.arrayBuffer());
-            const isPng = buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
-            const isJpeg = buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
-            return { ok: true, size: buf.length, isPng, isJpeg };
-          } catch {
-            return { ok: false, status: 0 };
-          }
+        // Verify candidate card is an AI-generated result (has Reuse prompt / Share menuitem), NOT a newly mounted uploaded REF_*/KF_* asset!
+        await dismissOverlays(page);
+        const menuCheck = await page.evaluate(async (targetSrc) => {
+          const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+          if (!img) return { checked: false };
+          img.scrollIntoView({ block: "center", inline: "center" });
+          const r = img.getBoundingClientRect();
+          return { checked: true, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
         }, pollState.foundSrc);
-        if (probe.ok && probe.isJpeg && probe.size < 1_500_000) {
-          console.log(
-            `  ⏭ [${job.shotId}] Ignoring mounted uploaded JPEG asset (${Math.round(probe.size / 1024)} KB) — still waiting for Nano Banana 3 PNG...`
-          );
-          prevAsbUrls.add(pollState.foundSrc);
-          continue;
+        if (menuCheck?.checked) {
+          await page.mouse.move(menuCheck.cx, menuCheck.cy).catch(() => {});
+          await sleep(300);
+          const openedMenu = await page.evaluate((targetSrc) => {
+            const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+            let cur = img;
+            for (let d = 0; d < 10 && cur; d++) {
+              const allM = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]') || [];
+              if (allM.length > 1) break;
+              if (allM.length === 1 && allM[0].getBoundingClientRect().width > 4) {
+                allM[0].click();
+                return true;
+              }
+              cur = cur.parentElement;
+            }
+            return false;
+          }, pollState.foundSrc);
+          if (openedMenu) {
+            await sleep(350);
+            const hasReuseOrShare = await page.evaluate(() => {
+              const items = Array.from(document.querySelectorAll('[role="menuitem"]')).map((e) => (e.innerText || "").trim());
+              return {
+                count: items.length,
+                isGenerated: items.some((t) => /Sử dụng lại câu lệnh|Reuse prompt|Chia sẻ|Share|Gắn cờ|Flag/i.test(t)),
+              };
+            });
+            await dismissOverlays(page);
+            if (hasReuseOrShare.count >= 4 && !hasReuseOrShare.isGenerated) {
+              console.log(`  ⏭ [${job.shotId}] Ignoring uploaded asset card mounted in gallery (no Reuse prompt menu) — still waiting for generated image...`);
+              prevAsbUrls.add(pollState.foundSrc);
+              continue;
+            }
+          }
         }
       }
       newAsbSrc = pollState.foundSrc;
-      await sleep(1500);
+      await sleep(1000);
       break;
     }
   }

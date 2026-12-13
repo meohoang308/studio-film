@@ -114,11 +114,12 @@ def evaluate_daytime_color_metrics(
             errs.append(f"[04d-COLOR-DARK] Foyer shot too dark (val={mean_val:.1f}, p05={black_p05:.1f})")
     else:
         rb_floor = 54.0 if ct_up == "HIGH_ANGLE_PERCH" else 60.0
+        p05_floor = 48.0 if ct_up == "HIGH_ANGLE_PERCH" else 58.0
         if mean_sat < 98.0 or warmth_rb < rb_floor or mean_val > 184.0:
             errs.append(
                 f"[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}; target S>=98, R-B>={rb_floor:.0f}, V<=184)"
             )
-        if mean_sat > 138.0 or warmth_rb > 88.0 or mean_val < 148.0 or wood_val < 140.0 or black_p05 < 58.0:
+        if mean_sat > 138.0 or warmth_rb > 88.0 or mean_val < 148.0 or wood_val < 140.0 or black_p05 < p05_floor:
             errs.append(
                 f"[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}, wood_V={wood_val:.1f}, P05={black_p05:.1f})"
             )
@@ -170,8 +171,8 @@ def apply_cross_shot_matrix_guards(
                 last_by_set[set_id] = (sid, s_v, v_v, rb_v)
 
         if ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
-            # Group living-room wide/twin-pet shots together & kitchen floor-pet shots together for height constancy
-            rig_group = "FLOOR_PET_RIG" if set_id in ("SET_LIVING", "SET_KITCHEN") else ct
+            # Group same-room same-rig shots for pet height constancy (wide vs closeup don't share pixel scale)
+            rig_group = ct if ct in ("OTS_LOW", "WORMS_EYE_LOW") else ("WIDE_FLOOR_PET" if set_id in ("SET_LIVING", "SET_KITCHEN") else ct)
             for pet_k, ar_k, min_ar, pet_lbl in (
                 ("muop_bbox_h_ratio", "muop_aspect", 1.02, "MUOP_CAM"),
                 ("dog_bbox_h_ratio", "dog_aspect", 1.65, "CAU_VANG"),
@@ -181,17 +182,31 @@ def apply_cross_shot_matrix_guards(
                     if ar_k not in m or float(m[ar_k]) >= min_ar:
                         heights_by_group.setdefault((set_id, f"{rig_group}:{pet_lbl}"), []).append((sid, float(m[pet_k]), pet_lbl))
 
+            # Track standing human screen heights per set for Detector 2B cross-shot human scale continuity
+            for hk, h_lbl in (
+                ("bo_coi_h_ratio", "BO_COI"),
+                ("me_vuong_h_ratio", "ME_VUONG"),
+                ("ba_tron_h_ratio", "BA_TRON"),
+            ):
+                if hk in m and 0.14 <= float(m[hk]) <= 0.55:
+                    heights_by_group.setdefault((set_id, f"HUMAN_STAND:{h_lbl}"), []).append((sid, float(m[hk]), h_lbl))
+
     for (set_id, grp), items in heights_by_group.items():
         if len(items) < 2:
             continue
         vals = [h for _, h, _ in items]
         med_h = float(np.median(vals))
-        if min(vals) > 0 and (max(vals) / min(vals)) > 1.48:
-            for sid, hv, pet_lbl in items:
-                if abs(hv - med_h) / max(0.01, med_h) > 0.24:
+        is_human = grp.startswith("HUMAN_STAND:")
+        is_wide_pet = grp.startswith("WIDE_FLOOR_PET:")
+        max_ratio = 1.26 if is_human else (1.46 if is_wide_pet else 1.28)
+        max_dev = 0.20 if is_human else (0.24 if is_wide_pet else 0.18)
+        err_tag = "[04d-HUMAN-SCALE-JUMP]" if is_human else "[04d-SCALE-JUMP]"
+        if min(vals) > 0 and (max(vals) / min(vals)) > max_ratio:
+            for sid, hv, char_lbl in items:
+                if abs(hv - med_h) / max(0.01, med_h) > max_dev:
                     rep = rep_by_sid[sid]
                     rep["errors"].append(
-                        f"[04d-SCALE-JUMP] {pet_lbl} screen height drifted in {set_id} ({hv:.1%} vs group median {med_h:.1%})"
+                        f"{err_tag} {char_lbl} screen height drifted in {set_id} ({hv:.1%} vs group median {med_h:.1%})"
                     )
                     rep["pass"] = False
                     added.append(sid)
@@ -327,6 +342,215 @@ def detect_pet_bboxes(
                 )
 
     return muop_box, dog_box
+
+
+# ---------------------------------------------------------------------------
+# Detector 2B Helpers: Standing Human Wardrobe+Head BBox & MUOP_CAM Pear Ratio
+# ---------------------------------------------------------------------------
+def _infer_expected_standing_humans(shot: Dict[str, Any]) -> set:
+    """Infers which humans (BO_COI, ME_VUONG, BA_TRON) are expected standing in wide shots."""
+    present = {c["id"].replace("char_", "").upper() for c in shot.get("characters_left_to_right", [])}
+    p1 = str((shot.get("prompts") or {}).get("nano_banana_start_prompt") or "")
+    raw = str(shot.get("raw_action_detail") or "")
+    # Strip parenthetical wardrobe descriptions so action verbs (kneels/seated) stay adjacent to handles
+    txt = re.sub(r"\([^)]*\)", " ", f"{p1} {raw}").lower()
+    txt = re.sub(r"\s+", " ", txt)
+    standing: set = set()
+
+    def _is_removed(patterns: Tuple[str, ...]) -> bool:
+        return any(re.search(pat, txt) for pat in patterns)
+
+    # @BoCoi standing check
+    if "BO_COI" in present or "@bocoi" in txt or "bo coi" in txt:
+        removed_bo = _is_removed((
+            r"remove[^.]{0,50}@?bo\s*coi",
+            r"zero\s+(?:father|bo\s*coi|extra\s+standing)",
+            r"@?bo\s*coi[^.]{0,40}(?:kneel|seated|sitting|completely\s+gone)",
+            r"kneeling\s+(?:skinny\s+)?@?bo\s*coi",
+            r"both\s+standing\s+humans[^.]{0,30}completely",
+        ))
+        if not removed_bo:
+            standing.add("BO_COI")
+
+    # @MeVuong standing check
+    if "ME_VUONG" in present or "@mevuong" in txt or "me vuong" in txt:
+        removed_mv = _is_removed((
+            r"@?me\s*vuong\s+(?:is\s+)?completely\s+gone",
+            r"remove[^.]{0,50}@?me\s*vuong",
+            r"both\s+standing\s+humans[^.]{0,30}completely",
+            r"@?me\s*vuong[^.]{0,45}(?:seated|behind\s+(?:dining\s+)?table|walking\s+back)",
+            r"(?:seated|chair-fit)\s+(?:mom|@?me\s*vuong)",
+        ))
+        if not removed_mv and ("stands straight" in txt or "standing" in txt or "ME_VUONG" in present):
+            # Exclude dining-table scenes where table/highchair occupy foreground
+            if "porridge bowl" not in txt and "highchair" not in txt:
+                standing.add("ME_VUONG")
+
+    # @BaTron standing check
+    if "BA_TRON" in present or "@batron" in txt or "ba tron" in txt:
+        removed_bt = _is_removed((
+            r"(?:seated|chair-fit)\s+(?:grandma|@?ba\s*tron)",
+            r"@?ba\s*tron[^.]{0,45}(?:seated|behind\s+(?:dining\s+)?table)",
+        ))
+        if not removed_bt and "porridge bowl" not in txt and "highchair" not in txt:
+            standing.add("BA_TRON")
+
+    return standing
+
+
+def detect_human_bboxes(
+    bgr: np.ndarray,
+    expected_humans: set,
+    set_id: str = "",
+) -> Dict[str, Tuple[int, int, int, int, float, float]]:
+    """
+    Detects standing human bboxes as `(x, y_head, w, h_full, y_head_ratio, h_ratio)`
+    anchored on signature wardrobe + clay face + dark hair above.
+    """
+    if bgr is None or bgr.size == 0 or not expected_humans:
+        return {}
+    h, w = bgr.shape[:2]
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    set_up = (set_id or "").upper()
+    out: Dict[str, Tuple[int, int, int, int, float, float]] = {}
+
+    def _match_wardrobe(mask: np.ndarray, exclude_living_left: bool = False) -> Optional[Tuple[int, int, int, int, float, float]]:
+        m = mask.copy()
+        if exclude_living_left and set_up == "SET_LIVING":
+            m[:, : int(w * 0.56)] = 0
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+        n, _, st, _ = cv2.connectedComponentsWithStats(m)
+        best = None
+        best_score = 0.0
+        for i in range(1, n):
+            sx, sy, sw, sh_px, area = [int(v) for v in st[i]]
+            if not (
+                0.28 * h <= sy <= 0.68 * h
+                and 0.0006 * w * h <= area <= 0.04 * w * h
+                and 0.020 * w <= sw <= 0.18 * w
+                and 0.032 * h <= sh_px <= 0.30 * h
+            ):
+                continue
+            hx0, hx1 = max(0, int(sx - 0.60 * sw)), min(w, int(sx + 1.85 * sw))
+            hy0, hy1 = max(0, int(sy - max(int(0.13 * h), int(sh_px * 1.1)))), min(h, sy + int(0.65 * sh_px))
+            hroi = hsv[hy0:hy1, hx0:hx1]
+            face = cv2.inRange(hroi, (4, 30, 88), (24, 170, 248))
+            face = cv2.morphologyEx(face, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+            nf, _, stf, _ = cv2.connectedComponentsWithStats(face)
+            face_c = None
+            max_fa = 0
+            for fi in range(1, nf):
+                fx, fy, fw, fh_px, fa = [int(v) for v in stf[fi]]
+                if 0.0003 * w * h <= fa <= 0.0068 * w * h and 0.020 * w <= fw <= 0.11 * w and 0.020 * h <= fh_px <= 0.11 * h:
+                    fh_y0 = max(0, hy0 + fy - int(0.65 * fh_px))
+                    fh_y1 = min(h, hy0 + fy + int(0.25 * fh_px))
+                    hair_roi = hsv[fh_y0:fh_y1, hx0 + fx : hx0 + fx + fw]
+                    hair = cv2.inRange(hair_roi, (0, 0, 2), (180, 145, 78))
+                    if np.count_nonzero(hair) >= 0.06 * fw * max(1, fh_y1 - fh_y0) and fa > max_fa:
+                        max_fa = fa
+                        hys = np.where(hair > 0)[0]
+                        y_head = fh_y0 + int(np.percentile(hys, 3)) if len(hys) > 8 else (hy0 + fy)
+                        face_c = (hx0 + fx, y_head, fw, fh_px, fa)
+            if not face_c:
+                continue
+            fx, y_head, fw, fh_px, fa = face_c
+            head_plus_torso = max(12, (sy + sh_px) - y_head)
+            ly0 = max(sy + sh_px, int(0.62 * h))
+            ly1 = min(int(0.76 * h), int(y_head + 0.39 * h))
+            lx0, lx1 = max(0, int(sx - 0.35 * sw)), min(w, int(sx + 1.35 * sw))
+            cand_bot = sy + int(head_plus_torso * 1.62)
+            if ly1 > ly0 + 8:
+                lroi = hsv[ly0:ly1, lx0:lx1]
+                # Strict dark navy shoes (V <= 88 skips bright sky-blue 500K paper bills on floor!) or pink sandals
+                foot = cv2.inRange(lroi, (95, 45, 18), (140, 235, 88)) | cv2.inRange(lroi, (152, 40, 115), (179, 190, 248))
+                foot = cv2.morphologyEx(foot, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+                fys = np.where(foot > 0)[0]
+                if len(fys) > 10:
+                    cand_bot = ly0 + int(np.percentile(fys, 95))
+            full_h = max(1, cand_bot - y_head)
+            score = area + fa * 2.0
+            if score > best_score:
+                best_score = score
+                best = (sx, y_head, sw, full_h, round(y_head / float(h), 3), round(full_h / float(h), 3))
+        return best
+
+    if "BO_COI" in expected_humans:
+        bo_m = cv2.inRange(hsv, (94, 48, 75), (120, 185, 225))
+        res = _match_wardrobe(bo_m, exclude_living_left=True)
+        if res:
+            out["BO_COI"] = res
+    if "ME_VUONG" in expected_humans:
+        mv_m = cv2.inRange(hsv, (155, 25, 150), (179, 130, 252))
+        res = _match_wardrobe(mv_m, exclude_living_left=False)
+        if res:
+            out["ME_VUONG"] = res
+    if "BA_TRON" in expected_humans:
+        bt_m = cv2.inRange(hsv, (124, 28, 85), (156, 135, 225))
+        res = _match_wardrobe(bt_m, exclude_living_left=False)
+        if res:
+            out["BA_TRON"] = res
+    return out
+
+
+def detect_muop_pear_ratio(
+    bgr: np.ndarray,
+    muop_box: Optional[Tuple[int, int, int, int]],
+) -> Optional[float]:
+    """
+    Measures upright MUOP_CAM head_width / belly_width via contiguous chord runs anchored on the green bib.
+    Returns float ratio when belly silhouette is clearly unoccluded, else None.
+    """
+    if bgr is None or muop_box is None:
+        return None
+    h, w = bgr.shape[:2]
+    bx, by, bw, bh = muop_box
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
+    lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB)
+    bib = cv2.inRange(hsv, (28, 50, 75), (88, 255, 255))
+    roi_b = bib[by : min(h, by + bh), bx : min(w, bx + bw)]
+    bys, bxs = np.where(roi_b > 0)
+    if len(bys) < 15:
+        return None
+    bcx, bcy = bx + int(np.mean(bxs)), by + int(np.mean(bys))
+    bw_bib = max(12, int(np.percentile(bxs, 95) - np.percentile(bxs, 5)))
+    rx0, rx1 = max(0, int(bcx - 1.6 * bw_bib)), min(w, int(bcx + 1.6 * bw_bib))
+    ry0, ry1 = max(0, int(bcy - 1.8 * bw_bib)), min(h, int(bcy + 2.8 * bw_bib))
+    r_lab = lab[ry0:ry1, rx0:rx1]
+    r_hsv = hsv[ry0:ry1, rx0:rx1]
+    cy_rel, cx_rel = bcy - ry0, bcx - rx0
+
+    cat_hi = (
+        (r_hsv[:, :, 0] >= 4) & (r_hsv[:, :, 0] <= 24) & (r_hsv[:, :, 1] >= 105) & (r_hsv[:, :, 2] >= 70) & (r_lab[:, :, 1] >= 143)
+    ) | ((r_hsv[:, :, 0] >= 28) & (r_hsv[:, :, 0] <= 88) & (r_hsv[:, :, 1] >= 50))
+    cat_m = cv2.morphologyEx(cat_hi.astype(np.uint8) * 255, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    n, lbl, _, _ = cv2.connectedComponentsWithStats(cat_m)
+    tl = int(lbl[min(lbl.shape[0] - 1, cy_rel), min(lbl.shape[1] - 1, cx_rel)])
+    if tl == 0:
+        return None
+    cm = (lbl == tl).astype(np.uint8)
+
+    def _chord_w(row_m: np.ndarray) -> int:
+        xs = np.where(row_m > 0)[0]
+        if len(xs) < 3:
+            return 0
+        diffs = np.where(np.diff(xs) > 3)[0]
+        segs = np.split(xs, diffs + 1)
+        best_s = min(segs, key=lambda s: abs(0.5 * (s[0] + s[-1]) - cx_rel))
+        return int(best_s[-1] - best_s[0] + 1)
+
+    h_rows = [_chord_w(cm[r, :]) for r in range(max(0, cy_rel - int(0.95 * bw_bib)), max(1, cy_rel - int(0.25 * bw_bib)))]
+    b_rows = [_chord_w(cm[r, :]) for r in range(min(cm.shape[0] - 1, cy_rel + int(0.55 * bw_bib)), min(cm.shape[0], cy_rel + int(1.45 * bw_bib)))]
+    h_rows = [x for x in h_rows if x > 0]
+    b_rows = [x for x in b_rows if x > 0]
+    if not h_rows or not b_rows:
+        return None
+    hw = float(np.median(h_rows))
+    bl = float(np.median(b_rows))
+    # Skip partially occluded chair/edge detections where belly chord < 1.15 * bib width
+    if bl < max(18.0, 1.15 * bw_bib):
+        return None
+    return round(hw / bl, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -483,9 +707,31 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         if mb:
             metrics["muop_bbox_h_ratio"] = round(mb[3] / float(h), 3)
             metrics["muop_aspect"] = round(mb[3] / max(1.0, float(mb[2])), 2)
+            pear_r = detect_muop_pear_ratio(img, mb)
+            if pear_r is not None:
+                metrics["muop_pear_ratio"] = pear_r
+                if "MUOP_CAM" in present_codes and ct not in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT") and pear_r > 0.76:
+                    errs.append(f"[04d-PEAR-SHAPE-DRIFT] MUOP_CAM lost pear silhouette (head/belly={pear_r:.2f} > 0.76)")
         if db:
             metrics["dog_bbox_h_ratio"] = round(db[3] / float(h), 3)
             metrics["dog_aspect"] = round(db[3] / max(1.0, float(db[2])), 2)
+
+        # 2B. Standing Human Wardrobe+Head BBox Detection & Fridge-Horizon Ceiling Guard
+        expected_humans = _infer_expected_standing_humans(shot)
+        if expected_humans and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
+            h_boxes = detect_human_bboxes(img, expected_humans, set_id=set_id)
+            for h_code, (_, _, _, _, yh_r, hr) in h_boxes.items():
+                key_pfx = h_code.lower()
+                metrics[f"{key_pfx}_head_y_ratio"] = yh_r
+                metrics[f"{key_pfx}_h_ratio"] = hr
+                if set_id == "SET_LIVING" and (hr > 0.305 or yh_r < 0.405):
+                    errs.append(
+                        f"[04d-HUMAN-TOO-TALL] Standing {h_code} exceeds SET_LIVING fridge horizon (h={hr:.1%}, y_head={yh_r:.3f})"
+                    )
+                elif set_id in ("SET_KITCHEN", "SET_FOYER", "SET_FOYER_ENTRANCE") and (hr > 0.345 or yh_r < 0.365):
+                    errs.append(
+                        f"[04d-HUMAN-TOO-TALL] Standing {h_code} exceeds {set_id} ceiling (h={hr:.1%}, y_head={yh_r:.3f})"
+                    )
 
         tier = shot.get("video_render_tier") or ""
         fg_codes = {c["id"].replace("char_", "").upper() for c in chars if int(c.get("ensemble_tier", 1)) != 3}

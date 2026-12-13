@@ -21,10 +21,9 @@ Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic
    - **1B**: Compares wood floor 2D Hue-Saturation histograms across shots in the same daytime `set_id` (excluding rug pixels in living room) to reject floor-tile swaps (`sh21` bug).
    - **1C**: Verifies daytime ceilings stay warm golden (`mean_B - mean_R <= 14.0`, catching artificial cyan-blue tints).
    - **1D (Daytime Saturation & Exposure Uniformity Band)**: Enforces unified `HSV Saturation in [94, 134]`, `V_mean >= 130`, `Black_P05 >= 52`, non-foyer `V_mean <= 182`, and cross-scene spread `P90_sat - P10_sat <= 30.0` across BOTH Phase 1 keyframes and Phase 2 videos (flags faded backlit `nhạt` shots `< 94` and overly dark/saturated `đậm quá` shots `> 134` with `[04d-COLOR-FADED]`, `[04d-COLOR-OVERSAT]`, `[04d-COLOR-SPREAD]`).
-2. **Character Silhouette Aspect, Min-Height & `Dog > Cat` Scale Lock**:
-   - Tracks `MUOP_CAM` via lime-green bib + connected orange pear silhouette and `CAU_VANG` via crimson red vest + yellow body.
-   - Blocks wide solo speaking keyframes where pet height `< 17%` (prevents Omni zoom-stretching like old `sh02`/`sh04`).
-   - Detects mid-clip cat vertical stretching (`h/w > 1.78` or `growth > 1.62x`) and upright height inversion where `CAU_VANG < MUOP_CAM`.
+2. **Character Silhouette Aspect, Min-Height, Standing Human Ceiling & Pear-Shape Scale Lock (`2A–2B`)**:
+   - **2A (Pets)**: Tracks `MUOP_CAM` via lime-green bib + connected orange pear silhouette (`muop_pear_ratio <= 0.76`, flagging `[04d-PEAR-SHAPE-DRIFT]`) and `CAU_VANG` via crimson red vest + yellow body. Blocks shrunk solo speaking keyframes (`< 13.5%`), upright `Dog < Cat` inversions, and tightened same-set/same-rig pet scale jumps (`max/min <= 1.28x`).
+   - **2B (Standing Humans)**: Detects `BO_COI` / `ME_VUONG` / `BA_TRON` via signature wardrobe + clay face + dark hair bboxes, enforcing the wide fridge-horizon standing ceiling (`[04d-HUMAN-TOO-TALL]`: `h <= 30.5%` and `y_head >= 0.405` in `SET_LIVING`; `h <= 34.5%` and `y_head >= 0.365` in `SET_KITCHEN`/`SET_FOYER`) and same-set standing human scale consistency (`[04d-HUMAN-SCALE-JUMP]`: `max/min <= 1.26x`).
 3. **Temporal Background Stability, Frame-0 Pixel Lock & Cross-Shot Matrix (`04d-v2`)**:
    - Samples `0%, 25%, 50%, 75%, 96%` timestamps (`F0_MAE <= 9.5` native / `<= 22.0` in `360p->720p/1080p` upscaled mode), blocking mid-clip cuts (`internal_mae > 42`), intra-clip color drift (`|ΔS| > 8, |ΔV| > 9`), and same-setup pet height-% inflation (`max/min > 1.45x`).
    - Enforces All-Zone Color Continuity (`SET_HALLWAY`, `SET_FOYER`, `SET_LIVING`, `SET_KITCHEN`) and pairwise consecutive same-set color smoothness (`|ΔS| <= 8, |ΔV| <= 9, |Δ(R-B)| <= 7`).
