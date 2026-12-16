@@ -12,6 +12,7 @@ Ported 1:1 from `F:\\VCB\\ck\\doi-thuong-veo-studio\\remotion-cartoon\\scripts\\
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -391,6 +392,21 @@ def trim_and_extract_doi_thuong_style(
     return trim_start, spoken_dur, keep_vid_dur, final_wt
 
 
+def copy_bridge_video_muted(src_mp4: Path, out_mp4: Path) -> Tuple[bool, float]:
+    """Skill 03i: Copy Veo First-Last-Frame bridge bitstream 100% untouched (-c:v copy -an) so Frame 0 & Last Frame stay pixel-locked."""
+    ff = get_ffmpeg_bin()
+    cap = cv2.VideoCapture(str(src_mp4))
+    fps = float(cap.get(cv2.CAP_PROP_FPS) or 24.0)
+    frames = float(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0.0)
+    cap.release()
+    raw_dur = (frames / fps) if (fps > 1.0 and frames > 1.0) else 4.0
+    p = subprocess.run(
+        [ff, "-y", "-hide_banner", "-v", "error", "-i", str(src_mp4), "-c:v", "copy", "-an", str(out_mp4)],
+        capture_output=True,
+    )
+    return (p.returncode == 0 and out_mp4.exists()), round(raw_dur, 3)
+
+
 def trim_silent_video(src_mp4: Path, trimmed_mp4: Path, eff_dur_sec: float) -> bool:
     ff = get_ffmpeg_bin()
     # STRICT RAW VEO COLOR INVARIANT: ZERO `-vf` color filters — keep Google Veo's original colors 100% untouched!
@@ -406,12 +422,22 @@ def trim_silent_video(src_mp4: Path, trimmed_mp4: Path, eff_dur_sec: float) -> b
     return p.returncode == 0 and trimmed_mp4.exists()
 
 
+def _sha1_short(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 5B: Exact doi-thuong-veo-studio Audio & Word-Timing Sync")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--skip-timbre-lock", action="store_true", help="Skip Skill 05c Seed-VC/RVC local timbre lock")
     parser.add_argument("--from-draft", action="store_true", help="Read *_raw.mp4 and write *_trimmed.mp4 in renders_draft/")
+    parser.add_argument("--allow-unverified-video", action="store_true", help="Bypass Gate 3 .harness/VIDEO_QC_PASS.flag check")
+    parser.add_argument("--force-reextract", action="store_true", help="Ignore .stream_postproc_cache.json and re-extract/re-trim from _raw.mp4")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -421,10 +447,30 @@ def main() -> None:
 
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
     shots = sb["shots"]
+    if not args.from_draft and not args.allow_unverified_video:
+        vflag_p = ep_dir / ".harness" / "VIDEO_QC_PASS.flag"
+        ok_flag = False
+        if vflag_p.exists():
+            try:
+                ok_flag = int(json.loads(vflag_p.read_text(encoding="utf-8")).get("shot_count", -1)) == len(shots)
+            except Exception:
+                ok_flag = False
+        if not ok_flag:
+            console.print("[bold red]✘ Hard Gate 3 Blocked: missing valid .harness/VIDEO_QC_PASS.flag — run verify_perceptual_and_master_qc.py --mode video-final first (or pass --allow-unverified-video).[/bold red]")
+            sys.exit(1)
     tts_dir = ep_dir / "audio_tts"
     tts_dir.mkdir(parents=True, exist_ok=True)
+    stream_cache_path = tts_dir / ".stream_postproc_cache.json"
+    stream_cache: Dict[str, Any] = {}
+    if not args.force_reextract and stream_cache_path.exists():
+        try:
+            stream_cache = json.loads(stream_cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            stream_cache = {}
 
     aligned_count = 0
+    stream_cache_hits = 0
+    unstreamed_spoken_ids: List[str] = []
     for idx, shot in enumerate(shots):
         sid = shot["shot_id"]
         next_sid = shots[idx + 1]["shot_id"] if idx + 1 < len(shots) else ""
@@ -438,6 +484,8 @@ def main() -> None:
         if not src_mp4.exists():
             src_mp4 = vid_dir / f"{sid}_graded.mp4"
         trimmed_mp4 = vid_dir / f"{sid}_trimmed.mp4"
+        raw_sha1 = _sha1_short(src_mp4) if src_mp4.exists() else ""
+        sc_entry = stream_cache.get(sid) if (raw_sha1 and not args.force_reextract) else None
 
         speaker = next((c for c in shot["characters_left_to_right"] if c["mouth_state"] == "speaking"), None)
         sfx = [c for c in shot.get("audio_direction", {}).get("sfx_cues", []) if "laugh" not in c.get("file", "").lower()]
@@ -445,24 +493,21 @@ def main() -> None:
         tts_entry = None
         if speaker and speaker.get("dialogue_vi"):
             vocal_mp3 = tts_dir / f"{sid}_vocal.mp3"
-            # Clear stale pre-VC backup whenever re-extracting fresh vocal directly from _raw.mp4
-            stale_pre_vc = tts_dir / f"{sid}_vocal_pre_vc.mp3"
-            if stale_pre_vc.exists():
-                stale_pre_vc.unlink()
-            pause_sec = 0.40 if is_last else (0.16 if "sh19" in next_sid else 0.24)
-            sfx_hint = " ".join(c.get("file", "") for c in sfx)
-            res = trim_and_extract_doi_thuong_style(
-                src_mp4=src_mp4,
-                trimmed_mp4=trimmed_mp4,
-                out_mp3=vocal_mp3,
-                spoken_line=speaker["dialogue_vi"],
-                pause_sec=pause_sec,
-                pre_action_lead_sec=0.06,
-                sfx_hint=sfx_hint,
-                speaker_id=speaker["id"],
+            stream_hit = bool(
+                sc_entry
+                and sc_entry.get("qc_pass")
+                and sc_entry.get("is_spoken")
+                and sc_entry.get("raw_mp4_sha1") == raw_sha1
+                and trimmed_mp4.exists()
+                and vocal_mp3.exists()
+                and _sha1_short(vocal_mp3) == sc_entry.get("vocal_mp3_sha1")
+                and isinstance(sc_entry.get("word_timings"), list)
             )
-            if res is not None:
-                trim_start, spoken_dur, keep_vid_dur, word_timings = res
+            if stream_hit:
+                trim_start = float(sc_entry["trim_start"])
+                spoken_dur = float(sc_entry["spoken_dur"])
+                keep_vid_dur = float(sc_entry["keep_vid_dur"])
+                word_timings = sc_entry["word_timings"]
                 shot["artifacts"]["color_matched_mp4"] = f"renders/{trimmed_mp4.name}"
                 shot["artifacts"]["trim_start_sec"] = trim_start
                 shot["artifacts"]["actual_duration_sec"] = keep_vid_dur
@@ -470,7 +515,7 @@ def main() -> None:
                 shot["visual_cut_offset_sec"] = 0.0
                 tts_entry = {
                     "character_id": speaker["id"],
-                    "provider_used": "doi-thuong-flow-native-aligned",
+                    "provider_used": str(sc_entry.get("provider_used") or "doi-thuong-flow-native-rvc40k-locked"),
                     "file": f"audio_tts/{vocal_mp3.name}",
                     "start_sec": 0.0,
                     "duration_sec": spoken_dur,
@@ -478,6 +523,44 @@ def main() -> None:
                     "word_timings": word_timings,
                 }
                 aligned_count += 1
+                stream_cache_hits += 1
+                if not sc_entry.get("rvc_locked"):
+                    unstreamed_spoken_ids.append(sid)
+            else:
+                # Clear stale pre-VC backup whenever re-extracting fresh vocal directly from _raw.mp4
+                stale_pre_vc = tts_dir / f"{sid}_vocal_pre_vc.mp3"
+                if stale_pre_vc.exists():
+                    stale_pre_vc.unlink()
+                pause_sec = 0.40 if is_last else (0.16 if "sh19" in next_sid else 0.24)
+                sfx_hint = " ".join(c.get("file", "") for c in sfx)
+                res = trim_and_extract_doi_thuong_style(
+                    src_mp4=src_mp4,
+                    trimmed_mp4=trimmed_mp4,
+                    out_mp3=vocal_mp3,
+                    spoken_line=speaker["dialogue_vi"],
+                    pause_sec=pause_sec,
+                    pre_action_lead_sec=0.06,
+                    sfx_hint=sfx_hint,
+                    speaker_id=speaker["id"],
+                )
+                if res is not None:
+                    trim_start, spoken_dur, keep_vid_dur, word_timings = res
+                    shot["artifacts"]["color_matched_mp4"] = f"renders/{trimmed_mp4.name}"
+                    shot["artifacts"]["trim_start_sec"] = trim_start
+                    shot["artifacts"]["actual_duration_sec"] = keep_vid_dur
+                    shot["artifacts"]["trim_end_sec"] = 0.0
+                    shot["visual_cut_offset_sec"] = 0.0
+                    tts_entry = {
+                        "character_id": speaker["id"],
+                        "provider_used": "doi-thuong-flow-native-aligned",
+                        "file": f"audio_tts/{vocal_mp3.name}",
+                        "start_sec": 0.0,
+                        "duration_sec": spoken_dur,
+                        "target_lufs": -14.5,
+                        "word_timings": word_timings,
+                    }
+                    aligned_count += 1
+                    unstreamed_spoken_ids.append(sid)
         else:
             # 0-Credit Remotion Motion-Still (`04c-omni-credit-optimizer`): animate keyframe directly in Remotion!
             if shot.get("video_render_tier") == "REMOTION_MOTION_STILL_0CREDIT" or not src_mp4.exists():
@@ -490,19 +573,56 @@ def main() -> None:
                 shot["artifacts"]["trim_end_sec"] = 0.0
                 shot["visual_cut_offset_sec"] = 0.0
             else:
-                # Silent visual beat: preserve custom pre-trimmed clip (like sh08 zoompan) if no raw audio, else trim cleanly
-                max_sil = float(shot.get("max_silent_dur_sec") or (3.5 if "sh06" in sid else 2.5))
-                if sid == "ep01_sc02_sh08" and trimmed_mp4.exists():
-                    eff_dur = float(shot["artifacts"].get("actual_duration_sec", 2.21))
+                # Silent visual beat: reuse stream-cached trimmed video if raw SHA-1 matches, else trim cleanly
+                silent_stream_hit = bool(
+                    sc_entry
+                    and sc_entry.get("qc_pass")
+                    and not sc_entry.get("is_spoken")
+                    and sc_entry.get("raw_mp4_sha1") == raw_sha1
+                    and trimmed_mp4.exists()
+                )
+                if silent_stream_hit:
+                    eff_dur = float(sc_entry.get("actual_duration_sec") or shot["duration_sec"])
+                    stream_cache_hits += 1
                 else:
-                    eff_dur = min(float(shot.get("artifacts", {}).get("raw_duration_sec") or shot["duration_sec"]), max_sil)
-                    trim_silent_video(src_mp4, trimmed_mp4, eff_dur)
+                    max_sil = float(shot.get("max_silent_dur_sec") or (3.5 if "sh06" in sid else 2.5))
+                    if sid == "ep01_sc02_sh08" and trimmed_mp4.exists():
+                        eff_dur = float(shot["artifacts"].get("actual_duration_sec", 2.21))
+                    else:
+                        eff_dur = min(float(shot.get("artifacts", {}).get("raw_duration_sec") or shot["duration_sec"]), max_sil)
+                        trim_silent_video(src_mp4, trimmed_mp4, eff_dur)
                 shot["artifacts"]["color_matched_mp4"] = f"renders/{trimmed_mp4.name}"
                 shot["artifacts"]["actual_duration_sec"] = round(eff_dur, 3)
                 shot["artifacts"]["trim_end_sec"] = 0.0
                 shot["visual_cut_offset_sec"] = 0.0
 
         eff_dur_final = float(shot["artifacts"].get("actual_duration_sec", shot["duration_sec"]))
+
+        # Skill 03i: Attach optional Cross-Shot BRIDGE AI (`<sid>_bridge_raw.mp4`) untouched bitstream copy + full-trajectory playbackRate
+        bridge_src = vid_dir / f"{sid}_bridge_raw.mp4"
+        if bridge_src.exists():
+            bridge_out = vid_dir / f"{sid}_bridge_trimmed.mp4"
+            bt = shot.get("bridge_transition") or {}
+            target_b_dur = float(bt.get("duration_sec") or 2.1)
+            br_sha1 = _sha1_short(bridge_src)
+            sc_br = stream_cache.get(f"{sid}_bridge") if not args.force_reextract else None
+            if sc_br and sc_br.get("qc_pass") and sc_br.get("raw_mp4_sha1") == br_sha1 and bridge_out.exists():
+                ok_b, raw_b_dur = True, float(sc_br.get("bridge_raw_duration_sec") or 4.0)
+                stream_cache_hits += 1
+            else:
+                ok_b, raw_b_dur = copy_bridge_video_muted(bridge_src, bridge_out)
+            if ok_b:
+                bridge_rate = round(max(1.0, min(1.75, raw_b_dur / max(0.8, target_b_dur))), 3)
+                shot.setdefault("artifacts", {})["bridge_before_mp4"] = f"renders/{bridge_out.name}"
+                shot["artifacts"]["bridge_raw_duration_sec"] = raw_b_dur
+                shot["artifacts"]["bridge_duration_sec"] = round(raw_b_dur / bridge_rate, 3)
+                shot["artifacts"]["bridge_playback_rate"] = bridge_rate
+        else:
+            shot.setdefault("artifacts", {}).pop("bridge_before_mp4", None)
+            shot["artifacts"].pop("bridge_raw_duration_sec", None)
+            shot["artifacts"].pop("bridge_duration_sec", None)
+            shot["artifacts"].pop("bridge_playback_rate", None)
+
         prev_ad = shot.get("audio_direction") or {}
         cleaned_sfx = []
         for c in sfx[:4]:
@@ -522,12 +642,39 @@ def main() -> None:
             amb_file = "amb_apartment_morning.wav"
             amb_db = -34.0
 
+        # Skill 03h Law 5: Auto-compute Zero-Drift Conversational J-Cut (`0.18s` = ~5 frames) on consecutive same-scene dialogue cuts
+        pre_sil_val = float(prev_ad.get("pre_impact_silence_sec") or 0.0)
+        explicit_j_cut = prev_ad.get("j_cut_lead_sec")
+        if explicit_j_cut is not None and float(explicit_j_cut) > 0.0:
+            computed_j_cut = float(explicit_j_cut)
+        else:
+            prev_shot = sb["shots"][idx - 1] if idx > 0 else None
+            prev_pre_sil = float(((prev_shot or {}).get("audio_direction") or {}).get("pre_impact_silence_sec") or 0.0)
+            has_impact_shake = bool((shot.get("visual_polish") or {}).get("impact_shake_at_sec") is not None)
+            same_room_block = (
+                prev_shot is not None
+                and str(prev_shot.get("scene_id") or "") == str(shot.get("scene_id") or "")
+                and str(prev_shot.get("room_anchor_id") or "") == str(shot.get("room_anchor_id") or "")
+            )
+            is_last_cliffhanger = (idx == len(sb["shots"]) - 1) or (shot.get("narrative_phase") == "true_payoff_cliffhanger")
+            if (
+                same_room_block
+                and tts_entry is not None
+                and pre_sil_val <= 0.05
+                and prev_pre_sil <= 0.05
+                and not has_impact_shake
+                and not is_last_cliffhanger
+            ):
+                computed_j_cut = 0.18
+            else:
+                computed_j_cut = 0.0
+
         shot["audio_direction"] = {
             "veo_original_audio": "mute",
             "room_ambience_file": amb_file,
             "room_ambience_gain_db": amb_db,
-            "pre_impact_silence_sec": float(prev_ad.get("pre_impact_silence_sec") or 0.0),
-            "j_cut_lead_sec": float(prev_ad.get("j_cut_lead_sec") or 0.0),
+            "pre_impact_silence_sec": pre_sil_val,
+            "j_cut_lead_sec": computed_j_cut,
             "music_bed": {
                 "track_id": Path(bgm_file).stem,
                 "file": bgm_file,
@@ -545,12 +692,28 @@ def main() -> None:
     vlock_cfg = cfg.get("audio_standards", {}).get("voice_timbre_lock", {})
     venv_voice_py = Path(__file__).resolve().parent.parent / str(vlock_cfg.get("venv_python", ".venv-voice/Scripts/python.exe"))
     timbre_script = Path(__file__).resolve().parent / "local_voice_timbre_lock.py"
-    if not args.skip_timbre_lock and vlock_cfg.get("enabled", False) and aligned_count > 0 and venv_voice_py.exists() and timbre_script.exists():
-        console.print("[cyan]▶ Running Skill 05c Flow Native → BS-RoFormer → RVC v2 40 kHz (RMVPE) Voice Lock (0ms lip-sync)...[/cyan]")
-        vc_proc = subprocess.run(
-            [str(venv_voice_py), str(timbre_script), "--series", series_slug, "--episode", args.episode],
-            check=False,
+    vrep_path_pre = ep_dir / ".harness" / "voice_timbre_lock_report.json"
+    all_stream_rvc_locked = bool(
+        aligned_count > 0
+        and len(unstreamed_spoken_ids) == 0
+        and vrep_path_pre.exists()
+        and not args.force_reextract
+    )
+    if all_stream_rvc_locked:
+        console.print(
+            f"[bold green]⚡ [STREAM-CACHE HIT] All {aligned_count} spoken shots already BS-RoFormer + RVC40k locked via Streaming Sidecar (0.0s)![/bold green]"
         )
+    elif not args.skip_timbre_lock and vlock_cfg.get("enabled", False) and aligned_count > 0 and venv_voice_py.exists() and timbre_script.exists():
+        vc_cmd = [str(venv_voice_py), str(timbre_script), "--series", series_slug, "--episode", args.episode]
+        if unstreamed_spoken_ids and len(unstreamed_spoken_ids) < aligned_count:
+            vc_cmd.extend(["--only-shots", ",".join(unstreamed_spoken_ids)])
+            console.print(
+                f"[cyan]▶ Running Skill 05c RVC v2 40 kHz on {len(unstreamed_spoken_ids)} remaining shot(s) "
+                f"({aligned_count - len(unstreamed_spoken_ids)} already stream-locked)...[/cyan]"
+            )
+        else:
+            console.print("[cyan]▶ Running Skill 05c Flow Native → BS-RoFormer → RVC v2 40 kHz (RMVPE) Voice Lock (0ms lip-sync)...[/cyan]")
+        vc_proc = subprocess.run(vc_cmd, check=False)
         if vc_proc.returncode == 0:
             vrep_path = ep_dir / ".harness" / "voice_timbre_lock_report.json"
             vrep_engines = {}
@@ -579,8 +742,9 @@ def main() -> None:
 
     sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
     update_pipeline_gate(series_slug, args.episode, episode_gate="SCORED")
+    hit_note = f" | ⚡ {stream_cache_hits} stream-cache hit(s)" if stream_cache_hits else ""
     console.print(
-        f"[bold green]✔ Stage 5B SCORED (Exact doi-thuong-veo-studio Engine): Aligned word_timings & stripped tail repeats across {aligned_count} spoken shots![/bold green]"
+        f"[bold green]✔ Stage 5B SCORED (Exact doi-thuong-veo-studio Engine): Aligned word_timings & stripped tail repeats across {aligned_count} spoken shots{hit_note}![/bold green]"
     )
 
 

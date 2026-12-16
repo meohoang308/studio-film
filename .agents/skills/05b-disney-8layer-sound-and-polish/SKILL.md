@@ -17,9 +17,9 @@ Every episode timeline in `compiled_storyboard.json` + `EpisodeMaster16x9.tsx` l
    - `amb_hallway_hum.wav` (subtle tiled corridor ventilation hum)
    - `amb_apartment_night_crickets.wav` (quiet midnight indoor air + faint distant balcony crickets)
 4. **Layer 4 — Comedy Spot Effects (`-19 dB`)**: `sfx_double_blink_woodblock.wav`, `sfx_dan_bau_awkward_slide.wav`, `whoosh_tip.wav`, `cartoon_boing.wav`.
-5. **Layer 5 — Continuous Mood-Segmented Score (`-19.5 dB` base, `-24 dB` ducked under speech)**: Merged continuous spans (`bgm_playful`, `bgm_sneaky`, `bgm_tension`).
+5. **Layer 5 — Continuous Mood-Segmented Score (`-19.5 dB` base, `-23 dB` ducked under speech)**: Merged continuous spans (`bgm_playful`, `bgm_sneaky`, `bgm_tension`), harmonized with `05-clay-comedy-scorer`.
 6. **Layer 6 — Dramatic Stingers (`-16 dB`)**: `stinger_cliffhanger_riser.wav`, `cliffhanger_slam.wav`.
-7. **Layer 7 — `J-Cut` Audio Lead (`j_cut_lead_sec: 0.20–0.27s`, `6–8` frames)**: Sound cues or opening ambience/SFX on key scene transitions enter `6–8` frames BEFORE the visual cut for smooth theatrical momentum.
+7. **Layer 7 — Zero-Drift Conversational `J-Cut` & `L-Cut` (`j_cut_lead_sec: 0.17–0.24s`, `5–7` frames)**: Consecutive same-scene dialogue turns pre-lap incoming speech/Foley `5–7` frames under outgoing listener reaction tail while keeping `0.00ms` Frame-0 lip-sync (`03h`), plus `0.12s` episode-level vocal tail release so trailing Vietnamese consonants are never chopped.
 8. **Layer 8 — `Tactical Pre-Impact Silence` (`pre_impact_silence_sec: 0.8–1.2s`)**: Remotion drops BOTH BGM Score AND Zone Ambience to **absolute `0.0` volume** for the final `0.8s–1.2s` before major catastrophe/punchline impacts (roach strike, vase drop, doorway slam), maximizing comic shock!
 
 ## 2. Zero-Color-Shift Remotion `<DisneyPolishLayer/>`

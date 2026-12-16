@@ -49,6 +49,53 @@ DYNAMIC_SHOT_TYPES = {
     "REACTION_CUTAWAY",
 }
 
+TIGHT_CAM_TYPES = {
+    "HIGH_ANGLE_PERCH",
+    "MACRO_INSERT",
+    "TOP_DOWN_INSERT",
+    "WORMS_EYE_LOW",
+}
+
+EXIT_TRIGGER_RE = re.compile(
+    r"\b(?:returned\s+off-screen|left\s+the\s+room|walked\s+out|went\s+to\s+sleep|exited\s+frame)\b",
+    re.IGNORECASE,
+)
+
+
+def _infer_exits_from_action(raw_action: str) -> set[str]:
+    exits: set[str] = set()
+    if not EXIT_TRIGGER_RE.search(raw_action):
+        return exits
+    low = raw_action.lower()
+    if any(k in low for k in ("mom", "mẹ vuông", "@mevuong")):
+        exits.add("ME_VUONG")
+    if any(k in low for k in ("dad", "bố còi", "@bocoi")):
+        exits.add("BO_COI")
+    if any(k in low for k in ("grandma", "bà tròn", "@batron")):
+        exits.add("BA_TRON")
+    if any(k in low for k in ("@muopcam", "orange cat")):
+        exits.add("MUOP_CAM")
+    if any(k in low for k in ("@cauvang", "yellow puppy")):
+        exits.add("CAU_VANG")
+    return exits
+
+
+def _infer_addressees_from_dialogue(speaker_code: str, dlg: str, room_cast: set[str]) -> List[str]:
+    low = (dlg or "").lower()
+    expected: List[str] = []
+    if speaker_code == "BO_COI":
+        if any(k in low for k in ("em vào", "vợ ơi")) and "ME_VUONG" in room_cast:
+            expected.append("ME_VUONG")
+        if ("cục bột" in low or "bố chỉ" in low) and "CUC_BOT" in room_cast:
+            expected.append("CUC_BOT")
+    elif speaker_code == "ME_VUONG":
+        if any(k in low for k in ("mẹ nhớ", "mẹ có")) and "BA_TRON" in room_cast:
+            expected.append("BA_TRON")
+    elif speaker_code == "BA_TRON":
+        if any(k in low for k in ("hả con", "chỉ bảo")) and "ME_VUONG" in room_cast:
+            expected.append("ME_VUONG")
+    return expected
+
 
 def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[str, Any]]]:
     """
@@ -58,20 +105,108 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
     violations: List[str] = []
     ledger: List[Dict[str, Any]] = []
     shots = sb.get("shots", [])
+    ep_id = str(sb.get("episode_id") or "")
 
     door_state = "CLOSED"
     has_four_char_ensemble = False
+    room_states: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    vase_broken = bool(re.match(r"^ep0[2-9]|^ep1\d", ep_id, re.I))
 
     for idx, shot in enumerate(shots):
         sid = shot["shot_id"]
-        set_id = shot.get("set_id") or shot.get("room_anchor_id", "")
+        set_id = (shot.get("set_id") or shot.get("room_anchor_id", "")).upper()
+        room_anchor = (shot.get("room_anchor_id") or set_id).upper()
+        shot_type = (shot.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        is_tight = shot_type in TIGHT_CAM_TYPES or bool(shot.get("tight_framing_exempt"))
         raw_action = shot.get("raw_action_detail", "")
         low_act = raw_action.lower()
         chars = shot.get("characters_left_to_right", [])
         present_codes = [c["id"].replace("char_", "").upper() for c in chars]
+        scene_key = str(shot.get("scene_id") or ("NIGHT" if "night" in (shot.get("room_zone") or "").lower() else "DAY"))
 
         if len(present_codes) >= 4:
             has_four_char_ensemble = True
+
+        # 0. Skill 02b Persistent Room Occupancy, Addressee Presence, Left-Right Anti-Swap & Prop-State Continuity
+        if not is_tight:
+            rkey = (scene_key, room_anchor)
+            rstate = room_states.setdefault(rkey, {"active": set(), "lr_pairs": {}})
+            explicit_exits = {str(x).replace("char_", "").upper() for x in (shot.get("room_exits") or [])}
+            inferred_exits = _infer_exits_from_action(raw_action)
+            exits = explicit_exits | inferred_exits
+            explicit_enters = {str(x).replace("char_", "").upper() for x in (shot.get("room_enters") or [])}
+
+            rstate["active"] -= exits
+            prior_active = set(rstate["active"])
+            missing_chars = sorted(c for c in prior_active if c not in present_codes and c not in explicit_enters)
+            if missing_chars:
+                violations.append(
+                    f"[{sid}] [02b-OCCUPANCY-DROP] Character(s) {missing_chars} were active in {rkey} in prior shot(s) "
+                    f"with no exit beat, but vanished from wide shot {sid}!"
+                )
+
+            rstate["active"].update(present_codes)
+            rstate["active"].update(explicit_enters)
+
+            for ch in chars:
+                if ch.get("mouth_state") == "speaking":
+                    sp_code = ch["id"].replace("char_", "").upper()
+                    expected_addrs = _infer_addressees_from_dialogue(sp_code, ch.get("dialogue_vi", ""), rstate["active"])
+                    for addr in expected_addrs:
+                        if addr not in present_codes:
+                            violations.append(
+                                f"[{sid}] [02b-ADDRESSEE-MISSING] {sp_code} directly addresses {addr} in wide shot {sid}, "
+                                f"but {addr} is missing from frame!"
+                            )
+
+            # Skill 03h: 180-Degree Conversation Axis Lock across ALL cast pairs (humans & pets)
+            ordered_cast = list(present_codes)
+            explicit_cross = bool(
+                re.search(
+                    r"\b(crosses|walks?\s+past|switches\s+sides|swaps\s+sides|runs?\s+around|leaps?\s+across|drags?|chases?)\b",
+                    low_act,
+                )
+            )
+            for i in range(len(ordered_cast)):
+                for j in range(i + 1, len(ordered_cast)):
+                    a, b = ordered_cast[i], ordered_cast[j]
+                    pair_key = (min(a, b), max(a, b))
+                    order_sign = 1 if a == pair_key[0] else -1
+                    prev_sign = rstate["lr_pairs"].get(pair_key)
+                    if prev_sign is not None and prev_sign != order_sign and not explicit_cross:
+                        tag = "[02b-TELEPORT-SWAP]" if (a in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON") and b in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON")) else "[03h-180-AXIS-VIOLATION]"
+                        violations.append(
+                            f"[{sid}] {tag} {pair_key[0]} and {pair_key[1]} swapped Left<->Right 180-degree axis positions "
+                            f"vs earlier shot in {room_anchor} without explicit crossing movement!"
+                        )
+                    rstate["lr_pairs"][pair_key] = order_sign
+        else:
+            rkey = (scene_key, room_anchor)
+            rstate = room_states.get(rkey)
+            if rstate is not None:
+                explicit_exits = {str(x).replace("char_", "").upper() for x in (shot.get("room_exits") or [])}
+                explicit_enters = {str(x).replace("char_", "").upper() for x in (shot.get("room_enters") or [])}
+                rstate["active"] -= explicit_exits
+                rstate["active"].update(explicit_enters)
+
+        has_vase_prop = any("binh_gom" in str(p).lower() for p in (shot.get("active_prop_ids") or []))
+        if not has_vase_prop and any(k in low_act for k in ("shattered", "vỡ tan", "broken ceramic", "broken green vase")):
+            vase_broken = True
+        if vase_broken and room_anchor == "SET_LIVING" and not has_vase_prop:
+            nb_p = ((shot.get("prompts") or {}).get("nano_banana_start_prompt") or "")
+            prop_blob = f"{raw_action} {nb_p}".lower()
+            pos_vase_m = re.search(
+                r"\b(?:with|beside)\s+(?:the\s+|a\s+)?(?:compact\s+[^.;,]*?)?celadon\s+(?:ceramic\s+)?(?:jar-)?vase\b",
+                prop_blob,
+            )
+            if pos_vase_m and not any(
+                neg in prop_blob[max(0, pos_vase_m.start() - 30) : pos_vase_m.end() + 30]
+                for neg in ("no vase", "zero celadon", "no celadon", "empty", "shattered", "broken", "shards")
+            ):
+                violations.append(
+                    f"[{sid}] [02b-PROP-STATE-REGRESS] Celadon vase already shattered earlier, "
+                    f"but {sid} still describes an intact celadon vase ('{pos_vase_m.group(0)}')!"
+                )
 
         # 1. Doorway Causal State Machine (`SET_FOYER*`) + Anti-Mute-Doorway Greeting Law
         if "FOYER" in set_id.upper():
@@ -116,7 +251,7 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
                     f"which causes Veo size inflation & backpack hallucinations! Keep solo pet stationary beside a fixed furniture ruler or stage a 2-pet frame."
                 )
 
-        # 1c. Storyboard Cinematography Gatekeeper (`03c-visual-comedy-cinematography`):
+        # 1c. Storyboard Cinematography Gatekeeper (`03c` + `03h`):
         # Enforce max_consecutive_single_shots <= 2 (strictly ban 3+ flat solo talking-head shots in a row!)
         if idx >= 2:
             win3 = shots[idx - 2 : idx + 1]
@@ -131,6 +266,23 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
                     f"[{sid}] Cinematography Gatekeeper Violation (`max_consecutive_single_shots > 2`): "
                     f"3 consecutive flat single-character talking shots ({[w['shot_id'] for w in win3]})! "
                     f"Convert one shot to OTS_LOW, HIGH_ANGLE_PERCH, WORMS_EYE_LOW, MACRO_INSERT, or TWO_TIER_ENSEMBLE."
+                )
+
+        # Skill 03h Law 3: 30-Degree Rule & Anti-Flat-Jump-Cut Run (>= 5 identical static wide dialogue turns in same room)
+        if idx >= 4:
+            win5 = shots[idx - 4 : idx + 1]
+            same_static_wide_run = all(
+                (w.get("room_anchor_id") or w.get("set_id") or "").upper() == room_anchor
+                and ((w.get("camera_shot_type") or "STANDARD_WIDE").upper() in ("STANDARD_WIDE", "TWO_TIER_ENSEMBLE"))
+                and [c["id"] for c in w.get("characters_left_to_right", [])] == [c["id"] for c in chars]
+                and any(ch.get("mouth_state") == "speaking" for ch in w.get("characters_left_to_right", []))
+                for w in win5
+            )
+            if same_static_wide_run:
+                violations.append(
+                    f"[{sid}] [03h-FLAT-JUMPCUT-RUN] 5 consecutive spoken turns ({[w['shot_id'] for w in win5]}) "
+                    f"share identical static wide framing in {room_anchor} with zero 30-degree camera shift! "
+                    f"Switch alternating turns to OTS_LOW (complementary 3/4 diagonal angle) or insert a REACTION_CUTAWAY / MACRO_INSERT."
                 )
 
         # 2. Physical Stunt -> Action-Payoff Continuity Check ("Say It -> Do It!")
@@ -187,14 +339,14 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
 
 
 SHORT_CAST_DEFS = {
-    "MUOP_CAM": "Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top)",
-    "XAM_DAI_CA": "Grey Cat = compact rectangular cube-bodied blue-grey clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows",
+    "MUOP_CAM": "Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top)",
+    "XAM_DAI_CA": "Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows",
     "CAU_VANG": "Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top)",
-    "BA_TRON": "Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag",
-    "ME_VUONG": "Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron",
-    "BO_COI": "Dad = slender C-curved clay dad with small oval head, round black glasses, matte sky-blue T-shirt",
-    "CUC_BOT": "Toddler = tiny round-headed clay toddler in yellow duckling onesie",
-    "GA_NHON": "Neighbor = inverted-triangle clay neighbor in purple pajamas",
+    "BA_TRON": "Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag",
+    "ME_VUONG": "Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron",
+    "BO_COI": "Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt",
+    "CUC_BOT": "Toddler = tiny round-headed matte plasticine clay toddler in yellow duckling onesie",
+    "GA_NHON": "Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas",
 }
 
 
@@ -322,7 +474,8 @@ def build_grid_prompt(
         f"9:16 vertical {layout} Master Storyboard Contact Sheet split into {n_panels} equal-sized vertical 9:16 panels "
         f"({rows} rows x {cols} columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines "
         f"along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). "
-        f"UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL {n_panels} PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, "
+        f"UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL {n_panels} PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish "
+        f"(hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), "
         f"rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. "
         f"CAST SCALE LOCK: {cast_block}. "
     )

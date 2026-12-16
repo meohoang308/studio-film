@@ -16,9 +16,9 @@ Every generated video's `t=0.0s` frame MUST match its approved `renders/<shot_id
 ## 2. Two-Stage Render + Hybrid `Frames-to-Video` Fallback (`scripts/flow_browser_zero_token.mjs`)
 1. **Primary Mode (`OMNI_FLASH_DIALOGUE` with strict 2-Chip Lock)**:
    - Uses `Thành phần` (`Ingredients`) + `["KF_<SID>_<hash>", "VOICE_<SPEAKER>"]` + `Omni 1.2 Flash` (`9:16`, `x1`).
-2. **Automatic `Khung hình` (`Frames`) Fallback (`--video-mode frames` or `"forceFramesMode": true`)**:
-   - Whenever a speaking shot fails `[04d-F0-REFRAME]` on retry (or is flagged in manifest with `"forceFramesMode": true`), `flow_browser_zero_token.mjs`:
-     - Switches Google Flow Video tab to **`Khung hình` (`Frames`)**, selects **`Veo 3.1 - Fast`** (`9:16`, `x1`, exact `4s/6s/8s` duration),
-     - Uploads/attaches ONLY `KF_<SID>_<hash>` into the **`Bắt đầu` (`Start`)** frame slot (never `Thành phần` ingredients!),
+2. **Automatic `Khung hình` (`Frames`) Fallback (`--video-mode frames`, `"forceFramesMode": true`, or `[POLICY REJECT]` / `[WRONG CARD GUARD]` Auto-Retry)**:
+   - Whenever a speaking shot hits Google Flow's uploaded-video speech policy rejection (`[POLICY REJECT]` triggered intermittently when attaching uploaded `VOICE_*.mp4` video ingredients in `Thành phần` mode, `0` credits charged), fails `[04d-F0-REFRAME]` / `[WRONG CARD GUARD]`, or runs with `--video-mode frames`, `flow_browser_zero_token.mjs`:
+     - Switches Google Flow Video tab to **`Khung hình` (`Frames`)**, selects **`Omni 1.2 Flash`** (`9:16`, `720p` or `360p`, `x1`, exact `4s/6s/8s` duration slider `val = sec - 3`) for `OMNI_FLASH_DIALOGUE` shots (and **`Veo 3.1 - Lite` / `Veo 3.1 - Fast`** for non-dialogue silent/BRIDGE shots),
+     - Uploads/attaches ONLY `KF_<SID>_<hash>` into the **`Bắt đầu` (`Start`)** frame slot (never attaching `.mp4` `VOICE_*` video ingredients!),
      - Strips `@VOICE_*` chip syntax from the prompt while retaining the Northern Vietnamese dialogue text, lip-articulation cues, and dry room acoustics,
-     - Produces a **100% geometry- and color-locked Frame-0 video (`F0_MAE ~ 3.4–6.0`)** with natural mouth animation whose speaker vocal timbre is then locked 100% by `05c-local-rvc-seedvc-timbre-and-accent-lock` (`Seed-VC` on local GPU, `$0` API).
+     - Produces a **100% geometry- and color-locked Frame-0 native `720p` video (`F0_MAE ~ 3.4–6.0`)** with crisp native Vietnamese speech (`mean -19..-25 dB`, `0` policy rejections), whose speaker vocal timbre is then locked 100% to the series cast in Stage 5 via `05c-local-rvc-seedvc-timbre-and-accent-lock` (`BS-RoFormer` + local `RVC v2 40 kHz RMVPE`, `cos_ref 0.87–0.99`, `0.0ms` lip-sync drift, `$0` API).

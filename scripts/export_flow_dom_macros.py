@@ -103,28 +103,178 @@ def classify_video_tier(
     return "OMNI_FLASH_DIALOGUE", None, None, dur_bucket
 
 
-def export_macros(series_slug: str, episode_id: str) -> Path:
+def select_cinematic_bridge_transitions(
+    shots: List[Dict[str, Any]],
+    bridge_cfg: Dict[str, Any],
+    opt_cfg: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Skill 03i: Auto-selects up to `max_bridges_per_episode` high-impact continuous camera glides
+    (`Veo 3.1 First & Last Frame`, `[Start=KF_prev, End=KF_curr]`, 0 extra Phase 1 credits).
+    """
+    if not bridge_cfg or not bridge_cfg.get("enabled", True):
+        return {}
+    max_bridges = max(0, int(bridge_cfg.get("max_bridges_per_episode", 4)))
+    if max_bridges == 0 or len(shots) < 2:
+        return {}
+    trim_dur = float(bridge_cfg.get("trimmed_bridge_duration_sec", 2.1))
+    opt_cfg = opt_cfg or {}
+
+    def _is_night(s: Dict[str, Any]) -> bool:
+        return ("night" in (s.get("room_zone") or "").lower()) or ("MIDNIGHT" in (s.get("color_script_lighting") or "").upper())
+
+    def _is_zero_credit(s: Dict[str, Any]) -> bool:
+        sp = next((c for c in s.get("characters_left_to_right", []) if c.get("mouth_state") == "speaking"), None)
+        tier, _, _, _ = classify_video_tier(s, sp, opt_cfg)
+        return tier in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT")
+
+    open_interior_pairs = {
+        ("SET_LIVING", "SET_KITCHEN"),
+        ("SET_KITCHEN", "SET_LIVING"),
+        ("SET_FOYER", "SET_LIVING"),
+        ("SET_LIVING", "SET_FOYER"),
+        ("SET_FOYER_ENTRANCE", "SET_LIVING"),
+        ("SET_LIVING", "SET_FOYER_ENTRANCE"),
+    }
+
+    candidates: List[Tuple[int, int, str, Dict[str, Any]]] = []
+    for idx in range(1, len(shots)):
+        prev_s = shots[idx - 1]
+        cur_s = shots[idx]
+        sid = cur_s["shot_id"]
+        prev_sid = prev_s["shot_id"]
+
+        explicit_flag = cur_s.get("bridge_from_prev")
+        if explicit_flag is False:
+            continue
+        is_final_cliffhanger = (idx == len(shots) - 1) and (cur_s.get("narrative_phase") == "true_payoff_cliffhanger")
+        if is_final_cliffhanger and explicit_flag is not True:
+            continue
+        if _is_night(prev_s) != _is_night(cur_s) and explicit_flag is not True:
+            continue
+        if (_is_zero_credit(prev_s) or _is_zero_credit(cur_s)) and explicit_flag is not True:
+            continue
+
+        prev_room = str(prev_s.get("room_anchor_id") or prev_s.get("set_id") or "").upper()
+        cur_room = str(cur_s.get("room_anchor_id") or cur_s.get("set_id") or "").upper()
+        prev_type = str(prev_s.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        cur_type = str(cur_s.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        prev_act_low = (prev_s.get("raw_action_detail") or "").lower()
+
+        if ("HALLWAY" in prev_room or "HALLWAY" in cur_room) and ("open" not in prev_act_low) and explicit_flag is not True:
+            continue
+
+        prio = 0
+        btype = ""
+        motion_desc = ""
+
+        if explicit_flag is True:
+            prio = 100
+            btype = "EXPLICIT_ONE_TAKE_BRIDGE"
+            motion_desc = (
+                "camera glides smoothly in one continuous 3D miniature tabletop move across the apartment diorama "
+                "from the starting composition into the ending composition with crisp 3-layer foreground-midground-background parallax"
+            )
+        elif (prev_room, cur_room) in open_interior_pairs:
+            prio = 90
+            btype = "CROSS_ZONE_DIORAMA_GLIDE"
+            motion_desc = (
+                "camera glides laterally in one continuous 3D tabletop dolly move across the honey-oak apartment floor "
+                "past the terracotta breeze-block partition from the starting room zone into the ending room zone "
+                "with rich 3-layer foreground-midground-background parallax"
+            )
+        elif prev_room == cur_room and (prev_type == "HIGH_ANGLE_PERCH") != (cur_type == "HIGH_ANGLE_PERCH"):
+            prio = 85
+            btype = "ELEVATION_CRANE_BRIDGE"
+            motion_desc = (
+                "camera cranes and tilts smoothly in one continuous 3D miniature jib move between the elevated perch "
+                "and the main room floor arena with natural 3D perspective parallax"
+            )
+        elif prev_room == cur_room and (
+            (prev_type in ("MACRO_INSERT", "TOP_DOWN_INSERT") or bool(prev_s.get("medium_table_closeup")))
+            != (cur_type in ("MACRO_INSERT", "TOP_DOWN_INSERT") or bool(cur_s.get("medium_table_closeup")))
+        ):
+            prio = 75
+            btype = "DRAMATIC_PUSH_PULL_BRIDGE"
+            motion_desc = (
+                "camera glides smoothly in one continuous 3D miniature dolly push/pull transition between the wide room staging "
+                "and the focused hero detail with natural shallow-to-deep miniature depth-of-field parallax"
+            )
+
+        if prio > 0:
+            candidates.append(
+                (
+                    prio,
+                    idx,
+                    sid,
+                    {
+                        "enabled": True,
+                        "from_shot_id": prev_sid,
+                        "bridge_type": btype,
+                        "duration_sec": trim_dur,
+                        "motion_desc": motion_desc,
+                    },
+                )
+            )
+
+    # Sort by priority descending, then timeline index; prefer non-adjacent glides first
+    candidates.sort(key=lambda x: (-x[0], x[1]))
+    chosen: List[Tuple[int, str, Dict[str, Any]]] = []
+    used_indices: set[int] = set()
+    for prio, idx, sid, info in candidates:
+        if len(chosen) >= max_bridges:
+            break
+        if prio < 100 and any(abs(idx - u) <= 1 for u in used_indices):
+            continue
+        chosen.append((idx, sid, info))
+        used_indices.add(idx)
+
+    # Backfill if spacing rule left unused slots and high-priority candidates remain
+    if len(chosen) < max_bridges:
+        chosen_sids = {c[1] for c in chosen}
+        for prio, idx, sid, info in candidates:
+            if len(chosen) >= max_bridges:
+                break
+            if sid in chosen_sids:
+                continue
+            chosen.append((idx, sid, info))
+            chosen_sids.add(sid)
+
+    chosen.sort(key=lambda x: x[0])
+    return {sid: info for _, sid, info in chosen}
+
+
+def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool = False, dry_run: bool = False) -> Optional[Path]:
     cfg = load_studio_config(series_slug)
     opt_cfg = cfg.get("omni_credit_optimizer", {})
+    bridge_cfg = cfg.get("director_and_grid_defaults", {}).get("bridge_ai_continuous_camera", {})
     ep_dir = get_episode_dir(series_slug, episode_id)
     sb_path = ep_dir / "compiled_storyboard.json"
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
     lot_size = int(cfg.get("low_token_browser_rules", {}).get("shots_per_subagent_lot", 8))
 
     out_dir = ep_dir / "flow_batches"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    if not dry_run:
+        out_dir.mkdir(parents=True, exist_ok=True)
 
     p1_jobs: List[Dict[str, Any]] = []
     p2_jobs: List[Dict[str, Any]] = []
     tier_counts: Dict[str, int] = {
         "OMNI_FLASH_DIALOGUE": 0,
         "VEO_FAST_SILENT": 0,
+        "VEO_BRIDGE_FIRST_LAST": 0,
         "REMOTION_MOTION_STILL_0CREDIT": 0,
         "REUSE_CACHED_VIDEO_0CREDIT": 0,
     }
     motion_still_ids: List[str] = []
     cached_reuse_ids: List[str] = []
     sb_mutated = False
+    # Skill 03h Law 4: Automatic Room-Master Occupied Plate Chaining per (scene_key, room_anchor_id)
+    room_master_by_block: Dict[Tuple[str, str], Tuple[str, int]] = {}
+    tight_cam_set = {"MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH", "WORMS_EYE_LOW"}
+    # Skill 03i: Selective Cross-Shot BRIDGE AI (Veo 3.1 First & Last Frame) glides
+    bridge_map = select_cinematic_bridge_transitions(sb["shots"], bridge_cfg, opt_cfg=opt_cfg)
+    bridge_bucket_sec = int(bridge_cfg.get("bridge_duration_bucket_sec", 4))
 
     for idx, shot in enumerate(sb["shots"]):
         sid = shot["shot_id"]
@@ -183,6 +333,25 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
         char_chips = [room_chip] + char_only_chips + prop_chips
         anchor_chips = shot.get("anchor_chips")
         anchor_kf_sid = shot.get("anchor_keyframe_shot_id")
+        shot_type_up_pre = (shot.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        scene_block_key = (
+            str(shot.get("scene_id") or ("NIGHT" if "night" in (shot.get("room_zone") or "").lower() else "DAY")),
+            shot["room_anchor_id"].upper(),
+        )
+        is_room_wide = shot_type_up_pre not in tight_cam_set and not bool(shot.get("tight_framing_exempt"))
+        cur_cast_len = len(shot["characters_left_to_right"])
+        existing_master = room_master_by_block.get(scene_block_key)
+
+        auto_master_sid: Optional[str] = None
+        if is_room_wide:
+            if existing_master is None:
+                room_master_by_block[scene_block_key] = (sid, cur_cast_len)
+            else:
+                auto_master_sid = existing_master[0]
+                # Upgrade block master if this shot introduces a fuller ensemble cast (>= 3 chars)
+                if cur_cast_len > existing_master[1] and cur_cast_len >= 3:
+                    room_master_by_block[scene_block_key] = (sid, cur_cast_len)
+
         if anchor_chips:
             p1_chips = list(anchor_chips)[:6]
             p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
@@ -190,13 +359,132 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             # 1-Chip Master Ensemble Anchor: preserves 100% identical 3D sculpted faces & room lighting across multi-character shots!
             p1_chips = [f"V3KF_{anchor_kf_sid}"]
             p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
+        elif auto_master_sid and auto_master_sid != sid:
+            # Skill 03h Law 4: Chain Room-Master Occupied Plate (`KF_<master_sid>`) alongside canonical character/set REFs (<= 6 chips)
+            master_chip = f"KF_{auto_master_sid}"
+            merged_chips = [room_chip, master_chip] + [c for c in (char_only_chips + prop_chips) if c not in (room_chip, master_chip)]
+            p1_chips = merged_chips[:6]
+            p1_prompt = (
+                shot["prompts"]["nano_banana_start_prompt"]
+                + f" ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @{master_chip}."
+            )
         else:
             p1_chips = char_chips[:6]
             p1_prompt = shot["prompts"]["nano_banana_start_prompt"]
+
+        has_3d_start = use_3d_layout_guide and (ep_dir / "guides_3d" / f"{sid}_start_guide.png").exists()
+        is_bridge_b = use_3d_layout_guide and (shot.get("combo_3d_mode") == "B_BRIDGE_FIRST_LAST") and tier not in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT")
+        shot_type_up = (shot.get("camera_shot_type") or "").upper()
+        has_pets = any(c["id"] in ("char_muop_cam", "char_cau_vang", "char_xam_dai_ca") for c in shot["characters_left_to_right"])
+        has_humans = any(c["id"] in ("char_ba_tron", "char_me_vuong", "char_bo_coi", "char_cuc_bot", "char_ga_nhon") for c in shot["characters_left_to_right"])
+        has_vase_prop = any("binh_gom" in str(p).lower() for p in shot.get("active_prop_ids", []))
+        is_post_vase_break_ep = bool(re.match(r"^ep0[2-9]|^ep1\d", episode_id, re.I))
+        has_cau_vang = any(c["id"] == "char_cau_vang" for c in shot["characters_left_to_right"])
+        expects_lying_dog = bool(re.search(r"pancake|belly-down|sprawling|lying\s+flat|sleeping|curled\s+up|asleep|nằm\s+bẹp", f"{raw_act_low} {p1_prompt}", re.I))
+
+        if not has_pets:
+            p1_prompt = re.sub(r"while tiny bipedal clay pets[^.]*\.", ".", p1_prompt, flags=re.I)
+            p1_prompt = re.sub(r"Accompanying house-pet[^.]*\.", "", p1_prompt, flags=re.I)
+            p1_prompt = re.sub(r"CANONICAL PET SCALE LOCK[^.]*\.", "", p1_prompt, flags=re.I)
+            p1_prompt = re.sub(r"UNIFIED LIVING-ROOM RUG LOCK[^.]*\.", "", p1_prompt, flags=re.I)
+            p1_prompt += " STRICT CAST LOCK: ONLY the listed human character(s) appear — strictly ZERO cats, ZERO dogs, ZERO pets anywhere on the floor or in the frame!"
+        elif not has_humans:
+            p1_prompt = re.sub(r"staging compact chair-fit humans[^,]*while\s*", "", p1_prompt, flags=re.I)
+            if shot_type_up in ("HIGH_ANGLE_PERCH", "MACRO_INSERT"):
+                p1_prompt = re.sub(r"AUTO SCALE-CAGE \[CHAIR-FIT[^.]*\.", "", p1_prompt, flags=re.I)
+            p1_prompt += " STRICT CAST LOCK: ONLY the listed clay pet character(s) appear — strictly ZERO humans in frame!"
+
+        if has_cau_vang and not expects_lying_dog:
+            p1_prompt = (
+                "STRICT BIPEDAL PUPPY POSTURE LOCK: @CauVang MUST stand upright anthropomorphically on TWO short hind legs "
+                "like a standing teddy-bear doll matching @REF_CAU_VANG (both front arms hanging/gesturing freely at his sides, "
+                "belly button visible below short red knitted vest — STRICTLY NEVER standing or sitting on four legs like a real quadruped dog!). "
+            ) + p1_prompt
+
+        if is_post_vase_break_ep and not has_vase_prop:
+            p1_prompt = re.sub(r"beside the compact short-necked celadon vase,?", "on the completely empty oak TV cabinet top,", p1_prompt, flags=re.I)
+            p1_prompt = re.sub(r"with the celadon vase", "with the cabinet top completely empty (NO vase)", p1_prompt, flags=re.I)
+            p1_prompt += " CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+
+        if has_3d_start:
+            guide_chip = f"GUIDE_{sid}"
+            if shot_type_up == "HIGH_ANGLE_PERCH":
+                # Sole spatial anchor for TV shelf perch shots: exclude wide REF_SET_* to avoid conflicting room/duplicate cabinet!
+                base_chips = [c for c in p1_chips if not c.startswith("REF_SET_") and c != guide_chip]
+                p1_chips = ([guide_chip] + base_chips)[:6]
+                p1_prompt = re.sub(
+                    r"CINEMATIC ELEVATED HIGH-ANGLE PERCH[^.]*\.",
+                    (
+                        f"LOW KNEE-HIGH OAK TV CONSOLE SHOT: camera at low eye-level matching @{guide_chip} "
+                        f"showing the LOW knee-high oak TV cabinet with its short tapered wooden legs resting directly "
+                        f"on the honey-oak floor planks visible at the bottom of the frame (strictly a LOW knee-high TV console — "
+                        f"NEVER a tall counter, NEVER waist-high, NEVER a wooden railing!), with boxy blue-grey @XamDaiCa sitting "
+                        f"on the empty oak TV cabinet top beside the terracotta breeze-block column."
+                    ),
+                    p1_prompt,
+                    flags=re.I,
+                )
+                p1_prompt = re.sub(r"\bhigh atop\b", "sitting cleanly on top of", p1_prompt, flags=re.I)
+                p1_prompt = re.sub(r"looking diagonally downward across", "looking cleanly across", p1_prompt, flags=re.I)
+                perch_prefix = (
+                    f"SINGLE-CABINET SHELF LOCK: strictly ONLY ONE LOW knee-high oak TV cabinet (with visible short wooden legs on floor) "
+                    f"matching @{guide_chip} (NEVER make the cabinet tall/waist-high and NEVER draw a second TV cabinet!). "
+                )
+            else:
+                base_chips = [c for c in p1_chips if c != guide_chip]
+                p1_chips = ([guide_chip] + base_chips)[:6]
+                perch_prefix = ""
+
+            # Secondary Cast Auto-Chip Guard (prevents off-model Grandma/Grey Cat whenever referenced in raw_action_detail!)
+            if ("grandma" in raw_act_low or "bà nội" in raw_act_low or "@batron" in raw_act_low) and "REF_BA_TRON" not in p1_chips:
+                if len(p1_chips) < 6:
+                    p1_chips.append("REF_BA_TRON")
+                p1_prompt += " SECONDARY CAST MODEL LOCK: grandma shown in frame MUST strictly match compact plump gourd-shaped hand-sculpted matte plasticine clay @BaTron from @REF_BA_TRON (visible handmade clay facets, black velvet hair coil, lavender traditional shirt, black beauty mole — NEVER a realistic human grandma!)."
+            if ("grey cat" in raw_act_low or "gray cat" in raw_act_low or "@xamdaica" in raw_act_low) and "REF_XAM_DAI_CA" not in p1_chips:
+                if len(p1_chips) < 6:
+                    p1_chips.append("REF_XAM_DAI_CA")
+                p1_prompt += " SECONDARY CAST MODEL LOCK: the grey cat on the TV shelf MUST strictly match boxy rectangular brick-shaped @XamDaiCa from @REF_XAM_DAI_CA wearing round black sunglasses on forehead (NEVER a realistic curled-up furry cat!)."
+
+            kitchen_prefix = ""
+            if (shot.get("set_id") or "").upper() == "SET_KITCHEN":
+                kf_anchor_in_chips = next((c for c in p1_chips if re.match(r"^(?:V\d+)?KF_", c)), None)
+                kitchen_ref_tag = f"@{kf_anchor_in_chips}" if kf_anchor_in_chips else "@REF_SET_KITCHEN"
+                is_med_close = shot_type_up == "MACRO_INSERT" or bool(shot.get("medium_table_closeup"))
+                framing_clause = (
+                    f"FOLLOW @{guide_chip}'s closer medium-table framing and shallow miniature depth-of-field while strictly keeping the warm golden lighting, honey-oak table props, and cast fidelity of {kitchen_ref_tag}! "
+                    if is_med_close
+                    else f"strictly match the warm golden indoor layout of {kitchen_ref_tag} (terracotta breeze-block column and brushed-silver refrigerator strictly on the LEFT, oak dining table and solid cream upper kitchen cabinets + tiled backsplash on the CENTER-RIGHT, warm ceiling pendant light, strictly NO bright window behind characters, NO extra window cut into the kitchen wall, NO stray wooden cabinet in the bottom-right foreground, and NO mirrored fridge on the right!). "
+                )
+                kitchen_prefix = (
+                    "KITCHEN ORIENTATION & LIGHTING LOCK: "
+                    + framing_clause
+                    + "Make sure the pastel-yellow baby highchair (whenever present) is a distinct 4-legged splayed chair with open honey-oak floor planks "
+                    "clearly visible between its four slender legs — strictly NEVER fuse it into a solid yellow panel attached to the dining table. "
+                )
+
+            tabletop_lock = (shot.get("tabletop_continuity_lock") or "").strip()
+            if tabletop_lock:
+                tabletop_lock += " "
+            floor_lock = (shot.get("floor_prop_continuity_lock") or "").strip()
+            if floor_lock:
+                floor_lock += " "
+
+            char_handles = ", ".join(c.get("handle_pascal", "") for c in shot["characters_left_to_right"])
+            p1_prompt = (
+                kitchen_prefix
+                + tabletop_lock
+                + floor_lock
+                + perch_prefix
+                + f"3D METRIC STANDEE SCALE-LOCK: follow the exact 3D placement, camera framing, furniture scale, "
+                f"and exact character height ratios shown in @{guide_chip}; re-render cleanly as a real physical stop-motion "
+                f"real hand-sculpted Aardman-style matte plasticine clay puppets with visible thumbprints and uneven matte clay facets on a physical miniature tabletop diorama set, solid matte-black bead eyes on pets; {char_handles}) with grounded contact shadows. "
+            ) + p1_prompt
+
         p1_jobs.append(
             {
                 "shotId": sid,
                 "isGridJob": False,
+                "combo3dMode": shot.get("combo_3d_mode") if use_3d_layout_guide else None,
                 "outputKeyframeName": kf_name,
                 "targetDownloadResolution": "2K",
                 "videoRenderTier": tier,
@@ -207,6 +495,91 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
                 "prompt": p1_prompt,
             }
         )
+
+        # Skill 03i: Prepend Cross-Shot BRIDGE AI (Veo 3.1 First & Last Frame) job connecting [KF_prev -> KF_curr]
+        if sid in bridge_map:
+            binfo = bridge_map[sid]
+            prev_sid_b = binfo["from_shot_id"]
+            bt_clean = {k: v for k, v in binfo.items() if k != "motion_desc"}
+            if shot.get("bridge_transition") != bt_clean:
+                shot["bridge_transition"] = bt_clean
+                sb_mutated = True
+            bridge_prompt = (
+                f"SMOOTH CONTINUOUS ONE-TAKE 3D DIORAMA CAMERA BRIDGE (12fps stop-motion animation filmed on twos, "
+                f"hand-sculpted chalky matte plasticine clay miniature set, zero specular highlights, zero CGI sheen, zero morphing): "
+                f"{binfo['motion_desc']}, seamlessly connecting exact Frame 0 (@KF_{prev_sid_b}) into the exact final frame (@KF_{sid}) "
+                f"while all clay characters hold natural resting closed-mouth postures. Clean quiet room tone, strictly NO speech, NO background music, NO text, NO subtitles."
+            )
+            p2_jobs.append(
+                {
+                    "shotId": f"{sid}_bridge",
+                    "isCrossShotBridge": True,
+                    "bridgeType": binfo["bridge_type"],
+                    "bridgeFromShotId": prev_sid_b,
+                    "bridgeToShotId": sid,
+                    "bridgeStartKeyframe": f"{prev_sid_b}_start.png",
+                    "bridgeEndKeyframe": f"{sid}_start.png",
+                    "videoRenderTier": "VEO_BRIDGE_FIRST_LAST",
+                    "combo3dMode": "I_CROSS_SHOT_BRIDGE",
+                    "forceFramesMode": True,
+                    "skipFlowVideo": False,
+                    "motionStillPreset": None,
+                    "motionStillDurationSec": None,
+                    "preferredModel": "veo-fast",
+                    "durationBucketSec": bridge_bucket_sec,
+                    "chips": [f"KF_{prev_sid_b}", f"KF_{sid}"],
+                    "prompt": bridge_prompt,
+                }
+            )
+            tier_counts["VEO_BRIDGE_FIRST_LAST"] = tier_counts.get("VEO_BRIDGE_FIRST_LAST", 0) + 1
+
+        # Method B Bridge AI End-Frame + Veo First-Last-Frame Video
+        has_3d_end = is_bridge_b and (ep_dir / "guides_3d" / f"{sid}_end_guide.png").exists()
+        if is_bridge_b and has_3d_end:
+            end_kf_name = f"KF_{sid}_END"
+            end_guide_chip = f"GUIDE_{sid}_END"
+            if shot.get("anchor_chips"):
+                end_p1_chips = ([end_guide_chip, kf_name] + [c for c in shot["anchor_chips"] if not re.match(r"^(?:V\d+)?KF_", c)])[:6]
+            else:
+                end_p1_chips = ([end_guide_chip, kf_name] + char_only_chips)[:6]
+            end_prompt = (
+                f"3D BRIDGE END-FRAME SCALE-LOCK: match the exact room lighting, clay style, and texture of @{kf_name}, "
+                f"re-framing character/camera positions strictly to match the 3D blueprint @{end_guide_chip}. "
+                + (shot["prompts"].get("nano_banana_end_prompt") or shot["prompts"]["nano_banana_start_prompt"])
+            )
+            p1_jobs.append(
+                {
+                    "shotId": f"{sid}_end",
+                    "isGridJob": False,
+                    "isBridgeEndJob": True,
+                    "combo3dMode": "B_BRIDGE_FIRST_LAST",
+                    "outputKeyframeName": end_kf_name,
+                    "outputRelPath": f"renders/{sid}_end.png",
+                    "targetDownloadResolution": "2K",
+                    "videoRenderTier": "VEO_BRIDGE_FIRST_LAST",
+                    "skip_due_to_cached_reuse": False,
+                    "skip_due_to_tail_chain": False,
+                    "chainSourceShotId": sid,
+                    "chips": end_p1_chips,
+                    "prompt": end_prompt,
+                }
+            )
+            p2_jobs.append(
+                {
+                    "shotId": sid,
+                    "videoRenderTier": "VEO_BRIDGE_FIRST_LAST",
+                    "combo3dMode": "B_BRIDGE_FIRST_LAST",
+                    "forceFramesMode": True,
+                    "skipFlowVideo": False,
+                    "motionStillPreset": None,
+                    "motionStillDurationSec": None,
+                    "preferredModel": "veo-fast",
+                    "durationBucketSec": dur_bucket,
+                    "chips": [kf_name, end_kf_name],
+                    "prompt": shot["prompts"]["veo_movement_prompt"],
+                }
+            )
+            continue
 
         # Phase 2 STRICT 2-CHIP LOCK + 4-Tier Credit Routing
         voice_chip = f"VOICE_{speaker['id'].replace('char_', '').upper()}" if speaker else None
@@ -226,22 +599,26 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             }
         )
 
-    if sb_mutated:
+    if sb_mutated and not dry_run:
         sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     total_shots = len(sb["shots"])
-    flow_video_calls = tier_counts["OMNI_FLASH_DIALOGUE"] + tier_counts["VEO_FAST_SILENT"]
+    flow_video_calls = (
+        tier_counts["OMNI_FLASH_DIALOGUE"]
+        + tier_counts["VEO_FAST_SILENT"]
+        + tier_counts.get("VEO_BRIDGE_FIRST_LAST", 0)
+    )
     zero_credit_saved = tier_counts["REMOTION_MOTION_STILL_0CREDIT"] + tier_counts["REUSE_CACHED_VIDEO_0CREDIT"]
     savings_pct = round((zero_credit_saved / max(1, total_shots)) * 100.0, 1)
 
-    # Estimate relative credit units (baseline: every shot on 8s Omni = 100%; Fast silent 4s = 40%, 6s Omni = 75%, 4s Omni = 50%, 0-credit = 0%)
+    # Estimate relative credit units (baseline: every shot on 8s Omni = 100%; Fast silent/bridge 4s = 40%, 6s Omni = 75%, 4s Omni = 50%, 0-credit = 0%)
     baseline_units = total_shots * 1.0
     optimized_units = 0.0
     for j in p2_jobs:
         t = j["videoRenderTier"]
         if t in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT"):
             continue
-        elif t == "VEO_FAST_SILENT":
+        elif t in ("VEO_FAST_SILENT", "VEO_BRIDGE_FIRST_LAST"):
             optimized_units += 0.40
         else:
             d = j["durationBucketSec"]
@@ -262,19 +639,20 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
                 prev_status = existing_gm["continuity_status"]
         except Exception:
             pass
-    grid_manifest_path.write_text(
-        json.dumps(
-            {
-                "series_slug": series_slug,
-                "episode_id": episode_id,
-                "continuity_status": prev_status,
-                **hybrid_plan,
-            },
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
+    if not dry_run:
+        grid_manifest_path.write_text(
+            json.dumps(
+                {
+                    "series_slug": series_slug,
+                    "episode_id": episode_id,
+                    "continuity_status": prev_status,
+                    **hybrid_plan,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
 
     p1_by_id = {j["shotId"]: j for j in p1_jobs}
     p1_grid_jobs: List[Dict[str, Any]] = []
@@ -326,6 +704,7 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
         "series_slug": series_slug,
         "episode_id": episode_id,
         "total_shots": total_shots,
+        "use_3d_layout_guide": use_3d_layout_guide,
         "tail_chained_image_savings": sum(1 for j in p1_jobs if j["skip_due_to_tail_chain"]),
         "phase1_hybrid_summary": p1_hybrid_summary,
         "credit_budget_report": {
@@ -337,12 +716,25 @@ def export_macros(series_slug: str, episode_id: str) -> Path:
             "tier_breakdown": tier_counts,
             "zero_credit_motion_still_ids": motion_still_ids,
             "zero_credit_cached_reuse_ids": cached_reuse_ids,
+            "combo_ab_guides_attached": sum(1 for j in p1_jobs if any(c.startswith("GUIDE_") for c in j["chips"])),
+            "combo_b_bridge_shots": [j["shotId"] for j in p2_jobs if j.get("videoRenderTier") == "VEO_BRIDGE_FIRST_LAST"],
         },
         "phase1_grid_jobs": p1_grid_jobs,
         "phase1_hybrid_image_jobs": p1_hybrid_jobs,
         "phase1_image_jobs": p1_jobs,
         "phase2_video_jobs": p2_jobs,
     }
+    if dry_run:
+        rep = manifest["credit_budget_report"]
+        console.print(
+            f"[bold cyan]🔍 [DRY-RUN] Flow Export Summary ({episode_id}, use_3d_layout_guide={use_3d_layout_guide})[/bold cyan]\n"
+            f"  • Phase 1 jobs={len(p1_jobs)} | 3D Guide chips attached={rep['combo_ab_guides_attached']}\n"
+            f"  • Combo B Bridge AI shots={len(rep['combo_b_bridge_shots'])} {rep['combo_b_bridge_shots']}\n"
+            f"  • Sample P1 chips: {[(j['shotId'], j['chips']) for j in p1_jobs[:4]]}\n"
+            f"  • Sample P2 Bridge: {[(j['shotId'], j['videoRenderTier'], j['chips']) for j in p2_jobs if j.get('videoRenderTier') == 'VEO_BRIDGE_FIRST_LAST'][:3]}"
+        )
+        return None
+
     manifest_path = out_dir / "flow_zero_token_manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -371,9 +763,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Export Zero-Token & Omni-Credit-Optimized Google Flow Batch Manifests")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
+    parser.add_argument("--use-3d-layout-guide", action="store_true", help="Attach 3D Metric Standee guides (Combo A+B) to Phase 1/2 jobs")
+    parser.add_argument("--dry-run", action="store_true", help="Print export plan without modifying episode JSON files")
     args = parser.parse_args()
     cfg = load_studio_config(args.series)
-    mp = export_macros(cfg["active_series"], args.episode)
+    mp = export_macros(
+        cfg["active_series"],
+        args.episode,
+        use_3d_layout_guide=args.use_3d_layout_guide,
+        dry_run=args.dry_run,
+    )
+    if mp is None:
+        return
     mdata = json.loads(mp.read_text(encoding="utf-8"))
     rep = mdata["credit_budget_report"]
     tb = rep["tier_breakdown"]
@@ -383,7 +784,7 @@ def main() -> None:
         f"  • Phase 1 Hybrid 2x2: {p1h.get('grid_count', 0)} Grid(s) ({p1h.get('grid_covered_shots', 0)} shots) + {p1h.get('solo_count', 0)} Solo 2K "
         f"= {p1h.get('total_phase1_calls', rep['total_shots'])}/{rep['total_shots']} image calls ({p1h.get('phase1_call_reduction_pct', 0.0)}% Phase 1 call reduction)\n"
         f"  • Phase 2 Videos: Total Shots={rep['total_shots']} | Flow Video Calls Needed={rep['flow_video_calls_needed']} | 0-Credit Video Saved={rep['zero_credit_video_shots_saved']} ({rep['direct_call_reduction_pct']}% calls / ~{rep['weighted_credit_savings_pct']}% est. credit burn)\n"
-        f"  • Tiers: OMNI_FLASH_DIALOGUE={tb['OMNI_FLASH_DIALOGUE']} | VEO_FAST_SILENT={tb['VEO_FAST_SILENT']} | REMOTION_MOTION_STILL_0CREDIT={tb['REMOTION_MOTION_STILL_0CREDIT']} {rep['zero_credit_motion_still_ids']} | REUSE_CACHED_VIDEO_0CREDIT={tb['REUSE_CACHED_VIDEO_0CREDIT']}"
+        f"  • Tiers: OMNI_FLASH_DIALOGUE={tb['OMNI_FLASH_DIALOGUE']} | VEO_FAST_SILENT={tb['VEO_FAST_SILENT']} | VEO_BRIDGE_FIRST_LAST={tb.get('VEO_BRIDGE_FIRST_LAST', 0)} {rep.get('combo_b_bridge_shots', [])} | REMOTION_MOTION_STILL_0CREDIT={tb['REMOTION_MOTION_STILL_0CREDIT']} {rep['zero_credit_motion_still_ids']} | REUSE_CACHED_VIDEO_0CREDIT={tb['REUSE_CACHED_VIDEO_0CREDIT']}"
     )
 
 

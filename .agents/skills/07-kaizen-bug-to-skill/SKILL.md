@@ -27,6 +27,6 @@ uv run python scripts/studio_ctl.py crystallize-skill `
   --verify-cmd "uv run python scripts/compile_and_audit_prompts.py --series dai-chien-chung-cu --episode ep01_chiec_dep_to_ong"
 ```
 
-## Step 3: When to Update Existing Skill vs. Create New Skill
-- If the lesson refines one specific parameter of an existing core skill (`01a`–`06`), update that skill's `references/*.md` AND append `[LEARNED-XXX]` to `.harness/lessons.md`.
-- If the lesson represents a distinct troubleshooting/prevention runbook (e.g., Flow DOM recovery, Windows GPU encoding, specific prop rig rule), create a standalone `learned-<slug>` skill via Step 2.
+## Step 3: Anti-Sprawl Consolidation Law (Update Core Skill First!)
+- **Default (`95%` of fixes)**: Fold new rules, thresholds, and banned tokens **directly into the canonical owning Core Skill (`01a`..`06`, `03h`, or series `dccc-*`)** AND append `[LEARNED-XXX]` to `.harness/lessons.md` — NEVER spawn redundant `learned-*` files that contradict or duplicate existing Core Skills!
+- **Standalone Skill Exception**: Create a new numbered domain skill (or `crystallize-skill`) ONLY when introducing an orthogonal pipeline subsystem with its own CLI/detectors; archive superseded `learned-*` drafts into `.agents/_archived_skills/` immediately after merging.

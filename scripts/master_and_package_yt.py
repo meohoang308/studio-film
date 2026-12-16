@@ -36,27 +36,38 @@ def format_srt_timestamp(sec: float) -> str:
     return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
 
 
+def _shot_timeline_durations(shot: Dict[str, Any], fps: int = 30) -> Tuple[float, float]:
+    """Match Remotion Root.tsx / EpisodeMaster16x9.tsx 30fps frame-quantized bridge + shot duration 1:1."""
+    art = shot.get("artifacts") or {}
+    bridge_sec_raw = float(art.get("bridge_duration_sec") or 0.0) if art.get("bridge_before_mp4") else 0.0
+    bridge_frames = max(12, int(round(bridge_sec_raw * fps))) if bridge_sec_raw > 0.2 else 0
+    actual_sec = art.get("actual_duration_sec")
+    base_dur = min(float(shot["duration_sec"]), float(actual_sec)) if actual_sec else float(shot["duration_sec"])
+    eff_raw = max(1.2, base_dur - float(art.get("trim_end_sec", 0.0)))
+    dur_frames = max(18, int(round(eff_raw * fps)))
+    return bridge_frames / float(fps), dur_frames / float(fps)
+
+
 def export_bilingual_srt(sb: Dict[str, Any], dist_dir: Path) -> Tuple[Path, Path]:
-    recap_sec = sum(float(r.get("duration_sec", 1.6)) for r in sb.get("Previously_on_recap", []))
-    cursor = recap_sec
+    # Remotion EpisodeMaster starts directly at shots[0] (does not prepend Previously_on_recap)
+    cursor = 0.0
     vi_blocks: List[str] = []
     en_blocks: List[str] = []
     idx = 1
 
     for shot in sb["shots"]:
-        actual_sec = shot.get("artifacts", {}).get("actual_duration_sec")
-        base_dur = min(float(shot["duration_sec"]), float(actual_sec)) if actual_sec else float(shot["duration_sec"])
-        eff_dur = max(1.5, base_dur - float(shot["artifacts"].get("trim_end_sec", 0.0)))
+        bridge_dur, eff_dur = _shot_timeline_durations(shot, fps=30)
+        cursor += bridge_dur
         tts = shot.get("audio_direction", {}).get("dialogue_tts")
         speaker = next((c for c in shot["characters_left_to_right"] if c["mouth_state"] == "speaking"), None)
 
         if speaker and speaker.get("dialogue_vi"):
             if tts:
                 t_start = cursor + float(tts["start_sec"])
-                t_end = min(cursor + eff_dur - 0.08, t_start + float(tts["duration_sec"]) + 0.15)
+                t_end = min(cursor + eff_dur - 0.05, t_start + float(tts["duration_sec"]) + 0.12)
             else:
-                t_start = cursor + 0.45
-                t_end = max(t_start + 1.2, cursor + eff_dur - 0.30)
+                t_start = cursor + 0.35
+                t_end = max(t_start + 1.0, cursor + eff_dur - 0.25)
             ts_line = f"{format_srt_timestamp(t_start)} --> {format_srt_timestamp(t_end)}"
             vi_blocks.append(f"{idx}\n{ts_line}\n{speaker['dialogue_vi']}\n")
             en_text = speaker.get("dialogue_en_sub") or speaker["dialogue_vi"]
@@ -130,8 +141,8 @@ def master_video_loudnorm_sync(
 
 
 def build_youtube_metadata_pack(sb: Dict[str, Any], measured_lufs: float, dist_dir: Path) -> Path:
-    recap_sec = sum(float(r.get("duration_sec", 1.6)) for r in sb.get("Previously_on_recap", []))
-    cursor = recap_sec
+    # Remotion EpisodeMaster starts directly at shots[0] (does not prepend Previously_on_recap)
+    cursor = 0.0
     chapters = []
     seen_phases = set()
     phase_titles = {
@@ -147,7 +158,8 @@ def build_youtube_metadata_pack(sb: Dict[str, Any], measured_lufs: float, dist_d
             seen_phases.add(ph)
             mm, ss = divmod(int(cursor), 60)
             chapters.append(f"{mm:02d}:{ss:02d} {phase_titles.get(ph, ph)}")
-        cursor += max(1.5, float(shot["duration_sec"]) - float(shot["artifacts"].get("trim_end_sec", 0.0)))
+        bridge_dur, eff_dur = _shot_timeline_durations(shot, fps=30)
+        cursor += bridge_dur + eff_dur
 
     if chapters and not chapters[0].startswith("00:00"):
         chapters.insert(0, "00:00 Mở đầu")
@@ -169,6 +181,11 @@ def build_youtube_metadata_pack(sb: Dict[str, Any], measured_lufs: float, dist_d
             f"dist/thumb_{t['variant_id']}.png" for t in sb.get("thumbnail_variants", [])
         ],
         "shorts_related_video_funnel": "dist/shorts_teaser_9x16.mp4",
+        "clean_concat_masters": [
+            f"dist/{fn}"
+            for fn in ("episode_clean_9x16.mp4", "episode_clean_16x9.mp4")
+            if (dist_dir / fn).exists()
+        ],
         "subtitles": ["dist/subtitles_vi.srt", "dist/subtitles_en.srt"],
         "audio_qc": {
             "target_lufs": -14.0,
@@ -196,20 +213,38 @@ def main() -> None:
 
     raw_master = dist_dir / "nle_unmastered_16x9.mp4"
     final_master = dist_dir / "episode_master_16x9.mp4"
+    raw_clean_16x9 = dist_dir / "nle_clean_unmastered_16x9.mp4"
+    final_clean_16x9 = dist_dir / "episode_clean_16x9.mp4"
     raw_v_master = dist_dir / "nle_unmastered_9x16.mp4"
     final_v_master = dist_dir / "episode_master_9x16.mp4"
+    raw_clean_9x16 = dist_dir / "nle_clean_unmastered_9x16.mp4"
+    final_clean_9x16 = dist_dir / "episode_clean_9x16.mp4"
     raw_shorts = dist_dir / "shorts_teaser_9x16_raw.mp4"
     final_shorts = dist_dir / "shorts_teaser_9x16.mp4"
 
     target_lufs = float(cfg["audio_standards"].get("final_youtube_lufs", -14.0))
     tp = float(cfg["audio_standards"].get("final_true_peak_dbtp", -1.0))
 
-    # Master 9:16 Full Cinema, 16:9 Widescreen Episode & 9:16 Shorts Loudness IN PARALLEL
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        fut_main = pool.submit(master_video_loudnorm_sync, raw_master, final_master, target_lufs, tp, args.upscale_4k)
+    # Master Social + Clean Concatenation Masters (9:16 & 16:9) + Shorts Loudness IN PARALLEL (-c:v copy, -14 LUFS)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        fut_main = (
+            pool.submit(master_video_loudnorm_sync, raw_master, final_master, target_lufs, tp, args.upscale_4k)
+            if raw_master.exists()
+            else None
+        )
+        fut_clean_16x9 = (
+            pool.submit(master_video_loudnorm_sync, raw_clean_16x9, final_clean_16x9, target_lufs, tp, args.upscale_4k)
+            if raw_clean_16x9.exists()
+            else None
+        )
         fut_vert = (
             pool.submit(master_video_loudnorm_sync, raw_v_master, final_v_master, target_lufs, tp, False)
             if raw_v_master.exists()
+            else None
+        )
+        fut_clean_9x16 = (
+            pool.submit(master_video_loudnorm_sync, raw_clean_9x16, final_clean_9x16, target_lufs, tp, False)
+            if raw_clean_9x16.exists()
             else None
         )
         fut_short = (
@@ -217,13 +252,20 @@ def main() -> None:
             if raw_shorts.exists()
             else None
         )
-        measured_lufs = fut_main.result()
-        measured_v_lufs = fut_vert.result() if fut_vert else measured_lufs
+        measured_lufs = fut_main.result() if fut_main else (fut_vert.result() if fut_vert else target_lufs)
+        if fut_clean_16x9:
+            fut_clean_16x9.result()
+        if fut_vert and fut_main:
+            fut_vert.result()
+        if fut_clean_9x16:
+            fut_clean_9x16.result()
         if fut_short:
             fut_short.result()
 
     raw_master.unlink(missing_ok=True)
+    raw_clean_16x9.unlink(missing_ok=True)
     raw_v_master.unlink(missing_ok=True)
+    raw_clean_9x16.unlink(missing_ok=True)
     raw_shorts.unlink(missing_ok=True)
 
     vi_srt, en_srt = export_bilingual_srt(sb, dist_dir)
@@ -243,9 +285,10 @@ def main() -> None:
         update_pipeline_gate(series_slug, args.episode, shot_id=s["shot_id"], shot_gate="PACKAGED", new_status="PACKAGED")
     update_pipeline_gate(series_slug, args.episode, episode_gate="PACKAGED")
 
+    clean_tags = [fn for fn in ("episode_clean_9x16.mp4", "episode_clean_16x9.mp4") if (dist_dir / fn).exists()]
     console.print(
         f"[bold green]✔ Stage 6B PACKAGED: Master={final_master.name} ({measured_lufs:.1f} LUFS) | "
-        f"Shorts={final_shorts.name} | SRTs=({vi_srt.name}, {en_srt.name}) | Metadata={pack_json.name}[/bold green]"
+        f"CleanConcat={clean_tags} | Shorts={final_shorts.name} | SRTs=({vi_srt.name}, {en_srt.name}) | Metadata={pack_json.name}[/bold green]"
     )
 
 

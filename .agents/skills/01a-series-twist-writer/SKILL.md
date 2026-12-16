@@ -23,8 +23,17 @@ Use this skill at **Stage 1** when drafting or revising an episode script (`scri
    - **Back-and-Forth Verbal Sparring ("Ăn Miếng Trả Miếng")**: Never jump straight to accusations or confessions in 1–2 lines. Progress through: *(a) Casual mundane opening -> (b) Polite probe & smooth deflection -> (c) Catching a tiny everyday contradiction -> (d) Silent reaction beat -> (e) Counter-reversal*.
    - **Mandatory Silent Breathing Shots (`>= 15%` of total shots)**: Weave in `4s–6s` non-verbal shots (morning atmosphere, silent awkward stare, sipping tea, inspecting a clue) so characters think before speaking.
    - Maximum **16 Vietnamese syllables** per line (`< 5.0s` natural speech), maximum **1 speaking character** per `4s/6s/8s` shot, with `0.85s` pre-speech eye-lead and `>= 1.65s` post-speech reaction linger.
+   - **Mandatory End-of-Every-Episode Twist & `0.5s` Hard-Cut Cliffhanger (`[01a-END-TWIST-REQUIRED]` — Applies to BOTH Part A & Part B!)**: NEVER slice a split `Part A` (`epXXa`) ending flat inside `escalation`. Every standalone or split episode (`epXXa` AND `epXXb`) MUST build through `false_bottom_twist` and finish with `true_payoff_cliffhanger` on at least one of its final 2 shots + a `0.5s` (`0.3s–0.8s`) hard-cut cliffhanger and non-empty `hook_question_for_next_ep`.
 6. **Verify Gate 1**:
    ```powershell
    uv run python scripts/audit_story_gate.py --series <slug> --episode <ep_id>
    ```
    Do not proceed to Stage 1b until `STORY_AUDIT_PASS` is recorded in `pipeline_state.json`.
+
+## Script Logic, Motivation & Physical Causality Gate (Mandatory Pre-Audit)
+Before finalizing any episode script or running Gate 1, verify all 5 causality rules on every scene:
+1. **Explicit Selfish Motivation ("Được Lợi Gì?")**: Every prank, frame-up, or sabotage MUST give the instigator a clear, self-serving payoff (e.g., reclaiming a territory, escaping blame, gaining treats). Ban aimless filler like `"cãi nhau chơi"` or contradictory motives.
+2. **Verified Family/Character Kinship & Pronouns**: Double-check every relationship label (`mẹ chồng – nàng dâu` vs `bà cháu`, `vợ – chồng`, etc.) against the exact pair of characters actually in conflict.
+3. **Physical Sightline Plausibility**: Any accidental swap, mix-up, or mistaken-prop gag MUST explicitly establish why the character failed to notice (e.g., looking away mid-debate while lowering a tool, or dim lighting) — never make someone stare straight at dark sauce and mistake it for white porridge.
+4. **Explicit Prop-Separation Clarity**: Whenever two visually similar food dishes or containers share a scene (e.g., baby porridge bowl vs. adult leftover sauce saucer), dialogue MUST name the separate dish/location cleanly — ban vague verbs like `"chấm ké"` that confuse audiences into thinking the food itself was contaminated.
+5. **Logical Post-Backfire Excuse/Reaction**: When a scheme backfires or hits the wrong person, follow-up blame/excuses MUST trace directly back to who pushed/caused the mistake rather than inventing unrelated grudges.

@@ -13,7 +13,7 @@
  *   5. Enforces single-tab calm human pacing (`parallel_flow_tabs = 1`, `4500ms` pause) & resume-safe skip of existing files.
  */
 
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
@@ -36,6 +36,7 @@ function parseArgs() {
     autoLaunch: true,
     force: false,
     workers: 1,
+    projects: 1,
     accountTier: "auto",
     onlyAccounts: null,
     videoMode: "auto",
@@ -44,6 +45,8 @@ function parseArgs() {
     imageModel: null,
     genRes: null,
     dlRes: null,
+    streamPostproc: true,
+    maxStreamRerolls: 2,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -57,6 +60,7 @@ function parseArgs() {
     else if (a === "--no-auto-launch") out.autoLaunch = false;
     else if (a === "--force") out.force = true;
     else if (a === "--workers") out.workers = Math.max(1, Math.min(3, Number(args[++i] || 1)));
+    else if (a === "--projects") out.projects = Math.max(1, Math.min(3, Number(args[++i] || 1)));
     else if (a === "--account-tier") out.accountTier = String(args[++i] || "auto").toLowerCase();
     else if (a === "--video-mode") out.videoMode = String(args[++i] || "auto").toLowerCase();
     else if (a === "--grid-mode") out.gridMode = String(args[++i] || "auto").toLowerCase();
@@ -64,6 +68,9 @@ function parseArgs() {
     else if (a === "--image-model") out.imageModel = String(args[++i] || "").trim().toLowerCase();
     else if (a === "--gen-res") out.genRes = String(args[++i] || "").trim().toLowerCase();
     else if (a === "--dl-res") out.dlRes = String(args[++i] || "").trim().toLowerCase();
+    else if (a === "--stream-postproc") out.streamPostproc = true;
+    else if (a === "--no-stream-postproc") out.streamPostproc = false;
+    else if (a === "--max-stream-rerolls") out.maxStreamRerolls = Math.max(0, Math.min(3, Number(args[++i] || 0)));
   }
   if (!out.episode) {
     console.error(
@@ -75,6 +82,377 @@ function parseArgs() {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const STREAM_IPC_PREFIX = "@@STREAM_JSON@@";
+
+class StreamingPostprocSidecar {
+  constructor({ seriesSlug, episodeId, isDraft = false, allowWatermark = false }) {
+    this.seriesSlug = seriesSlug;
+    this.episodeId = episodeId;
+    this.isDraft = Boolean(isDraft);
+    this.allowWatermark = Boolean(allowWatermark);
+    this.child = null;
+    this.ready = false;
+    this.closed = false;
+    this.reqSeq = 0;
+    this.pending = new Map();
+    this.stdoutBuf = "";
+    this.readyPromise = null;
+  }
+
+  async start() {
+    const scriptPath = path.join(WORKSPACE_ROOT, "scripts", "stream_shot_postproc.py");
+    if (!fs.existsSync(scriptPath)) {
+      console.warn("  ⚠ [STREAM-GPU] scripts/stream_shot_postproc.py not found — streaming post-processing disabled.");
+      return false;
+    }
+    const venvVoicePy = path.join(WORKSPACE_ROOT, ".venv-voice", "Scripts", "python.exe");
+    const venvMainPy = path.join(WORKSPACE_ROOT, ".venv", "Scripts", "python.exe");
+    const pyExe = fs.existsSync(venvVoicePy) ? venvVoicePy : (fs.existsSync(venvMainPy) ? venvMainPy : "python");
+    const pyArgs = [
+      scriptPath,
+      "--no-reexec",
+      "--daemon",
+      "--series",
+      this.seriesSlug,
+      "--episode",
+      this.episodeId,
+    ];
+    if (this.isDraft) pyArgs.push("--draft");
+    if (this.allowWatermark) pyArgs.push("--allow-watermark");
+
+    try {
+      this.child = spawn(pyExe, pyArgs, {
+        cwd: WORKSPACE_ROOT,
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+    } catch (err) {
+      console.warn(`  ⚠ [STREAM-GPU] Could not spawn sidecar (${err.message || err}) — continuing without streaming postproc.`);
+      return false;
+    }
+
+    let resolveReady;
+    this.readyPromise = new Promise((res) => {
+      resolveReady = res;
+    });
+
+    this.child.stdout.setEncoding("utf8");
+    this.child.stdout.on("data", (chunk) => {
+      this.stdoutBuf += chunk;
+      let nl;
+      while ((nl = this.stdoutBuf.indexOf("\n")) >= 0) {
+        const line = this.stdoutBuf.slice(0, nl).trim();
+        this.stdoutBuf = this.stdoutBuf.slice(nl + 1);
+        if (!line.startsWith(STREAM_IPC_PREFIX)) continue;
+        try {
+          const msg = JSON.parse(line.slice(STREAM_IPC_PREFIX.length));
+          if (msg.event === "ready") {
+            this.ready = true;
+            console.log(
+              `⚡ [STREAM-GPU] Local GPU sidecar ready (gpu=${msg.gpu || "CPU"}, voice_lock=${Boolean(msg.voice_lock_enabled)}) — running 04d QC + BS-RoFormer/RVC + ASR + trim asynchronously!`
+            );
+            resolveReady(true);
+            continue;
+          }
+          const reqId = msg.req_id;
+          if (reqId !== undefined && this.pending.has(reqId)) {
+            const { resolve } = this.pending.get(reqId);
+            this.pending.delete(reqId);
+            resolve(msg);
+          }
+        } catch {}
+      }
+    });
+
+    this.child.stderr.setEncoding("utf8");
+    this.child.stderr.on("data", (chunk) => {
+      for (const ln of String(chunk || "").split(/\r?\n/)) {
+        const trimmed = ln.trim();
+        if (trimmed && /\[stream-gpu\]|\[05c\]|error|traceback/i.test(trimmed)) {
+          console.log(`    [stream-gpu] ${trimmed.slice(0, 180)}`);
+        }
+      }
+    });
+
+    this.child.on("exit", (code) => {
+      this.closed = true;
+      if (!this.ready) resolveReady(false);
+      for (const [, { resolve }] of this.pending) {
+        resolve({ ok: false, qc_pass: true, should_reroll: false, errors: [`sidecar exited (code=${code})`] });
+      }
+      this.pending.clear();
+    });
+
+    const ok = await Promise.race([this.readyPromise, sleep(25000).then(() => false)]);
+    if (!ok) {
+      console.warn("  ⚠ [STREAM-GPU] Sidecar did not report ready within 25s — continuing Flow video render without streaming postproc.");
+      this.kill();
+      return false;
+    }
+    return true;
+  }
+
+  sendRequest(payload, timeoutMs = 240000) {
+    if (!this.ready || this.closed || !this.child?.stdin?.writable) {
+      return Promise.resolve({ ok: false, qc_pass: true, should_reroll: false, summary: "sidecar unavailable" });
+    }
+    const reqId = ++this.reqSeq;
+    const msg = { ...payload, req_id: reqId };
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        if (this.pending.has(reqId)) {
+          this.pending.delete(reqId);
+          resolve({ ok: false, qc_pass: true, should_reroll: false, summary: "sidecar timeout (non-fatal)" });
+        }
+      }, timeoutMs);
+      this.pending.set(reqId, {
+        resolve: (res) => {
+          clearTimeout(timer);
+          resolve(res);
+        },
+      });
+      try {
+        this.child.stdin.write(JSON.stringify(msg) + "\n");
+      } catch {
+        clearTimeout(timer);
+        this.pending.delete(reqId);
+        resolve({ ok: false, qc_pass: true, should_reroll: false, summary: "sidecar stdin error" });
+      }
+    });
+  }
+
+  processClip({ jobId, shotId, mp4Path, isBridge = false }) {
+    return this.sendRequest({
+      cmd: "process",
+      job_id: jobId,
+      shot_id: shotId,
+      mp4_path: mp4Path,
+      is_bridge: Boolean(isBridge),
+    });
+  }
+
+  async finalize() {
+    if (!this.ready || this.closed) return null;
+    const res = await this.sendRequest({ cmd: "finalize" }, 300000);
+    await sleep(300);
+    this.kill();
+    return res;
+  }
+
+  kill() {
+    if (this.child && !this.closed) {
+      try {
+        this.child.kill();
+      } catch {}
+    }
+    this.closed = true;
+    this.ready = false;
+  }
+}
+
+const _browserUiLockChains = new Map();
+function withBrowserUiLock(browserKey, fn) {
+  if (!browserKey) return fn();
+  const prev = _browserUiLockChains.get(browserKey) || Promise.resolve();
+  const next = prev.catch(() => {}).then(() => fn());
+  _browserUiLockChains.set(browserKey, next.catch(() => {}));
+  return next;
+}
+
+function expandEnvVarsWin(str) {
+  return String(str || "").replace(/%([^%]+)%/g, (_, name) => process.env[name] || `%${name}%`);
+}
+
+function readChromeProfileEmails(profileDir) {
+  if (!profileDir) return [];
+  try {
+    const prefPath = path.join(expandEnvVarsWin(profileDir), "Default", "Preferences");
+    if (!fs.existsSync(prefPath)) return [];
+    const j = JSON.parse(fs.readFileSync(prefPath, "utf8"));
+    return (j.account_info || []).map((a) => String(a.email || "").trim().toLowerCase()).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+async function verifyExpectedGoogleAccount(page, spec) {
+  const expected = String(spec?.expected_email || "").trim().toLowerCase();
+  if (!expected) return;
+  const profileEmails = readChromeProfileEmails(spec.profile_dir);
+  const domEmails = await page
+    .evaluate(() => {
+      const found = [];
+      for (const el of document.querySelectorAll('[aria-label*="@"], [title*="@"]')) {
+        const txt = `${el.getAttribute("aria-label") || ""} ${el.getAttribute("title") || ""}`;
+        const ms = txt.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || [];
+        for (const m of ms) found.push(m.toLowerCase());
+      }
+      return Array.from(new Set(found));
+    })
+    .catch(() => []);
+  const allSeen = Array.from(new Set([...domEmails, ...profileEmails]));
+  if (allSeen.length > 0 && !allSeen.includes(expected)) {
+    throw new Error(
+      `[GUARDRAIL STOP] Wrong Google account signed in for '${spec.id}': expected '${expected}', found ${JSON.stringify(allSeen)}!`
+    );
+  }
+}
+
+function normalizeFlowProjectUrl(url) {
+  const m = String(url || "").match(/^(https:\/\/flow\.google\.com\/(?:u\/\d+\/)?project\/[^/?#]+)/i);
+  return m ? m[1] : String(url || "");
+}
+
+function extractFlowProjectUuid(url) {
+  const m = String(url || "").match(/\/project\/([^/?#]+)/i);
+  return m ? m[1] : null;
+}
+
+async function createNewFlowProjectPage(context, existingUuids, basePage = null) {
+  const page = basePage || (await context.newPage());
+  await page.bringToFront().catch(() => {});
+  await page.goto("https://flow.google.com", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await sleep(2200);
+  await dismissOverlays(page);
+  await checkAntiBotOrRateLimit(page);
+
+  const curUuid = extractFlowProjectUuid(page.url());
+  if (curUuid && !existingUuids.has(curUuid)) {
+    return page;
+  }
+
+  const newProjSel =
+    'button:has-text("Dự án mới"):visible, button:has-text("New project"):visible, a:has-text("Dự án mới"):visible, a:has-text("New project"):visible, button[aria-label*="New project"]:visible, button[aria-label*="Dự án mới"]:visible';
+  let newProjBtn = page.locator(newProjSel).first();
+
+  if ((await newProjBtn.count().catch(() => 0)) === 0) {
+    const projectsTab = page
+      .locator('button:has-text("grid_view"):visible, button:has-text("Dự án"):visible, button:has-text("Projects"):visible')
+      .first();
+    if ((await projectsTab.count().catch(() => 0)) > 0) {
+      await projectsTab.click({ timeout: 5000 }).catch(() => {});
+      await sleep(1500);
+    }
+    newProjBtn = page.locator(newProjSel).first();
+    if ((await newProjBtn.count().catch(() => 0)) === 0) {
+      await newProjBtn.waitFor({ state: "visible", timeout: 6000 }).catch(() => {});
+    }
+  }
+
+  let clickedCreate = false;
+  if ((await newProjBtn.count().catch(() => 0)) > 0) {
+    await newProjBtn.click({ timeout: 5000 }).catch(() => {});
+    clickedCreate = true;
+    const tWait = Date.now();
+    while (Date.now() - tWait < 8000) {
+      await sleep(700);
+      const u = extractFlowProjectUuid(page.url());
+      if (u && !existingUuids.has(u)) {
+        return page;
+      }
+    }
+  }
+
+  // Fallback: click 'Create Image' / 'Tạo hình ảnh' on Flow home page which spawns a fresh /project/<uuid> workspace
+  if (!extractFlowProjectUuid(page.url()) || existingUuids.has(extractFlowProjectUuid(page.url()))) {
+    const quickWorkflowTab = page.locator('button:has-text("Quy trình nhanh"):visible, button:has-text("Quick workflows"):visible').first();
+    if ((await quickWorkflowTab.count().catch(() => 0)) > 0) {
+      await quickWorkflowTab.click({ timeout: 4000 }).catch(() => {});
+      await sleep(1000);
+    }
+    const createImgBtn = page
+      .locator('button:has-text("Create Image"):visible, button:has-text("Tạo hình ảnh"):visible')
+      .first();
+    if ((await createImgBtn.count().catch(() => 0)) > 0) {
+      await createImgBtn.click({ timeout: 5000 }).catch(() => {});
+      clickedCreate = true;
+    }
+  }
+
+  if (!clickedCreate) {
+    throw new Error(`Could not find 'New project' / 'Dự án mới' or 'Create Image' button on ${page.url()} — ensure Google account is signed into Google Flow.`);
+  }
+
+  const t0 = Date.now();
+  while (Date.now() - t0 < 25000) {
+    await sleep(800);
+    const u = extractFlowProjectUuid(page.url());
+    if (u && !existingUuids.has(u)) {
+      return page;
+    }
+  }
+  throw new Error(`Timed out waiting for new Flow /project/<uuid> URL (stuck at ${page.url()})`);
+}
+
+async function ensureMultiProjectPages(context, spec, desiredProjects) {
+  const targetCount = Math.max(1, Math.min(3, Number(desiredProjects || 1)));
+  const pages = context.pages();
+  const seenUuids = new Set();
+  const chosenEntries = [];
+
+  const registerUrl = (url, pageRef = null) => {
+    const uuid = extractFlowProjectUuid(url);
+    if (!uuid || seenUuids.has(uuid)) return false;
+    seenUuids.add(uuid);
+    chosenEntries.push({ url, uuid, page: pageRef });
+    return true;
+  };
+
+  for (const p of pages) {
+    if (isFlowProjectUrl(p.url())) {
+      registerUrl(p.url(), p);
+    }
+  }
+  const cfgUrls = [
+    ...(Array.isArray(spec.project_urls) ? spec.project_urls : []),
+    ...(spec.project_url ? [spec.project_url] : []),
+  ];
+  for (const u of cfgUrls) {
+    if (chosenEntries.length >= targetCount) break;
+    if (isFlowProjectUrl(u)) {
+      registerUrl(u, null);
+    }
+  }
+
+  let reusableLanding = pages.find((p) => !isFlowProjectUrl(p.url()) && p.url().includes("flow.google.com")) || (!chosenEntries.length ? pages[0] : null);
+  while (chosenEntries.length < targetCount) {
+    const createdPage = await createNewFlowProjectPage(context, seenUuids, reusableLanding);
+    reusableLanding = null;
+    registerUrl(createdPage.url(), createdPage);
+  }
+
+  // Close any leftover /chat/ or duplicate-UUID tabs so strictly 3 clean /project/<uuid> gallery tabs stay open
+  const keptPages = new Set(chosenEntries.map((e) => e.page).filter(Boolean));
+  for (const p of context.pages()) {
+    if (keptPages.has(p) || p === reusableLanding) continue;
+    const u = p.url();
+    if (/\/project\/[^/?#]+\/chat\//i.test(u) || (isFlowProjectUrl(u) && !keptPages.has(p))) {
+      await p.close().catch(() => {});
+    }
+  }
+
+  const result = [];
+  for (let i = 0; i < targetCount; i++) {
+    const entry = chosenEntries[i];
+    let p = entry.page;
+    const cleanUrl = normalizeFlowProjectUrl(entry.url);
+    if (!p) {
+      p = reusableLanding || (await context.newPage());
+      reusableLanding = null;
+      await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+    } else if (normalizeFlowProjectUrl(p.url()) !== p.url()) {
+      await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+    }
+    await p.bringToFront().catch(() => {});
+    await sleep(1000);
+    await dismissOverlays(p);
+    await closeRightAgentSidebar(p);
+    await ensureDirectStudioMode(p, spec?.cdp_url || "default");
+    await checkAntiBotOrRateLimit(p);
+    result.push({ page: p, projectUrl: normalizeFlowProjectUrl(isFlowProjectUrl(p.url()) ? p.url() : cleanUrl) });
+  }
+  return result;
+}
 
 async function isCdpEndpointReady(cdpUrl) {
   try {
@@ -133,9 +511,24 @@ function resolveLocalIngredientPath(chipName, seriesDir, epDir) {
       if (fs.existsSync(candidateLower)) return candidateLower;
     }
   }
+  if (chipName.startsWith("GUIDE_")) {
+    const rawGuide = chipName.replace(/^GUIDE_/, "");
+    if (rawGuide.endsWith("_END")) {
+      const sid = rawGuide.replace(/_END$/, "");
+      const gEnd = path.join(epDir, "guides_3d", `${sid}_end_guide.png`);
+      if (fs.existsSync(gEnd)) return gEnd;
+    }
+    const gStart = path.join(epDir, "guides_3d", `${rawGuide}_start_guide.png`);
+    if (fs.existsSync(gStart)) return gStart;
+  }
   if (/^(V\d+)?KF_/.test(chipName)) {
-    const sid = chipName.replace(/^(V\d+)?KF_/, "").replace(/_EXACT$/, "");
-    const kfPath = path.join(epDir, "renders", `${sid}_start.png`);
+    const rawKf = chipName.replace(/^(V\d+)?KF_/, "").replace(/_EXACT$/, "");
+    if (rawKf.endsWith("_END")) {
+      const sid = rawKf.replace(/_END$/, "");
+      const endPath = path.join(epDir, "renders", `${sid}_end.png`);
+      if (fs.existsSync(endPath)) return endPath;
+    }
+    const kfPath = path.join(epDir, "renders", `${rawKf}_start.png`);
     if (fs.existsSync(kfPath)) {
       return kfPath;
     }
@@ -166,7 +559,10 @@ function resolveVersionedChip(chipName, seriesDir, epDir) {
     return { effectiveChip: chipName, uploadPath: rawPath };
   }
   // Content-hash suffix (`_<4hex>`) on KF_* / V*KF_* & updated REF_* prevents stale-cache collisions while keeping unchanged chips fast!
-  const needsHash = /^(V\d+)?KF_/.test(chipName) || chipName === "REF_SET_LIVING_V2" || chipName === "REF_CAU_VANG" || chipName === "REF_LIVING_RUG_PETS_BASE" || chipName === "REF_FOYER_BASE";
+  const needsHash =
+    /^(V\d+)?KF_/.test(chipName) ||
+    chipName.startsWith("GUIDE_") ||
+    chipName.startsWith("REF_");
   if (!needsHash) {
     return { effectiveChip: chipName, uploadPath: rawPath };
   }
@@ -191,7 +587,7 @@ async function dismissOverlays(page) {
     // First try clicking persistent onboarding/changelog dialog CTA with real Playwright pointer click!
     const modalCta = page
       .locator(
-        '.cdk-overlay-pane button:has-text("Get started"), .cdk-overlay-pane button:has-text("Bắt đầu"), .cdk-overlay-pane button:has-text("Got it"), .cdk-overlay-pane button:has-text("Đã hiểu"), .cdk-overlay-pane button:has-text("Continue")'
+        'flow-change-log-modal button:has-text("Bắt đầu"), #changelog-dialog button:has-text("Bắt đầu"), flow-change-log-modal button:has-text("Get started"), .cdk-overlay-pane button:has-text("Get started"), .cdk-overlay-pane button:has-text("Bắt đầu"), .cdk-overlay-pane button:has-text("Got it"), .cdk-overlay-pane button:has-text("Đã hiểu"), .cdk-overlay-pane button:has-text("Continue")'
       )
       .first();
     if ((await modalCta.count().catch(() => 0)) > 0) {
@@ -259,9 +655,13 @@ async function closeRightAgentSidebar(page) {
   }
 }
 
-async function ensureDirectStudioMode(page) {
-  // Brand-new Google Flow accounts default to "Flow Agent" (`spark`), hiding the direct Settings trigger!
-  // Toggle Flow Agent OFF (`spark_off`) whenever the direct Settings trigger is hidden.
+const _verifiedStudioSettingsBrowsers = new Set();
+
+async function ensureDirectStudioMode(page, browserSessionKey = "") {
+  // Brand-new Google Flow accounts default to:
+  //   1. "Sử dụng Tác nhân Flow mới" / "Use new Flow Agent" = ON (hiding direct Settings trigger & defaulting to 16:9 x2 + Confirm Always!)
+  //   2. "Trả về video không có âm thanh" / "Return video without audio" = ON (muting ALL Phase 2 Omni native-voice videos!)
+  // Enforce BOTH OFF (and Visible Watermark OFF on Ultra) inside flow-settings-dialog once per browser session or whenever direct Settings trigger is hidden!
   const hasSettings = await page
     .evaluate(() => {
       const s =
@@ -270,7 +670,72 @@ async function ensureDirectStudioMode(page) {
       return Boolean(s && s.getBoundingClientRect().width > 10);
     })
     .catch(() => false);
-  if (!hasSettings) {
+
+  const sessionKey = browserSessionKey || "default";
+  const needSettingsAudit = !hasSettings || !_verifiedStudioSettingsBrowsers.has(sessionKey);
+
+  if (needSettingsAudit) {
+    const railSettingsBtn = page
+      .locator(
+        'flow-agent-centric-rail-footer button[aria-label="Cài đặt"]:visible, flow-agent-centric-rail-footer button[aria-label="Settings"]:visible, button[aria-label="Cài đặt"]:visible, button[aria-label="Settings"]:visible'
+      )
+      .first();
+    if ((await railSettingsBtn.count().catch(() => 0)) > 0) {
+      await railSettingsBtn.click({ force: true, timeout: 4000 }).catch(() => {});
+      await sleep(700);
+      const changed = await page
+        .evaluate(() => {
+          const dlg = document.querySelector("flow-settings-dialog");
+          if (!dlg) return { opened: false, toggled: [] };
+          const toggled = [];
+          const switches = Array.from(dlg.querySelectorAll('button[role="switch"]'));
+          for (const sw of switches) {
+            const lbl = (sw.getAttribute("aria-label") || "").toLowerCase();
+            const isChecked = sw.getAttribute("aria-checked") === "true";
+            const isDisabled = sw.hasAttribute("disabled") || sw.getAttribute("aria-disabled") === "true";
+            if (!isChecked || isDisabled) continue;
+            if (
+              lbl.includes("tác nhân flow mới") ||
+              lbl.includes("new flow agent") ||
+              lbl.includes("không có âm thanh") ||
+              lbl.includes("without audio") ||
+              lbl.includes("hình mờ") ||
+              lbl.includes("watermark")
+            ) {
+              sw.click();
+              toggled.push(sw.getAttribute("aria-label") || lbl);
+            }
+          }
+          return { opened: true, toggled };
+        })
+        .catch(() => ({ opened: false, toggled: [] }));
+      if (changed.opened) {
+        _verifiedStudioSettingsBrowsers.add(sessionKey);
+        if (changed.toggled.length > 0) {
+          console.log(`  ⚙ Disabled Flow account switches: ${changed.toggled.join(" | ")}`);
+          await sleep(1200);
+        }
+        const closeBtn = page.locator('flow-settings-dialog button[aria-label="Đóng"], flow-settings-dialog button[aria-label="Close"]').first();
+        if ((await closeBtn.count().catch(() => 0)) > 0) {
+          await closeBtn.click({ force: true, timeout: 2500 }).catch(() => {});
+        } else {
+          await page.keyboard.press("Escape").catch(() => {});
+        }
+        await sleep(1000);
+      }
+    }
+  }
+
+  // Re-check direct Settings trigger; fall back to legacy Flow Agent toggle button if still hidden
+  const hasSettingsAfter = await page
+    .evaluate(() => {
+      const s =
+        document.querySelector('button[aria-label="Điều kiện kích hoạt cài đặt"]') ||
+        document.querySelector('button[aria-label="Settings trigger"]');
+      return Boolean(s && s.getBoundingClientRect().width > 10);
+    })
+    .catch(() => false);
+  if (!hasSettingsAfter) {
     const agentToggle = page.locator('button[aria-label="Tác nhân Flow"]:visible, button[aria-label="Flow Agent"]:visible').first();
     if ((await agentToggle.count().catch(() => 0)) > 0) {
       await agentToggle.click({ force: true, timeout: 3000 }).catch(() => {});
@@ -299,6 +764,10 @@ async function ensureSignedInAndProjectReady(page, projectUrl) {
 
 function prepareJobForVideoMode(job, phase, videoMode = "auto") {
   if (phase !== "videos") return job;
+  const isBridgeFirstLast = job.videoRenderTier === "VEO_BRIDGE_FIRST_LAST" && (job.chips || []).length === 2;
+  if (isBridgeFirstLast) {
+    return { ...job, useFramesMode: true };
+  }
   const wantFrames = videoMode === "frames" || (videoMode === "auto" && Boolean(job.forceFramesMode));
   if (!wantFrames) return job;
   const kfOnly = (job.chips || []).filter((c) => /^(V\d+)?KF_/.test(c));
@@ -329,7 +798,13 @@ function assertPreFlightCreditShield(job, phase, optCfg = {}) {
     throw new Error(`[CREDIT SHIELD ABORT] ${job.shotId}: 16:9 REF_* chip forbidden in Phase 2 Video (${JSON.stringify(chips)})`);
   }
   if (job.useFramesMode) {
-    if (chips.length !== 1 || !/^(V\d+)?KF_/.test(chips[0])) {
+    if (tier === "VEO_BRIDGE_FIRST_LAST") {
+      if (chips.length !== 2 || !/^(V\d+)?KF_/.test(chips[0]) || !/^(V\d+)?KF_/.test(chips[1])) {
+        throw new Error(
+          `[CREDIT SHIELD ABORT] ${job.shotId}: VEO_BRIDGE_FIRST_LAST requires [KF_<start>, KF_<end>], got ${JSON.stringify(chips)}`
+        );
+      }
+    } else if (chips.length !== 1 || !/^(V\d+)?KF_/.test(chips[0])) {
       throw new Error(
         `[CREDIT SHIELD ABORT] ${job.shotId}: Frame-0 Pixel-Lock (Khung hinh) requires exact 1-Chip [KF_*], got ${JSON.stringify(chips)}`
       );
@@ -528,7 +1003,7 @@ function resolveKeyframeModelSpec(modelKey) {
   };
 }
 
-async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false, optCfg = {}) {
+async function configureFlowSettings(page, phase, aspectRatio = "9:16", durationSec = 8, isSilentVideo = false, optCfg = {}, isDialogueShot = false) {
   await dismissOverlays(page);
   const settingsBtn = page.locator(SETTINGS_SEL).first();
   if ((await settingsBtn.count()) === 0) return;
@@ -663,13 +1138,13 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await x1Radio.click({ timeout: 3000 });
       await sleep(250);
     }
-    // Enforce Fast / Flash model FIRST (`Omni 1.2 Flash` supports 360p + 720p; NEVER Quality/Pro!)
+    // Enforce Fast / Flash / Lite model FIRST (`Omni 1.2 Flash` supports 360p + 720p in both Ingredients and Frames modes; at 720p, non-dialogue silent/BRIDGE Frames use `Veo 3.1 - Lite` / `Veo 3.1 - Fast`; NEVER Quality/Pro!)
     const targetGenRes = String(optCfg.video_generation_resolution || "360p").trim().toLowerCase();
-    const preferOmni = targetGenRes === "360p" || !isSilentVideo || optCfg.prefer_omni_for_360p_silent !== false;
+    const preferOmni = isDialogueShot || !isSilentVideo || (targetGenRes === "360p" && optCfg.prefer_omni_for_360p_silent !== false);
     if (optCfg.enforce_fast_flash_model_only !== false) {
       let modelDrop = page
         .locator(
-          '.cdk-overlay-pane button[aria-label="Select model family"], .cdk-overlay-pane button:has-text("Omni"), .cdk-overlay-pane button:has-text("Veo"), .cdk-overlay-pane button:has-text("Quality")'
+          '.cdk-overlay-pane button[aria-label="Chọn nhóm mô hình"], .cdk-overlay-pane button[aria-label="Select model family"], .cdk-overlay-pane button:has-text("Omni"), .cdk-overlay-pane button:has-text("Veo"), .cdk-overlay-pane button:has-text("Quality")'
         )
         .first();
       if ((await modelDrop.count()) === 0) {
@@ -677,13 +1152,22 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       }
       if ((await modelDrop.count()) > 0) {
         const dropTxt = ((await modelDrop.innerText().catch(() => "")) || "").toLowerCase();
-        const wantModel = preferOmni ? "omni 1.2 flash" : "veo 3.1 - fast";
-        if (!dropTxt.includes(wantModel)) {
+        const wantModelTokens = preferOmni ? ["omni 1.2 flash"] : ["veo 3.1 - fast", "veo 3.1 - lite"];
+        const hasWanted = wantModelTokens.some((tok) => dropTxt.includes(tok)) && !dropTxt.includes("lower priority");
+        if (!hasWanted) {
           await modelDrop.click({ timeout: 3000 }).catch(() => {});
           await sleep(350);
           const preferredOpt = preferOmni
-            ? page.locator('[role="menuitem"]:has-text("Omni 1.2 Flash"), [role="option"]:has-text("Omni 1.2 Flash"), [role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Veo 3.1 - Lite")').first()
-            : page.locator('[role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="option"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Omni 1.2 Flash")').first();
+            ? page
+                .locator(
+                  '[role="menuitem"]:has-text("Omni 1.2 Flash"), [role="option"]:has-text("Omni 1.2 Flash"), [role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:text-is("Veo 3.1 - Lite")'
+                )
+                .first()
+            : page
+                .locator(
+                  '[role="menuitem"]:text-is("Veo 3.1 - Lite"), [role="option"]:text-is("Veo 3.1 - Lite"), [role="menuitem"]:has-text("Veo 3.1 - Fast"), [role="option"]:has-text("Veo 3.1 - Fast"), [role="menuitem"]:has-text("Omni 1.2 Flash")'
+                )
+                .first();
           if ((await preferredOpt.count()) > 0) {
             await preferredOpt.click({ timeout: 3000 }).catch(() => {});
             await sleep(300);
@@ -727,6 +1211,26 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
     if ((await durOpt.count()) > 0) {
       await durOpt.click({ timeout: 3000 }).catch(() => {});
       await sleep(250);
+    } else {
+      // Dec 2026 Flow Omni 1.2 Flash uses `<input type="range" aria-label="Độ dài" min="0" max="12">` (value = seconds - 3)
+      const durSlider = page
+        .locator('.cdk-overlay-pane input[type="range"][aria-label*="Độ dài"], .cdk-overlay-pane input[type="range"][aria-label*="Duration"]')
+        .first();
+      if ((await durSlider.count()) > 0) {
+        await durSlider
+          .evaluate((inp, targetSec) => {
+            const min = Number(inp.min || 0);
+            const max = Number(inp.max || 12);
+            const targetVal = Math.max(min, Math.min(max, Number(targetSec) - 3));
+            const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+            if (setter) setter.call(inp, String(targetVal));
+            else inp.value = String(targetVal);
+            inp.dispatchEvent(new Event("input", { bubbles: true }));
+            inp.dispatchEvent(new Event("change", { bubbles: true }));
+          }, durationSec)
+          .catch(() => {});
+        await sleep(250);
+      }
     }
 
     await dismissOverlays(page);
@@ -756,6 +1260,13 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       if (genResControlPresent && /\b720p\b/i.test(verifiedLabel) && !verifiedLabel.includes("360p")) {
         throw new Error(`[CREDIT SHIELD ABORT] Settings remained on 720p ('${verifiedLabel}') instead of 360p!`);
       }
+    } else if (targetGenRes === "720p") {
+      if (/\b(1080p|4k|2160p)\b/i.test(verifiedLabel)) {
+        throw new Error(`[CREDIT SHIELD ABORT] Video generation resolution is '${verifiedLabel}' instead of 720p!`);
+      }
+      if (genResControlPresent && /\b360p\b/i.test(verifiedLabel) && !verifiedLabel.includes("720p")) {
+        throw new Error(`[CREDIT SHIELD ABORT] Settings remained on 360p ('${verifiedLabel}') instead of requested 720p!`);
+      }
     }
     return;
   }
@@ -773,12 +1284,24 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
   }
 }
 
-async function openAssetPicker(page, useFramesStartSlot = false) {
+async function openAssetPicker(page, slotMode = false) {
   await dismissOverlays(page);
   await ensureDirectStudioMode(page);
+  const normSlot = slotMode === "end" ? "end" : (slotMode ? "start" : "ingredients");
   for (let openTry = 0; openTry < 3; openTry++) {
-    await page.evaluate((useStart) => {
-      if (useStart) {
+    await page.evaluate((slot) => {
+      if (slot === "end") {
+        const endBtns = Array.from(document.querySelectorAll("button")).filter((b) => {
+          const r = b.getBoundingClientRect();
+          const t = (b.innerText || "").trim();
+          return r.width > 10 && r.y > window.innerHeight * 0.5 && (t === "Kết thúc" || t === "End");
+        });
+        if (endBtns.length > 0) {
+          endBtns[0].click();
+          return;
+        }
+      }
+      if (slot === "start") {
         const startBtns = Array.from(document.querySelectorAll("button")).filter((b) => {
           const r = b.getBoundingClientRect();
           const t = (b.innerText || "").trim();
@@ -805,9 +1328,9 @@ async function openAssetPicker(page, useFramesStartSlot = false) {
         return r.width > 10 && r.y > window.innerHeight * 0.5 && (t === "Bắt đầu" || t === "Start");
       });
       startFallback?.click();
-    }, useFramesStartSlot);
+    }, normSlot);
     await sleep(550);
-    if ((await page.locator(".cdk-overlay-pane").count()) > 0) return true;
+    if ((await page.locator("flow-add-menu-popover-content, .cdk-overlay-pane input").count()) > 0) return true;
     await dismissOverlays(page);
     await sleep(350);
   }
@@ -822,12 +1345,15 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
 
   const opened = await openAssetPicker(page, useFramesStartSlot);
   if (opened) {
-    const paneInput = page.locator(".cdk-overlay-pane input").first();
+    const paneInput = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
     if ((await paneInput.count()) > 0) {
       await paneInput.fill(chipName);
       await sleep(850);
       const exists = await page.evaluate(({ target, videoOnly }) => {
-        const pane = document.querySelector(".cdk-overlay-pane");
+        const pane =
+          document.querySelector("flow-add-menu-popover-content") ||
+          Array.from(document.querySelectorAll(".cdk-overlay-pane")).find((p) => p.querySelector("input")) ||
+          document.querySelector(".cdk-overlay-pane");
         if (!pane) return false;
         const upper = target.toUpperCase();
         const escaped = upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -863,13 +1389,13 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
   await dismissOverlays(page);
   const upOpen = await openAssetPicker(page, useFramesStartSlot);
   if (!upOpen) throw new Error(`Could not open asset picker to upload '${chipName}'`);
-  const clearSearch = page.locator(".cdk-overlay-pane input").first();
+  const clearSearch = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
   if ((await clearSearch.count()) > 0) {
     await clearSearch.fill("");
     await sleep(350);
   }
   const uploadBtn = page
-    .locator('.cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên"), .cdk-overlay-pane button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload")')
+    .locator('flow-add-menu-popover-content button:has-text("Tải nội dung nghe nhìn lên"), .cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên"), flow-add-menu-popover-content button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload")')
     .first();
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser", { timeout: 10000 }),
@@ -890,12 +1416,15 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
     const pickerOk = await openAssetPicker(page, useFramesStartSlot);
     let foundInPicker = false;
     if (pickerOk) {
-      const pInput = page.locator(".cdk-overlay-pane input").first();
+      const pInput = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
       if ((await pInput.count()) > 0) {
         await pInput.fill(chipName).catch(() => {});
         await sleep(850);
         foundInPicker = await page.evaluate(({ target, videoOnly }) => {
-          const pane = document.querySelector(".cdk-overlay-pane");
+          const pane =
+            document.querySelector("flow-add-menu-popover-content") ||
+            Array.from(document.querySelectorAll(".cdk-overlay-pane")).find((p) => p.querySelector("input")) ||
+            document.querySelector(".cdk-overlay-pane");
           if (!pane) return false;
           const upper = target.toUpperCase();
           const escaped = upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -962,7 +1491,7 @@ async function attachIngredientChip(page, chipName, useFramesStartSlot = false) 
     throw new Error(`Asset picker overlay did not open for chip '${chipName}'!`);
   }
 
-  const paneInput = page.locator(".cdk-overlay-pane input").first();
+  const paneInput = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
   await paneInput.waitFor({ state: "visible", timeout: 4500 });
   await paneInput.fill(chipName, { timeout: 6000 });
   await sleep(900);
@@ -971,7 +1500,10 @@ async function attachIngredientChip(page, chipName, useFramesStartSlot = false) 
   let clicked = false;
   for (let waitTry = 0; waitTry < 6; waitTry++) {
     clicked = await page.evaluate(({ target, videoOnly }) => {
-      const pane = document.querySelector(".cdk-overlay-pane");
+      const pane =
+        document.querySelector("flow-add-menu-popover-content") ||
+        Array.from(document.querySelectorAll(".cdk-overlay-pane")).find((p) => p.querySelector("input")) ||
+        document.querySelector(".cdk-overlay-pane");
       if (!pane) return false;
       const upper = target.toUpperCase();
       const boundaryRe = new RegExp(`(^|[^A-Z0-9_])${upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Z0-9_]|\\.(PNG|MP4)|$)`);
@@ -1010,7 +1542,7 @@ async function attachIngredientChip(page, chipName, useFramesStartSlot = false) 
   await dismissOverlays(page);
 }
 
-function validateSavedMp4Integrity(mp4Path) {
+function validateSavedMp4Integrity(mp4Path, job = null) {
   if (!fs.existsSync(mp4Path)) return "File does not exist after download";
   const st = fs.statSync(mp4Path);
   if (st.size < 450_000) {
@@ -1042,6 +1574,65 @@ function validateSavedMp4Integrity(mp4Path) {
       }
     }
   } catch {}
+  if (mp4Path.endsWith("_raw.mp4")) {
+    const isDraftDir = /[\\/]renders_draft[\\/]/i.test(mp4Path);
+    const rendersRoot = path.join(path.dirname(mp4Path), "..", "renders");
+    const kfPath = job?.bridgeStartKeyframe
+      ? path.join(rendersRoot, job.bridgeStartKeyframe)
+      : mp4Path.replace(/_raw\.mp4$/, "_start.png");
+    const endKfPath = job?.bridgeEndKeyframe ? path.join(rendersRoot, job.bridgeEndKeyframe) : "";
+    const hasKf = fs.existsSync(kfPath);
+    const hasEndKf = Boolean(endKfPath && fs.existsSync(endKfPath));
+    try {
+      const venvPy = path.join(WORKSPACE_ROOT, ".venv", "Scripts", "python.exe");
+      const pyExe = fs.existsSync(venvPy) ? venvPy : "python";
+      const pyCode = [
+        "import sys, cv2, numpy as np",
+        "cap = cv2.VideoCapture(sys.argv[1])",
+        "w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)",
+        "h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)",
+        "tot = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)",
+        "ok, f0 = cap.read()",
+        "mae = -1.0",
+        "end_mae = -1.0",
+        "if len(sys.argv) > 2 and sys.argv[2] and ok and f0 is not None:",
+        "    kf = cv2.imread(sys.argv[2])",
+        "    if kf is not None:",
+        "        a = cv2.resize(f0, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)",
+        "        b = cv2.resize(kf, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)",
+        "        mae = float(np.mean(np.abs(a - b)))",
+        "if len(sys.argv) > 3 and sys.argv[3] and tot > 2:",
+        "    cap.set(cv2.CAP_PROP_POS_FRAMES, max(0, tot - 2))",
+        "    ok2, f_end = cap.read()",
+        "    if ok2 and f_end is not None:",
+        "        ekf = cv2.imread(sys.argv[3])",
+        "        if ekf is not None:",
+        "            a2 = cv2.resize(f_end, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)",
+        "            b2 = cv2.resize(ekf, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)",
+        "            end_mae = float(np.mean(np.abs(a2 - b2)))",
+        "cap.release()",
+        "print(f'{w} {h} {mae:.2f} {end_mae:.2f}')",
+      ].join("\n");
+      const pyArgs = ["-c", pyCode, mp4Path, hasKf ? kfPath : "", hasEndKf ? endKfPath : ""];
+      const res = spawnSync(pyExe, pyArgs, { encoding: "utf8", timeout: 15000 });
+      if (res.status === 0 && res.stdout) {
+        const parts = res.stdout.trim().split(/\s+/);
+        const w = parseInt(parts[0], 10);
+        const h = parseInt(parts[1], 10);
+        const mae = parseFloat(parts[2]);
+        const endMae = parseFloat(parts[3]);
+        if (!isDraftDir && !Number.isNaN(w) && w > 0 && w < 720) {
+          return `[LOW-RES GUARD] Downloaded final MP4 is ${w}x${h} (< 720px width) — refusing raw 360p stream so downloader retries FREE 720p/1080p Upscaled!`;
+        }
+        if (hasKf && !Number.isNaN(mae) && mae >= 0 && mae > 22.0) {
+          return `[WRONG CARD GUARD] Downloaded MP4 Frame-0 mismatches ${path.basename(kfPath)} (F0_MAE=${mae.toFixed(1)} > 22.0) — refusing wrong-card save!`;
+        }
+        if (hasEndKf && !Number.isNaN(endMae) && endMae >= 0 && endMae > 28.0) {
+          return `[BRIDGE END-FRAME GUARD] Downloaded Bridge MP4 Last-Frame mismatches ${path.basename(endKfPath)} (F_END_MAE=${endMae.toFixed(1)} > 28.0) — refusing broken bridge save!`;
+        }
+      }
+    } catch {}
+  }
   return null;
 }
 
@@ -1104,15 +1695,18 @@ async function waitForDownloadedImageFallback(dirs, dlStartMs, destFile) {
 }
 
 async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase, workerDlDir = null, optCfg = {}, jobMeta = {}) {
+  let curTargetSrc = newAsbSrc;
   // Hover the target card first so Flow reveals its own 'Tuỳ chọn khác'/'More options' button (prevents sibling-card fallback!)
-  const clickCardMoreBtnDom = async () => {
+  const clickCardMoreBtnDom = async (targetUrl = curTargetSrc) => {
     let hoverBox = null;
-    if (newAsbSrc) {
+    if (targetUrl) {
       hoverBox = await page.evaluate((targetSrc) => {
+        const base = (u) => String(u || "").split("?")[0];
+        const tBase = base(targetSrc);
         document.querySelectorAll('[data-flow-dl-target]').forEach((el) => el.removeAttribute("data-flow-dl-target"));
         const mediaEl =
-          Array.from(document.querySelectorAll("video")).find((v) => (v.currentSrc || v.src || v.poster) === targetSrc) ||
-          Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+          Array.from(document.querySelectorAll("video")).find((v) => base(v.currentSrc || v.src || v.poster) === tBase) ||
+          Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => base(i.src) === tBase);
         if (!mediaEl) return null;
         let cur = mediaEl;
         for (let d = 0; d < 10 && cur; d++) {
@@ -1127,13 +1721,15 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         mediaEl.scrollIntoView({ block: "center", inline: "center" });
         const r = mediaEl.getBoundingClientRect();
         return r.width > 10 && r.height > 10 ? { cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
-      }, newAsbSrc);
+      }, targetUrl);
       if (hoverBox) {
         await page.mouse.move(hoverBox.cx, hoverBox.cy).catch(() => {});
         await sleep(350);
       }
     }
-    return await page.evaluate(({ targetSrc, isVid, boxPt }) => {
+    const clickedRes = await page.evaluate(({ targetSrc, isVid, boxPt }) => {
+      const base = (u) => String(u || "").split("?")[0];
+      const tBase = base(targetSrc);
       const cardHasVideoBadge = (el) => {
         if (!el) return false;
         if (el.querySelector("video")) return true;
@@ -1156,18 +1752,18 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         const btn = tagged.querySelector('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]');
         if (btn && btn.getBoundingClientRect().width > 4 && (!isVid || cardHasVideoBadge(tagged))) {
           btn.click();
-          return true;
+          return { ok: true };
         }
       }
-      if (targetSrc) {
+      if (tBase) {
         const mediaEl =
-          Array.from(document.querySelectorAll("video")).find((v) => (v.currentSrc || v.src || v.poster) === targetSrc) ||
-          Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+          Array.from(document.querySelectorAll("video")).find((v) => base(v.currentSrc || v.src || v.poster) === tBase) ||
+          Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => base(i.src) === tBase);
         if (mediaEl) {
           const hit = findCardContainer(mediaEl);
           if (hit && (!isVid || cardHasVideoBadge(hit.card))) {
             hit.btn.click();
-            return true;
+            return { ok: true };
           }
         }
       }
@@ -1177,12 +1773,31 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           const hit = findCardContainer(node);
           if (hit && (!isVid || cardHasVideoBadge(hit.card))) {
             hit.btn.click();
-            return true;
+            return { ok: true };
           }
         }
       }
-      if (isVid && targetSrc) {
-        return false;
+      if (isVid) {
+        const badges = Array.from(document.querySelectorAll("*")).filter(
+          (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
+        );
+        const cands = [];
+        for (const b of badges) {
+          const hit = findCardContainer(b);
+          if (!hit || (hit.card.innerText || "").includes("VOICE_")) continue;
+          const m = hit.card.querySelector("video") || hit.card.querySelector('img[src*="/asb/"]') || hit.card;
+          const mr = m.getBoundingClientRect();
+          if (mr.height > mr.width * 1.1 && mr.height > 100) {
+            cands.push({ hit, top: mr.top, left: mr.left, cx: mr.left + mr.width / 2, cy: mr.top + mr.height / 2 });
+          }
+        }
+        cands.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
+        if (cands.length > 0) {
+          const topCard = cands[0];
+          topCard.hit.card.scrollIntoView({ block: "center", inline: "center" });
+          return { ok: false, fallbackPt: { cx: topCard.cx, cy: topCard.cy } };
+        }
+        return { ok: false };
       }
       const moreBtns = Array.from(
         document.querySelectorAll('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')
@@ -1191,11 +1806,32 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         const hit = findCardContainer(b);
         if (!isVid || (hit && cardHasVideoBadge(hit.card))) {
           b.click();
-          return true;
+          return { ok: true };
         }
       }
-      return false;
-    }, { targetSrc: newAsbSrc, isVid: phase === "videos", boxPt: hoverBox });
+      return { ok: false };
+    }, { targetSrc: targetUrl, isVid: phase === "videos", boxPt: hoverBox });
+    if (clickedRes?.ok) return true;
+    if (clickedRes?.fallbackPt) {
+      await page.mouse.move(clickedRes.fallbackPt.cx, clickedRes.fallbackPt.cy).catch(() => {});
+      await sleep(350);
+      return await page.evaluate((pt) => {
+        for (const node of document.elementsFromPoint(pt.cx, pt.cy)) {
+          let cur = node;
+          for (let d = 0; d < 10 && cur; d++) {
+            const allM = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]') || [];
+            if (allM.length > 1) break;
+            if (allM.length === 1 && allM[0].getBoundingClientRect().width > 4) {
+              allM[0].click();
+              return true;
+            }
+            cur = cur.parentElement;
+          }
+        }
+        return false;
+      }, clickedRes.fallbackPt);
+    }
+    return false;
   };
 
   // 1. Rename Start-Frame card to `KF_<shotId>` ONLY if we find 'Tuỳ chọn khác'/'More options' strictly inside that card's own ancestor!
@@ -1420,7 +2056,11 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
     const dlPromise = page.waitForEvent("download", { timeout: dlTimeoutMs }).catch(() => null);
     try {
       await dismissOverlays(page);
-      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        const sc = document.querySelector(".cdk-virtual-scrollable.page-container");
+        if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
+      });
       await sleep(450);
       const opened = await clickCardMoreBtnDom();
       if (!opened) throw new Error("Could not locate 'Tuỳ chọn khác' button on generated video card");
@@ -1486,7 +2126,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       if (!savedOk) {
         throw new Error("Download did not produce an MP4 via Playwright or CDP folder fallback");
       }
-      const badReason = validateSavedMp4Integrity(destFile);
+      const badReason = validateSavedMp4Integrity(destFile, jobMeta);
       if (badReason) {
         try { fs.unlinkSync(destFile); } catch {}
         throw new Error(badReason);
@@ -1495,167 +2135,234 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       return;
     } catch (err) {
       lastDlErr = err;
-      console.warn(`    ⚠ Download attempt ${attempt}/3 warning: ${err.message || err}`);
+      const errMsg = String(err.message || err);
+      console.warn(`    ⚠ Download attempt ${attempt}/3 warning: ${errMsg}`);
       await dismissOverlays(page);
-      await sleep(1200);
+      if (/DUPLICATE VIDEO GUARD|WRONG CARD GUARD/i.test(errMsg)) {
+        curTargetSrc = null;
+        await sleep(15000);
+      } else {
+        await sleep(1200);
+      }
     }
   }
   throw lastDlErr || new Error(`Failed downloading ${destFile} after 3 attempts`);
 }
 
-async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg = {}, workerDlDir = null) {
-  await checkAntiBotOrRateLimit(page);
-  assertPreFlightCreditShield(job, phase, optCfg);
-  const useFramesMode = phase === "videos" && (Boolean(job.useFramesMode) || (job.chips || []).length === 1);
-  await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, optCfg);
-  await clearComposer(page);
+async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg = {}, workerDlDir = null, lockOpts = {}) {
+  const uiLock = typeof lockOpts.uiLock === "function" ? lockOpts.uiLock : (fn) => fn();
+  const sharedBrowser = Boolean(lockOpts.sharedBrowser);
+  const cdpSess = lockOpts.cdpSess || null;
+  const uploadedRegistry = lockOpts.uploadedRegistry || null;
+  const rawChips = lockOpts.rawChips || null;
+  const seriesDir = lockOpts.seriesDir || null;
+  const epDir = lockOpts.epDir || null;
 
-  // Attach each required chip cleanly (in Frames mode, attach the single KF_* chip via the `Bắt đầu`/`Start` slot and verify attachment!)
-  for (const chip of job.chips || []) {
-    await attachIngredientChip(page, chip, useFramesMode);
-  }
-  if (useFramesMode && (job.chips || []).length > 0) {
-    const verifyStartAttached = async () =>
-      page.evaluate(() => {
-        const btns = Array.from(document.querySelectorAll("button")).filter((b) => {
-          const r = b.getBoundingClientRect();
-          const t = (b.innerText || "").trim();
-          return r.width > 10 && r.y > window.innerHeight * 0.45 && (t === "Bắt đầu" || t === "Start" || /^Bắt đầu$/i.test(t));
+  const { prevAsbUrls, prevPortraitVideoCount, prevRejectCount } = await uiLock(async () => {
+    if (sharedBrowser) {
+      await page.bringToFront().catch(() => {});
+      await sleep(200);
+    }
+    await checkAntiBotOrRateLimit(page);
+    const useFramesMode = phase === "videos" && (Boolean(job.useFramesMode) || (job.chips || []).length === 1);
+    const isDialogueShot = phase === "videos" && job.videoRenderTier === "OMNI_FLASH_DIALOGUE";
+    await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, optCfg, isDialogueShot);
+
+    let effectiveChips = job.chips || [];
+    if (Array.isArray(rawChips) && uploadedRegistry && seriesDir && epDir) {
+      let uploadedNow = false;
+      effectiveChips = [];
+      for (const chip of rawChips) {
+        const { effectiveChip, uploadPath } = resolveVersionedChip(chip, seriesDir, epDir);
+        effectiveChips.push(effectiveChip);
+        if (!uploadedRegistry.has(effectiveChip)) {
+          const didUp = await uploadMissingIngredientFromDisk(page, effectiveChip, uploadPath, uploadedRegistry, useFramesMode);
+          if (didUp) uploadedNow = true;
+        }
+      }
+      if (uploadedNow) {
+        await sleep(1500);
+        await dismissOverlays(page);
+      }
+      job = { ...job, chips: effectiveChips };
+    }
+
+    assertPreFlightCreditShield(job, phase, optCfg);
+    await clearComposer(page);
+
+    // Attach each required chip cleanly (in Frames mode: 1-chip Start-only OR 2-chip Bridge Start + End!)
+    const chipList = job.chips || [];
+    for (let ci = 0; ci < chipList.length; ci++) {
+      const slotMode = useFramesMode ? (ci === 1 ? "end" : "start") : false;
+      await attachIngredientChip(page, chipList[ci], slotMode);
+    }
+    if (useFramesMode && chipList.length > 0) {
+      const verifyStartAttached = async () =>
+        page.evaluate(() => {
+          const btns = Array.from(document.querySelectorAll("button")).filter((b) => {
+            const r = b.getBoundingClientRect();
+            const t = (b.innerText || "").trim();
+            return r.width > 10 && r.y > window.innerHeight * 0.45 && (t === "Bắt đầu" || t === "Start" || /^Bắt đầu$/i.test(t));
+          });
+          // Attached start-frame replaces bare "Bắt đầu" text pill with a thumbnail slot containing an <img>
+          if (btns.length === 0) return true;
+          return btns.some((b) => Boolean(b.querySelector("img")));
         });
-        // Attached start-frame replaces bare "Bắt đầu" text pill with a thumbnail slot containing an <img>
-        if (btns.length === 0) return true;
-        return btns.some((b) => Boolean(b.querySelector("img")));
-      });
-    if (!(await verifyStartAttached())) {
-      console.warn(`  ↻ [${job.shotId}] Start-frame slot still empty after attach — retrying Start-frame bind once...`);
-      await attachIngredientChip(page, job.chips[0], true);
-      await sleep(800);
       if (!(await verifyStartAttached())) {
-        throw new Error(`Start-frame KF chip '${job.chips[0]}' failed to dock in Frames slot — aborting to protect credits!`);
+        console.warn(`  ↻ [${job.shotId}] Start-frame slot still empty after attach — retrying Start-frame bind once...`);
+        await attachIngredientChip(page, chipList[0], "start");
+        await sleep(800);
+        if (!(await verifyStartAttached())) {
+          throw new Error(`Start-frame KF chip '${chipList[0]}' failed to dock in Frames slot — aborting to protect credits!`);
+        }
       }
     }
-  }
 
-  // Enter prompt into ProseMirror editor (VI or EN)
-  const editor = page.locator(EDITOR_SEL).first();
-  await editor.click({ timeout: 4000 });
-  await editor.fill(job.prompt).catch(async () => {
-    await page.evaluate((txt) => {
+    // Enter prompt into ProseMirror editor (VI or EN)
+    const editor = page.locator(EDITOR_SEL).first();
+    await editor.click({ timeout: 4000 });
+    await editor.fill(job.prompt).catch(async () => {
+      await page.evaluate((txt) => {
+        const ed =
+          document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
+          document.querySelector('div[aria-label="What do you want to create?"]') ||
+          document.querySelector('div.ProseMirror[contenteditable="true"]');
+        if (ed) {
+          ed.focus();
+          document.execCommand("insertText", false, txt);
+        }
+      }, job.prompt);
+    });
+    await sleep(2500);
+
+    // Move mouse away from grid & force scroll to top AFTER chip upload+attach & prompt entry so hover doesn't swap cards!
+    await page.mouse.move(8, 8).catch(() => {});
+    await sleep(450);
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      document.querySelectorAll("*").forEach((el) => {
+        if (el.scrollTop > 0) el.scrollTop = 0;
+      });
+    });
+    await page.mouse.move(10, 10).catch(() => {});
+    await sleep(400);
+
+    // Snapshot ALL matching media URLs + portrait video card count right BEFORE clicking Generate
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      const sc = document.querySelector(".cdk-virtual-scrollable.page-container");
+      if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
+    });
+    await sleep(600);
+    const baseSnapshot = await page.evaluate((isVid) => {
+      const base = (u) => String(u || "").split("?")[0];
+      if (!isVid) {
+        return {
+          urls: Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => base(i.src)).filter(Boolean),
+          portraitVideoCount: 0,
+        };
+      }
+      const urls = [];
+      for (const v of document.querySelectorAll("video")) {
+        const s = base(v.currentSrc || v.src || v.poster || "");
+        if (s) urls.push(s);
+      }
+      const playBadges = Array.from(document.querySelectorAll("*")).filter(
+        (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
+      );
+      let portraitVideoCount = 0;
+      for (const badge of playBadges) {
+        let cur = badge;
+        let matchedCard = null;
+        for (let d = 0; d < 10 && cur; d++) {
+          const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
+          if (m > 1) break;
+          const img = cur.querySelector('img[src*="/asb/"]');
+          const vid = cur.querySelector("video");
+          if (img?.src) urls.push(base(img.src));
+          if (vid) {
+            const vs = base(vid.currentSrc || vid.src || vid.poster || "");
+            if (vs) urls.push(vs);
+          }
+          if (m === 1 || img || vid) matchedCard = cur;
+          if (m === 1) break;
+          cur = cur.parentElement;
+        }
+        if (matchedCard && !(matchedCard.innerText || "").includes("VOICE_")) {
+          const mr = (matchedCard.querySelector("video") || matchedCard.querySelector('img[src*="/asb/"]') || matchedCard).getBoundingClientRect();
+          if (mr.height > mr.width * 1.1) portraitVideoCount++;
+        }
+      }
+      return { urls, portraitVideoCount };
+    }, phase === "videos");
+    const snapRejectCount = await page.evaluate(() => {
+      const txt = document.body?.innerText || "";
+      return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
+    });
+
+    // Guard before clicking Generate: check visible low-credit (<15) or disabled generate button
+    const genGuard = await page.evaluate(() => {
+      const txt = document.body?.innerText || "";
+      const m = txt.match(/\b([0-9]|1[0-4])\s+(google flow credits|tín dụng google flow)/i);
+      if (m) return `Low credits detected (${m[0]})`;
+      return null;
+    });
+    if (genGuard) {
+      throw new Error(`[GUARDRAIL STOP] ${genGuard}`);
+    }
+
+    // Click Generate (`Bắt đầu tạo` or `Start generation`)
+    const genBtn = page.locator(GEN_BTN_SEL).first();
+    await genBtn.click({ timeout: 5000 });
+    console.log(`  ⏳ [${job.shotId}] Submitted (${phase}) chips=${JSON.stringify(job.chips)}`);
+
+    // Verify submission actually cleared the composer (if still populated after 2.5s, re-click once cleanly)
+    await sleep(2500);
+    const stillUnsent = await page.evaluate(() => {
       const ed =
         document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
         document.querySelector('div[aria-label="What do you want to create?"]') ||
         document.querySelector('div.ProseMirror[contenteditable="true"]');
-      if (ed) {
-        ed.focus();
-        document.execCommand("insertText", false, txt);
-      }
-    }, job.prompt);
-  });
-  await sleep(2500);
-
-  // Move mouse away from grid & force scroll to top AFTER chip upload+attach & prompt entry so hover doesn't swap cards!
-  await page.mouse.move(8, 8).catch(() => {});
-  await sleep(450);
-  await page.evaluate(() => {
-    window.scrollTo(0, 0);
-    document.querySelectorAll("*").forEach((el) => {
-      if (el.scrollTop > 0) el.scrollTop = 0;
+      return (ed?.innerText || "").trim().length > 40;
     });
-  });
-  await sleep(400);
-
-  // Snapshot ALL matching media URLs + portrait video card count right BEFORE clicking Generate
-  const baseSnapshot = await page.evaluate((isVid) => {
-    if (!isVid) {
-      return {
-        urls: Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => i.src).filter(Boolean),
-        portraitVideoCount: 0,
-      };
+    if (stillUnsent) {
+      await dismissOverlays(page);
+      await genBtn.click({ timeout: 5000 }).catch(() => {});
+      console.log(`  ↻ [${job.shotId}] Re-clicked Generate (composer had not cleared yet).`);
     }
-    const urls = [];
-    for (const v of document.querySelectorAll("video")) {
-      const s = v.currentSrc || v.src || v.poster || "";
-      if (s) urls.push(s);
-    }
-    const playBadges = Array.from(document.querySelectorAll("*")).filter(
-      (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
-    );
-    let portraitVideoCount = 0;
-    for (const badge of playBadges) {
-      let cur = badge;
-      let matchedCard = null;
-      for (let d = 0; d < 10 && cur; d++) {
-        const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
-        if (m > 1) break;
-        const img = cur.querySelector('img[src*="/asb/"]');
-        const vid = cur.querySelector("video");
-        if (img?.src) urls.push(img.src);
-        if (vid) {
-          const vs = vid.currentSrc || vid.src || vid.poster || "";
-          if (vs) urls.push(vs);
-        }
-        if (m === 1 || img || vid) matchedCard = cur;
-        if (m === 1) break;
-        cur = cur.parentElement;
-      }
-      if (matchedCard && !(matchedCard.innerText || "").includes("VOICE_")) {
-        const mr = (matchedCard.querySelector("video") || matchedCard.querySelector('img[src*="/asb/"]') || matchedCard).getBoundingClientRect();
-        if (mr.height > mr.width * 1.1) portraitVideoCount++;
-      }
-    }
-    return { urls, portraitVideoCount };
-  }, phase === "videos");
-  const prevAsbUrls = new Set(baseSnapshot.urls);
-  const prevPortraitVideoCount = baseSnapshot.portraitVideoCount || 0;
-  const prevRejectCount = await page.evaluate(() => {
-    const txt = document.body?.innerText || "";
-    return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
-  });
 
-  // Guard before clicking Generate: check visible low-credit (<15) or disabled generate button
-  const genGuard = await page.evaluate(() => {
-    const txt = document.body?.innerText || "";
-    const m = txt.match(/\b([0-9]|1[0-4])\s+(google flow credits|tín dụng google flow)/i);
-    if (m) return `Low credits detected (${m[0]})`;
-    return null;
+    return {
+      prevAsbUrls: new Set(baseSnapshot.urls),
+      prevPortraitVideoCount: baseSnapshot.portraitVideoCount || 0,
+      prevRejectCount: snapRejectCount,
+    };
   });
-  if (genGuard) {
-    throw new Error(`[GUARDRAIL STOP] ${genGuard}`);
-  }
-
-  // Click Generate (`Bắt đầu tạo` or `Start generation`)
-  const genBtn = page.locator(GEN_BTN_SEL).first();
-  await genBtn.click({ timeout: 5000 });
-  console.log(`  ⏳ [${job.shotId}] Submitted (${phase}) chips=${JSON.stringify(job.chips)}`);
-
-  // Verify submission actually cleared the composer (if still populated after 2.5s, re-click once cleanly)
-  await sleep(2500);
-  const stillUnsent = await page.evaluate(() => {
-    const ed =
-      document.querySelector('div[aria-label="Bạn muốn tạo những gì?"]') ||
-      document.querySelector('div[aria-label="What do you want to create?"]') ||
-      document.querySelector('div.ProseMirror[contenteditable="true"]');
-    return (ed?.innerText || "").trim().length > 40;
-  });
-  if (stillUnsent) {
-    await dismissOverlays(page);
-    await genBtn.click({ timeout: 5000 }).catch(() => {});
-    console.log(`  ↻ [${job.shotId}] Re-clicked Generate (composer had not cleared yet).`);
-  }
   await sleep(phase === "videos" ? 15000 : 3000);
 
   // Poll DOM cleanly (0 screenshots, 0 LLM tokens) until a NEW loaded card appears (video-only in videos mode!)
   const timeoutMs = phase === "images" ? 150000 : 300000;
   const t0 = Date.now();
   let newAsbSrc = null;
+  let pollTick = 0;
 
   while (Date.now() - t0 < timeoutMs) {
     await sleep(3000);
+    pollTick++;
+    if (sharedBrowser && pollTick % 5 === 0) {
+      // Briefly surface background project tab so Chromium paints newly completed cards inside CDK virtual scroll
+      await uiLock(async () => {
+        await page.bringToFront().catch(() => {});
+        await sleep(350);
+      });
+    }
     await checkAntiBotOrRateLimit(page);
     const pollState = await page.evaluate(
       ({ knownList, baseRejects, basePortraitCount, isVid, isPortrait }) => {
         window.scrollTo(0, 0);
-        const known = new Set(knownList);
+        const _sc = document.querySelector(".cdk-virtual-scrollable.page-container");
+        if (_sc && _sc.scrollTop > 0) _sc.scrollTop = 0;
+        const base = (u) => String(u || "").split("?")[0];
+        const known = new Set(knownList.map(base));
         if (isVid) {
           const isVoiceCard = (node) => {
             if (!node || node.closest?.(".cdk-overlay-pane") || node.closest?.("form")) return true;
@@ -1686,14 +2393,16 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             const mr = (card.querySelector("video") || card.querySelector('img[src*="/asb/"]') || card).getBoundingClientRect();
             if (mr.height > mr.width * 1.1) curPortraitCount++;
           }
-          const acceptRect = (rect) => curPortraitCount > basePortraitCount || (rect && rect.top < 320);
 
-          const vids = Array.from(document.querySelectorAll("video"));
-          for (const v of vids) {
-            if (isVoiceCard(v)) continue;
-            const src = v.currentSrc || v.src || v.poster || "";
-            if (src && !known.has(src) && acceptRect(v.getBoundingClientRect())) {
-              return { foundSrc: src, rejected: false };
+          const imgCands = [];
+          if (curPortraitCount > basePortraitCount) {
+            for (const v of document.querySelectorAll("video")) {
+              if (isVoiceCard(v)) continue;
+              const src = v.currentSrc || v.src || v.poster || "";
+              const rect = v.getBoundingClientRect();
+              if (src && !known.has(base(src)) && rect && rect.width > 60 && rect.top >= 0 && rect.top < 360) {
+                imgCands.push({ src, top: rect.top, left: rect.left });
+              }
             }
           }
           for (const badge of playBadgesAll) {
@@ -1701,20 +2410,28 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             for (let d = 0; d < 8 && cur; d++) {
               if (cur.querySelectorAll('img[src*="/asb/"]').length > 1) break;
               const img = cur.querySelector('img[src*="/asb/"]');
-              if (img && img.src && !known.has(img.src) && img.complete && img.naturalWidth > 140 && !isVoiceCard(img) && acceptRect(img.getBoundingClientRect())) {
-                return { foundSrc: img.src, rejected: false };
+              if (img && img.src && img.src.includes("/asb/") && !known.has(base(img.src)) && img.complete && img.naturalWidth > 140 && !isVoiceCard(img)) {
+                const rect = img.getBoundingClientRect();
+                if (curPortraitCount > basePortraitCount || (rect && rect.top < 360)) {
+                  imgCands.push({ src: img.src, top: rect.top, left: rect.left });
+                }
+                break;
               }
               cur = cur.parentElement;
             }
           }
+          if (imgCands.length > 0) {
+            imgCands.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
+            return { foundSrc: imgCands[0].src, rejected: false };
+          }
         } else {
-          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]')).slice(0, 24);
+          const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]'));
           for (const img of imgs) {
             if (img.closest(".cdk-overlay-pane") || img.closest("form")) continue;
             const r = img.getBoundingClientRect();
             if (r.height < 110) continue;
             if (isPortrait && r.width > r.height * 1.15) continue;
-            if (!known.has(img.src) && img.complete && img.naturalWidth > 180) {
+            if (!known.has(base(img.src)) && img.complete && img.naturalWidth > 180) {
               return { foundSrc: img.src, rejected: false };
             }
           }
@@ -1735,47 +2452,57 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     if (pollState.foundSrc) {
       if (phase === "images") {
         // Verify candidate card is an AI-generated result (has Reuse prompt / Share menuitem), NOT a newly mounted uploaded REF_*/KF_* asset!
-        await dismissOverlays(page);
-        const menuCheck = await page.evaluate(async (targetSrc) => {
-          const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
-          if (!img) return { checked: false };
-          img.scrollIntoView({ block: "center", inline: "center" });
-          const r = img.getBoundingClientRect();
-          return { checked: true, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
-        }, pollState.foundSrc);
-        if (menuCheck?.checked) {
-          await page.mouse.move(menuCheck.cx, menuCheck.cy).catch(() => {});
-          await sleep(300);
-          const openedMenu = await page.evaluate((targetSrc) => {
+        const skipUploaded = await uiLock(async () => {
+          if (sharedBrowser) {
+            await page.bringToFront().catch(() => {});
+            await sleep(150);
+          }
+          await dismissOverlays(page);
+          const menuCheck = await page.evaluate(async (targetSrc) => {
             const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
-            let cur = img;
-            for (let d = 0; d < 10 && cur; d++) {
-              const allM = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]') || [];
-              if (allM.length > 1) break;
-              if (allM.length === 1 && allM[0].getBoundingClientRect().width > 4) {
-                allM[0].click();
+            if (!img) return { checked: false };
+            img.scrollIntoView({ block: "center", inline: "center" });
+            const r = img.getBoundingClientRect();
+            return { checked: true, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+          }, pollState.foundSrc);
+          if (menuCheck?.checked) {
+            await page.mouse.move(menuCheck.cx, menuCheck.cy).catch(() => {});
+            await sleep(300);
+            const openedMenu = await page.evaluate((targetSrc) => {
+              const img = Array.from(document.querySelectorAll('img[src*="/asb/"]')).find((i) => i.src === targetSrc);
+              let cur = img;
+              for (let d = 0; d < 10 && cur; d++) {
+                const allM = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]') || [];
+                if (allM.length > 1) break;
+                if (allM.length === 1 && allM[0].getBoundingClientRect().width > 4) {
+                  allM[0].click();
+                  return true;
+                }
+                cur = cur.parentElement;
+              }
+              return false;
+            }, pollState.foundSrc);
+            if (openedMenu) {
+              await sleep(350);
+              const hasReuseOrShare = await page.evaluate(() => {
+                const items = Array.from(document.querySelectorAll('[role="menuitem"]')).map((e) => (e.innerText || "").trim());
+                return {
+                  count: items.length,
+                  isGenerated: items.some((t) => /Sử dụng lại câu lệnh|Reuse prompt|Chia sẻ|Share|Gắn cờ|Flag/i.test(t)),
+                };
+              });
+              await dismissOverlays(page);
+              if (hasReuseOrShare.count >= 4 && !hasReuseOrShare.isGenerated) {
                 return true;
               }
-              cur = cur.parentElement;
-            }
-            return false;
-          }, pollState.foundSrc);
-          if (openedMenu) {
-            await sleep(350);
-            const hasReuseOrShare = await page.evaluate(() => {
-              const items = Array.from(document.querySelectorAll('[role="menuitem"]')).map((e) => (e.innerText || "").trim());
-              return {
-                count: items.length,
-                isGenerated: items.some((t) => /Sử dụng lại câu lệnh|Reuse prompt|Chia sẻ|Share|Gắn cờ|Flag/i.test(t)),
-              };
-            });
-            await dismissOverlays(page);
-            if (hasReuseOrShare.count >= 4 && !hasReuseOrShare.isGenerated) {
-              console.log(`  ⏭ [${job.shotId}] Ignoring uploaded asset card mounted in gallery (no Reuse prompt menu) — still waiting for generated image...`);
-              prevAsbUrls.add(pollState.foundSrc);
-              continue;
             }
           }
+          return false;
+        });
+        if (skipUploaded) {
+          console.log(`  ⏭ [${job.shotId}] Ignoring uploaded asset card mounted in gallery (no Reuse prompt menu) — still waiting for generated image...`);
+          prevAsbUrls.add(pollState.foundSrc);
+          continue;
         }
       }
       newAsbSrc = pollState.foundSrc;
@@ -1794,7 +2521,22 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   }
 
   const renameTarget = phase === "images" ? job.outputKeyframeName || (job.isGridJob ? job.gridId : `KF_${job.shotId}`) : null;
-  await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir, optCfg, job);
+  await uiLock(async () => {
+    if (sharedBrowser) {
+      await page.bringToFront().catch(() => {});
+      await sleep(200);
+    }
+    if (cdpSess && workerDlDir) {
+      await cdpSess
+        .send("Browser.setDownloadBehavior", {
+          behavior: "allow",
+          downloadPath: workerDlDir,
+          eventsEnabled: true,
+        })
+        .catch(() => {});
+    }
+    await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir, optCfg, job);
+  });
   const sizeKb = Math.round(fs.statSync(destFile).size / 1024);
   console.log(`  ✔ [${job.shotId}] Saved (${sizeKb} KB) -> ${path.relative(WORKSPACE_ROOT, destFile)}`);
 }
@@ -1866,7 +2608,17 @@ async function main() {
     activeJobs.push(prepareJobForVideoMode(job, cli.phase, cli.videoMode));
   }
 
-  const configuredPoolAll = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
+  const rawPool = (flowOpts.flow_account_pool || []).filter((a) => a.enabled !== false);
+  const matchesOnlyAccount = (a) => {
+    if (!cli.onlyAccounts || cli.onlyAccounts.size === 0) return !a.manual_only;
+    const idLow = String(a.id || "").toLowerCase();
+    const emailLow = String(a.expected_email || "").toLowerCase();
+    const labelLow = String(a.label || "").toLowerCase();
+    return Array.from(cli.onlyAccounts).some(
+      (tok) => idLow === tok || (emailLow && emailLow === tok) || labelLow.includes(tok)
+    );
+  };
+  const configuredPoolAll = rawPool.filter(matchesOnlyAccount);
   const proPool = configuredPoolAll.filter((a) => (a.tier || "").toLowerCase() === "pro");
   const ultraPool = configuredPoolAll.filter((a) => (a.tier || "").toLowerCase() === "ultra");
   const isProDraftMode = cli.phase === "videos" && cli.accountTier === "pro-draft";
@@ -1877,7 +2629,9 @@ async function main() {
       (cli.accountTier === "auto" && optCfg.pro_draft_before_ultra_master !== false));
 
   let selectedTierPool = configuredPoolAll;
-  if (cli.accountTier === "pro-only" || isProDraftMode) {
+  if (cli.accountTier === "all") {
+    selectedTierPool = configuredPoolAll;
+  } else if (cli.accountTier === "pro-only" || isProDraftMode) {
     selectedTierPool = proPool.length > 0 ? proPool : configuredPoolAll;
   } else if (cli.accountTier === "ultra-final" || cli.accountTier === "ultra-only" || cli.accountTier === "auto") {
     // Ultra acc1 guarantees 0 `✦` / `AI` watermarks on BOTH Phase 1 final keyframes and Phase 2 final videos!
@@ -1895,7 +2649,7 @@ async function main() {
         ? (optCfg.image_download_resolution_order || []).slice(0, 2).join(">")
         : (optCfg.video_download_resolution_order || []).slice(0, 2).join(">");
     console.log(
-      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}'${cli.phase === "images" ? ` | GridMode='${effectiveGridMode}'` : ""} | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | GenRes=${optCfg.video_generation_resolution} | DlOrder=${activeDlPreview} | FreeUpscaleOnly=${optCfg.forbid_paid_upscale !== false} | RequestedWorkers=${cli.workers} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}'${cli.phase === "images" ? ` | GridMode='${effectiveGridMode}'` : ""} | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | GenRes=${optCfg.video_generation_resolution} | DlOrder=${activeDlPreview} | FreeUpscaleOnly=${optCfg.forbid_paid_upscale !== false} | RequestedWorkers=${cli.workers} | ProjectsPerAcct=${cli.projects} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
     );
     if (cli.phase === "images") {
       const gridJobsNow = activeJobs.filter((j) => j.isGridJob);
@@ -1939,7 +2693,9 @@ async function main() {
         acc[k] = (acc[k] || 0) + 1;
         return acc;
       }, {});
-      console.log(`  ⏱ Min-Safe Duration Buckets: ${JSON.stringify(durDist)} | Pre-Flight Prompt Firewall: PASS`);
+      console.log(
+        `  ⏱ Min-Safe Duration Buckets: ${JSON.stringify(durDist)} | Pre-Flight Prompt Firewall: PASS | StreamLocalGPU=${cli.streamPostproc ? `ON(maxRerolls=${cli.maxStreamRerolls})` : "OFF"}`
+      );
     }
     return;
   }
@@ -1980,6 +2736,7 @@ async function main() {
     fs.mkdirSync(path.join(epDir, "renders", "grids"), { recursive: true });
   }
   const pendingJobs = [];
+  const existingVideoJobs = [];
   const cachedGridsToSlice = [];
   for (let i = 0; i < activeJobs.length; i++) {
     const job = activeJobs[i];
@@ -2004,9 +2761,14 @@ async function main() {
       pendingJobs.push({ job, destFile, idx: i + 1 });
       continue;
     }
-    const destFile = path.join(epDir, outputSubdir, `${job.shotId}${ext}`);
+    const destFile = job.outputRelPath
+      ? path.join(epDir, job.outputRelPath)
+      : path.join(epDir, outputSubdir, `${job.shotId}${ext}`);
     if (!cli.force && fs.existsSync(destFile) && fs.statSync(destFile).size > 25000) {
       console.log(`  ⏭ [${i + 1}/${activeJobs.length}] ${job.shotId} already exists in ${outputSubdir}/ (${Math.round(fs.statSync(destFile).size / 1024)} KB) — skipping.`);
+      if (cli.phase === "videos") {
+        existingVideoJobs.push({ job, destFile, idx: i + 1 });
+      }
       continue;
     }
     pendingJobs.push({ job, destFile, idx: i + 1 });
@@ -2020,10 +2782,23 @@ async function main() {
     process.exit(0);
   }
 
-  // Build worker endpoints strictly from the resolved account-tier pool (`pro-only`, `pro-draft`, `ultra-final`, or `auto`)
-  const desiredWorkers = Math.min(cli.workers, Math.max(1, selectedTierPool.length || 1));
+  // Build worker endpoints strictly from the resolved account-tier pool (`pro-only`, `pro-draft`, `ultra-final`, `all`, or `auto`)
+  const projectsPerAccount = Math.max(1, Math.min(3, cli.projects || 1));
+  const desiredAccounts = Math.min(cli.workers, Math.max(1, selectedTierPool.length || 1));
 
-  if (desiredWorkers > 1 && cli.autoLaunch) {
+  if (selectedTierPool.length === 1 && selectedTierPool[0].id === "acc_qt" && cli.autoLaunch) {
+    const qtCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_qt.cmd");
+    if (fs.existsSync(qtCmd) && !(await isCdpEndpointReady(selectedTierPool[0].cdp_url))) {
+      console.log(`🚀 Launching Chrome-Flow-Studio-QT via ${qtCmd}...`);
+      const child = spawn("cmd.exe", ["/c", qtCmd], {
+        cwd: WORKSPACE_ROOT,
+        detached: true,
+        stdio: "ignore",
+      });
+      child.unref();
+      await sleep(3500);
+    }
+  } else if (desiredAccounts > 1 && cli.autoLaunch) {
     const poolCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_pool.cmd");
     if (fs.existsSync(poolCmd)) {
       const urls = [0, 1, 2].map((k) => configuredPoolAll[k]?.project_url || "https://flow.google.com");
@@ -2039,8 +2814,10 @@ async function main() {
   }
 
   let workerSpecs;
-  if (cli.accountTier === "pro-only" || isProDraftMode) {
-    workerSpecs = selectedTierPool.slice(0, desiredWorkers);
+  if (cli.accountTier === "all") {
+    workerSpecs = selectedTierPool.slice(0, desiredAccounts);
+  } else if (cli.accountTier === "pro-only" || isProDraftMode) {
+    workerSpecs = selectedTierPool.slice(0, desiredAccounts);
   } else if (cli.accountTier === "ultra-final" || cli.accountTier === "ultra-only" || cli.accountTier === "auto") {
     const ultraSpec = selectedTierPool[0];
     workerSpecs = ultraSpec
@@ -2065,8 +2842,8 @@ async function main() {
     }
     if (reachablePro.length > 0) {
       workerSpecs = reachablePro.slice(0, cli.workers);
-    } else if (desiredWorkers > 1) {
-      workerSpecs = selectedTierPool.slice(0, desiredWorkers);
+    } else if (desiredAccounts > 1) {
+      workerSpecs = selectedTierPool.slice(0, desiredAccounts);
     } else {
       workerSpecs = [
         {
@@ -2083,8 +2860,8 @@ async function main() {
     }
   } else {
     workerSpecs =
-      desiredWorkers > 1
-        ? selectedTierPool.slice(0, desiredWorkers)
+      desiredAccounts > 1
+        ? selectedTierPool.slice(0, desiredAccounts)
         : [
             {
               id: selectedTierPool[0]?.id || "acc1",
@@ -2124,12 +2901,73 @@ async function main() {
         await browser.close();
         continue;
       }
+
+      if (projectsPerAccount > 1) {
+        const probePage = context.pages()[0] || (await context.newPage());
+        await verifyExpectedGoogleAccount(probePage, spec);
+        const projSlots = await ensureMultiProjectPages(context, spec, projectsPerAccount);
+        const readySlots = [];
+        for (let si = 0; si < projSlots.length; si++) {
+          const slot = projSlots[si];
+          await slot.page.bringToFront().catch(() => {});
+          await verifyExpectedGoogleAccount(slot.page, spec);
+          const editorLoc = slot.page.locator(EDITOR_SEL);
+          const ready = await editorLoc
+            .first()
+            .waitFor({ state: "visible", timeout: 25000 })
+            .then(() => true)
+            .catch(() => false);
+          if (!ready) {
+            console.warn(`  ⚠ [${spec.id}_p${si + 1}] Flow editor not visible on ${slot.projectUrl} — skipping project slot.`);
+            continue;
+          }
+          const wid = `${spec.id}_p${si + 1}`;
+          const workerDlDir = path.join(WORKSPACE_ROOT, ".tmp", "cdp_dl", wid);
+          fs.mkdirSync(workerDlDir, { recursive: true });
+          let cdpSess = null;
+          try {
+            cdpSess = await context.newCDPSession(slot.page);
+          } catch {}
+          readySlots.push({
+            id: wid,
+            browser,
+            browserKey: endpoint,
+            sharedBrowser: true,
+            cdpSess,
+            page: slot.page,
+            dlDir: workerDlDir,
+            projectUrl: slot.projectUrl,
+            uploadedRegistry: new Map(),
+          });
+          console.log(`🔌 [${wid}] Ready on ${endpoint} -> ${slot.projectUrl} (0 LLM tokens, multi-project mode)`);
+        }
+        if (readySlots.length === 0) {
+          await browser.close();
+          continue;
+        }
+        const cfgEntry = (studioCfg.providers.video_image.options["google-flow-cdp"].flow_account_pool || []).find(
+          (a) => a.id === spec.id
+        );
+        if (cfgEntry) {
+          const urlsNow = readySlots.map((s) => s.projectUrl);
+          if (JSON.stringify(cfgEntry.project_urls || []) !== JSON.stringify(urlsNow) || cfgEntry.project_url !== urlsNow[0]) {
+            cfgEntry.project_urls = urlsNow;
+            cfgEntry.project_url = urlsNow[0];
+            cfgMutated = true;
+          }
+        }
+        connectedWorkers.push(...readySlots);
+        continue;
+      }
+
       const pages = context.pages();
       const projPage =
         pages.find((p) => isFlowProjectUrl(p.url())) ||
         pages.find((p) => p.url().includes("flow.google.com")) ||
         pages[0] ||
         (await context.newPage());
+
+      await verifyExpectedGoogleAccount(projPage, spec);
 
       let targetProjUrl = spec.project_url || "";
       if (isFlowProjectUrl(projPage.url()) && !targetProjUrl) {
@@ -2152,6 +2990,7 @@ async function main() {
       await closeRightAgentSidebar(projPage);
       await ensureDirectStudioMode(projPage);
       await checkAntiBotOrRateLimit(projPage);
+      await verifyExpectedGoogleAccount(projPage, spec);
 
       const editorLoc = projPage.locator(EDITOR_SEL);
       const waitMs = spec.id === "acc1" ? 60000 : 12000;
@@ -2174,8 +3013,9 @@ async function main() {
       }
       const workerDlDir = path.join(WORKSPACE_ROOT, ".tmp", "cdp_dl", spec.id);
       fs.mkdirSync(workerDlDir, { recursive: true });
+      let cdpSess = null;
       try {
-        const cdpSess = await context.newCDPSession(projPage);
+        cdpSess = await context.newCDPSession(projPage);
         await cdpSess.send("Browser.setDownloadBehavior", {
           behavior: "allow",
           downloadPath: workerDlDir,
@@ -2187,12 +3027,18 @@ async function main() {
       connectedWorkers.push({
         id: spec.id,
         browser,
+        browserKey: null,
+        sharedBrowser: false,
+        cdpSess,
         page: projPage,
         dlDir: workerDlDir,
         projectUrl: targetProjUrl || projectUrl,
         uploadedRegistry: new Map(),
       });
     } catch (err) {
+      if (String(err?.message || err).includes("[GUARDRAIL STOP]")) {
+        throw err;
+      }
       console.warn(`  ⚠ [${spec.id}] Could not attach to ${endpoint}: ${err.message || err}`);
     }
   }
@@ -2209,81 +3055,238 @@ async function main() {
   console.log(`🚀 Starting ${cli.phase} work-stealing pool across ${connectedWorkers.length} independent Flow account(s) for ${pendingJobs.length} shot(s)...`);
 
   const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
-  let queueCursor = 0;
   let completedCount = 0;
   let fatalStopErr = null;
+  let streamSidecar = null;
+  let streamOkCount = 0;
+  let streamAutoRerollCount = 0;
+  let inFlightStreamCount = 0;
+  const streamRerollCounts = new Map();
 
-  async function runWorkerLoop(worker) {
-    while (!fatalStopErr) {
-      const myCursor = queueCursor++;
-      if (myCursor >= pendingJobs.length) break;
-      const { job, destFile, idx } = pendingJobs[myCursor];
-
-      console.log(
-        `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`
-      );
-      let shotOk = false;
-      for (let attempt = 1; attempt <= 2; attempt++) {
-        try {
-          // On-demand per-worker ingredient upload inside retry guard with content-hash versioning for KF_*/REF_*!
-          let uploadedNow = false;
-          const effectiveChips = [];
-          const runJob = prepareJobForVideoMode(job, cli.phase, cli.videoMode);
-          const preFramesMode = cli.phase === "videos" && (Boolean(runJob.useFramesMode) || (runJob.chips || []).length === 1);
-          await configureFlowSettings(worker.page, cli.phase, aspectRatio, runJob.durationBucketSec || 6, preFramesMode, optCfg);
-          for (const chip of runJob.chips || []) {
-            const { effectiveChip, uploadPath } = resolveVersionedChip(chip, seriesDir, epDir);
-            effectiveChips.push(effectiveChip);
-            if (!worker.uploadedRegistry.has(effectiveChip)) {
-              const didUp = await uploadMissingIngredientFromDisk(worker.page, effectiveChip, uploadPath, worker.uploadedRegistry, preFramesMode);
-              if (didUp) uploadedNow = true;
+  if (cli.phase === "videos" && cli.streamPostproc) {
+    const allowStreamWm = isProDraftMode || workerSpecs.some((s) => Boolean(s?.has_video_watermark));
+    const sc = new StreamingPostprocSidecar({
+      seriesSlug,
+      episodeId: cli.episode,
+      isDraft: isProDraftMode,
+      allowWatermark: allowStreamWm,
+    });
+    if (await sc.start()) {
+      streamSidecar = sc;
+      // Pre-warm local GPU cache on already-present clips while Flow generates remaining clips!
+      for (const ex of existingVideoJobs) {
+        const isBr = ex.job.videoRenderTier === "VEO_BRIDGE_FIRST_LAST" || String(ex.job.shotId || "").endsWith("_bridge");
+        inFlightStreamCount++;
+        streamSidecar
+          .processClip({
+            jobId: ex.job.shotId,
+            shotId: String(ex.job.shotId || "").replace(/_bridge$/, ""),
+            mp4Path: ex.destFile,
+            isBridge: isBr,
+          })
+          .then((res) => {
+            if (res?.qc_pass) {
+              streamOkCount++;
+              if (!String(res.summary || "").includes("cache hit")) {
+                console.log(`  ⚡ [STREAM-GPU PRE-LOCK] [${ex.job.shotId}] ${res.summary} (${res.elapsed_sec}s)`);
+              }
             }
-          }
-          if (uploadedNow) {
-            await sleep(1500);
-            await dismissOverlays(worker.page);
-          }
-
-          const effectiveJob = { ...runJob, chips: effectiveChips };
-          await executeShotOnPage(worker.page, effectiveJob, cli.phase, destFile, aspectRatio, optCfg, worker.dlDir);
-          if (cli.phase === "images" && job.isGridJob) {
-            const sliceOut = await runSliceGridScript(seriesSlug, cli.episode, job.gridId, false);
-            console.log(
-              `  ✂ [${worker.id}] [${job.gridId}] Auto-sliced into ${(job.shotIds || []).length} Start-Frames: ${(job.shotIds || []).join(", ")}`
-            );
-            if (sliceOut) console.log(`    ${sliceOut}`);
-          }
-          shotOk = true;
-          completedCount++;
-          break;
-        } catch (err) {
-          const msg = String(err?.message || err);
-          if (msg.includes("[GUARDRAIL STOP]") || msg.includes("[CREDIT SHIELD ABORT]")) {
-            fatalStopErr = err;
-            return;
-          }
-          if (attempt < 2) {
-            if (msg.includes("Could not find ingredient chip")) {
-              worker.uploadedRegistry.clear();
-            }
-            console.warn(`  ⚠ [${worker.id}] [${job.shotId}] Attempt ${attempt} hiccup (${msg.slice(0, 120)}) — reloading & retrying once...`);
-            await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
-            await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
-            await sleep(4000);
-          } else {
-            console.error(`  ✘ [${worker.id}] [${job.shotId}] Failed after 2 attempts: ${msg.slice(0, 160)} — continuing!`);
-          }
-        }
-      }
-      if (shotOk && queueCursor < pendingJobs.length) {
-        await sleep(staggerMs);
+          })
+          .catch(() => {})
+          .finally(() => {
+            inFlightStreamCount = Math.max(0, inFlightStreamCount - 1);
+          });
       }
     }
   }
 
-  await Promise.all(connectedWorkers.map((w) => runWorkerLoop(w)));
-  for (const w of connectedWorkers) {
-    await w.browser.close().catch(() => {});
+  // Skill 03h Law 4: Anchor-First Topological Wave Scheduling in Phase 1 Images
+  // Ensures Room-Master Plates (`KF_<master_sid>`) finish rendering & saving to disk in Wave 1 BEFORE dependent Wave 2 jobs attach them across parallel workers!
+  const jobWaves = [];
+  if (cli.phase === "images" && pendingJobs.length > 1) {
+    let remaining = [...pendingJobs];
+    const scheduledIds = new Set();
+    // Seed already-rendered keyframes on disk
+    for (const j of activeJobs) {
+      const p = path.join(epDir, "renders", `${j.shotId}_start.png`);
+      if (fs.existsSync(p) && fs.statSync(p).size > 20000) scheduledIds.add(j.shotId);
+    }
+    while (remaining.length > 0) {
+      const readyNow = [];
+      const blocked = [];
+      for (const item of remaining) {
+        const kfDeps = (item.job.chips || [])
+          .filter((c) => /^(V\d+)?KF_/.test(c))
+          .map((c) => c.replace(/^(V\d+)?KF_/, "").replace(/_(END|EXACT|[0-9a-f]{4,8})$/i, ""));
+        const unmet = kfDeps.filter((depSid) => depSid !== item.job.shotId && !scheduledIds.has(depSid));
+        if (unmet.length === 0) {
+          readyNow.push(item);
+        } else {
+          blocked.push(item);
+        }
+      }
+      if (readyNow.length === 0) {
+        // Cycle or external ref fallback: schedule remaining as final wave
+        jobWaves.push(blocked);
+        break;
+      }
+      jobWaves.push(readyNow);
+      for (const r of readyNow) {
+        scheduledIds.add(r.job.shotId);
+        for (const mSid of r.job.shotIds || []) scheduledIds.add(mSid);
+      }
+      remaining = blocked;
+    }
+  } else {
+    jobWaves.push(pendingJobs);
+  }
+
+  for (let wIdx = 0; wIdx < jobWaves.length; wIdx++) {
+    const waveJobs = jobWaves[wIdx];
+    if (waveJobs.length === 0 || fatalStopErr) break;
+    if (jobWaves.length > 1) {
+      console.log(`  🌊 [03h Anchor-First Wave ${wIdx + 1}/${jobWaves.length}] Dispatching ${waveJobs.length} image job(s)...`);
+    }
+    let queueCursor = 0;
+
+    function dispatchToStreamSidecar(item) {
+      if (!streamSidecar || cli.phase !== "videos") return;
+      const { job, destFile, idx } = item;
+      const isBridge = job.videoRenderTier === "VEO_BRIDGE_FIRST_LAST" || String(job.shotId || "").endsWith("_bridge");
+      inFlightStreamCount++;
+      streamSidecar
+        .processClip({
+          jobId: job.shotId,
+          shotId: String(job.shotId || "").replace(/_bridge$/, ""),
+          mp4Path: destFile,
+          isBridge,
+        })
+        .then((res) => {
+          if (!res) return;
+          if (res.qc_pass) {
+            streamOkCount++;
+            console.log(`  ⚡ [STREAM-GPU OK] [${job.shotId}] ${res.summary} (${res.elapsed_sec}s)`);
+            return;
+          }
+          if (res.should_reroll) {
+            try {
+              if (fs.existsSync(destFile)) fs.unlinkSync(destFile);
+            } catch {}
+            const nReroll = (streamRerollCounts.get(job.shotId) || 0) + 1;
+            const errTxt = (res.errors || []).join("; ").slice(0, 180);
+            if (nReroll <= cli.maxStreamRerolls) {
+              streamRerollCounts.set(job.shotId, nReroll);
+              streamAutoRerollCount++;
+              completedCount = Math.max(0, completedCount - 1);
+              if (res.use_frames_fallback && !isBridge) {
+                job.forceFramesMode = true;
+              }
+              waveJobs.push({ job, destFile, idx });
+              console.warn(
+                `  🔁 [STREAM-GPU AUTO-REROLL ${nReroll}/${cli.maxStreamRerolls}] [${job.shotId}] Failed local QC/ASR (${errTxt}) -> Re-queued to Flow pool immediately!`
+              );
+            } else {
+              console.error(
+                `  ✘ [STREAM-GPU FAILED_QC] [${job.shotId}] Failed local QC/ASR after ${nReroll} attempt(s) (${errTxt}) — escalation stop!`
+              );
+            }
+          }
+        })
+        .catch((e) => {
+          console.warn(`  ⚠ [STREAM-GPU] [${job.shotId}] Async sidecar error: ${e?.message || e}`);
+        })
+        .finally(() => {
+          inFlightStreamCount = Math.max(0, inFlightStreamCount - 1);
+        });
+    }
+
+    async function runWorkerLoop(worker) {
+      while (!fatalStopErr) {
+        if (queueCursor >= waveJobs.length) {
+          if (inFlightStreamCount > 0) {
+            await sleep(1000);
+            continue;
+          }
+          break;
+        }
+        const myCursor = queueCursor++;
+        const { job, destFile, idx } = waveJobs[myCursor];
+
+        console.log(
+          `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`
+        );
+        let shotOk = false;
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            const runJob = prepareJobForVideoMode(job, cli.phase, cli.videoMode);
+            const uiLock = (fn) => withBrowserUiLock(worker.browserKey, fn);
+            await executeShotOnPage(worker.page, runJob, cli.phase, destFile, aspectRatio, optCfg, worker.dlDir, {
+              uiLock,
+              sharedBrowser: Boolean(worker.sharedBrowser),
+              cdpSess: worker.cdpSess || null,
+              uploadedRegistry: worker.uploadedRegistry,
+              rawChips: runJob.chips || [],
+              seriesDir,
+              epDir,
+            });
+            if (cli.phase === "images" && job.isGridJob) {
+              const sliceOut = await runSliceGridScript(seriesSlug, cli.episode, job.gridId, false);
+              console.log(
+                `  ✂ [${worker.id}] [${job.gridId}] Auto-sliced into ${(job.shotIds || []).length} Start-Frames: ${(job.shotIds || []).join(", ")}`
+              );
+              if (sliceOut) console.log(`    ${sliceOut}`);
+            }
+            shotOk = true;
+            completedCount++;
+            if (cli.phase === "videos") {
+              // Fire-and-forget to local GPU sidecar so browser worker starts next Flow video with 0ms wait!
+              dispatchToStreamSidecar({ job, destFile, idx });
+            }
+            break;
+          } catch (err) {
+            const msg = String(err?.message || err);
+            if (msg.includes("[GUARDRAIL STOP]") || msg.includes("[CREDIT SHIELD ABORT]")) {
+              fatalStopErr = err;
+              return;
+            }
+            if (attempt < 2) {
+              if (msg.includes("Could not find ingredient chip")) {
+                worker.uploadedRegistry.clear();
+              }
+              if (cli.phase === "videos" && /POLICY REJECT|WRONG CARD GUARD/i.test(msg)) {
+                job.forceFramesMode = true;
+                console.warn(`  🔁 [${worker.id}] [${job.shotId}] Switching retry to Frame-0 Pixel-Lock (Khung hình + Omni 1.2 Flash) to bypass uploaded-video policy / reframe drift.`);
+              }
+              console.warn(`  ⚠ [${worker.id}] [${job.shotId}] Attempt ${attempt} hiccup (${msg.slice(0, 120)}) — reloading & retrying once...`);
+              await withBrowserUiLock(worker.browserKey, async () => {
+                if (worker.sharedBrowser) await worker.page.bringToFront().catch(() => {});
+                await worker.page.goto(worker.projectUrl, { waitUntil: "domcontentloaded", timeout: 60000 }).catch(() => {});
+                await ensureSignedInAndProjectReady(worker.page, worker.projectUrl);
+              });
+              await sleep(4000);
+            } else {
+              console.error(`  ✘ [${worker.id}] [${job.shotId}] Failed after 2 attempts: ${msg.slice(0, 160)} — continuing!`);
+            }
+          }
+        }
+        if (shotOk && queueCursor < waveJobs.length) {
+          await sleep(staggerMs);
+        }
+      }
+    }
+
+    await Promise.all(connectedWorkers.map((w) => runWorkerLoop(w)));
+  }
+  if (streamSidecar) {
+    const fin = await streamSidecar.finalize();
+    if (fin) {
+      console.log(
+        `⚡ [STREAM-GPU FINALIZED] Streamed=${streamOkCount} OK | AutoRerolls=${streamAutoRerollCount} | RVC40k=${fin.rvc_locked_count || 0} | PeakVRAM=${fin.peak_total_vram_mb || 0} MB (${fin.finalize_sec || 0}s)`
+      );
+    }
+  }
+  for (const br of new Set(connectedWorkers.map((w) => w.browser))) {
+    await br.close().catch(() => {});
   }
   if (fatalStopErr) throw fatalStopErr;
 

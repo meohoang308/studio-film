@@ -16,11 +16,12 @@ Before generating any image, `scripts/ai_director_continuity_engine.py` builds a
    - Whenever dialogue announces a physical stunt (`"vồ con gián"`, `"chộp"`, `"nhảy bổ"`, `"đạp"`), the next shot MUST depict the character **physically executing the lunge/leap/slam in mid-action** (e.g., `Mướp Cam` leaping airborne slamming both paws onto the floor and missing as the cockroach takes flight), followed by the comic backfire! Static talking-head cuts across a physical stunt are blocked by Gate 2.
 3. **Two-Tier Multi-Character Ensemble Framing (`3–5` Characters in One Frame)**:
    - Arrival, greeting, and family dining scenes MUST include **Two-Tier Ensemble Master Shots** (`Mẹ + Bà + Chó + Mèo` in the same `9:16` frame):
-     - **Upper Human Tier (`23%–26%` vertical height)**: Compact chair-fit humans (`Mẹ Vuông`, `Bà Tròn`, `Bố Còi`) at doorway or behind the `75cm` dining table.
-     - **Lower Floor Pet Tier (`11%–12%` vertical height)**: Bipedal pets (`Cậu Vàng` + `Mướp Cam` standing upright on two short hind legs strictly below human knee & `42cm` stool level) reacting in the foreground!
+     - **Upper Human Tier (`24%–28%` vertical height, ceiling `<= 30.5%` living / `<= 34.5%` kitchen)**: Compact chair-fit humans (`Mẹ Vuông`, `Bà Tròn`, `Bố Còi`) at doorway or behind/around the `75cm` dining table (`02b` Canonical Scale Table).
+     - **Lower Floor Pet Tier (`CAU_VANG 15%–19%`, `MUOP_CAM 13.5%–17.5%` vertical height)**: Bipedal pets standing upright on two short hind legs strictly below human knee & `42cm` stool level reacting in the foreground!
 
-## 2. Default `Nano Banana Pro 2x2 / 3x3 Master Grid -> Auto-Slice` Pipeline
-Eliminates shot-by-shot scale drift, lighting mismatch, and manual per-shot fixing:
+## 2. Master Occupied Set Plate First & `Nano Banana Pro 2x2 / 3x3 Master Grid` Pipeline
+Eliminates shot-by-shot scale drift, vanishing background cast, lighting mismatch, and manual per-shot fixing:
+0. **Anchor-First Master Occupied Set Plate**: Render & verify **1 Master Occupied Set Plate (`9:16`)** per `(scene_id, room_anchor_id)` first (`export_flow_dom_macros.py` automatically chains `KF_<MASTER_SID>` onto dependent same-room shots via `03h`; keep `anchor_edit_prompt < 950 chars` and rely on SHA1 content-hash chip names `KF_<SID>_<6hex>` so updated masters bust cache cleanly).
 1. **Group Consecutive Same-Set Shots into Cohesive Grids**:
    - **`2x2` Grid (`4` panels in `9:16` `2K` `1512x2688` canvas)**: Default for 4-shot scene beats (`Panel 1 Top-Left`, `Panel 2 Top-Right`, `Panel 3 Bottom-Left`, `Panel 4 Bottom-Right`). Because $\frac{W/2}{H/2} = \frac{9}{16}$, every panel has exact native `9:16` geometry!
    - **`3x3` Grid (`9` panels in `9:16` `4K` canvas)**: Used when a continuous scene has `6–9` shots in a single room.

@@ -42,10 +42,13 @@ Replaces the silent no-op fallback in `$0` Vision QC with **6 fast deterministic
    - Flags severe script divergence (`[04d-VOICE-ASR-MISMATCH]` when `word_overlap < 0.45`) and tail-repeat hallucinations (`[04d-VOICE-ASR-REPEAT]` when `len_ratio > 1.55`).
 8. **FFmpeg `freezedetect` + Speaking Visual Motion Check**:
    - Flags stuck/frozen tails (`>= 2.0s`, `[04d-VIDEO-FREEZE]`) and zero-motion speaking clips (`speech_motion_mae < 0.8`, `[04d-STATIC-SPEAKER]`).
-9. **Dual-GPU DINOv2 Clay-Drift + OWLv2 Physical Object Counter + `4×4` Visual Audit Strips (`--mode video-physics` / `all`)**:
+9. **Dual-GPU DINOv2 Clay-Drift + OWLv2 Physical Object Counter + Bipedal Dog Aspect Lock + `4×4` Visual Audit Strips (`--mode keyframe` / `video-physics` / `all`)**:
    - `facebook/dinov2-small` catches mid-clip style/morph jumps (`[04d-CLAY-DRIFT]`).
-   - `google/owlv2-base-patch16-ensemble` counts expected physical props (`vase == 1`, cast counts) across sampled frames to catch prop duplication (`[04d-OBJ-DUPLICATE]`, e.g. 2 celadon vases).
+   - `google/owlv2-base-patch16-ensemble` counts expected physical props (`vase == 1`, cast counts) across sampled frames to catch prop duplication (`[04d-OBJ-DUPLICATE]`, e.g. 2 celadon vases) AND measures `"cartoon dog"` bounding-box aspect ratio (`[04d-QUADRUPED-DOG]` if `h/w < 1.44` when upright `CAU_VANG` is expected, catching four-legged drift cleanly even under warm 3200K night light!).
    - Exports compact `4-clip × 4-frame` visual strips to `dist/video_audit_all_p*.png` (and `dist/video_audit_flagged.png` when warnings/errors occur).
+10. **Final Video Minimum Resolution Gate (`[04d-LOW-RES]` + Flow `[LOW-RES GUARD]`)**:
+   - Even when Omni generates at `360p` to save credits, `scripts/flow_browser_zero_token.mjs` MUST download the **FREE `720p` / `1080p` Upscaled** stream into `renders/*_raw.mp4`.
+   - `validateSavedMp4Integrity()` in `scripts/flow_browser_zero_token.mjs` rejects any final non-draft `_raw.mp4` with `width < 720` (`[LOW-RES GUARD]`), and `_audit_one_video()` in `scripts/verify_perceptual_and_master_qc.py` fails `[04d-LOW-RES]` on any `renders/*_raw.mp4` narrower than `720px` (drafts in `renders_draft/` emit `[04d-LOW-RES-DRAFT]` warning only).
 
 ## 3. Zero-Waste `Pro-Draft -> Ultra-Final` Workflow (Watermark Policy Compliant)
 Do **NOT** strip Google `✦` watermarks with local `delogo`/inpainting (hurts texture quality and breaks untouched bitstream invariance). Instead, protect `Ultra` credits strictly in 3 steps:

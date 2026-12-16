@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /**
- * Stage 2: Multi-Tab Parallel Headless Three.js Spatial & Prop Blockout Engine.
- * - Spawns ONE Chromium browser with a reusable Worker Tab Pool (`threejs_browser_tabs`)
- * - Builds exact Euclidean (X,Y,Z) room geometry from `apartment_unit_spec.json`
- *   (0.6m x 0.6m checkerboard floor grid, walls, kitchen island, sofa, fridge, corridor)
- * - Places persistent Hero Props (`#00FF66`) from `scene_state_delta.json`
- * - Places Left-to-Right Color-Coded Character Dummies (cylinder body + sphere head + nose cone)
- * - Performs Raycast occlusion & 2D screen-space BBox projection (`projected_head_bbox_start/end`)
- * - Also renders 3D base guides for the 3 YouTube Test & Compare Thumbnail Variants!
+ * Stage 2: Combo A + B Metric 3D Stage & Standee Pre-Comp Engine (`scripts/render_3d_layout.mjs`).
+ *
+ * Implements:
+ *   - Method A (`A_SCALE_LOCK_START`): Exact metric 3D room + height-calibrated RGBA character
+ *     standee cards (`MUOP_CAM=0.30m < CAU_VANG=0.38m < stool=0.42m`, `BO_COI=1.51m < fridge=1.78m`)
+ *     -> exports `guides_3d/<shot>_start_guide.png` as a hard scale/position blueprint for Nano Banana 3.
+ *   - Method B (`B_BRIDGE_FIRST_LAST`): 3D Camera Trajectory Bridge exporting BOTH Start & End
+ *     3D guides for silent pan/dolly/travel shots -> Nano Banana 3 -> Veo Frames-to-Video (First + Last).
+ *
+ * Usage:
+ *   node scripts/render_3d_layout.mjs [--series <slug>] --episode <ep_id>
+ *        [--only sh1,sh2] [--mode standee|dummy] [--preview-sheet] [--with-thumbs]
  */
 
 import fs from "node:fs";
@@ -21,19 +25,40 @@ const WORKSPACE_ROOT = path.resolve(__dirname, "..");
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { series: null, episode: null };
+  const out = {
+    series: null,
+    episode: null,
+    only: null,
+    mode: "standee",
+    previewSheet: false,
+    withThumbs: false,
+    epDir: null,
+  };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--series") out.series = args[++i];
-    if (args[i] === "--episode") out.episode = args[++i];
+    else if (args[i] === "--episode") out.episode = args[++i];
+    else if (args[i] === "--ep-dir") out.epDir = args[++i];
+    else if (args[i] === "--only") {
+      out.only = new Set(
+        String(args[++i] || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+    } else if (args[i] === "--mode") out.mode = args[++i] || "standee";
+    else if (args[i] === "--preview-sheet") out.previewSheet = true;
+    else if (args[i] === "--with-thumbs") out.withThumbs = true;
   }
   if (!out.episode) {
-    console.error("Usage: node scripts/render_3d_layout.mjs [--series <slug>] --episode <ep_id>");
+    console.error(
+      "Usage: node scripts/render_3d_layout.mjs [--series <slug>] --episode <ep_id> [--only csv] [--mode standee|dummy] [--preview-sheet]"
+    );
     process.exit(1);
   }
   return out;
 }
 
-function startLocalThreeServer() {
+function startLocalThreeServer(standeesDir) {
   const threeModulePath = path.join(WORKSPACE_ROOT, "node_modules", "three", "build", "three.module.js");
   const threeCorePath = path.join(WORKSPACE_ROOT, "node_modules", "three", "build", "three.core.js");
 
@@ -41,21 +66,408 @@ function startLocalThreeServer() {
 <html>
 <head>
   <meta charset="utf-8" />
-  <style>html, body { margin: 0; padding: 0; overflow: hidden; background: #1a1d24; }</style>
+  <style>html, body { margin: 0; padding: 0; overflow: hidden; background: #161920; }</style>
   <script type="importmap">
-    {
-      "imports": {
-        "three": "/three.module.js"
-      }
-    }
+    { "imports": { "three": "/three.module.js" } }
   </script>
 </head>
 <body>
 <script type="module">
 import * as THREE from "three";
 
-window.renderShotScene = function(payload) {
-  const { width, height, roomSpec, characters, rosterMap, propsDelta, cameraSpec } = payload;
+const _texLoader = new THREE.TextureLoader();
+const _texCache = new Map();
+
+function loadStandeeTexture(url) {
+  if (_texCache.has(url)) return _texCache.get(url);
+  const p = new Promise((resolve) => {
+    _texLoader.load(
+      url,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.needsUpdate = true;
+        resolve(tex);
+      },
+      undefined,
+      () => resolve(null)
+    );
+  });
+  _texCache.set(url, p);
+  return p;
+}
+
+function makeWoodPlankTexture(baseHex = "#bd8349", darkSeams = true) {
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 512;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 512, 512);
+  const tones = ["#c48a4f", "#b67c44", "#cc9257", "#ab723c", "#bf854b"];
+  const rows = 6;
+  const plankH = 512 / rows;
+  const plankW = 128;
+  for (let r = 0; r < rows; r++) {
+    const offX = (r % 2) * 64;
+    for (let c = -1; c < 5; c++) {
+      ctx.fillStyle = tones[(r * 7 + c + 10) % tones.length];
+      ctx.fillRect(c * plankW + offX + 1, r * plankH + 1, plankW - 2, plankH - 2);
+      if (darkSeams) {
+        ctx.strokeStyle = "rgba(65, 38, 18, 0.40)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(c * plankW + offX, r * plankH, plankW, plankH);
+      }
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(4, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeBreezeBlockTexture() {
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 512;
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, 512, 512);
+  const n = 4;
+  const cell = 512 / n;
+  for (let gx = 0; gx < n; gx++) {
+    for (let gy = 0; gy < n; gy++) {
+      const x = gx * cell;
+      const y = gy * cell;
+      ctx.fillStyle = "#b55d40";
+      ctx.fillRect(x, y, cell, cell);
+      ctx.strokeStyle = "#8a422b";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(x + 2, y + 2, cell - 4, cell - 4);
+      // Cut out diamond aperture cleanly
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.moveTo(x + cell * 0.5, y + cell * 0.16);
+      ctx.lineTo(x + cell * 0.84, y + cell * 0.5);
+      ctx.lineTo(x + cell * 0.5, y + cell * 0.84);
+      ctx.lineTo(x + cell * 0.16, y + cell * 0.5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeSkyTexture(isNight) {
+  const cv = document.createElement("canvas");
+  cv.width = 256;
+  cv.height = 256;
+  const ctx = cv.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  if (isNight) {
+    grad.addColorStop(0, "#0a1428");
+    grad.addColorStop(1, "#182b4a");
+  } else {
+    grad.addColorStop(0, "#cfe7ff");
+    grad.addColorStop(1, "#fff1d6");
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  if (isNight) {
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    for (let i = 0; i < 36; i++) {
+      ctx.fillRect((i * 73) % 250, (i * 41) % 180, 2, 2);
+    }
+    // Distant city building silhouettes
+    ctx.fillStyle = "#0e1b30";
+    for (let b = 0; b < 8; b++) {
+      const bh = 35 + ((b * 29) % 55);
+      ctx.fillRect(b * 32, 256 - bh, 28, bh);
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function buildRecognizableFurniture(furn, showCeladonVase, occluders, tabletopPreset = null) {
+  const g = new THREE.Group();
+  const [sx, sy, sz] = furn.size_m;
+  const [px, py, pz] = furn.pos_3d;
+  const id = furn.id || "";
+
+  if (id === "wooden_stool_42cm") {
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0xa67447, roughness: 0.72 });
+    const topH = 0.045;
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(sx * 0.5, sx * 0.5, topH, 24), woodMat);
+    top.position.set(0, sy - topH / 2, 0);
+    g.add(top);
+    const legH = sy - topH;
+    for (let i = 0; i < 3; i++) {
+      const ang = (i * Math.PI * 2) / 3;
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.016, legH, 10), woodMat);
+      leg.position.set(Math.cos(ang) * sx * 0.28, legH / 2, Math.sin(ang) * sx * 0.28);
+      g.add(leg);
+    }
+    occluders.push(top);
+  } else if (id === "sheepskin_pet_cushion") {
+    const rugMat = new THREE.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.96 });
+    const rug = new THREE.Mesh(new THREE.CylinderGeometry(sx * 0.5, sx * 0.54, Math.min(sy, 0.045), 28), rugMat);
+    rug.scale.set(1.1, 1.0, 0.86);
+    rug.position.set(0, Math.min(sy, 0.045) / 2, 0);
+    g.add(rug);
+  } else if (id === "sofa_beige_plush") {
+    const sofaMat = new THREE.MeshStandardMaterial({ color: 0xded3c1, roughness: 0.88 });
+    const seatH = 0.44;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(sx, seatH, sz), sofaMat);
+    base.position.set(0, seatH / 2, 0);
+    g.add(base);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(sx, sy - seatH, sz * 0.24), sofaMat);
+    back.position.set(0, seatH + (sy - seatH) / 2, -sz * 0.38);
+    g.add(back);
+    for (const side of [-1, 1]) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.60, sz), sofaMat);
+      arm.position.set(side * (sx / 2 - 0.08), 0.30, 0);
+      g.add(arm);
+    }
+    occluders.push(base, back);
+  } else if (id === "tv_cabinet_oak") {
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0x9b6b3e, roughness: 0.72 });
+    const legH = 0.12;
+    const bodyH = sy - legH;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(sx, bodyH, sz), oakMat);
+    body.position.set(0, legH + bodyH / 2, 0);
+    g.add(body);
+    for (const lx of [-sx * 0.44, sx * 0.44]) {
+      for (const lz of [-sz * 0.38, sz * 0.38]) {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.015, legH, 8), oakMat);
+        leg.position.set(lx, legH / 2, lz);
+        g.add(leg);
+      }
+    }
+    if (showCeladonVase) {
+      const pts = [
+        new THREE.Vector2(0.0, 0.0),
+        new THREE.Vector2(0.06, 0.0),
+        new THREE.Vector2(0.09, 0.09),
+        new THREE.Vector2(0.048, 0.17),
+        new THREE.Vector2(0.06, 0.22),
+        new THREE.Vector2(0.044, 0.22),
+        new THREE.Vector2(0.036, 0.16),
+      ];
+      const vaseMat = new THREE.MeshStandardMaterial({ color: 0x9ac0a4, roughness: 0.42 });
+      const vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), vaseMat);
+      vase.position.set(-sx * 0.24, sy, 0.04);
+      g.add(vase);
+    }
+    occluders.push(body);
+  } else if (id === "fridge_brushed_silver") {
+    const frMat = new THREE.MeshStandardMaterial({ color: 0xbcc3ca, roughness: 0.38, metalness: 0.32 });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), frMat);
+    box.position.set(0, sy / 2, 0);
+    g.add(box);
+    const seam = new THREE.Mesh(
+      new THREE.BoxGeometry(sx + 0.01, 0.012, sz + 0.01),
+      new THREE.MeshStandardMaterial({ color: 0x626970 })
+    );
+    seam.position.set(0, sy * 0.62, 0);
+    g.add(seam);
+    occluders.push(box);
+  } else if (id === "dining_table_oak_75cm") {
+    const oakMat = new THREE.MeshStandardMaterial({ color: 0x9b6b3e, roughness: 0.72 });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(sx, 0.05, sz), oakMat);
+    top.position.set(0, sy - 0.025, 0);
+    g.add(top);
+    for (const lx of [-sx * 0.44, sx * 0.44]) {
+      for (const lz of [-sz * 0.40, sz * 0.40]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, sy - 0.05, 0.05), oakMat);
+        leg.position.set(lx, (sy - 0.05) / 2, lz);
+        g.add(leg);
+      }
+    }
+    const chMat = new THREE.MeshStandardMaterial({ color: 0xc2935b, roughness: 0.78 });
+    for (const cx of [-0.36, 0.36]) {
+      const cz = -sz * 0.48;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.04, 0.36), chMat);
+      seat.position.set(cx, 0.44, cz);
+      g.add(seat);
+      const cback = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.30, 0.04), chMat);
+      cback.position.set(cx, 0.60, cz - 0.17);
+      g.add(cback);
+    }
+    for (const cx of [0.16, 0.56]) {
+      const cz = sz * 0.44;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.34), chMat);
+      seat.position.set(cx, 0.44, cz);
+      g.add(seat);
+      const cback = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.04), chMat);
+      cback.position.set(cx, 0.57, cz + 0.17);
+      g.add(cback);
+    }
+    if (tabletopPreset === "porridge_only") {
+      // 1. White baby porridge bowl + spoon (left-front)
+      const bowlGrp = new THREE.Group();
+      const bowlMat = new THREE.MeshStandardMaterial({ color: 0xf7f5ef, roughness: 0.35 });
+      const bowlBody = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.072, 0.075, 16), bowlMat);
+      bowlBody.position.set(0, 0.0375, 0);
+      bowlGrp.add(bowlBody);
+      const porridgeMat = new THREE.MeshStandardMaterial({ color: 0xefe7d2, roughness: 0.55 });
+      const porridgeDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.012, 16), porridgeMat);
+      porridgeDisc.position.set(0, 0.072, 0);
+      bowlGrp.add(porridgeDisc);
+      const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.008, 0.11), bowlMat);
+      spoon.position.set(0.055, 0.082, 0.025);
+      spoon.rotation.z = -0.35;
+      spoon.rotation.y = 0.4;
+      bowlGrp.add(spoon);
+      bowlGrp.position.set(-0.52, sy, 0.16);
+      g.add(bowlGrp);
+
+      // 2. Sleek white digital gram scale beside porridge bowl (no teapot / beef saucer yet)
+      const scaleMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.38 });
+      const scaleBase = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.024, 0.16), scaleMat);
+      scaleBase.position.set(-0.12, sy + 0.012, 0.08);
+      g.add(scaleBase);
+      const scaleLcd = new THREE.Mesh(
+        new THREE.BoxGeometry(0.07, 0.004, 0.032),
+        new THREE.MeshStandardMaterial({ color: 0x263238, roughness: 0.3 })
+      );
+      scaleLcd.position.set(-0.12, sy + 0.025, 0.13);
+      g.add(scaleLcd);
+    } else if (tabletopPreset === "hidden_behind_teapot" || tabletopPreset === "slid_out_center") {
+      // 1. White baby porridge bowl + spoon (left-front)
+      const bowlGrp = new THREE.Group();
+      const bowlMat = new THREE.MeshStandardMaterial({ color: 0xf7f5ef, roughness: 0.35 });
+      const bowlBody = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.072, 0.075, 16), bowlMat);
+      bowlBody.position.set(0, 0.0375, 0);
+      bowlGrp.add(bowlBody);
+      const porridgeMat = new THREE.MeshStandardMaterial({ color: 0xefe7d2, roughness: 0.55 });
+      const porridgeDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.092, 0.012, 16), porridgeMat);
+      porridgeDisc.position.set(0, 0.072, 0);
+      bowlGrp.add(porridgeDisc);
+      const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.008, 0.11), bowlMat);
+      spoon.position.set(0.055, 0.082, 0.025);
+      spoon.rotation.z = -0.35;
+      spoon.rotation.y = 0.4;
+      bowlGrp.add(spoon);
+      bowlGrp.position.set(-0.52, sy, 0.16);
+      g.add(bowlGrp);
+
+      // 2. Cream ceramic teapot (right-center)
+      const potGrp = new THREE.Group();
+      const potMat = new THREE.MeshStandardMaterial({ color: 0xdfd6c5, roughness: 0.45 });
+      const potBody = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), potMat);
+      potBody.scale.set(1.0, 0.82, 1.0);
+      potBody.position.set(0, 0.078, 0);
+      potGrp.add(potBody);
+      const potKnob = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), potMat);
+      potKnob.position.set(0, 0.158, 0);
+      potGrp.add(potKnob);
+      const potSpout = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.025, 0.09, 8), potMat);
+      potSpout.position.set(-0.095, 0.095, 0.01);
+      potSpout.rotation.z = 0.72;
+      potGrp.add(potSpout);
+      const potHandle = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.012, 8, 12), potMat);
+      potHandle.position.set(0.092, 0.088, 0);
+      potGrp.add(potHandle);
+      potGrp.position.set(0.02, sy, -0.04);
+      g.add(potGrp);
+
+      // 3. Small dark ceramic saucer of braised beef chunks & dark gravy
+      const beefGrp = new THREE.Group();
+      const saucerMat = new THREE.MeshStandardMaterial({ color: 0x381d10, roughness: 0.4 });
+      const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.085, 0.026, 16), saucerMat);
+      saucer.position.set(0, 0.013, 0);
+      beefGrp.add(saucer);
+      const beefMat = new THREE.MeshStandardMaterial({ color: 0x5c2a14, roughness: 0.35 });
+      for (const [bx, by, bz] of [[-0.028, 0.038, -0.018], [0.025, 0.040, -0.015], [-0.012, 0.042, 0.024], [0.028, 0.036, 0.020]]) {
+        const chunk = new THREE.Mesh(new THREE.BoxGeometry(0.038, 0.026, 0.034), beefMat);
+        chunk.position.set(bx, by, bz);
+        chunk.rotation.set(0.2, bx * 8, 0.15);
+        beefGrp.add(chunk);
+      }
+      if (tabletopPreset === "hidden_behind_teapot") {
+        beefGrp.position.set(0.20, sy, -0.16);
+      } else {
+        beefGrp.position.set(-0.22, sy, 0.16);
+      }
+      g.add(beefGrp);
+    }
+    occluders.push(top);
+  } else if (id === "baby_highchair_yellow") {
+    const hcMat = new THREE.MeshStandardMaterial({ color: 0xf6df7f, roughness: 0.72 });
+    const legGeo = new THREE.CylinderGeometry(0.016, 0.012, 0.50, 8);
+    for (const [sxSign, szSign] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const leg = new THREE.Mesh(legGeo, hcMat);
+      leg.position.set(sxSign * 0.15, 0.24, szSign * 0.15);
+      leg.rotation.z = sxSign * 0.14;
+      leg.rotation.x = -szSign * 0.14;
+      g.add(leg);
+    }
+    const footrest = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.024, 0.045), hcMat);
+    footrest.position.set(0, 0.20, 0.14);
+    g.add(footrest);
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.04, 0.28), hcMat);
+    seat.position.set(0, 0.48, 0);
+    g.add(seat);
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.24, 0.036), hcMat);
+    backrest.position.set(0, 0.61, -0.12);
+    g.add(backrest);
+    for (const ax of [-0.14, 0.14]) {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.12, 0.26), hcMat);
+      arm.position.set(ax, 0.55, 0);
+      g.add(arm);
+    }
+    const tray = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.028, 0.15), hcMat);
+    tray.position.set(0, 0.60, 0.12);
+    g.add(tray);
+    occluders.push(seat);
+  } else {
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(furn.color_hex || "#8d7662"),
+      roughness: 0.85,
+    });
+    const box = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+    box.position.set(0, sy / 2, 0);
+    g.add(box);
+    occluders.push(box);
+  }
+
+  g.position.set(px, py, pz);
+  if (furn.rotation_deg_y) {
+    g.rotation.y = (furn.rotation_deg_y * Math.PI) / 180;
+  }
+  return g;
+}
+
+window.renderShotScene = async function(payload) {
+  const {
+    width,
+    height,
+    roomSpec,
+    characters,
+    rosterMap,
+    standeeManifest,
+    propsDelta,
+    cameraSpec,
+    renderMode,
+    isNight,
+    showCeladonVase,
+    setId,
+    shotType,
+    autoFramePortrait,
+    camOverride,
+    tabletopProps,
+    floorPropPreset,
+    mediumTableCloseup,
+  } = payload;
 
   if (!window._renderer) {
     window._renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
@@ -63,152 +475,593 @@ window.renderShotScene = function(payload) {
   }
   const renderer = window._renderer;
   renderer.setSize(width, height, false);
-  renderer.setClearColor(0x20242c, 1.0);
+  renderer.setClearColor(isNight ? 0x101726 : 0x20242c, 1.0);
 
   const scene = new THREE.Scene();
+  const useStandee = renderMode === "standee" && Boolean(standeeManifest?.characters);
 
-  // Warm + Cool studio guide lights so 3D form & floor grid read clearly for Nano Banana Pro
-  const amb = new THREE.AmbientLight(0xffffff, 0.72);
-  scene.add(amb);
-  const warmKey = new THREE.PointLight(0xffb76b, 1.35, 16);
-  warmKey.position.set(-1.8, 2.5, 0.2);
-  scene.add(warmKey);
-  const coolFill = new THREE.DirectionalLight(0x9ecbff, 0.85);
-  coolFill.position.set(3.2, 2.4, 2.8);
-  scene.add(coolFill);
-
-  // 0.6m x 0.6m Checkerboard Floor Grid
-  const rw = roomSpec.dimensions_m.width || 6.6;
-  const rd = roomSpec.dimensions_m.depth || 5.4;
-  const rh = roomSpec.dimensions_m.height || 2.85;
-  const tileSize = roomSpec.floor_tile_size_m || 0.6;
-  const cols = Math.ceil(rw / tileSize);
-  const rows = Math.ceil(rd / tileSize);
-
-  const cCanvas = document.createElement("canvas");
-  cCanvas.width = 512;
-  cCanvas.height = 512;
-  const ctx = cCanvas.getContext("2d");
-  const stepX = 512 / cols;
-  const stepY = 512 / rows;
-  for (let ix = 0; ix < cols; ix++) {
-    for (let iy = 0; iy < rows; iy++) {
-      ctx.fillStyle = (ix + iy) % 2 === 0 ? "#d9d4c7" : "#c2bcb0";
-      ctx.fillRect(ix * stepX, iy * stepY, stepX, stepY);
-      ctx.strokeStyle = "#8d877c";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(ix * stepX, iy * stepY, stepX, stepY);
-    }
+  if (isNight) {
+    scene.add(new THREE.AmbientLight(0x6c87b5, 0.72));
+    const doorWedge = new THREE.SpotLight(0xffbe6b, 4.2, 12, Math.PI / 4, 0.55);
+    doorWedge.position.set(2.4, 2.0, -0.2);
+    doorWedge.target.position.set(-0.6, 0.0, -1.0);
+    scene.add(doorWedge);
+    scene.add(doorWedge.target);
+    const moonRim = new THREE.DirectionalLight(0x88b4ff, 0.85);
+    moonRim.position.set(-1.5, 2.2, -3.0);
+    scene.add(moonRim);
+  } else {
+    scene.add(new THREE.AmbientLight(0xfff5e4, 0.82));
+    const warmKey = new THREE.PointLight(0xffc982, 2.2, 16);
+    warmKey.position.set(-1.4, 2.4, 0.4);
+    scene.add(warmKey);
+    const coolFill = new THREE.DirectionalLight(0xd9ecff, 0.75);
+    coolFill.position.set(2.5, 2.4, 2.5);
+    scene.add(coolFill);
   }
-  const floorTex = new THREE.CanvasTexture(cCanvas);
-  const floorMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(rw, rd),
-    new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.88 })
-  );
-  floorMesh.rotation.x = -Math.PI / 2;
-  scene.add(floorMesh);
+
+  const rw = roomSpec.dimensions_m.width || 7.2;
+  const rd = roomSpec.dimensions_m.depth || 5.8;
+  const rh = roomSpec.dimensions_m.height || 2.85;
+
+  // Floor: Warm Honey-Oak Planks in standee mode, or classic grid in dummy mode
+  if (useStandee) {
+    const floorTex = makeWoodPlankTexture();
+    const floorMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(rw, rd),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.78 })
+    );
+    floorMesh.rotation.x = -Math.PI / 2;
+    scene.add(floorMesh);
+  } else {
+    const tileSize = roomSpec.floor_tile_size_m || 0.6;
+    const cols = Math.ceil(rw / tileSize);
+    const rows = Math.ceil(rd / tileSize);
+    const cCanvas = document.createElement("canvas");
+    cCanvas.width = 512;
+    cCanvas.height = 512;
+    const ctx = cCanvas.getContext("2d");
+    const stepX = 512 / cols;
+    const stepY = 512 / rows;
+    for (let ix = 0; ix < cols; ix++) {
+      for (let iy = 0; iy < rows; iy++) {
+        ctx.fillStyle = (ix + iy) % 2 === 0 ? "#d9d4c7" : "#c2bcb0";
+        ctx.fillRect(ix * stepX, iy * stepY, stepX, stepY);
+        ctx.strokeStyle = "#8d877c";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ix * stepX, iy * stepY, stepX, stepY);
+      }
+    }
+    const floorTex = new THREE.CanvasTexture(cCanvas);
+    const floorMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(rw, rd),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.88 })
+    );
+    floorMesh.rotation.x = -Math.PI / 2;
+    scene.add(floorMesh);
+  }
 
   const occluders = [];
 
-  // Back & Side Walls (semi-matte neutral tones distinct from dummy RGB colors)
-  const wallMat = new THREE.MeshStandardMaterial({ color: 0xe6dfd3, roughness: 0.92 });
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(rw, rh, 0.12), wallMat);
-  backWall.position.set(0, rh / 2, -rd / 2);
-  scene.add(backWall);
-
+  // Cream apartment walls + ceiling + North balcony glass sliding door
+  const wallMat = new THREE.MeshStandardMaterial({ color: isNight ? 0x9aa4b4 : 0xefe6d8, roughness: 0.92 });
   const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, rh, rd), wallMat);
   leftWall.position.set(-rw / 2, rh / 2, 0);
   scene.add(leftWall);
 
-  // Room Furniture Blocks from apartment_unit_spec.json
-  for (const furn of (roomSpec.furniture || [])) {
-    const [sx, sy, sz] = furn.size_m;
-    const [px, py, pz] = furn.pos_3d;
-    const mat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(furn.color_hex || "#7d6b5d"),
-      roughness: 0.85,
-    });
-    const box = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
-    box.position.set(px, py + sy / 2, pz);
-    if (furn.rotation_deg_y) {
-      box.rotation.y = (furn.rotation_deg_y * Math.PI) / 180;
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, rh, rd), wallMat);
+  rightWall.position.set(rw / 2, rh / 2, 0);
+  scene.add(rightWall);
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(rw, rh, 0.12), wallMat);
+  backWall.position.set(0, rh / 2, -rd / 2);
+  scene.add(backWall);
+
+  const isFoyerSet = String(setId || "").includes("FOYER") || String(setId || "").includes("HALLWAY");
+  const isKitchenSet = String(setId || "").includes("KITCHEN");
+
+  // North Balcony Window & Sky Panel (living-room background only; excluded in Kitchen so no bright backlit window!)
+  if (!(useStandee && isKitchenSet)) {
+    const skyPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.1, 2.2),
+      new THREE.MeshBasicMaterial({ map: makeSkyTexture(isNight) })
+    );
+    skyPanel.position.set(-0.65, 1.18, -rd / 2 + 0.08);
+    scene.add(skyPanel);
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x2f2925, roughness: 0.55 });
+    for (const fx of [-1.70, -0.65, 0.40]) {
+      const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.2, 0.06), frameMat);
+      mullion.position.set(fx, 1.18, -rd / 2 + 0.10);
+      scene.add(mullion);
     }
-    scene.add(box);
-    occluders.push(box);
+    const railBar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.05), frameMat);
+    railBar.position.set(-0.65, 0.95, -rd / 2 + 0.10);
+    scene.add(railBar);
+  } else {
+    // Match REF_SET_KITCHEN.png: warm cream tile backsplash, upper/lower cream cabinets & ceiling pendant lamp
+    const cabMat = new THREE.MeshStandardMaterial({ color: 0xe6dccb, roughness: 0.72 });
+    const upperCab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.72, 0.42), cabMat);
+    upperCab.position.set(0.35, 2.22, -2.52);
+    scene.add(upperCab);
+    const lowerCounter = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.85, 0.58), cabMat);
+    lowerCounter.position.set(0.35, 0.425, -2.44);
+    scene.add(lowerCounter);
+    const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff3d4, emissive: new THREE.Color(0xffe09c), emissiveIntensity: 0.75 });
+    const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.16, 20, 1, true), lampMat);
+    lampShade.position.set(0.32, 2.15, -1.45);
+    scene.add(lampShade);
   }
 
-  // Persistent Hero Props (#00FF66)
-  for (const prop of (propsDelta || [])) {
-    const [sx, sy, sz] = prop.size_m;
-    const [px, py, pz] = prop.pos_3d;
-    const pMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color(prop.dummy_hex || "#00FF66"),
-      roughness: 0.45,
-      emissive: new THREE.Color(prop.dummy_hex || "#00FF66"),
-      emissiveIntensity: 0.18,
-    });
-    const pBox = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), pMat);
-    pBox.position.set(px, py + sy / 2, pz);
-    scene.add(pBox);
+  // Canonical Terracotta Breeze-Block Lattice Divider (vach gach bong gio): LEFT in Kitchen, RIGHT in Living
+  const breezeTex = makeBreezeBlockTexture();
+  const breezeWall = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, rh, 1.15),
+    new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
+  );
+  breezeWall.position.set(useStandee && isKitchenSet ? -1.32 : 0.95, rh / 2, useStandee && isKitchenSet ? -1.15 : -1.60);
+  scene.add(breezeWall);
+
+  // Room Furniture from apartment_unit_spec.json
+  // Hide rear foyer entrance door/shoe-rack unless shot is explicitly SET_FOYER / SET_HALLWAY so wide cameras never clip into rear wall!
+  for (const furn of roomSpec.furniture || []) {
+    if (!isFoyerSet && (furn.id === "front_entrance_door_802" || furn.id === "foyer_louvered_shoe_rack_85cm")) {
+      continue;
+    }
+    if (useStandee && isKitchenSet && (furn.id === "wooden_stool_42cm" || furn.id === "sheepskin_pet_cushion" || furn.id === "sofa_beige_plush" || furn.id === "tv_cabinet_oak")) {
+      continue;
+    }
+    if (useStandee && !isKitchenSet && (furn.id === "dining_table_oak_75cm" || furn.id === "baby_highchair_yellow")) {
+      continue;
+    }
+    let useFurn = furn;
+    if (useStandee && isKitchenSet) {
+      if (furn.id === "fridge_brushed_silver") useFurn = { ...furn, pos_3d: [-0.90, 0.0, -1.95] };
+      else if (furn.id === "dining_table_oak_75cm") useFurn = { ...furn, pos_3d: [0.68, 0.0, -1.62] };
+      else if (furn.id === "baby_highchair_yellow") useFurn = { ...furn, pos_3d: [0.04, 0.0, -0.96], rotation_deg_y: 32 };
+    } else if (useStandee && furn.id === "fridge_brushed_silver") {
+      useFurn = { ...furn, pos_3d: [1.35, 0.0, -2.25] };
+    } else if (useStandee && furn.id === "wooden_stool_42cm") {
+      useFurn = { ...furn, pos_3d: [-1.18, 0.0, -0.28] };
+    }
+    if (useStandee) {
+      scene.add(buildRecognizableFurniture(useFurn, showCeladonVase, occluders, useFurn.id === "dining_table_oak_75cm" ? tabletopProps : null));
+    } else {
+      const [sx, sy, sz] = useFurn.size_m;
+      const [px, py, pz] = useFurn.pos_3d;
+      const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(useFurn.color_hex || "#7d6b5d"), roughness: 0.85 });
+      const box = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+      box.position.set(px, py + sy / 2, pz);
+      if (useFurn.rotation_deg_y) box.rotation.y = (useFurn.rotation_deg_y * Math.PI) / 180;
+      scene.add(box);
+      occluders.push(box);
+    }
   }
 
-  const camera = new THREE.PerspectiveCamera(cameraSpec.fov || 38, width / height, 0.08, 40);
-  camera.position.set(...cameraSpec.pos);
-  camera.lookAt(...cameraSpec.lookAt);
+  // Persistent Hero Props (#00FF66) - shown only in raw dummy mode so standee pre-comps stay clean for Nano Banana 3
+  if (useStandee && floorPropPreset === "broken_vase_shards") {
+    const shardCluster = new THREE.Group();
+    const shardMat = new THREE.MeshStandardMaterial({ color: 0x9ac0a4, roughness: 0.42 });
+    const noteMat = new THREE.MeshStandardMaterial({ color: 0x87ceeb, roughness: 0.65 });
+    for (const [sx, sz, rotY, sc] of [
+      [-0.08, 0.04, 0.4, 1.0],
+      [0.06, -0.04, -0.7, 0.85],
+      [-0.02, -0.07, 1.1, 0.78],
+      [0.10, 0.06, -0.2, 0.92],
+    ]) {
+      const shard = new THREE.Mesh(new THREE.CylinderGeometry(0.045 * sc, 0.032 * sc, 0.018, 6, 1, false, 0, Math.PI * 0.9), shardMat);
+      shard.position.set(sx, 0.01, sz);
+      shard.rotation.set(0.25, rotY, 0.15);
+      shardCluster.add(shard);
+    }
+    for (const [nx, nz, ry] of [
+      [0.14, 0.02, 0.2],
+      [0.18, -0.03, -0.4],
+      [0.12, -0.05, 0.65],
+    ]) {
+      const note = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.004, 0.055), noteMat);
+      note.position.set(nx, 0.004, nz);
+      note.rotation.y = ry;
+      shardCluster.add(note);
+    }
+    shardCluster.position.set(0.02, 0.0, -0.78);
+    scene.add(shardCluster);
+  }
+  if (!useStandee) {
+    for (const prop of propsDelta || []) {
+      const [sx, sy, sz] = prop.size_m;
+      const [px, py, pz] = prop.pos_3d;
+      const pMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(prop.dummy_hex || "#00FF66"),
+        roughness: 0.45,
+        emissive: new THREE.Color(prop.dummy_hex || "#00FF66"),
+        emissiveIntensity: 0.18,
+      });
+      const pBox = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), pMat);
+      pBox.position.set(px, py + sy / 2, pz);
+      scene.add(pBox);
+    }
+  }
+
+  // Camera initialization + 9:16 Portrait Smart-Framing Guard
+  const initCam = camOverride || cameraSpec;
+  let camPos = new THREE.Vector3(...initCam.pos);
+  let camLook = new THREE.Vector3(...initCam.lookAt);
+  let fov = initCam.fov || 38;
+  if (width < height) {
+    const lensMm = initCam.lens_mm || 35;
+    let minPortraitFov = lensMm <= 28 ? 64 : lensMm <= 35 ? 54 : 46;
+    if (useStandee && isKitchenSet) minPortraitFov = Math.max(minPortraitFov, 54);
+    fov = Math.max(fov, minPortraitFov);
+  }
+  const charEntries = [];
+  // Skill 03h: Auto-infer conversational 3/4 / side facing when facing_view is not explicitly overridden
+  const speakerIdx = characters.findIndex((c) => c.mouth_state === "speaking");
+  const findConversationalTargetIdx = (idx) => {
+    if (characters.length < 2) return -1;
+    const self = characters[idx];
+    const [selfX] = self.active_pos_3d;
+    if (idx === speakerIdx) {
+      const dlg = String(self.dialogue_vi || "").toLowerCase();
+      const cueMap = [
+        ["anh xám", "char_xam_dai_ca"],
+        ["đại ca", "char_xam_dai_ca"],
+        ["cục bột", "char_cuc_bot"],
+        ["chó quê", "char_cau_vang"],
+        ["cậu vàng", "char_cau_vang"],
+        ["bác mướp", "char_muop_cam"],
+        ["mướp", "char_muop_cam"],
+        ["em vào", "char_me_vuong"],
+        ["vợ ơi", "char_me_vuong"],
+        ["hả con", "char_me_vuong"],
+        ["mẹ nhớ", "char_ba_tron"],
+        ["mẹ ơi", "char_ba_tron"],
+      ];
+      for (const [kw, targetId] of cueMap) {
+        if (dlg.includes(kw)) {
+          const found = characters.findIndex((c, j) => j !== idx && c.id === targetId);
+          if (found >= 0) return found;
+        }
+      }
+      // Otherwise face nearest active conversational co-star (prefer non-Tier-3 first)
+      let bestJ = -1;
+      let bestScore = Infinity;
+      for (let j = 0; j < characters.length; j++) {
+        if (j === idx) continue;
+        const tierPenalty = Number(characters[j].ensemble_tier || 1) === 3 ? 2.5 : 0.0;
+        const dist = Math.abs(characters[j].active_pos_3d[0] - selfX) + tierPenalty;
+        if (dist < bestScore) {
+          bestScore = dist;
+          bestJ = j;
+        }
+      }
+      return bestJ;
+    }
+    if (speakerIdx >= 0) return speakerIdx;
+    // Silent multi-character beat: face toward group horizontal centroid
+    let bestJ = -1;
+    let bestDist = -1;
+    for (let j = 0; j < characters.length; j++) {
+      if (j === idx) continue;
+      const d = Math.abs(characters[j].active_pos_3d[0] - selfX);
+      if (d > bestDist) {
+        bestDist = d;
+        bestJ = j;
+      }
+    }
+    return bestJ;
+  };
+
+  for (let idx = 0; idx < characters.length; idx++) {
+    const ch = characters[idx];
+    const sMeta = standeeManifest?.characters?.[ch.id];
+    const rMeta = rosterMap[ch.id] || {};
+    const totalH = sMeta?.visual_height_m || (rMeta.height_cm || 75) / 100.0;
+    const [cx, cy, cz] = ch.active_pos_3d;
+
+    let viewName = ch.facing_view || "front";
+    let desiredFacingDir = 0; // +1 = screen-right (+X), -1 = screen-left (-X), 0 = front
+    if (!ch.facing_view && useStandee && characters.length >= 2) {
+      const targetIdx = findConversationalTargetIdx(idx);
+      const isCenteredHighchairBaby = ch.id === "char_cuc_bot" && characters.length >= 3 && idx !== speakerIdx;
+      const isTier3Observer = Number(ch.ensemble_tier || 1) === 3 && idx !== speakerIdx;
+      if (targetIdx >= 0 && !isCenteredHighchairBaby && !isTier3Observer) {
+        const dx = characters[targetIdx].active_pos_3d[0] - cx;
+        if (Math.abs(dx) >= 0.14 && sMeta?.views?.side) {
+          viewName = "side";
+          desiredFacingDir = dx >= 0 ? 1 : -1;
+        }
+      }
+    } else if (ch.facing_dir === "left" || ch.facing_dir === "right") {
+      desiredFacingDir = ch.facing_dir === "right" ? 1 : -1;
+    }
+
+    const viewInfo = sMeta?.views?.[viewName] || sMeta?.views?.front;
+    const nativeDir = viewInfo?.native_facing === "left" || ch.id === "char_xam_dai_ca" ? -1 : 1;
+    const flipX = viewName === "side" && desiredFacingDir !== 0 && desiredFacingDir !== nativeDir;
+    const aspect = viewInfo?.aspect || 0.55;
+    const cardW = totalH * aspect;
+    charEntries.push({ ch, sMeta, viewName, viewInfo, flipX, desiredFacingDir, totalH, cardW, cx, cy, cz });
+  }
+
+  // Anti-overlap standee separation guard: keep multi-character pairs from colliding or occluding Cuc Bot in highchair
+  if (useStandee && charEntries.length >= 2) {
+    const byX = [...charEntries].sort((a, b) => a.cx - b.cx);
+    for (let i = 0; i < byX.length - 1; i++) {
+      const a = byX[i];
+      const b = byX[i + 1];
+      const minSep = (a.cardW + b.cardW) * 0.48;
+      const dx = Math.abs(b.cx - a.cx);
+      if (dx < minSep) {
+        const push = minSep - dx;
+        if (b.ch.id === "char_cuc_bot") {
+          a.cx -= push;
+        } else if (a.ch.id === "char_cuc_bot") {
+          b.cx += push;
+        } else {
+          a.cx -= push * 0.5;
+          b.cx += push * 0.5;
+        }
+      }
+    }
+  }
+
+  // Skill 03h: Deterministic Locked Multi-Cam Rig (eliminates per-shot FOV oscillation across cuts in the same room!)
+  const shotTypeUp = String(shotType || "").toUpperCase();
+  const isDiagonal3Q = shotTypeUp === "OTS_LOW" || shotTypeUp === "REACTION_CUTAWAY";
+  const meanCharX = charEntries.length > 0 ? charEntries.reduce((acc, c) => acc + c.cx, 0) / charEntries.length : 0;
+  const activeSpEntry = speakerIdx >= 0 ? charEntries[speakerIdx] : null;
+  // Shift camera >=25-30 deg horizontally on OTS_LOW / REACTION_CUTAWAY while keeping 100% locked focal length & Z-depth!
+  const diagShiftX = isDiagonal3Q
+    ? activeSpEntry && activeSpEntry.cx <= meanCharX
+      ? 0.44
+      : -0.44
+    : 0.0;
+
+  let lockedRoomCam = false;
+  if (!camOverride && useStandee && isKitchenSet) {
+    lockedRoomCam = true;
+    if (mediumTableCloseup) {
+      camPos.set(0.16, 1.15, 1.78);
+      camLook.set(0.12, 0.64, -1.35);
+      fov = 58;
+    } else {
+      camPos.set(-0.08 + diagShiftX, 1.18, 2.28);
+      camLook.set(0.02, 0.52, -1.25);
+      fov = 58;
+    }
+  } else if (!camOverride && useStandee && isFoyerSet && !shotTypeUp.includes("MACRO")) {
+    lockedRoomCam = true;
+    camPos.set(0.0 + diagShiftX * 0.75, 1.08, 2.32);
+    camLook.set(0.0, 0.74, -1.20);
+    fov = 58;
+  } else if (
+    !camOverride &&
+    useStandee &&
+    !isKitchenSet &&
+    !isFoyerSet &&
+    !shotTypeUp.includes("PERCH") &&
+    !shotTypeUp.includes("WORMS_EYE") &&
+    !shotTypeUp.includes("MACRO") &&
+    !shotTypeUp.includes("TOP_DOWN")
+  ) {
+    // Wide living-room Master-Cam matching REF_SET_LIVING_V2 (shows full ceiling, sofa, stool, empty TV cabinet & compact ~25% humans)
+    lockedRoomCam = true;
+    camPos.set(-0.35 + diagShiftX, 1.05, 2.45);
+    camLook.set(-0.05, 0.78, -1.15);
+    fov = 62;
+  }
+
+  // Low knee-high oak TV console framing for HIGH_ANGLE_PERCH (exposes short tapered cabinet legs on oak floor so cabinet NEVER turns tall!)
+  if (!camOverride && autoFramePortrait && charEntries.length === 1 && shotTypeUp.includes("PERCH")) {
+    lockedRoomCam = true;
+    const ce = charEntries[0];
+    camLook.set(ce.cx + 0.02, ce.cy - 0.06, ce.cz);
+    camPos.set(ce.cx - 0.72, ce.cy + 0.22, ce.cz + 1.38);
+    fov = 52;
+  }
+
+  const camera = new THREE.PerspectiveCamera(fov, width / height, 0.08, 40);
+  camera.position.copy(camPos);
+  camera.lookAt(camLook);
   camera.updateMatrixWorld(true);
 
-  // Character Color-Coded Mannequins
+  if (autoFramePortrait && !camOverride && !mediumTableCloseup && width < height && charEntries.length > 0) {
+    if (lockedRoomCam) {
+      // Skill 03h Law 2: Keep camera.fov & camera.position 100% LOCKED! Gently pull only edge-overflowing standees inward into safe stage frustum.
+      for (let step = 0; step < 10; step++) {
+        let moved = false;
+        for (const ce of charEntries) {
+          const hw = ce.cardW * 0.52;
+          const leftNdc = new THREE.Vector3(ce.cx - hw, ce.cy + ce.totalH * 0.5, ce.cz).project(camera);
+          const rightNdc = new THREE.Vector3(ce.cx + hw, ce.cy + ce.totalH * 0.5, ce.cz).project(camera);
+          const topNdc = new THREE.Vector3(ce.cx, ce.cy + ce.totalH, ce.cz).project(camera);
+          const sxL = (leftNdc.x + 1) / 2;
+          const sxR = (rightNdc.x + 1) / 2;
+          const syT = (-topNdc.y + 1) / 2;
+          if (sxL < 0.06) {
+            ce.cx += 0.08;
+            moved = true;
+          } else if (sxR > 0.94) {
+            ce.cx -= 0.08;
+            moved = true;
+          }
+          if (syT < 0.06 && ce.cz > -1.4) {
+            ce.cz -= 0.1;
+            moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+    } else {
+      for (let step = 0; step < 12; step++) {
+        let overflow = false;
+        for (const ce of charEntries) {
+          const hw = ce.cardW * 0.52;
+          const corners = [
+            new THREE.Vector3(ce.cx - hw, ce.cy, ce.cz),
+            new THREE.Vector3(ce.cx + hw, ce.cy, ce.cz),
+            new THREE.Vector3(ce.cx - hw, ce.cy + ce.totalH, ce.cz),
+            new THREE.Vector3(ce.cx + hw, ce.cy + ce.totalH, ce.cz),
+          ];
+          for (const pt of corners) {
+            const ndc = pt.clone().project(camera);
+            const sx = (ndc.x + 1) / 2;
+            const sy = (-ndc.y + 1) / 2;
+            if (ndc.z > 1.0 || sx < 0.05 || sx > 0.95 || sy < 0.06 || sy > 0.95) {
+              overflow = true;
+              break;
+            }
+          }
+          if (overflow) break;
+        }
+        if (!overflow) break;
+        const backDir = camera.position.clone().sub(camLook);
+        if (camera.position.z < 2.25 && backDir.length() < 3.9) {
+          camera.position.addScaledVector(backDir.normalize(), 0.22);
+        } else {
+          camera.fov = Math.min(72, camera.fov + 4);
+          camera.updateProjectionMatrix();
+        }
+        camera.lookAt(camLook);
+        camera.updateMatrixWorld(true);
+      }
+    }
+  }
+
+  // Skill 03i: Non-occluding 3-Layer Diorama Foreground Corner Repoussoir (outer 8%-13% corner margin only!)
+  if (
+    useStandee &&
+    lockedRoomCam &&
+    !mediumTableCloseup &&
+    !shotTypeUp.includes("PERCH") &&
+    !shotTypeUp.includes("MACRO") &&
+    !shotTypeUp.includes("TOP_DOWN") &&
+    !shotTypeUp.includes("WORMS_EYE")
+  ) {
+    const charBoxesScreen = charEntries.map((ce) => {
+      const hw = ce.cardW * 0.55;
+      const pL = new THREE.Vector3(ce.cx - hw, ce.cy, ce.cz).project(camera);
+      const pR = new THREE.Vector3(ce.cx + hw, ce.cy + ce.totalH, ce.cz).project(camera);
+      const pB = new THREE.Vector3(ce.cx, ce.cy, ce.cz).project(camera);
+      return {
+        minX: Math.min((pL.x + 1) / 2, (pR.x + 1) / 2),
+        maxX: Math.max((pL.x + 1) / 2, (pR.x + 1) / 2),
+        maxY: Math.max((-pL.y + 1) / 2, (-pB.y + 1) / 2),
+      };
+    });
+    if (!isKitchenSet && !isFoyerSet) {
+      // Extreme bottom-right warm-oak dining-chair corner edge in Living Room (9:16 halfW ~0.31m at dz=0.95m -> outer 9%-13% corner)
+      const cornerBlocked = charBoxesScreen.some((b) => b.maxX > 0.82 && b.maxY > 0.72);
+      if (!cornerBlocked) {
+        const repMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(isNight ? "#4f3620" : "#7a5533"),
+          roughness: 0.86,
+        });
+        const repMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.28, 0.05), repMat);
+        repMesh.position.set(camera.position.x + 0.29, 0.50, camera.position.z - 0.95);
+        repMesh.rotation.y = -0.28;
+        scene.add(repMesh);
+      }
+    } else if (isKitchenSet) {
+      // Extreme bottom-left terracotta partition / sofa-arm corner edge in Kitchen (outer 9%-13% corner)
+      const cornerBlocked = charBoxesScreen.some((b) => b.minX < 0.18 && b.maxY > 0.70);
+      if (!cornerBlocked) {
+        const repMat = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(isNight ? "#6a3a28" : "#9e563c"),
+          roughness: 0.88,
+        });
+        const repMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.30, 0.06), repMat);
+        repMesh.position.set(camera.position.x - 0.28, 0.52, camera.position.z - 0.95);
+        repMesh.rotation.y = 0.24;
+        scene.add(repMesh);
+      }
+    }
+  }
+
+  // Place Characters (Metric RGBA Standee Cards OR Fallback Mannequins)
   const charMeshes = [];
-  for (const ch of characters) {
-    const meta = rosterMap[ch.id] || {};
-    const totalH = (meta.height_cm || 75) / 100.0;
+  for (const ce of charEntries) {
+    const { ch, viewInfo, flipX, totalH, cardW, cx, cy, cz } = ce;
     const headRadius = totalH * 0.155;
     const bodyHeight = totalH - headRadius * 2.0;
     const bodyRadius = totalH * 0.14;
 
     const group = new THREE.Group();
-    const dummyColor = new THREE.Color(ch.dummy_hex);
-    const cMat = new THREE.MeshStandardMaterial({
-      color: dummyColor,
-      roughness: 0.55,
-      emissive: dummyColor,
-      emissiveIntensity: 0.12,
-    });
+    let headMesh = null;
 
-    const torso = new THREE.Mesh(
-      new THREE.CylinderGeometry(bodyRadius * 0.88, bodyRadius, bodyHeight, 24),
-      cMat
-    );
-    torso.position.y = bodyHeight / 2;
-    group.add(torso);
+    if (useStandee && viewInfo?.file) {
+      const tex = await loadStandeeTexture("/standees/" + viewInfo.file);
+      if (tex) {
+        const cardGeo = new THREE.PlaneGeometry(cardW, totalH);
+        if (flipX) {
+          const uv = cardGeo.attributes.uv;
+          for (let k = 0; k < uv.count; k++) {
+            uv.setX(k, 1.0 - uv.getX(k));
+          }
+          uv.needsUpdate = true;
+        }
+        const cardMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissive: new THREE.Color(isNight ? 0x263244 : 0x554d42),
+          emissiveMap: tex,
+          emissiveIntensity: isNight ? 0.42 : 0.55,
+          roughness: 0.88,
+          metalness: 0.0,
+          transparent: true,
+          alphaTest: 0.18,
+          side: THREE.DoubleSide,
+        });
+        const cardMesh = new THREE.Mesh(cardGeo, cardMat);
+        cardMesh.position.y = totalH / 2;
+        group.add(cardMesh);
 
-    const head = new THREE.Mesh(new THREE.SphereGeometry(headRadius, 24, 18), cMat);
-    head.position.y = bodyHeight + headRadius;
-    group.add(head);
+        // Contact ground shadow disc strictly under feet
+        const shMesh = new THREE.Mesh(
+          new THREE.CircleGeometry(Math.max(0.08, cardW * 0.42), 20),
+          new THREE.MeshBasicMaterial({ color: 0x090807, transparent: true, opacity: 0.34, depthWrite: false })
+        );
+        shMesh.rotation.x = -Math.PI / 2;
+        shMesh.position.y = 0.005;
+        group.add(shMesh);
 
-    // Nose pointer cone oriented toward camera or center conversation point
-    const nose = new THREE.Mesh(
-      new THREE.ConeGeometry(headRadius * 0.28, headRadius * 0.65, 12),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
-    );
-    nose.rotation.x = Math.PI / 2;
-    nose.position.set(0, bodyHeight + headRadius, headRadius * 0.95);
-    group.add(nose);
+        headMesh = new THREE.Object3D();
+        headMesh.position.y = Math.max(0.05, totalH - headRadius);
+        group.add(headMesh);
+      }
+    }
 
-    const [cx, cy, cz] = ch.active_pos_3d;
+    if (!headMesh) {
+      const dummyColor = new THREE.Color(ch.dummy_hex);
+      const cMat = new THREE.MeshStandardMaterial({
+        color: dummyColor,
+        roughness: 0.55,
+        emissive: dummyColor,
+        emissiveIntensity: 0.12,
+      });
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(bodyRadius * 0.88, bodyRadius, bodyHeight, 24), cMat);
+      torso.position.y = bodyHeight / 2;
+      group.add(torso);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(headRadius, 24, 18), cMat);
+      head.position.y = bodyHeight + headRadius;
+      group.add(head);
+      headMesh = head;
+    }
+
     group.position.set(cx, cy, cz);
-    group.lookAt(cameraSpec.pos[0], cy, cameraSpec.pos[2]);
+    // Horizontal Y-axis billboard toward camera so character cards stay upright and never tilt
+    group.lookAt(camera.position.x, cy, camera.position.z);
     group.updateMatrixWorld(true);
     scene.add(group);
 
-    charMeshes.push({ ch, head, torso, totalH, headRadius, bodyHeight });
+    charMeshes.push({ ch, head: headMesh, totalH, cardW, headRadius, cx, cy, cz });
   }
 
   renderer.render(scene, camera);
 
-  // Compute 2D Head Bounding Boxes & Raycast Visibility Ratio
+  // Project 2D Head + Full-Body Bounding Boxes & Raycast Visibility Ratio
   const raycaster = new THREE.Raycaster();
   const projected = {};
+  const projectedBody = {};
 
   for (const item of charMeshes) {
     const headWorldPos = new THREE.Vector3();
@@ -235,7 +1088,20 @@ window.renderShotScene = function(payload) {
       maxY = Math.max(maxY, sy);
     }
 
-    // Raycast 5 sample points around head/upper-chest to detect furniture/wall occlusion
+    const hw = item.cardW * 0.5;
+    let bMinY = height, bMaxY = 0;
+    for (const bp of [
+      new THREE.Vector3(item.cx, item.cy, item.cz),
+      new THREE.Vector3(item.cx, item.cy + item.totalH, item.cz),
+      new THREE.Vector3(item.cx - hw, item.cy + item.totalH * 0.5, item.cz),
+      new THREE.Vector3(item.cx + hw, item.cy + item.totalH * 0.5, item.cz),
+    ]) {
+      const pt = bp.project(camera);
+      const sy = ((-pt.y + 1) / 2) * height;
+      bMinY = Math.min(bMinY, sy);
+      bMaxY = Math.max(bMaxY, sy);
+    }
+
     const sampleTargets = [
       headWorldPos,
       headWorldPos.clone().add(new THREE.Vector3(r * 0.5, 0, 0)),
@@ -269,21 +1135,45 @@ window.renderShotScene = function(payload) {
       visibility_ratio: Number((visibleHits / sampleTargets.length).toFixed(2)),
       screen_center_x: centerNormX,
     };
+    projectedBody[item.ch.id] = {
+      body_height_pct: Number((Math.max(0, bMaxY - bMinY) / height * 100).toFixed(1)),
+      visual_height_m: Number(item.totalH.toFixed(3)),
+    };
   }
 
-  return { projected };
+  return {
+    projected,
+    projectedBody,
+    usedCamera: {
+      pos: [Number(camera.position.x.toFixed(3)), Number(camera.position.y.toFixed(3)), Number(camera.position.z.toFixed(3))],
+      lookAt: [Number(camLook.x.toFixed(3)), Number(camLook.y.toFixed(3)), Number(camLook.z.toFixed(3))],
+      fov: Number(camera.fov.toFixed(1)),
+      lens_mm: initCam.lens_mm || 35,
+    },
+  };
 };
 </script>
 </body>
 </html>`;
 
   const server = http.createServer((req, res) => {
-    if (req.url === "/three.module.js") {
+    const cleanUrl = (req.url || "/").split("?")[0];
+    if (cleanUrl === "/three.module.js") {
       res.writeHead(200, { "Content-Type": "application/javascript" });
       fs.createReadStream(threeModulePath).pipe(res);
-    } else if (req.url === "/three.core.js") {
+    } else if (cleanUrl === "/three.core.js") {
       res.writeHead(200, { "Content-Type": "application/javascript" });
       fs.createReadStream(threeCorePath).pipe(res);
+    } else if (cleanUrl.startsWith("/standees/")) {
+      const fname = path.basename(cleanUrl);
+      const fpath = path.join(standeesDir, fname);
+      if (fs.existsSync(fpath)) {
+        res.writeHead(200, { "Content-Type": "image/png" });
+        fs.createReadStream(fpath).pipe(res);
+      } else {
+        res.writeHead(404);
+        res.end("Not found");
+      }
     } else {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(html);
@@ -296,6 +1186,105 @@ window.renderShotScene = function(payload) {
       resolve({ server, url: `http://127.0.0.1:${addr.port}/` });
     });
   });
+}
+
+async function buildPreviewContactSheet(browser, epDir, previewItems, outPngPath) {
+  if (!previewItems.length) return;
+  const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  try {
+    const enriched = previewItems.map((it) => {
+      const startB64 = "data:image/png;base64," + fs.readFileSync(path.join(epDir, it.startRel)).toString("base64");
+      const endB64 = it.endRel
+        ? "data:image/png;base64," + fs.readFileSync(path.join(epDir, it.endRel)).toString("base64")
+        : null;
+      return { ...it, startB64, endB64 };
+    });
+
+    const dataUris = await page.evaluate(async (items) => {
+      const loadImg = (src) =>
+        new Promise((res) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.src = src;
+        });
+
+      const panelW = 340;
+      const panelH = 604;
+      const hdrH = 64;
+      const pad = 18;
+      const cells = [];
+      for (const it of items) {
+        if (it.mode === "B_BRIDGE_FIRST_LAST" && it.endB64) {
+          cells.push({ imgSrc: it.startB64, title: `${it.shotId} [START]`, sub: it.label, badge: "METHOD B (BRIDGE)", color: "#ffb74d" });
+          cells.push({ imgSrc: it.endB64, title: `${it.shotId} [END]`, sub: it.endLabel || it.label, badge: "BRIDGE END", color: "#ffb74d" });
+        } else {
+          cells.push({ imgSrc: it.startB64, title: `${it.shotId} [START]`, sub: it.label, badge: "METHOD A (SCALE LOCK)", color: "#69f0ae" });
+        }
+      }
+
+      const perPage = 8;
+      const out = [];
+      for (let p0 = 0; p0 < cells.length; p0 += perPage) {
+        const chunk = cells.slice(p0, p0 + perPage);
+        const cols = Math.min(4, Math.max(2, chunk.length));
+        const rows = Math.ceil(chunk.length / cols);
+        const cv = document.createElement("canvas");
+        cv.width = cols * panelW + (cols + 1) * pad;
+        cv.height = rows * (hdrH + panelH) + (rows + 1) * pad + 54;
+        const ctx = cv.getContext("2d");
+
+        ctx.fillStyle = "#12151c";
+        ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 22px Segoe UI, sans-serif";
+        const pageNum = Math.floor(p0 / perPage) + 1;
+        const totPages = Math.ceil(cells.length / perPage);
+        const pageTag = totPages > 1 ? ` [PAGE ${pageNum}/${totPages}]` : "";
+        ctx.fillText(`COMBO A+B: 3D METRIC STANDEE PRE-COMP & BRIDGE AI PREVIEW${pageTag}`, pad, 34);
+
+        for (let i = 0; i < chunk.length; i++) {
+          const c = chunk[i];
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const x = pad + col * (panelW + pad);
+          const y = 54 + pad + row * (hdrH + panelH + pad);
+
+          ctx.fillStyle = "#1e232e";
+          ctx.fillRect(x, y, panelW, hdrH + panelH);
+          ctx.fillStyle = c.color;
+          ctx.font = "bold 14px Segoe UI, sans-serif";
+          ctx.fillText(c.badge, x + 10, y + 20);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 15px Segoe UI, sans-serif";
+          ctx.fillText(c.title, x + 10, y + 40);
+          ctx.fillStyle = "#b8c2d6";
+          ctx.font = "12px Segoe UI, sans-serif";
+          ctx.fillText(c.sub.slice(0, 48), x + 10, y + 57);
+
+          const im = await loadImg(c.imgSrc);
+          ctx.drawImage(im, x, y + hdrH, panelW, panelH);
+        }
+        out.push(cv.toDataURL("image/png"));
+      }
+      return out;
+    }, enriched);
+
+    if (dataUris.length === 1) {
+      fs.writeFileSync(outPngPath, Buffer.from(dataUris[0].replace(/^data:image\/png;base64,/, ""), "base64"));
+      console.log(`✔ Preview sheet saved -> ${outPngPath}`);
+    } else {
+      const parsed = path.parse(outPngPath);
+      const savedPages = [];
+      for (let pi = 0; pi < dataUris.length; pi++) {
+        const pagePath = path.join(parsed.dir, `${parsed.name}_p${String(pi + 1).padStart(2, "0")}${parsed.ext}`);
+        fs.writeFileSync(pagePath, Buffer.from(dataUris[pi].replace(/^data:image\/png;base64,/, ""), "base64"));
+        savedPages.push(pagePath);
+      }
+      console.log(`✔ Preview sheets (${savedPages.length} pages) saved -> ${savedPages.join(", ")}`);
+    }
+  } finally {
+    await page.close();
+  }
 }
 
 async function updatePipelineGate(statePath, shotId, episodeGate = null) {
@@ -324,7 +1313,13 @@ async function main() {
   );
   const seriesSlug = cli.series || studioCfg.active_series;
   const seriesDir = path.join(WORKSPACE_ROOT, "series", seriesSlug);
-  const epDir = path.join(seriesDir, "episodes", cli.episode);
+  const epDir = cli.epDir ? path.resolve(cli.epDir) : path.join(seriesDir, "episodes", cli.episode);
+  const standeesDir = path.join(seriesDir, "assets", "standees");
+  const standeeManPath = path.join(standeesDir, "standee_manifest.json");
+  const standeeManifest = fs.existsSync(standeeManPath)
+    ? JSON.parse(fs.readFileSync(standeeManPath, "utf8"))
+    : null;
+  const effectiveMode = cli.mode === "standee" && standeeManifest ? "standee" : "dummy";
 
   const roomSpec = JSON.parse(
     fs.readFileSync(path.join(seriesDir, "assets", "world_3d", "apartment_unit_spec.json"), "utf8")
@@ -350,16 +1345,26 @@ async function main() {
     : (studioCfg.video_standards?.preview_resolution || [1920, 1080]);
   const poolSize = Math.max(1, Number(studioCfg.concurrency?.threejs_browser_tabs || 6));
 
-  const { server, url } = await startLocalThreeServer();
-  const browser = await chromium.launch({
-    headless: true,
-    args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"],
-  });
+  const targetShots = cli.only
+    ? sb.shots.filter((s) => cli.only.has(s.shot_id))
+    : sb.shots;
+  if (targetShots.length === 0) {
+    console.warn("No matching shots found.");
+    return;
+  }
+
+  const { server, url } = await startLocalThreeServer(standeesDir);
+  const launchArgs = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"];
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true, args: launchArgs });
+  } catch {
+    browser = await chromium.launch({ channel: "chrome", headless: true, args: launchArgs });
+  }
 
   try {
-    // Initialize Multi-Tab Worker Pool
     const pages = await Promise.all(
-      Array.from({ length: Math.min(poolSize, sb.shots.length + 3) }, async () => {
+      Array.from({ length: Math.min(poolSize, targetShots.length + 2) }, async () => {
         const p = await browser.newPage({ viewport: { width, height } });
         await p.goto(url, { waitUntil: "networkidle" });
         return p;
@@ -367,20 +1372,48 @@ async function main() {
     );
 
     const warnings = [];
+    const previewResults = new Array(targetShots.length);
+    const epOpenTxt = JSON.stringify(sb.shots[0] || {}).toLowerCase();
+    const isPostVaseBreakEp = /^ep0[2-9]|^ep1\d/i.test(cli.episode);
+    const epVaseAlreadyBroken =
+      epOpenTxt.includes("zero unbroken vase") ||
+      epOpenTxt.includes("already shattered") ||
+      epOpenTxt.includes("completely empty");
     let cursor = 0;
 
     async function workerLoop(page) {
-      while (cursor < sb.shots.length) {
+      while (cursor < targetShots.length) {
         const idx = cursor++;
-        const shot = sb.shots[idx];
+        const shot = targetShots[idx];
         const shotId = shot.shot_id;
+        const rz = (shot.room_zone || "").toLowerCase();
+        const csl = (shot.color_script_lighting || "").toUpperCase();
+        const isNight = rz.includes("night") || csl.includes("MIDNIGHT");
+        const pTxt = `${shot.raw_action_detail || ""} ${shot.prompts?.nano_banana_start_prompt || ""}`.toLowerCase();
+        const hasVaseProp = (shot.active_prop_ids || []).some((p) => String(p).toLowerCase().includes("binh_gom"));
+        const showCeladonVase =
+          (!isPostVaseBreakEp || hasVaseProp) &&
+          !epVaseAlreadyBroken &&
+          !pTxt.includes("completely empty") &&
+          !pTxt.includes("zero unbroken vase") &&
+          !pTxt.includes("shattered");
 
-        // Filter persistent props active at this shot
+        const hasSpeaker = shot.characters_left_to_right.some((c) => c.mouth_state === "speaking");
+        const hasCharTravel = shot.characters_left_to_right.some(
+          (c) => Array.isArray(c.end_pos_3d) && JSON.stringify(c.end_pos_3d) !== JSON.stringify(c.pos_3d)
+        );
+        const camMotion = shot.camera_3d?.camera_motion || "locked_static_wes_anderson";
+        const hasTabletopDelta = Boolean(shot.tabletop_props_end && shot.tabletop_props_end !== shot.tabletop_props);
+        const isMediumTableCloseup = Boolean(shot.medium_table_closeup || shot.camera_shot_type === "MACRO_INSERT");
+        const isBridgeB =
+          Boolean(shot.force_bridge_b) ||
+          (!hasSpeaker && (Boolean(shot.camera_3d_end) || camMotion !== "locked_static_wes_anderson" || hasCharTravel || hasTabletopDelta));
+        shot.combo_3d_mode = isBridgeB ? "B_BRIDGE_FIRST_LAST" : "A_SCALE_LOCK_START";
+
         const activeProps = (deltaData.persistent_props || []).filter(
           (p) => !p.cleaned_at_shot || p.cleaned_at_shot > shotId
         );
 
-        // Render START frame
         const startChars = shot.characters_left_to_right.map((c) => ({
           ...c,
           active_pos_3d: c.pos_3d,
@@ -393,24 +1426,36 @@ async function main() {
             roomSpec,
             characters: startChars,
             rosterMap,
+            standeeManifest,
             propsDelta: activeProps,
             cameraSpec: shot.camera_3d,
+            renderMode: effectiveMode,
+            isNight,
+            showCeladonVase,
+            setId: shot.set_id,
+            shotType: shot.camera_shot_type,
+            autoFramePortrait: !isMediumTableCloseup,
+            camOverride: null,
+            tabletopProps: shot.tabletop_props || null,
+            floorPropPreset: shot.floor_prop_preset || null,
+            mediumTableCloseup: isMediumTableCloseup,
           }
         );
         const startRel = `guides_3d/${shotId}_start_guide.png`;
         await page.screenshot({ path: path.join(epDir, startRel) });
 
-        // Render END frame (supporting slight character translation or dolly-in camera shift)
-        const endCam = { ...shot.camera_3d };
-        if (shot.camera_3d.camera_motion === "imperceptibly_slow_dolly_in") {
-          const [cx, cy, cz] = shot.camera_3d.pos;
-          const [lx, ly, lz] = shot.camera_3d.lookAt;
-          endCam.pos = [
-            cx + (lx - cx) * 0.12,
-            cy + (ly - cy) * 0.06,
-            cz + (lz - cz) * 0.12,
-          ];
+        // End camera builds seamlessly from auto-framed Start camera
+        const baseCam = startRes.usedCamera || shot.camera_3d;
+        let endCam = { ...baseCam };
+        if (shot.camera_3d_end) {
+          endCam = { ...shot.camera_3d_end };
+        } else if (camMotion !== "locked_static_wes_anderson") {
+          const [cx, cy, cz] = baseCam.pos;
+          const [lx, ly, lz] = baseCam.lookAt;
+          const factor = isBridgeB ? 0.22 : 0.12;
+          endCam.pos = [cx + (lx - cx) * factor, cy + (ly - cy) * (factor * 0.5), cz + (lz - cz) * factor];
         }
+
         const endChars = shot.characters_left_to_right.map((c) => ({
           ...c,
           active_pos_3d: c.end_pos_3d || c.pos_3d,
@@ -423,24 +1468,36 @@ async function main() {
             roomSpec,
             characters: endChars,
             rosterMap,
+            standeeManifest,
             propsDelta: activeProps,
-            cameraSpec: endCam,
+            cameraSpec: shot.camera_3d,
+            renderMode: effectiveMode,
+            isNight,
+            showCeladonVase,
+            setId: shot.set_id,
+            shotType: shot.camera_shot_type,
+            autoFramePortrait: false,
+            camOverride: endCam,
+            tabletopProps: shot.tabletop_props_end || shot.tabletop_props || null,
+            floorPropPreset: shot.floor_prop_preset || null,
+            mediumTableCloseup: isMediumTableCloseup,
           }
         );
         const endRel = `guides_3d/${shotId}_end_guide.png`;
         await page.screenshot({ path: path.join(epDir, endRel) });
 
-        // Validate Raycast Occlusion & Left-to-Right X Ordering
         let prevX = -1;
         for (const ch of shot.characters_left_to_right) {
           const bStart = startRes.projected[ch.id];
           const bEnd = endRes.projected[ch.id];
           ch.projected_head_bbox_start = bStart;
           ch.projected_head_bbox_end = bEnd;
+          ch.projected_body_height_pct_start = startRes.projectedBody?.[ch.id]?.body_height_pct;
+          ch.projected_body_height_pct_end = endRes.projectedBody?.[ch.id]?.body_height_pct;
 
           if (ch.mouth_state === "speaking" && bStart.visibility_ratio < 0.6) {
             warnings.push(
-              `[${shotId}] Speaker ${ch.handle_pascal} visibility_ratio=${bStart.visibility_ratio} (< 0.60 occluded by furniture/wall)`
+              `[${shotId}] Speaker ${ch.handle_pascal} visibility_ratio=${bStart.visibility_ratio} (< 0.60 occluded)`
             );
           }
           if (bStart.screen_center_x < prevX - 0.02) {
@@ -456,24 +1513,32 @@ async function main() {
           guide_start_png: startRel,
           guide_end_png: endRel,
         };
+
+        const lbl = shot.characters_left_to_right
+          .map((c) => `${c.canonical_code || c.id.replace("char_", "").toUpperCase()}:${c.projected_body_height_pct_start}%`)
+          .join(" ");
+        const endLbl = shot.characters_left_to_right
+          .map((c) => `${c.canonical_code || c.id.replace("char_", "").toUpperCase()}:${c.projected_body_height_pct_end}%`)
+          .join(" ");
+        previewResults[idx] = {
+          shotId,
+          mode: shot.combo_3d_mode,
+          startRel,
+          endRel,
+          label: lbl,
+          endLabel: endLbl,
+        };
       }
     }
 
     await Promise.all(pages.map((p) => workerLoop(p)));
 
-    // Render 3D Thumbnail Base Guides in parallel as well
-    const thumbs = sb.thumbnail_variants || [];
+    const thumbs = !cli.only || cli.withThumbs ? (sb.thumbnail_variants || []) : [];
     await Promise.all(
       thumbs.map(async (tv, i) => {
         const p = pages[i % pages.length];
         const focusChar = rosterMap[tv.focus_character_id]
-          ? [
-              {
-                id: tv.focus_character_id,
-                dummy_hex: "#FF007F",
-                active_pos_3d: [0.0, 0.0, -0.8],
-              },
-            ]
+          ? [{ id: tv.focus_character_id, dummy_hex: "#FF007F", active_pos_3d: [0.0, 0.0, -0.8] }]
           : [];
         await p.evaluate(
           (payload) => window.renderShotScene(payload),
@@ -483,8 +1548,14 @@ async function main() {
             roomSpec,
             characters: focusChar,
             rosterMap,
+            standeeManifest,
             propsDelta: deltaData.persistent_props || [],
             cameraSpec: tv.camera_3d,
+            renderMode: effectiveMode,
+            isNight: false,
+            showCeladonVase: true,
+            autoFramePortrait: true,
+            camOverride: null,
           }
         );
         const thumbGuideRel = `guides_3d/thumb_${tv.variant_id}_guide.png`;
@@ -492,10 +1563,19 @@ async function main() {
       })
     );
 
+    if (cli.previewSheet) {
+      await buildPreviewContactSheet(
+        browser,
+        epDir,
+        previewResults.filter(Boolean),
+        path.join(guidesDir, "preview_3d_combo_ab.png")
+      );
+    }
+
     fs.writeFileSync(sbPath, JSON.stringify(sb, null, 2), "utf8");
 
     const statePath = path.join(epDir, ".harness", "pipeline_state.json");
-    if (fs.existsSync(statePath)) {
+    if (fs.existsSync(statePath) && !cli.only) {
       for (const s of sb.shots) {
         await updatePipelineGate(statePath, s.shot_id);
       }
@@ -504,7 +1584,7 @@ async function main() {
 
     const elapsed = ((Date.now() - t0) / 1000).toFixed(2);
     console.log(
-      `✔ Stage 2 BLOCKOUT_3D_READY: Rendered ${sb.shots.length * 2} shot guides + ${thumbs.length} thumbnail guides across ${pages.length} parallel WebGL tabs in ${elapsed}s`
+      `✔ Stage 2 BLOCKOUT_3D_READY (${effectiveMode}): Rendered ${targetShots.length * 2} shot guides + ${thumbs.length} thumbnail guides across ${pages.length} tabs in ${elapsed}s`
     );
     if (warnings.length > 0) {
       console.warn("⚠ Spatial Advisories:\n  " + warnings.join("\n  "));

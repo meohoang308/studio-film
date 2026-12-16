@@ -68,7 +68,14 @@
       "preserve_raw_veo_color_100pct": true
     },
     "uniform_color_grade_css": "none",
-    "disable_empty_room_lab_bleaching": true
+    "disable_empty_room_lab_bleaching": true,
+    "bridge_ai_continuous_camera": {
+      "enabled": true,
+      "max_bridges_per_episode": 4,
+      "bridge_duration_bucket_sec": 4,
+      "trimmed_bridge_duration_sec": 2.1,
+      "enable_3layer_diorama_depth": true
+    }
   },
   "paths": {
     "series_root": "series",
@@ -122,6 +129,23 @@
               "cdp_url": "http://127.0.0.1:9225",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-3",
               "project_url": "https://flow.google.com/u/1/project/36b27347-34c3-4d09-951d-17c7fb32fdbc",
+              "enabled": true
+            },
+            {
+              "id": "acc_qt",
+              "expected_email": "quytat.qt@gmail.com",
+              "label": "quytat.qt@gmail.com (port 9226)",
+              "tier": "ultra",
+              "has_video_watermark": false,
+              "cdp_url": "http://127.0.0.1:9226",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-QT",
+              "project_url": "https://flow.google.com/project/fa996a02-af5b-4dcf-8203-df800444affb",
+              "project_urls": [
+                "https://flow.google.com/project/fa996a02-af5b-4dcf-8203-df800444affb",
+                "https://flow.google.com/project/68629459-0a74-4151-acf8-52c446c95765",
+                "https://flow.google.com/project/3b19b81f-d490-4872-ab04-fddb37f8580f"
+              ],
+              "manual_only": true,
               "enabled": true
             }
           ],
@@ -199,15 +223,15 @@
             "max_frames_cap": 129,
             "i2v_steps": 4,
             "i2v_split_step": 2,
-            "i2v_cfg": 1.0,
-            "i2v_shift": 5.0,
+            "i2v_cfg": 1,
+            "i2v_shift": 5,
             "i2v_sampler": "euler",
             "i2v_scheduler": "simple",
             "s2v_steps_fast": 4,
-            "s2v_cfg_fast": 1.0,
+            "s2v_cfg_fast": 1,
             "s2v_steps_quality": 20,
-            "s2v_cfg_quality": 6.0,
-            "s2v_shift": 8.0,
+            "s2v_cfg_quality": 6,
+            "s2v_shift": 8,
             "s2v_sampler_fast": "euler",
             "s2v_sampler_quality": "uni_pc",
             "s2v_scheduler": "simple",
@@ -292,7 +316,7 @@
         "local-cv-qc": {
           "description": "Zero-token Dual-GPU (GTX 1080 Ti SM 6.1 + Dell 7760 RTX A4000 8GB SM 8.6) OpenCV + FFmpeg freeze/silence/True-Peak + PhoWhisper ASR + DINOv2 clay-drift + OWLv2 object-count + 4x4 visual strips (100% untouched raw Veo video color)",
           "enable_lab_histogram_match": false,
-          "temporal_fps_sample": 2.0,
+          "temporal_fps_sample": 2,
           "tail_artifact_window_sec": 0.45
         }
       }
@@ -342,27 +366,27 @@
       "max_vram_mb": 3800,
       "diffusion_steps": 20,
       "cfg_rate": 0.7,
-      "length_adjust": 1.0,
+      "length_adjust": 1,
       "enable_whisper_asr_qc": true,
       "asr_engine": "phowhisper-medium",
       "phowhisper_model_id": "vinai/PhoWhisper-medium",
       "asr_min_word_overlap": 0.72,
       "asr_max_len_ratio": 1.55,
-      "min_vocal_snr_db": 2.0,
+      "min_vocal_snr_db": 2,
       "qc_cache_dir": ".tools/qc_models",
       "whisper_model": "small",
       "whisper_compute_type": "int8"
     },
     "dialogue_target_lufs": -15.5,
     "music_bed_base_db": -18.5,
-    "music_bed_ducked_db": -27.0,
+    "music_bed_ducked_db": -27,
     "duck_fade_ms": 150,
-    "room_tone_db": -36.0,
-    "sfx_peak_ceiling_db": -18.0,
-    "final_youtube_lufs": -14.0,
-    "final_true_peak_dbtp": -1.0,
+    "room_tone_db": -36,
+    "sfx_peak_ceiling_db": -18,
+    "final_youtube_lufs": -14,
+    "final_true_peak_dbtp": -1,
     "safe_playback_rate_min": 0.94,
-    "safe_playback_rate_max": 1.0
+    "safe_playback_rate_max": 1
   },
   "vision_physics_qc": {
     "enabled": true,
@@ -370,14 +394,14 @@
     "qc_cache_dir": ".tools/qc_models",
     "max_vram_mb": 3800,
     "sample_fracs": [
-      0.0,
+      0,
       0.25,
       0.5,
       0.75,
       0.96
     ],
     "f0_mae_max_native": 9.5,
-    "f0_mae_max_360p_upscaled": 22.0,
+    "f0_mae_max_360p_upscaled": 22,
     "enable_dinov2_clay_drift": true,
     "dinov2_model_id": "facebook/dinov2-small",
     "dinov2_warn_cosine": 0.76,
@@ -387,8 +411,8 @@
     "owlv2_score_threshold": 0.26,
     "enable_mouth_activity_check": true,
     "enable_ffmpeg_freeze_silence": true,
-    "freeze_min_duration_sec": 2.0,
-    "silence_noise_db": -38.0,
+    "freeze_min_duration_sec": 2,
+    "silence_noise_db": -38,
     "max_silence_ratio_spoken": 0.78,
     "export_visual_audit_strips": true
   },

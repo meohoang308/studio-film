@@ -25,3 +25,13 @@ Use this series-dedicated skill alongside `.agents/skills/01a-series-twist-write
    - **Khóa Ngôn Ngữ 100% Giọng Hà Nội (Cấm Lai Miền Nam & Cấm IN HOA Gào Thét)**:
      - Tuyệt đối KHÔNG dùng từ địa phương miền Nam trong thoại (`má ơi`, `tía ơi`, `ủa`, `anh xám coi`, `coi kìa`, `nghen`, `hông`, `dữ vậy`, `bả`, `ổng`, `tui`, `chời ơi`, `bộ tưởng`) — vì Google Omni 1.2 sẽ tự động nhảy sang giọng Sài Gòn ở các cảnh cuối! Luôn dùng khẩu ngữ miền Bắc thuần (`Ối mẹ ơi`, `Ối giời ơi`, `Ơ kìa`, `Ơ sao`, `Anh Xám nhìn này`).
      - Tuyệt đối KHÔNG viết **IN HOA CẢ CÂU** (`>= 4` chữ viết hoa liên tiếp) và cấm các tính từ gào thét (`frantic`, `panicked`, `hyped`, `screaming`, `yelling`) khiến AI vỡ phôi giọng; viết chữ thường chuẩn chính tả kèm dấu `!` và sắc thái `"sounding startled, urgent, and expressive"` để giữ nguyên giọng Hà Nội đồng nhất từ đầu đến cuối tập.
+
+## 3. Khóa Logic Kịch Bản & Bảng Xưng Hô Gia Đình 802
+- **Bảng quan hệ chuẩn căn hộ 802** (cấm dùng nhầm trong thoại & phụ đề):
+  - `Bà Tròn <-> Mẹ Vuông` = **mẹ chồng – nàng dâu** (**CẤM** gọi cuộc cãi vã giữa hai người là `"bà cháu"`).
+  - `Bà Tròn <-> Cục Bột` = **bà nội – cháu trai** (`"bà cháu"` CHỈ dùng khi nói về Bà Tròn và Cục Bột).
+  - `Bà Tròn <-> Bố Còi` = **mẹ – con trai**.
+  - `Mẹ Vuông <-> Bố Còi` = **vợ – chồng**.
+- **Luật động cơ & đạo cụ tách biệt**:
+  - Mọi pha Mướp Cam phá đám bắt buộc có **mục tiêu rõ ràng** (đòi lại đệm cừu, đuổi phe Bà Tròn/Cậu Vàng, đổ tội để giữ suất súp thưởng) — cấm viết `"cãi nhau chơi"`.
+  - Khi bàn ăn có nhiều món song song (ví dụ **bát cháo trắng** của Cục Bột vs **đĩa bò kho** sau bình trà của Bố Còi), thoại phải gọi đích danh món riêng — cấm dùng từ mơ hồ như `"chấm ké"`, và cảnh cắm nhầm phải mô tả rõ người cầm bút đang quay mặt cãi nhau chứ không nhìn thẳng xuống bát.

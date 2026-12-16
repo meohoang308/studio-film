@@ -101,10 +101,12 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
     series_slang_json = sdir / "assets" / "characters" / "vn_slang_guardrails.json"
     banned_patterns = list(BANNED_TRANSLATIONESE)
     banned_southern_patterns: list[str] = []
+    banned_logic_antipatterns: list[dict[str, str]] = []
     if series_slang_json.exists():
         sdata = json.loads(series_slang_json.read_text(encoding="utf-8"))
         banned_patterns.extend(sdata.get("banned_phrases", []))
         banned_southern_patterns.extend(sdata.get("banned_southern_dialect_triggers", []))
+        banned_logic_antipatterns.extend(sdata.get("banned_logic_and_kinship_antipatterns", []))
 
     shot_id_set = {s.shot_id for s in sb.shots}
     phases_seen = set()
@@ -113,6 +115,7 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
     pre_silence_hits = 0
     consec_flat_single = 0
     max_consec_flat_single = 0
+    untranslated_en_sub_count = 0
 
     for shot in sb.shots:
         phases_seen.add(shot.narrative_phase)
@@ -139,6 +142,29 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
                         errors.append(
                             f"[{shot.shot_id}] [Dialect-Lock] {ch.handle_pascal} contains Southern dialect trigger '{dpat}' (hijacks Omni accent): '{ch.dialogue_vi}'"
                         )
+                for lrule in banned_logic_antipatterns:
+                    lpat = lrule.get("pattern", "")
+                    if lpat and re.search(lpat, lower_line):
+                        errors.append(
+                            f"[{shot.shot_id}] [Story-Logic] {ch.handle_pascal}: {lrule.get('reason', lpat)} — '{ch.dialogue_vi}'"
+                        )
+                if re.search(r"\bbà cháu\b", lower_line):
+                    present_ids = {c.id for c in shot.characters_left_to_right}
+                    if ("char_ba_tron" in present_ids and "char_me_vuong" in present_ids) or (
+                        "char_cuc_bot" not in present_ids
+                    ):
+                        errors.append(
+                            f"[{shot.shot_id}] [Kinship-Logic] {ch.handle_pascal} uses 'bà cháu' when Mom+Grandma are paired (use 'mẹ chồng nàng dâu' unless strictly Grandma+Toddler): '{ch.dialogue_vi}'"
+                        )
+                if ch.dialogue_en_sub:
+                    lower_en_sub = ch.dialogue_en_sub.lower()
+                    for dpat in banned_southern_patterns:
+                        if re.search(dpat, lower_en_sub):
+                            errors.append(
+                                f"[{shot.shot_id}] [Sub-Dialect-Lock] {ch.handle_pascal} dialogue_en_sub contains leaked Southern word '{dpat}': '{ch.dialogue_en_sub}'"
+                            )
+                    if ch.dialogue_en_sub.strip() == ch.dialogue_vi.strip():
+                        untranslated_en_sub_count += 1
                 caps_words = [
                     w for w in ch.dialogue_vi.split()
                     if len(re.sub(r"[^\wÀ-ỹ]", "", w, flags=re.UNICODE)) >= 2 and w.isupper()
@@ -196,10 +222,15 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
         errors.append(
             f"[01c] Rushed Episode Pacing: Episode only has {len(sb.shots)} shots (minimum {min_shots} required)"
         )
-    silent_ratio = silent_shots / max(1, len(sb.shots))
+    silent_bridge_count = sum(
+        1
+        for rs in raw_sb.get("shots", [])
+        if isinstance(rs.get("bridge_transition"), dict) and rs["bridge_transition"].get("enabled")
+    )
+    silent_ratio = (silent_shots + silent_bridge_count) / max(1, len(sb.shots) + silent_bridge_count)
     if silent_ratio < min_silent_ratio:
         errors.append(
-            f"[01c] Lack of Cinematic Breathing Room: Only {silent_shots}/{len(sb.shots)} ({silent_ratio:.0%}) silent shots (min {min_silent_ratio:.0%})"
+            f"[01c] Lack of Cinematic Breathing Room: Only {silent_shots}+{silent_bridge_count} bridges/{len(sb.shots)+silent_bridge_count} ({silent_ratio:.0%}) silent shots (min {min_silent_ratio:.0%})"
         )
     if pre_silence_hits < 1:
         errors.append("[01c/05b] Missing mandatory Tactical Pre-Impact Dead Silence (>= 0.8s) before climax/impact beat")
@@ -228,10 +259,24 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
             if val not in shot_id_set:
                 errors.append(f"[03c] chekhov_twist_tracker.{fld}='{val}' not found in episode shots")
 
-    # Check narrative structure
+    # Check narrative structure & Mandatory End-of-Episode Twist / Cliffhanger Placement (ALL Episodes, Part A & Part B!)
     for required_phase in ("cold_open", "false_bottom_twist", "true_payoff_cliffhanger"):
         if required_phase not in phases_seen:
-            errors.append(f"[01a] Episode missing mandatory narrative_phase '{required_phase}' (Double-Bottom Twist rule)")
+            errors.append(f"[01a-END-TWIST-REQUIRED] Episode missing mandatory narrative_phase '{required_phase}' (Double-Bottom Twist rule)")
+
+    if sb.shots:
+        last_two = sb.shots[-2:] if len(sb.shots) >= 2 else sb.shots[-1:]
+        if not any(s.narrative_phase == "true_payoff_cliffhanger" for s in last_two):
+            errors.append(
+                f"[01a-END-TWIST-REQUIRED] Episode ends flat ({[s.narrative_phase for s in last_two]}): "
+                f"at least one of the final 2 shots MUST be 'true_payoff_cliffhanger' (applies to BOTH Part A and Part B)!"
+            )
+        twist_indices = [i for i, s in enumerate(sb.shots) if s.narrative_phase == "false_bottom_twist"]
+        payoff_indices = [i for i, s in enumerate(sb.shots) if s.narrative_phase == "true_payoff_cliffhanger"]
+        if twist_indices and payoff_indices and min(twist_indices) > max(payoff_indices):
+            errors.append(
+                "[01a-END-TWIST-REQUIRED] 'false_bottom_twist' must appear before 'true_payoff_cliffhanger' in the episode arc!"
+            )
 
     # Check Clue Ledger touch linkage
     clue_map = {c.clue_id: c for c in ledger.clues}
@@ -244,9 +289,16 @@ def audit_episode_story(series_slug: str, episode_id: str) -> list[str]:
         if len(payoff_clue.touches) < 1:
             errors.append(f"[01a] Clue '{payoff_clue.clue_id}' has 0 recorded touches in clue_ledger.json")
 
-    # Check 0.5s Hard-Cut Cliffhanger
+    # Check 0.5s Hard-Cut Cliffhanger & Hook Question
     if not (0.3 <= sb.cliffhanger.hard_cut_before_resolution_sec <= 0.8):
-        errors.append("[01a] Cliffhanger hard_cut_before_resolution_sec must be around 0.5s (0.3s–0.8s)")
+        errors.append("[01a-END-TWIST-REQUIRED] Cliffhanger hard_cut_before_resolution_sec must be around 0.5s (0.3s–0.8s)")
+    if len((sb.cliffhanger.hook_question_for_next_ep or "").strip()) < 10:
+        errors.append("[01a-END-TWIST-REQUIRED] Missing or too-short cliffhanger.hook_question_for_next_ep (min 10 chars)")
+
+    if untranslated_en_sub_count > 0:
+        console.print(
+            f"[yellow]⚠ [{episode_id}] {untranslated_en_sub_count} spoken line(s) have dialogue_en_sub == dialogue_vi (translate EN subs before final YT pack).[/yellow]"
+        )
 
     if not errors:
         for shot in sb.shots:

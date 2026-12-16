@@ -61,3 +61,8 @@
   - *Symptom*: Standing Bo Coi in ep02_sc01_sh09 inflated to 33.5% frame height (head towering above the silver refrigerator at y=0.379 vs 25.7% / y=0.439 in sh01-sh03); Muop Cam in multi-hop shots sh20-sh25 lost canonical pear shape; grid contact sheets lacked cell borders so dark top headers touched adjacent bottom edges.
   - *Root Cause*: 1) Anchoring standing human edits off kneeling shots (sh05) + 16:9 ref sheets while placing target reach props near the ceiling; 2) multi-hop chaining off chair-climb shots (sh19); 3) 04d QC previously lacked standing-human height bboxes, fridge-horizon ceilings, and Muop pear-ratio checks.
   - *Crystallized Skill*: `.agents/skills/learned-cross-shot-cast-scale-and-silhouette-qc/SKILL.md`
+
+- **[2026-12-14 | learned-script-logic-kinship-and-causality-gate]** (shared)
+  - *Symptom*: Episode 2 Scene 2 had contradictory prank motivation ('lập công chuộc tội' + 'cho bà cháu cãi nhau chơi'), mislabeled Grandma-vs-Mom as 'bà cháu', had Mom dip a pen into dark beef sauce while looking straight at white porridge, and used ambiguous 'chấm ké'.
+  - *Root Cause*: Gate 1 audited syllables and slang only, without checking character self-interest logic, kinship accuracy, sightline plausibility, or separate-prop clarity.
+  - *Crystallized Skill*: `.agents/skills/learned-script-logic-kinship-and-causality-gate/SKILL.md`

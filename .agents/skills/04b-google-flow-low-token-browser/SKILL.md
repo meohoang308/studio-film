@@ -46,12 +46,29 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
    - **Speaking Shots -> Strict 2-Chip `Thành phần` (`Ingredients`) + Exact `KF_<SID>` Rename/AssetKey Match**:
      - Rename every approved Start-Frame in Flow to `KF_<SID>` (or match strictly by exact `assetKey` / uploaded `KF_<SID>.png` — NEVER search ambiguous auto-titles like `"Tabby cat..."` which collide across multiple cards!).
      - Attach **ONLY `["KF_<SID>", "VOICE_<SPEAKER>"]`** (`chipCount === 2` verified before clicking `Bắt đầu tạo`!). **NEVER** attach 16:9 `REF_<CHAR>` in Phase 2.
-     - Every Phase 2 video prompt MUST include `STRICT START-FRAME & SCALE LOCK`, `3D stylized soft-matte clay and designer vinyl toy caricature animation, strictly ZERO photorealism, NO real animal fur, NO live-action human skin`, `SOLO SINGLE-CHARACTER FRAME` (when 1 char), and **ZERO metric numbers (`42cm`, `1:3`)**.
-   - **Mandatory Post-Video Audit Gate**: Run `verify_continuity_gate.py --mode video` (which verifies Frame-0 & Mid-Frame MAE against `*_start.png` and builds `dist/video_qc_contact_sheet.png`) and visually confirm `0` live-action frames and `0` burned-in text BEFORE running Remotion NLE!
+     - Every Phase 2 video prompt (`<= 1,850 chars`, `03g`) MUST include `STRICT START-FRAME & SCALE LOCK`, `12fps stop-motion animation filmed on twos, hand-sculpted matte plasticine clay miniature (chalky matte texture, visible thumbprints, zero specular highlights, zero CGI sheen, zero real fur/skin)`, `SOLO SINGLE-CHARACTER FRAME` (when 1 char), and **ZERO metric numbers (`42cm`, `1:3`)**.
+   - **Asynchronous Cloud-to-Local Streaming GPU Sidecar (ON by default in `--phase videos`, disable via `--no-stream-postproc`)**:
+     - Whenever `--phase videos` runs, `flow_browser_zero_token.mjs` spawns one persistent local GPU sidecar (`scripts/stream_shot_postproc.py --daemon`, `<= 1.8–3.8 GB` Peak VRAM on Dell 7760 8GB & GTX 1080 Ti 11GB).
+     - Each downloaded `_raw.mp4` / `_bridge_raw.mp4` is dispatched non-blockingly (`0ms` wait on browser workers) to run per-shot `04d` Video QC + dead-silence check + FFmpeg untouched trim + `BS-RoFormer` + `RVC v2 40kHz (RMVPE)` + live CPU `faster-whisper-small` ASR verification concurrently while Google Flow renders subsequent clips!
+     - Any clip failing visual QC, dead-silence, or severe ASR divergence is deleted and **re-queued immediately onto the active Flow pool** (up to `--max-stream-rerolls 2`, automatically engaging `04e` Hybrid Frames fallback on `[04d-F0-REFRAME]`), and all passing clips write `audio_tts/.stream_postproc_cache.json` + `.vc_sha1_cache.json` so Stage 5 `score_episode_audio.py` hits `0.00s` stream-cache!
+   - **Mandatory Post-Video Audit Gate**: Run `verify_perceptual_and_master_qc.py --episode <ep_id> --mode video` (which verifies Frame-0 MAE, DINOv2 clay stability, OWLv2 prop/bipedal checks, `[04d-CAT-ZOOM]`, `[04d-SPECULAR-CLAY]`, and stamps `.harness/VIDEO_QC_PASS.flag`) BEFORE running `score_episode_audio.py` or Remotion NLE!
 
 ---
 
-## 2. Emergency Fallback Channel (`browser` Subagent `Model="flash"`)
+## 2. Dec 2026 Google Flow DOM & Single-Account 3-Project Parallelism (`--projects 3`)
+1. **Mandatory `flow-settings-dialog` Direct-Studio Switch Guard (`ensureDirectStudioMode()`)**:
+   - New Google Flow accounts default to **Flow Agent mode** (`Sử dụng Tác nhân Flow mới = true`, which hides `settings-trigger-button` and forces `16:9 x2` + `Confirm Always`) and may default to **`Trả về video không có âm thanh = true`** (which silently mutes all Phase 2 videos!).
+   - Before every session, `flow_browser_zero_token.mjs` MUST open `flow-settings-dialog` and toggle OFF: `Sử dụng Tác nhân Flow mới`, `Trả về video không có âm thanh`, and (on Ultra accounts) `Hình mờ có thể nhìn thấy`.
+2. **Updated Dec 2026 Flow Selectors**:
+   - Asset picker popover: target `<flow-add-menu-popover-content>` directly (dismiss `flow-change-log-modal` / tooltips that otherwise occupy `.cdk-overlay-pane[0]`).
+   - Do NOT truncate gallery scans to `.slice(0, 24)` — left sidebar `40x40` `/asb/` thumbnails consume early slots; match strictly by `base(img.src)`.
+   - Video model & duration controls: silent/BRIDGE `Khung hình` clips at `720p` use **`Veo 3.1 - Lite`** (`4 giây / 6 giây / 8 giây` buttons), while dialogue clips use **`Omni 1.2 Flash`** (`720p`) with duration range slider `<input type="range" aria-label="Độ dài">` where `value = seconds - 3` (e.g., `8s -> 5`).
+3. **Single-Account Multi-Project Pool (`--projects 3 --only-accounts <id>`)**:
+   - A single high-credit Google AI Ultra account (e.g., `acc_qt` on isolated profile `Chrome-Flow-Studio-QT`, port `9226`) can run **3 parallel `/project/<uuid>` tabs** (`ensureMultiProjectPages()`) guarded by a per-browser UI mutex (`withBrowserUiLock()`) + periodic `page.bringToFront()` to prevent Chrome background-tab throttling while executing 3x concurrent renders cleanly.
+
+---
+
+## 3. Emergency Fallback Channel (`browser` Subagent `Model="flash"`)
 Use ONLY if DOM selectors on `flow.google.com` change and need live inspection:
 1. Force `Model="flash"`, max `8–9` shots per lot, zero `take_screenshot` polling, and NEVER touch `textarea.g-recaptcha-response` (target strictly `div.ProseMirror[aria-label="Bạn muốn tạo những gì?"]`).
 2. Once the updated selector is identified, patch `scripts/flow_browser_zero_token.mjs` immediately so batch rendering stays on **CDP Port `9222` (`0` tokens)**.

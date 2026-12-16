@@ -101,6 +101,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=None, help="Override Flow Pro worker count (default 2 for Pro, 1 for Ultra)")
     parser.add_argument("--max-retries", type=int, default=2, help="Max automated 04d QC reroll rounds per stage")
     parser.add_argument("--skip-pro-draft", action="store_true", help="Skip Pro-Draft video stage and pass --skip-pro-draft-gate on Ultra Final")
+    parser.add_argument("--no-stream-postproc", action="store_true", help="Disable async local GPU streaming QC/RVC sidecar during Flow video rendering")
     parser.add_argument("--skip-master-qc", action="store_true", help="Skip Gate 4 master sharpness/bt709 QC check")
     parser.add_argument("--from-stage", choices=PIPELINE_STAGES, default=None, help="Resume pipeline starting at this stage")
     parser.add_argument("--to-stage", choices=PIPELINE_STAGES, default=None, help="Stop pipeline after completing this stage")
@@ -148,6 +149,8 @@ def main() -> None:
             cmd.extend(["--workers", str(args.workers)])
         if stage_name == "ultra-final" and args.skip_pro_draft:
             cmd.append("--skip-pro-draft-gate")
+        if stage_name in ("pro-draft", "ultra-final") and args.no_stream_postproc:
+            cmd.append("--no-stream-postproc")
         if args.dry_run:
             cmd.append("--dry-check")
         return cmd

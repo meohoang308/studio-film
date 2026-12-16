@@ -168,8 +168,9 @@ def run_owlv2_pass(
     dtype: torch.dtype,
     threshold: float,
     out_clips: Dict[str, Dict[str, Any]],
+    dog_min_ar: float = 1.44,
 ) -> Tuple[str, float]:
-    """Counts physical props/cast per sampled frame using zero-shot OWLv2 + class-wise NMS."""
+    """Counts physical props/cast per sampled frame using zero-shot OWLv2 + checks bipedal dog h/w ratio."""
     from transformers import Owlv2ForObjectDetection, Owlv2Processor
 
     processor = None
@@ -187,7 +188,10 @@ def run_owlv2_pass(
 
         for clip in clips:
             sid = clip["shot_id"]
+            check_bipedal_dog = bool(clip.get("check_bipedal_dog", False))
             expected: Dict[str, int] = {k: int(v) for k, v in (clip.get("expected_counts") or {}).items() if int(v) > 0}
+            if check_bipedal_dog and "dog" not in expected:
+                expected["dog"] = 1
             if not expected:
                 continue
             frame_paths = [Path(p) for p in clip.get("frame_paths", []) if Path(p).exists()]
@@ -203,6 +207,8 @@ def run_owlv2_pass(
             text_queries = [[QUERY_MAP[k] for k in keys]]
             frame_counts: List[Dict[str, int]] = []
             max_scores_by_label: Dict[str, List[float]] = {k: [] for k in keys}
+            dog_ars: List[float] = []
+            dog_h_pcts: List[float] = []
 
             # Process 1 frame at a time to keep Peak VRAM <= ~1.0 GB (fp16) / ~1.8 GB (fp32 GTX 1080 Ti)
             for p_img in picked:
@@ -246,6 +252,13 @@ def run_owlv2_pass(
                     counts_f[label_key] = len(kept)
                     for ki in kept:
                         max_scores_by_label[label_key].append(round(float(c_scores[ki]), 3))
+                    if label_key == "dog" and kept:
+                        top_i = kept[0]
+                        x1, y1, x2, y2 = c_boxes[top_i]
+                        bw = max(1.0, float(x2 - x1))
+                        bh = max(1.0, float(y2 - y1))
+                        dog_ars.append(round(bh / bw, 3))
+                        dog_h_pcts.append(round(bh / max(1.0, float(im.height)) * 100.0, 1))
                 frame_counts.append(counts_f)
 
             max_counts = {k: max((fc[k] for fc in frame_counts), default=0) for k in keys}
@@ -258,6 +271,9 @@ def run_owlv2_pass(
             min_exceed = min(2, len(picked))
             if "vase" in keys and expected.get("vase", 0) == 1 and exceed_frames.get("vase", 0) >= min_exceed:
                 anomalies.append(f"DUPLICATE_VASE:expected=1,max={max_counts['vase']}")
+            dog_min_ar_seen = min(dog_ars) if dog_ars else None
+            if check_bipedal_dog and dog_min_ar_seen is not None and dog_min_ar_seen < dog_min_ar:
+                anomalies.append(f"QUADRUPED_DOG:ar={dog_min_ar_seen:.2f}<{dog_min_ar:.2f}")
             entry = out_clips.setdefault(sid, {})
             entry["expected_counts"] = expected
             entry["owl_frame_counts"] = frame_counts
@@ -265,6 +281,10 @@ def run_owlv2_pass(
             entry["owl_min_counts"] = min_counts
             entry["owl_frames_exceeding"] = exceed_frames
             entry["owl_top_scores"] = {k: sorted(v, reverse=True)[:4] for k, v in max_scores_by_label.items() if v}
+            if dog_ars:
+                entry["owl_dog_ars"] = dog_ars
+                entry["owl_dog_min_ar"] = dog_min_ar_seen
+                entry["owl_dog_max_h_pct"] = max(dog_h_pcts)
             entry["owl_anomalies"] = anomalies
 
         peak_mb = round(torch.cuda.max_memory_allocated() / (1024 * 1024), 1) if dev == "cuda" else 0.0
@@ -287,6 +307,7 @@ def main() -> None:
     parser.add_argument("--dinov2-model", default="facebook/dinov2-small")
     parser.add_argument("--owlv2-model", default="google/owlv2-base-patch16-ensemble")
     parser.add_argument("--owl-threshold", type=float, default=0.26)
+    parser.add_argument("--dog-min-ar", type=float, default=1.44)
     parser.add_argument("--max-vram-mb", type=float, default=3800.0)
     parser.add_argument("--no-dinov2", action="store_true")
     parser.add_argument("--no-owlv2", action="store_true")
@@ -309,7 +330,7 @@ def main() -> None:
     owl_status, peak_owl_mb = ("disabled", 0.0)
     if not args.no_owlv2 and clips:
         owl_status, peak_owl_mb = run_owlv2_pass(
-            clips, args.owlv2_model, cache_dir, dev, dtype, args.owl_threshold, out_clips
+            clips, args.owlv2_model, cache_dir, dev, dtype, args.owl_threshold, out_clips, dog_min_ar=args.dog_min_ar
         )
 
     peak_total = max(peak_dino_mb, peak_owl_mb)

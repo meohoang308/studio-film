@@ -32,4 +32,8 @@ Guarantees **100% voice actor timbre consistency** across every turn in an episo
   ```powershell
   uv run python scripts/local_voice_timbre_lock.py --episode <ep_id>
   ```
+- **Asynchronous Streaming Mode (`scripts/stream_shot_postproc.py`)**:
+  - Automatically spawned as a persistent single-GPU JSONL daemon by `scripts/flow_browser_zero_token.mjs --phase videos` (default ON; opt-out via `--no-stream-postproc`), processing each clip on local GPU (`BS-RoFormer` + `RVC v2 40 kHz` + warm CPU `int8` `faster-whisper-small` ASR + untouched trim) while Google Flow renders remaining clips in the cloud (`~1.8 GB` Peak VRAM verified on RTX A4000 8GB, dynamic free-VRAM guard `< 1.8 GB` auto-unloads between stages).
+  - Writes `audio_tts/.stream_postproc_cache.json` + `.vc_sha1_cache.json` + `.harness/voice_timbre_lock_report.json` so Stage 5 `score_episode_audio.py` skips redundant FFmpeg extraction and RVC re-conversion (`0.00s` cache hit).
+  - Self-test without mutating episodes: `uv run python scripts/stream_shot_postproc.py --self-test`.
 - Inspects `.harness/voice_timbre_lock_report.json` for `peak_vram_mb <= 3800`, `duration_drift_ms <= 5.0`, `cos_ref_after`, `cos_ep_after`, intra-clip `F0` swing, and `faster-whisper` transcript similarity.

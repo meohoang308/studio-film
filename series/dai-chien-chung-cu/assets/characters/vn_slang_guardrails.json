@@ -23,6 +23,25 @@
     "\\bbộ tưởng\\b",
     "\\bmập địch\\b",
     "\\banh xám coi\\b",
-    "\\bcoi kìa\\b"
+    "\\bcoi kìa\\b",
+    "\\bcho mà coi\\b"
+  ],
+  "banned_logic_and_kinship_antipatterns": [
+    {
+      "pattern": "(gài bẫy|cho|giữa)\\s+bà cháu",
+      "reason": "Wrong kinship: Bà Tròn & Mẹ Vuông are 'mẹ chồng nàng dâu' (NEVER 'bà cháu' unless strictly referring to Bà Tròn + Cục Bột)."
+    },
+    {
+      "pattern": "\\bbà cháu\\s+(cãi nhau|tranh cãi|giận nhau|đấu khẩu)",
+      "reason": "Wrong kinship: Bà Tròn & Mẹ Vuông are 'mẹ chồng nàng dâu', not 'bà cháu'."
+    },
+    {
+      "pattern": "cãi nhau chơi",
+      "reason": "Aimless prank anti-pattern: every sabotage/scheme MUST state a concrete character gain/motivation."
+    },
+    {
+      "pattern": "chấm ké",
+      "reason": "Ambiguous prop-sharing verb ('chấm ké'): explicitly name the separate dish/container to prevent food cross-contamination confusion."
+    }
   ]
 }

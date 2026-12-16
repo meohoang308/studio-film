@@ -97,6 +97,9 @@ export const RenderArtifactsSchema = z.object({
   keyframe_end_png: z.string().nullable().optional(),
   raw_video_mp4: z.string().nullable().optional(),
   color_matched_mp4: z.string().nullable().optional(),
+  bridge_before_mp4: z.string().nullable().optional(),
+  bridge_duration_sec: z.number().optional(),
+  bridge_playback_rate: z.number().optional(),
   playback_rate: z.number().default(1.0),
   trim_end_sec: z.number().default(0.0),
 });
@@ -118,6 +121,7 @@ export const ShotSpecSchema = z.object({
     .enum([
       "OMNI_FLASH_DIALOGUE",
       "VEO_FAST_SILENT",
+      "VEO_BRIDGE_FIRST_LAST",
       "REMOTION_MOTION_STILL_0CREDIT",
       "REUSE_CACHED_VIDEO_0CREDIT",
     ])

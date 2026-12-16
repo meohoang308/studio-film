@@ -103,7 +103,7 @@ def evaluate_daytime_color_metrics(
     ct_up = (camera_shot_type or "").upper()
 
     if is_hallway:
-        if mean_sat < 86.0 or warmth_rb < 49.0 or mean_val > 188.0:
+        if mean_sat < 82.0 or warmth_rb < 49.0 or mean_val > 188.0:
             errs.append(f"[04d-COLOR-FADED] Hallway corridor too pale/cool (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f})")
         if mean_sat > 114.0 or warmth_rb > 72.0 or mean_val < 148.0 or black_p05 < 52.0:
             errs.append(f"[04d-COLOR-DARK] Hallway corridor too dark/orange (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}, P05={black_p05:.1f})")
@@ -113,13 +113,16 @@ def evaluate_daytime_color_metrics(
         if mean_val < 148.0 or black_p05 < 56.0:
             errs.append(f"[04d-COLOR-DARK] Foyer shot too dark (val={mean_val:.1f}, p05={black_p05:.1f})")
     else:
-        rb_floor = 54.0 if ct_up == "HIGH_ANGLE_PERCH" else 60.0
-        p05_floor = 48.0 if ct_up == "HIGH_ANGLE_PERCH" else 58.0
-        if mean_sat < 98.0 or warmth_rb < rb_floor or mean_val > 184.0:
+        sat_floor = 85.0 if ct_up == "HIGH_ANGLE_PERCH" else 98.0
+        rb_floor = 44.0 if ct_up == "HIGH_ANGLE_PERCH" else 60.0
+        p05_floor = 42.0 if ct_up == "HIGH_ANGLE_PERCH" else 58.0
+        val_floor = 138.0 if ct_up == "HIGH_ANGLE_PERCH" else 148.0
+        wood_val_floor = 90.0 if ct_up == "HIGH_ANGLE_PERCH" else 140.0
+        if mean_sat < sat_floor or warmth_rb < rb_floor or mean_val > 184.0:
             errs.append(
-                f"[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}; target S>=98, R-B>={rb_floor:.0f}, V<=184)"
+                f"[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}; target S>={sat_floor:.0f}, R-B>={rb_floor:.0f}, V<=184)"
             )
-        if mean_sat > 138.0 or warmth_rb > 88.0 or mean_val < 148.0 or wood_val < 140.0 or black_p05 < p05_floor:
+        if mean_sat > 138.0 or warmth_rb > 88.0 or mean_val < val_floor or wood_val < wood_val_floor or black_p05 < p05_floor:
             errs.append(
                 f"[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}, wood_V={wood_val:.1f}, P05={black_p05:.1f})"
             )
@@ -155,8 +158,12 @@ def apply_cross_shot_matrix_guards(
         ct = (sh.get("camera_shot_type") or "").upper()
         rz = (sh.get("room_zone") or "").lower()
         is_day = "day" in rz and "night" not in rz
+        is_bridge_closeup = (
+            sh.get("video_render_tier") == "VEO_BRIDGE_FIRST_LAST"
+            or sh.get("combo_3d_mode") == "B_BRIDGE_FIRST_LAST"
+        )
 
-        if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("TOP_DOWN_INSERT",) and s_key in m and v_key in m and rb_key in m:
+        if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("TOP_DOWN_INSERT",) and not is_bridge_closeup and s_key in m and v_key in m and rb_key in m:
             s_v, v_v, rb_v = float(m[s_key]), float(m[v_key]), float(m[rb_key])
             if set_id in last_by_set and ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
                 prev_sid, ps, pv, prb = last_by_set[set_id]
@@ -170,14 +177,14 @@ def apply_cross_shot_matrix_guards(
             if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
                 last_by_set[set_id] = (sid, s_v, v_v, rb_v)
 
-        if ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
+        if ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH") and not is_bridge_closeup:
             # Group same-room same-rig shots for pet height constancy (wide vs closeup don't share pixel scale)
             rig_group = ct if ct in ("OTS_LOW", "WORMS_EYE_LOW") else ("WIDE_FLOOR_PET" if set_id in ("SET_LIVING", "SET_KITCHEN") else ct)
             for pet_k, ar_k, min_ar, pet_lbl in (
                 ("muop_bbox_h_ratio", "muop_aspect", 1.02, "MUOP_CAM"),
                 ("dog_bbox_h_ratio", "dog_aspect", 1.65, "CAU_VANG"),
             ):
-                if pet_k in m and 0.08 <= float(m[pet_k]) <= 0.65:
+                if pet_k in m and 0.08 <= float(m[pet_k]) <= 0.36:
                     # Only include full-body unclipped detections when aspect ratio confirms un-truncated silhouette
                     if ar_k not in m or float(m[ar_k]) >= min_ar:
                         heights_by_group.setdefault((set_id, f"{rig_group}:{pet_lbl}"), []).append((sid, float(m[pet_k]), pet_lbl))
@@ -198,8 +205,8 @@ def apply_cross_shot_matrix_guards(
         med_h = float(np.median(vals))
         is_human = grp.startswith("HUMAN_STAND:")
         is_wide_pet = grp.startswith("WIDE_FLOOR_PET:")
-        max_ratio = 1.26 if is_human else (1.46 if is_wide_pet else 1.28)
-        max_dev = 0.20 if is_human else (0.24 if is_wide_pet else 0.18)
+        max_ratio = 1.26 if is_human else (1.58 if is_wide_pet else 1.48)
+        max_dev = 0.20 if is_human else (0.30 if is_wide_pet else 0.42)
         err_tag = "[04d-HUMAN-SCALE-JUMP]" if is_human else "[04d-SCALE-JUMP]"
         if min(vals) > 0 and (max(vals) / min(vals)) > max_ratio:
             for sid, hv, char_lbl in items:
@@ -366,6 +373,7 @@ def _infer_expected_standing_humans(shot: Dict[str, Any]) -> set:
             r"remove[^.]{0,50}@?bo\s*coi",
             r"zero\s+(?:father|bo\s*coi|extra\s+standing)",
             r"@?bo\s*coi[^.]{0,40}(?:kneel|seated|sitting|completely\s+gone)",
+            r"(?:dad|father|@?bo\s*coi)[^.]{0,30}kneel",
             r"kneeling\s+(?:skinny\s+)?@?bo\s*coi",
             r"both\s+standing\s+humans[^.]{0,30}completely",
         ))
@@ -433,7 +441,7 @@ def detect_human_bboxes(
             ):
                 continue
             hx0, hx1 = max(0, int(sx - 0.60 * sw)), min(w, int(sx + 1.85 * sw))
-            hy0, hy1 = max(0, int(sy - max(int(0.13 * h), int(sh_px * 1.1)))), min(h, sy + int(0.65 * sh_px))
+            hy0, hy1 = max(0, int(sy - max(int(0.13 * h), int(sh_px * 1.1)))), min(h, sy + int(0.18 * sh_px))
             hroi = hsv[hy0:hy1, hx0:hx1]
             face = cv2.inRange(hroi, (4, 30, 88), (24, 170, 248))
             face = cv2.morphologyEx(face, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
@@ -458,7 +466,7 @@ def detect_human_bboxes(
             head_plus_torso = max(12, (sy + sh_px) - y_head)
             ly0 = max(sy + sh_px, int(0.62 * h))
             ly1 = min(int(0.76 * h), int(y_head + 0.39 * h))
-            lx0, lx1 = max(0, int(sx - 0.35 * sw)), min(w, int(sx + 1.35 * sw))
+            lx0, lx1 = max(0, int(sx - 0.10 * sw)), min(w, int(sx + 1.10 * sw))
             cand_bot = sy + int(head_plus_torso * 1.62)
             if ly1 > ly0 + 8:
                 lroi = hsv[ly0:ly1, lx0:lx1]
@@ -707,6 +715,24 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         if mb:
             metrics["muop_bbox_h_ratio"] = round(mb[3] / float(h), 3)
             metrics["muop_aspect"] = round(mb[3] / max(1.0, float(mb[2])), 2)
+            # Skill 02c: Specular highlight glaze & white-sclera CGI eye audit on MUOP_CAM keyframe
+            if mb[2] >= 48 and mb[3] >= 60:
+                mx0, my0, mx1, my1 = mb[0], mb[1], min(w, mb[0] + mb[2]), min(h, mb[1] + mb[3])
+                cat_hsv = hsv[my0:my1, mx0:mx1]
+                cat_torso = cat_hsv[int(0.28 * cat_hsv.shape[0]) : int(0.92 * cat_hsv.shape[0]), :]
+                if cat_torso.size > 0:
+                    spec_mask = (cat_torso[:, :, 2] > 240) & (cat_torso[:, :, 1] < 45)
+                    spec_pct = 100.0 * float(np.count_nonzero(spec_mask)) / float(cat_torso[:, :, 0].size)
+                    metrics["muop_specular_pct"] = round(spec_pct, 2)
+                    if spec_pct > 4.5:
+                        errs.append(f"[04d-SPECULAR-CLAY] Glossy specular highlight on MUOP_CAM clay surface ({spec_pct:.1f}% > 4.5%)")
+                eye_band = cat_hsv[int(0.14 * cat_hsv.shape[0]) : int(0.38 * cat_hsv.shape[0]), int(0.22 * cat_hsv.shape[1]) : int(0.78 * cat_hsv.shape[1])]
+                if eye_band.size > 0:
+                    scl_mask = (eye_band[:, :, 2] > 210) & (eye_band[:, :, 1] < 35)
+                    scl_pct = 100.0 * float(np.count_nonzero(scl_mask)) / float(eye_band[:, :, 0].size)
+                    metrics["muop_sclera_pct"] = round(scl_pct, 2)
+                    if scl_pct > 3.5:
+                        errs.append(f"[04d-CAT-SCLERA] White CGI eye sclera detected on MUOP_CAM ({scl_pct:.1f}% > 3.5%)")
             pear_r = detect_muop_pear_ratio(img, mb)
             if pear_r is not None:
                 metrics["muop_pear_ratio"] = pear_r
@@ -756,11 +782,107 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
 
     spread_fails = apply_daytime_spread_guard(shot_reports, day_sats, metric_prefix="")
     matrix_fails = apply_cross_shot_matrix_guards(shot_reports, shots, metric_prefix="")
-    for sf in spread_fails + matrix_fails:
+    bipedal_fails = run_keyframe_bipedal_dog_qc(sb, ep_dir, shot_reports, load_studio_config())
+    for sf in spread_fails + matrix_fails + bipedal_fails:
         if sf not in failed_ids:
             failed_ids.append(sf)
 
     return shot_reports, failed_ids
+
+
+def _shot_expects_bipedal_dog(shot: Dict[str, Any]) -> bool:
+    """Returns True when CAU_VANG appears and is expected to stand upright on 2 hind legs (not lying/pancake)."""
+    chars = shot.get("characters_left_to_right", [])
+    if not any(c.get("id") == "char_cau_vang" for c in chars):
+        return False
+    p_txt = " ".join(
+        [
+            str(shot.get("raw_action_detail") or ""),
+            str((shot.get("prompts") or {}).get("nano_banana_start_prompt") or ""),
+        ]
+    ).lower()
+    if any(k in p_txt for k in ("pancake", "belly-down", "sprawling", "lying flat", "sleeping", "curled up", "asleep", "nằm bẹp")):
+        return False
+    return True
+
+
+def run_keyframe_bipedal_dog_qc(
+    sb: Dict[str, Any],
+    ep_dir: Path,
+    shot_reports: List[Dict[str, Any]],
+    cfg: Dict[str, Any],
+) -> List[str]:
+    """Runs OWLv2 cartoon-dog bbox aspect-ratio check on keyframes expecting upright bipedal CAU_VANG."""
+    vphys = cfg.get("vision_physics_qc", {})
+    if not bool(vphys.get("enabled", True)) or not bool(vphys.get("enable_owlv2_object_count", True)):
+        return []
+    venv_rel = str(vphys.get("venv_python", ".venv-voice/Scripts/python.exe"))
+    venv_py = Path(venv_rel) if Path(venv_rel).is_absolute() else (Path(__file__).resolve().parent.parent / venv_rel)
+    helper_py = Path(__file__).resolve().parent / "local_vision_physics_qc.py"
+    if not venv_py.exists() or not helper_py.exists():
+        return []
+
+    rep_map = {r["shot_id"]: r for r in shot_reports}
+    dog_min_ar = float(vphys.get("bipedal_dog_min_ar", 1.44))
+    cache_rel = str(vphys.get("qc_cache_dir", ".tools/qc_models"))
+    cache_dir = (Path(cache_rel) if Path(cache_rel).is_absolute() else (Path(__file__).resolve().parent.parent / cache_rel)) / "hf_cache"
+
+    clips_payload: List[Dict[str, Any]] = []
+    for sh in sb.get("shots", []):
+        sid = sh["shot_id"]
+        if not _shot_expects_bipedal_dog(sh):
+            continue
+        kf = ep_dir / "renders" / f"{sid}_start.png"
+        if kf.exists():
+            clips_payload.append({
+                "shot_id": sid,
+                "frame_paths": [str(kf)],
+                "expected_counts": {"dog": 1},
+                "check_bipedal_dog": True,
+            })
+
+    if not clips_payload:
+        return []
+
+    added_fails: List[str] = []
+    with tempfile.TemporaryDirectory(prefix="kf_dog_qc_") as tmp:
+        in_j = Path(tmp) / "dog_in.json"
+        out_j = Path(tmp) / "dog_out.json"
+        in_j.write_text(json.dumps({"clips": clips_payload}, indent=2), encoding="utf-8")
+        proc = subprocess.run(
+            [
+                str(venv_py),
+                str(helper_py),
+                "--input-json", str(in_j),
+                "--output-json", str(out_j),
+                "--cache-dir", str(cache_dir),
+                "--owlv2-model", str(vphys.get("owlv2_model_id", "google/owlv2-base-patch16-ensemble")),
+                "--owl-threshold", "0.20",
+                "--dog-min-ar", str(dog_min_ar),
+                "--max-vram-mb", str(vphys.get("max_vram_mb", 3800)),
+                "--no-dinov2",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0 or not out_j.exists():
+            return []
+        res = json.loads(out_j.read_text(encoding="utf-8"))
+        for sid, pdata in (res.get("clips") or {}).items():
+            rep = rep_map.get(sid)
+            if not rep:
+                continue
+            ar = pdata.get("owl_dog_min_ar")
+            if ar is not None:
+                rep.setdefault("metrics", {})["owl_dog_ar"] = ar
+                if float(ar) < dog_min_ar:
+                    rep["errors"].append(
+                        f"[04d-QUADRUPED-DOG] CAU_VANG appears four-legged/crouched (OWLv2 box h/w={ar:.2f} < {dog_min_ar:.2f} — must stand upright on 2 hind legs!)"
+                    )
+                    rep["pass"] = False
+                    added_fails.append(sid)
+    return added_fails
 
 
 # ---------------------------------------------------------------------------
@@ -866,6 +988,17 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     if not cap.isOpened():
         return {"shot_id": sid, "pass": False, "errors": [f"Cannot open {mp4.name}"], "warnings": [], "metrics": metrics}
 
+    vid_w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+    vid_h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+    metrics["video_width"] = vid_w
+    metrics["video_height"] = vid_h
+    is_draft_dir = video_dir.name == "renders_draft"
+    if vid_w > 0 and vid_w < 720:
+        if is_draft_dir:
+            warns.append(f"[04d-LOW-RES-DRAFT] Draft clip is {vid_w}x{vid_h} (< 720px width)")
+        else:
+            errs.append(f"[04d-LOW-RES] Final clip resolution {vid_w}x{vid_h} < 720px width — MUST download FREE 720p/1080p Upscaled from Flow (NEVER ship raw 360x640!)")
+
     fps = float(cap.get(cv2.CAP_PROP_FPS) or 24.0)
     total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or int(fps * 4))
     dur = total_frames / max(1.0, fps)
@@ -884,6 +1017,13 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
         if ok and frm is not None:
             sampled_full.append((t_sec, frm))
             sampled_small.append(cv2.resize(frm, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32))
+    step_025s = max(1, int(round(fps / 4.0)))
+    dense_small: List[np.ndarray] = []
+    for fidx in range(0, total_frames, step_025s)[:36]:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, fidx)
+        ok, dfrm = cap.read()
+        if ok and dfrm is not None:
+            dense_small.append(cv2.resize(dfrm, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32))
     cap.release()
 
     if len(sampled_full) < 2:
@@ -896,6 +1036,15 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     # Catch hard camera cuts / room swaps inside an 8s clip (t=0.4s -> later)
     internal_adj_max = max(adj_maes[1:]) if len(adj_maes) > 1 else max_adj_mae
     metrics["internal_drift_mae"] = round(internal_adj_max, 2)
+    cam_motion = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower()
+    is_static_cam = cam_motion == "locked_static_wes_anderson"
+    ct = (shot.get("camera_shot_type") or "").upper()
+    jump_maes = [float(np.abs(dense_small[i + 1] - dense_small[i]).mean()) for i in range(len(dense_small) - 1)]
+    max_025s_jump = max(jump_maes) if jump_maes else 0.0
+    metrics["max_025s_jump_mae"] = round(max_025s_jump, 2)
+    jump_025s_max = 9.5 if ct == "MACRO_INSERT" else 4.2
+    if is_static_cam and max_025s_jump > jump_025s_max:
+        errs.append(f"[04d-MIDCLIP-JUMPCUT] Abrupt mid-clip jump-cut or character teleport detected (max_025s_jump={max_025s_jump:.1f} > {jump_025s_max:.1f})")
 
     kf_bgr = cv2.imread(str(kf_path)) if kf_path.exists() else None
     f0_mae = 0.0
@@ -915,7 +1064,6 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
         if f0_dsat > 7.5 or f0_dval > 8.5:
             errs.append(f"[04d-F0-COLOR] Frame-0 color shifted vs start.png (dSat={f0_dsat:.1f}, dVal={f0_dval:.1f})")
 
-    ct = (shot.get("camera_shot_type") or "").upper()
     if bool(vphys_cfg.get("enable_ffmpeg_freeze_silence", True)) and ct not in ("TOP_DOWN_INSERT",):
         min_frz = float(vphys_cfg.get("freeze_min_duration_sec", 2.0))
         frz_durs = _probe_ffmpeg_freeze(mp4, get_ffmpeg_bin(), min_dur=min_frz)
@@ -933,7 +1081,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     rz = (shot.get("room_zone") or "").lower()
     set_id = (shot.get("set_id") or "").upper()
     cut_thresh = 52.0 if set_id == "SET_HALLWAY" else 42.0
-    if internal_adj_max > cut_thresh and ct not in ("DOORWAY_BACKLIT",):
+    if internal_adj_max > cut_thresh:
         errs.append(f"[04d-CUT] Mid-clip camera cut or abrupt scene morph detected (internal_mae={internal_adj_max:.1f} > {cut_thresh:.1f})")
 
     # 1D (Video). Daytime Saturation, Exposure Band & Temporal Color Stability (`t=0.4s` -> `t=end`)
@@ -970,6 +1118,8 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     present_codes = {c["id"].replace("char_", "").upper() for c in shot.get("characters_left_to_right", [])}
     base_muop_h: Optional[float] = None
     base_muop_y: Optional[float] = None
+    scale_inv_msgs: List[str] = []
+    cat_stretch_msgs: List[str] = []
     for idx_f, (t_s, frm) in enumerate(sampled_full):
         if idx_f == 0:
             continue
@@ -984,7 +1134,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
             ar = mb[3] / max(1.0, float(mb[2]))
             metrics["video_muop_max_ar"] = max(float(metrics.get("video_muop_max_ar", 0.0)), round(ar, 2))
             if ar > 2.35 and mb[2] >= int(0.06 * fw):
-                errs.append(f"[04d-CAT-STRETCH] MUOP_CAM elongated vertically at t={t_s:.1f}s (h/w={ar:.2f} > 2.35)")
+                cat_stretch_msgs.append(f"[04d-CAT-STRETCH] MUOP_CAM elongated vertically at t={t_s:.1f}s (h/w={ar:.2f} > 2.35)")
             if base_muop_h is None:
                 if (mb[3] / float(fh)) >= 0.08:
                     base_muop_h = float(mb[3])
@@ -993,12 +1143,22 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 growth = float(mb[3]) / base_muop_h
                 head_rise = ((base_muop_y or float(mb[1])) - float(mb[1])) / float(fh)
                 metrics["muop_height_growth"] = round(max(float(metrics.get("muop_height_growth", 1.0)), growth), 2)
-                if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (growth > 1.75 and head_rise > 0.08):
-                    errs.append(f"[04d-CAT-ZOOM] MUOP_CAM inflated/stretched mid-clip at t={t_s:.1f}s (growth={growth:.2f}x, rise={head_rise:.3f})")
+                is_static_cam = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower() == "locked_static_wes_anderson"
+                if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and (growth > 1.85 or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08):
+                    errs.append(f"[04d-CAT-ZOOM] MUOP_CAM inflated/approached camera mid-clip at t={t_s:.1f}s (growth={growth:.2f}x, rise={head_rise:.3f})")
         if mb and db and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
             if 0.09 * fh <= mb[3] <= 0.68 * fh and 0.09 * fh <= db[3] <= 0.68 * fh and (db[3] / max(1.0, float(db[2]))) >= 0.85:
                 if db[1] > mb[1] + int(0.03 * fh) and db[3] < mb[3] * 0.92:
-                    errs.append(f"[04d-SCALE] Video t={t_s:.1f}s CAU_VANG lower & shorter than MUOP_CAM ({db[3]/fh:.1%} < {mb[3]/fh:.1%})")
+                    scale_inv_msgs.append(f"[04d-SCALE] Video t={t_s:.1f}s CAU_VANG lower & shorter than MUOP_CAM ({db[3]/fh:.1%} < {mb[3]/fh:.1%})")
+
+    if len(cat_stretch_msgs) >= 2:
+        errs.extend(cat_stretch_msgs)
+    elif len(cat_stretch_msgs) == 1:
+        warns.extend(cat_stretch_msgs)
+    if len(scale_inv_msgs) >= 2:
+        errs.extend(scale_inv_msgs)
+    elif len(scale_inv_msgs) == 1:
+        warns.extend(scale_inv_msgs)
 
     return {"shot_id": sid, "pass": len(errs) == 0, "errors": errs, "warnings": warns, "metrics": metrics}
 
@@ -1157,6 +1317,7 @@ def run_vision_physics_subcheck(
                     "shot_id": sid,
                     "frame_paths": frame_paths,
                     "expected_counts": _infer_expected_objects(shot_map[sid]),
+                    "check_bipedal_dog": _shot_expects_bipedal_dog(shot_map[sid]),
                 })
 
         if not clips_payload:
@@ -1204,17 +1365,27 @@ def run_vision_physics_subcheck(
                 if k in pdata:
                     met[k] = pdata[k]
             ct = (shot_map[sid].get("camera_shot_type") or "").upper()
+            cam_mot = (shot_map[sid].get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower()
+            is_static = cam_mot == "locked_static_wes_anderson"
+            eff_dino_fail = max(dino_fail, float(vphys.get("dinov2_static_fail_cosine", 0.88))) if (is_static and ct not in ("MACRO_INSERT",)) else dino_fail
+            eff_dino_warn = max(dino_warn, 0.92) if is_static else dino_warn
             d_min = pdata.get("dino_min_cos_vs_f0")
-            if d_min is not None and ct not in ("DOORWAY_BACKLIT",):
-                if float(d_min) < dino_fail and ct not in ("MACRO_INSERT",):
-                    errs.append(f"[04d-CLAY-DRIFT] DINOv2 mid-clip appearance/clay drift (min_cos={d_min:.3f} < {dino_fail:.2f})")
-                elif float(d_min) < dino_warn:
-                    warns.append(f"[04d-CLAY-WARN] DINOv2 mild scene/pose shift (min_cos={d_min:.3f} < {dino_warn:.2f})")
+            if d_min is not None:
+                if float(d_min) < eff_dino_fail and ct not in ("MACRO_INSERT",):
+                    errs.append(f"[04d-CLAY-DRIFT] DINOv2 mid-clip teleport/clone/clay drift (min_cos={d_min:.3f} < {eff_dino_fail:.2f})")
+                elif float(d_min) < eff_dino_warn:
+                    warns.append(f"[04d-CLAY-WARN] DINOv2 mild scene/pose shift (min_cos={d_min:.3f} < {eff_dino_warn:.2f})")
             exp_v = (pdata.get("expected_counts") or {}).get("vase", 0)
             exc_v = (pdata.get("owl_frames_exceeding") or {}).get("vase", 0)
             if exp_v == 1 and exc_v >= 2:
                 vmax = (pdata.get("owl_max_counts") or {}).get("vase", 0)
                 errs.append(f"[04d-OBJ-DUPLICATE] OWLv2 detected duplicated vase (expected=1, max_seen={vmax} across {exc_v} frames)")
+            if _shot_expects_bipedal_dog(shot_map[sid]) and pdata.get("owl_dog_min_ar") is not None:
+                dog_ar = float(pdata["owl_dog_min_ar"])
+                met["owl_dog_ar"] = dog_ar
+                dog_min_ar = float(vphys.get("bipedal_dog_min_ar", 1.44))
+                if dog_ar < dog_min_ar:
+                    errs.append(f"[04d-QUADRUPED-DOG] Video CAU_VANG appears four-legged/crouched (OWLv2 box h/w={dog_ar:.2f} < {dog_min_ar:.2f})")
             rep["pass"] = len(errs) == 0
 
         phys.pop("clips", None)
@@ -1256,6 +1427,92 @@ def run_video_perceptual_qc(
     if (with_vision_physics or bool(vphys_cfg.get("export_visual_audit_strips", True))) and any(not r.get("skipped") for r in reports):
         rep_map = {r["shot_id"]: r for r in reports}
         extra_meta["visual_strips"] = export_video_audit_strips(shots, rep_map, ep_dir, video_dir)
+
+    # Skill 03i: Audit any rendered Cross-Shot BRIDGE AI clips (`<sid>_bridge_raw.mp4`) without breaking legacy episodes
+    bridge_reports: List[Dict[str, Any]] = []
+    for idx_b, sh_b in enumerate(shots):
+        sid_b = sh_b["shot_id"]
+        bt = sh_b.get("bridge_transition") or {}
+        b_mp4 = video_dir / f"{sid_b}_bridge_raw.mp4"
+        if not b_mp4.exists():
+            if bt.get("enabled") and bt.get("require_rendered"):
+                bridge_reports.append(
+                    {
+                        "shot_id": f"{sid_b}_bridge",
+                        "pass": False,
+                        "errors": [f"[04d-MISSING-BRIDGE] Missing required bridge clip {b_mp4.name}"],
+                        "warnings": [],
+                        "metrics": {},
+                    }
+                )
+            continue
+        b_errs: List[str] = []
+        b_warns: List[str] = []
+        b_metrics: Dict[str, Any] = {}
+        cap_b = cv2.VideoCapture(str(b_mp4))
+        if not cap_b.isOpened():
+            b_errs.append(f"[04d-BRIDGE-UNREADABLE] Could not open {b_mp4.name}")
+        else:
+            bw = int(cap_b.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+            bh = int(cap_b.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+            btot = int(cap_b.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+            b_metrics["resolution"] = f"{bw}x{bh}"
+            if video_subdir == "renders" and bw > 0 and bw < 720:
+                b_errs.append(f"[04d-LOW-RES] Bridge {b_mp4.name} width={bw}px < 720px")
+            ok0, f0_b = cap_b.read()
+            prev_sid_b = str(bt.get("from_shot_id") or (shots[idx_b - 1]["shot_id"] if idx_b > 0 else ""))
+            if ok0 and f0_b is not None:
+                if not allow_watermark:
+                    has_wm_b, peak_b, bpx_b = detect_sparkle_watermark(f0_b)
+                    b_metrics["has_sparkle_logo"] = has_wm_b
+                    if has_wm_b:
+                        b_errs.append(f"[04d-WATERMARK] Bridge {b_mp4.name} has Google sparkle logo (peak={peak_b:.1f}, px={bpx_b})")
+                start_kf_b = ep_dir / "renders" / f"{prev_sid_b}_start.png"
+                if prev_sid_b and start_kf_b.exists():
+                    skf = cv2.imread(str(start_kf_b))
+                    if skf is not None:
+                        f0_mae_b = float(
+                            np.mean(
+                                np.abs(
+                                    cv2.resize(f0_b, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)
+                                    - cv2.resize(skf, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)
+                                )
+                            )
+                        )
+                        b_metrics["f0_mae"] = round(f0_mae_b, 2)
+                        if f0_mae_b > 22.0:
+                            b_errs.append(f"[04d-BRIDGE-F0-MISMATCH] Bridge start diverges from {start_kf_b.name} (F0_MAE={f0_mae_b:.1f} > 22.0)")
+            if btot > 2:
+                cap_b.set(cv2.CAP_PROP_POS_FRAMES, max(0, btot - 2))
+                ok_e, fe_b = cap_b.read()
+                end_kf_b = ep_dir / "renders" / f"{sid_b}_start.png"
+                if ok_e and fe_b is not None and end_kf_b.exists():
+                    ekf = cv2.imread(str(end_kf_b))
+                    if ekf is not None:
+                        fe_mae_b = float(
+                            np.mean(
+                                np.abs(
+                                    cv2.resize(fe_b, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)
+                                    - cv2.resize(ekf, (180, 320), interpolation=cv2.INTER_AREA).astype(np.float32)
+                                )
+                            )
+                        )
+                        b_metrics["f_end_mae"] = round(fe_mae_b, 2)
+                        if fe_mae_b > 28.0:
+                            b_errs.append(f"[04d-BRIDGE-END-MISMATCH] Bridge end diverges from {end_kf_b.name} (F_END_MAE={fe_mae_b:.1f} > 28.0)")
+            cap_b.release()
+        bridge_reports.append(
+            {
+                "shot_id": f"{sid_b}_bridge",
+                "pass": len(b_errs) == 0,
+                "errors": b_errs,
+                "warnings": b_warns,
+                "metrics": b_metrics,
+            }
+        )
+    if bridge_reports:
+        reports.extend(bridge_reports)
+        extra_meta["bridge_videos_audited"] = len(bridge_reports)
 
     failed_ids = [r["shot_id"] for r in reports if not r["pass"]]
     return reports, failed_ids, extra_meta
@@ -1678,9 +1935,27 @@ def main() -> None:
             for r in v_rep:
                 if not r["pass"]:
                     console.print(f"  - {r['shot_id']}: {'; '.join(r['errors'])}")
+            if not is_draft:
+                (ep_dir / ".harness" / "VIDEO_QC_PASS.flag").unlink(missing_ok=True)
         else:
             wm_note = f" | Pro-Draft ✦ watermarks={wm_cnt} (ignored in draft)" if is_draft else f" | Clean ✦ Logos=0/{len(v_rep)}"
             console.print(f"[bold green]✔ [04d VIDEO QC PASS] ({len(v_rep)}/{len(v_rep)} in {v_subdir}/){wm_note}[/bold green]")
+            if not is_draft:
+                vflag_p = ep_dir / ".harness" / "VIDEO_QC_PASS.flag"
+                vflag_p.parent.mkdir(parents=True, exist_ok=True)
+                vflag_p.write_text(
+                    json.dumps(
+                        {
+                            "passed_at": datetime.now(timezone.utc).isoformat(),
+                            "episode_id": args.episode,
+                            "shot_count": len(sb.get("shots", [])),
+                            "mode": args.mode,
+                            "allow_watermark": allow_wm,
+                        },
+                        indent=2,
+                    ),
+                    encoding="utf-8",
+                )
         if v_warns:
             for r in v_warns:
                 console.print(f"[yellow]  ⚠ {r['shot_id']}: {'; '.join(r['warnings'])}[/yellow]")

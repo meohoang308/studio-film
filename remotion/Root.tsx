@@ -50,15 +50,19 @@ export const RemotionRoot: React.FC = () => {
           filmGrainOpacity: 0.03,
           burnSubtitles: false,
           fullBleedVertical: false,
+          alreadyIntroducedCharIds: [],
+          cleanFeed: false,
         }}
         calculateMetadata={({ props }) => {
           const fps = 30;
           const totalFrames = (props.storyboard.shots || []).reduce((acc, sh) => {
-            const actualSec = (sh.artifacts as Record<string, unknown>)
-              .actual_duration_sec as number | undefined;
+            const art = sh.artifacts as Record<string, unknown>;
+            const bridgeSec = art.bridge_before_mp4 ? Number(art.bridge_duration_sec || 0) : 0;
+            const bridgeFrames = bridgeSec > 0.2 ? Math.max(12, Math.round(bridgeSec * fps)) : 0;
+            const actualSec = art.actual_duration_sec as number | undefined;
             const base = actualSec ? Math.min(sh.duration_sec, actualSec) : sh.duration_sec;
             const eff = Math.max(1.2, base - (sh.artifacts.trim_end_sec || 0));
-            return acc + Math.max(18, Math.round(eff * fps));
+            return acc + bridgeFrames + Math.max(18, Math.round(eff * fps));
           }, 0);
           return {
             durationInFrames: Math.max(30, totalFrames),
@@ -78,15 +82,19 @@ export const RemotionRoot: React.FC = () => {
           filmGrainOpacity: 0.025,
           burnSubtitles: false,
           fullBleedVertical: true,
+          alreadyIntroducedCharIds: [],
+          cleanFeed: false,
         }}
         calculateMetadata={({ props }) => {
           const fps = 30;
           const totalFrames = (props.storyboard.shots || []).reduce((acc, sh) => {
-            const actualSec = (sh.artifacts as Record<string, unknown>)
-              .actual_duration_sec as number | undefined;
+            const art = sh.artifacts as Record<string, unknown>;
+            const bridgeSec = art.bridge_before_mp4 ? Number(art.bridge_duration_sec || 0) : 0;
+            const bridgeFrames = bridgeSec > 0.2 ? Math.max(12, Math.round(bridgeSec * fps)) : 0;
+            const actualSec = art.actual_duration_sec as number | undefined;
             const base = actualSec ? Math.min(sh.duration_sec, actualSec) : sh.duration_sec;
             const eff = Math.max(1.2, base - (sh.artifacts.trim_end_sec || 0));
-            return acc + Math.max(18, Math.round(eff * fps));
+            return acc + bridgeFrames + Math.max(18, Math.round(eff * fps));
           }, 0);
           return {
             durationInFrames: Math.max(30, totalFrames),

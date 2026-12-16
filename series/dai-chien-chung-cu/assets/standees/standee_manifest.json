@@ -1,0 +1,221 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "characters": {
+    "char_muop_cam": {
+      "id": "char_muop_cam",
+      "canonical_code": "MUOP_CAM",
+      "height_cm": 30.0,
+      "visual_height_m": 0.3,
+      "views": {
+        "front": {
+          "file": "MUOP_CAM_front.png",
+          "width": 397,
+          "height": 470,
+          "aspect": 0.8447
+        },
+        "side": {
+          "file": "MUOP_CAM_side.png",
+          "width": 392,
+          "height": 473,
+          "aspect": 0.8288,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "MUOP_CAM_back.png",
+          "width": 364,
+          "height": 479,
+          "aspect": 0.7599
+        }
+      }
+    },
+    "char_xam_dai_ca": {
+      "id": "char_xam_dai_ca",
+      "canonical_code": "XAM_DAI_CA",
+      "height_cm": 28.0,
+      "visual_height_m": 0.28,
+      "views": {
+        "front": {
+          "file": "XAM_DAI_CA_front.png",
+          "width": 337,
+          "height": 442,
+          "aspect": 0.7624
+        },
+        "side": {
+          "file": "XAM_DAI_CA_side.png",
+          "width": 396,
+          "height": 442,
+          "aspect": 0.8959,
+          "native_facing": "left"
+        },
+        "back": {
+          "file": "XAM_DAI_CA_back.png",
+          "width": 336,
+          "height": 458,
+          "aspect": 0.7336
+        }
+      }
+    },
+    "char_cau_vang": {
+      "id": "char_cau_vang",
+      "canonical_code": "CAU_VANG",
+      "height_cm": 38.0,
+      "visual_height_m": 0.38,
+      "views": {
+        "front": {
+          "file": "CAU_VANG_front.png",
+          "width": 318,
+          "height": 614,
+          "aspect": 0.5179
+        },
+        "side": {
+          "file": "CAU_VANG_side.png",
+          "width": 333,
+          "height": 611,
+          "aspect": 0.545,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "CAU_VANG_back.png",
+          "width": 344,
+          "height": 612,
+          "aspect": 0.5621
+        }
+      }
+    },
+    "char_ba_tron": {
+      "id": "char_ba_tron",
+      "canonical_code": "BA_TRON",
+      "height_cm": 152.0,
+      "visual_height_m": 1.292,
+      "views": {
+        "front": {
+          "file": "BA_TRON_front.png",
+          "width": 375,
+          "height": 600,
+          "aspect": 0.625
+        },
+        "side": {
+          "file": "BA_TRON_side.png",
+          "width": 297,
+          "height": 595,
+          "aspect": 0.4992,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "BA_TRON_back.png",
+          "width": 388,
+          "height": 598,
+          "aspect": 0.6488
+        }
+      }
+    },
+    "char_me_vuong": {
+      "id": "char_me_vuong",
+      "canonical_code": "ME_VUONG",
+      "height_cm": 160.0,
+      "visual_height_m": 1.36,
+      "views": {
+        "front": {
+          "file": "ME_VUONG_front.png",
+          "width": 275,
+          "height": 640,
+          "aspect": 0.4297
+        },
+        "side": {
+          "file": "ME_VUONG_side.png",
+          "width": 244,
+          "height": 638,
+          "aspect": 0.3824,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "ME_VUONG_back.png",
+          "width": 288,
+          "height": 636,
+          "aspect": 0.4528
+        }
+      }
+    },
+    "char_bo_coi": {
+      "id": "char_bo_coi",
+      "canonical_code": "BO_COI",
+      "height_cm": 178.0,
+      "visual_height_m": 1.513,
+      "views": {
+        "front": {
+          "file": "BO_COI_front.png",
+          "width": 214,
+          "height": 679,
+          "aspect": 0.3152
+        },
+        "side": {
+          "file": "BO_COI_side.png",
+          "width": 203,
+          "height": 679,
+          "aspect": 0.299,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "BO_COI_back.png",
+          "width": 184,
+          "height": 678,
+          "aspect": 0.2714
+        }
+      }
+    },
+    "char_cuc_bot": {
+      "id": "char_cuc_bot",
+      "canonical_code": "CUC_BOT",
+      "height_cm": 72.0,
+      "visual_height_m": 0.72,
+      "views": {
+        "front": {
+          "file": "CUC_BOT_front.png",
+          "width": 318,
+          "height": 641,
+          "aspect": 0.4961
+        },
+        "side": {
+          "file": "CUC_BOT_side.png",
+          "width": 294,
+          "height": 640,
+          "aspect": 0.4594,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "CUC_BOT_back.png",
+          "width": 338,
+          "height": 639,
+          "aspect": 0.529
+        }
+      }
+    },
+    "char_ga_nhon": {
+      "id": "char_ga_nhon",
+      "canonical_code": "GA_NHON",
+      "height_cm": 172.0,
+      "visual_height_m": 1.462,
+      "views": {
+        "front": {
+          "file": "GA_NHON_front.png",
+          "width": 371,
+          "height": 681,
+          "aspect": 0.5448
+        },
+        "side": {
+          "file": "GA_NHON_side.png",
+          "width": 203,
+          "height": 680,
+          "aspect": 0.2985,
+          "native_facing": "right"
+        },
+        "back": {
+          "file": "GA_NHON_back.png",
+          "width": 372,
+          "height": 679,
+          "aspect": 0.5479
+        }
+      }
+    }
+  }
+}

@@ -50,6 +50,7 @@ def main() -> None:
     parser.add_argument("--only", default=None, help="Optional comma-separated shot IDs")
     parser.add_argument("--skip-render", action="store_true", help="Only run QC + targeted rerolls on existing outputs")
     parser.add_argument("--skip-pro-draft-gate", action="store_true", help="Pass --skip-pro-draft-gate through on ultra-final")
+    parser.add_argument("--no-stream-postproc", action="store_true", help="Disable async local GPU streaming QC/RVC sidecar during Flow video rendering")
     parser.add_argument("--dry-check", action="store_true", help="Validate Flow manifest & credit shield without rendering or mutating state")
     args = parser.parse_args()
 
@@ -92,6 +93,8 @@ def main() -> None:
         flow_base.extend(["--grid-mode", args.grid_mode])
     if args.stage == "ultra-final" and args.skip_pro_draft_gate:
         flow_base.append("--skip-pro-draft-gate")
+    if phase == "videos" and args.no_stream_postproc:
+        flow_base.append("--no-stream-postproc")
 
     if args.dry_check:
         cmd = list(flow_base) + ["--dry-check"]

@@ -21,7 +21,17 @@ const WORKSPACE_ROOT = path.resolve(__dirname, "..");
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { series: null, episode: null, mode: "animatic-master", resume: false, fromDraft: false, only9x16: false };
+  const out = {
+    series: null,
+    episode: null,
+    mode: "animatic-master",
+    resume: false,
+    fromDraft: false,
+    only9x16: false,
+    allowUnverifiedVideo: false,
+    skipClean: false,
+    dryIntroCheck: false,
+  };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--series") out.series = args[++i];
     if (args[i] === "--episode") out.episode = args[++i];
@@ -29,6 +39,9 @@ function parseArgs() {
     if (args[i] === "--resume") out.resume = true;
     if (args[i] === "--from-draft") out.fromDraft = true;
     if (args[i] === "--only-9x16") out.only9x16 = true;
+    if (args[i] === "--allow-unverified-video") out.allowUnverifiedVideo = true;
+    if (args[i] === "--skip-clean") out.skipClean = true;
+    if (args[i] === "--dry-intro-check") out.dryIntroCheck = true;
   }
   if (!out.episode) {
     console.error("Usage: node scripts/render_episode_nle.mjs [--series <slug>] --episode <ep_id>");
@@ -37,13 +50,115 @@ function parseArgs() {
   return out;
 }
 
+function parseEpisodeOrder(epDirName) {
+  if (!epDirName || epDirName.startsWith("_archive") || /full_theatrical_feature/i.test(epDirName)) {
+    return null;
+  }
+  const m = epDirName.match(/^ep(\d+)([ab])?(?:_|$)/i);
+  if (!m) return null;
+  return {
+    name: epDirName,
+    num: parseInt(m[1], 10),
+    part: (m[2] || "").toLowerCase(),
+    isSplit: Boolean(m[2]),
+  };
+}
+
+function compareEpOrder(a, b) {
+  if (a.num !== b.num) return a.num - b.num;
+  return a.part.localeCompare(b.part);
+}
+
+/**
+ * Deterministically computes which characters have ALREADY had their Series-First Bio Card
+ * in earlier canonical episodes so CharacterIntroCard9x16 appears strictly ONCE per character in the whole series!
+ */
+function resolveSeriesCharacterIntros(seriesDir, currentEpId, currentStoryboard, writeLedger = true) {
+  const epsRoot = path.join(seriesDir, "episodes");
+  const curParsed = parseEpisodeOrder(currentEpId);
+  const allParsed = [];
+  if (fs.existsSync(epsRoot)) {
+    for (const ent of fs.readdirSync(epsRoot, { withFileTypes: true })) {
+      if (!ent.isDirectory()) continue;
+      if (!fs.existsSync(path.join(epsRoot, ent.name, "compiled_storyboard.json"))) continue;
+      const p = parseEpisodeOrder(ent.name);
+      if (p) allParsed.push(p);
+    }
+  }
+  const hasSplitCanon = allParsed.some((x) => x.isSplit);
+  const canonicalEps = (hasSplitCanon && (!curParsed || curParsed.isSplit)
+    ? allParsed.filter((x) => x.isSplit)
+    : allParsed.filter((x) => !x.isSplit)
+  ).sort(compareEpOrder);
+
+  const priorIntroducedSet = new Set();
+  const ledgerEntries = {};
+
+  const recordShotDebuts = (epId, shots, targetSet) => {
+    const debutedHere = [];
+    for (const sh of shots || []) {
+      const chars = sh.characters_left_to_right || [];
+      const sp = chars.find((c) => c.mouth_state === "speaking") || chars[0];
+      if (sp && sp.id && !targetSet.has(sp.id)) {
+        targetSet.add(sp.id);
+        debutedHere.push(sp.id);
+        if (!ledgerEntries[sp.id]) {
+          ledgerEntries[sp.id] = { debut_episode_id: epId, debut_shot_id: sh.shot_id };
+        }
+      }
+    }
+    return debutedHere;
+  };
+
+  for (const ep of canonicalEps) {
+    if (curParsed && compareEpOrder(ep, curParsed) >= 0) break;
+    try {
+      const sbData = JSON.parse(
+        fs.readFileSync(path.join(epsRoot, ep.name, "compiled_storyboard.json"), "utf8")
+      );
+      recordShotDebuts(ep.name, sbData.shots, priorIntroducedSet);
+    } catch {}
+  }
+
+  const alreadyIntroducedCharIds = Array.from(priorIntroducedSet);
+  const runningSet = new Set(priorIntroducedSet);
+  const newDebutsInCurrent = recordShotDebuts(currentEpId, currentStoryboard.shots, runningSet);
+
+  if (writeLedger) {
+    const ledgerPath = path.join(seriesDir, ".harness", "character_intro_ledger.json");
+    fs.mkdirSync(path.dirname(ledgerPath), { recursive: true });
+    let existing = {};
+    if (fs.existsSync(ledgerPath)) {
+      try {
+        existing = JSON.parse(fs.readFileSync(ledgerPath, "utf8")).character_debuts || {};
+      } catch {}
+    }
+    const merged = { ...existing, ...ledgerEntries };
+    fs.writeFileSync(
+      ledgerPath,
+      JSON.stringify(
+        {
+          updated_at: new Date().toISOString(),
+          canonical_episode_order: canonicalEps.map((e) => e.name),
+          character_debuts: merged,
+        },
+        null,
+        2
+      ),
+      "utf8"
+    );
+  }
+
+  return { alreadyIntroducedCharIds, newDebutsInCurrent };
+}
+
 const SYNC_SKIP_DIRS = new Set(["golden_rvc_dataset", "rvc_models", "_prev_backup"]);
 
 function syncDirFast(srcDir, dstDir) {
   if (!fs.existsSync(srcDir)) return;
   fs.mkdirSync(dstDir, { recursive: true });
   for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
-    if (entry.isDirectory() && SYNC_SKIP_DIRS.has(entry.name)) continue;
+    if (entry.isDirectory() && (SYNC_SKIP_DIRS.has(entry.name) || entry.name.startsWith("_"))) continue;
     const s = path.join(srcDir, entry.name);
     const d = path.join(dstDir, entry.name);
     if (entry.isDirectory()) {
@@ -79,6 +194,32 @@ async function main() {
   const storyboard = JSON.parse(
     fs.readFileSync(path.join(epDir, "compiled_storyboard.json"), "utf8")
   );
+  const { alreadyIntroducedCharIds, newDebutsInCurrent } = resolveSeriesCharacterIntros(
+    seriesDir,
+    cli.episode,
+    storyboard,
+    !cli.fromDraft && !cli.dryIntroCheck
+  );
+  console.log(
+    `🎭 [Series Intro Lock] ${cli.episode} | Prior introduced (${alreadyIntroducedCharIds.length}): [${alreadyIntroducedCharIds.join(", ") || "none"}] | New debuts here (${newDebutsInCurrent.length}): [${newDebutsInCurrent.join(", ") || "none (0 bio cards)"}]`
+  );
+  if (cli.dryIntroCheck) {
+    process.exit(0);
+  }
+  if (!cli.fromDraft && !cli.allowUnverifiedVideo) {
+    const vFlagPath = path.join(epDir, ".harness", "VIDEO_QC_PASS.flag");
+    let flagOk = false;
+    if (fs.existsSync(vFlagPath)) {
+      try {
+        const fd = JSON.parse(fs.readFileSync(vFlagPath, "utf8"));
+        flagOk = Number(fd.shot_count) === (storyboard.shots || []).length;
+      } catch {}
+    }
+    if (!flagOk) {
+      console.error("✘ Hard Gate 3 Blocked: missing valid .harness/VIDEO_QC_PASS.flag. Run 04d --mode video-final first, or pass --allow-unverified-video.");
+      process.exit(1);
+    }
+  }
 
   // Stage minimal isolated publicDir for ultra-fast Remotion bundling
   const pubDir = path.join(epDir, ".remotion_public");
@@ -117,6 +258,8 @@ async function main() {
     filmGrainOpacity: studioCfg.video_standards?.film_grain_opacity ?? 0.03,
     burnSubtitles: false,
     fullBleedVertical: false,
+    alreadyIntroducedCharIds,
+    cleanFeed: false,
   };
 
   async function renderVerticalEpisode() {
@@ -228,9 +371,74 @@ async function main() {
     return paths;
   }
 
+  async function renderCleanVerticalEpisode() {
+    const outPath = path.join(distDir, "nle_clean_unmastered_9x16.mp4");
+    if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
+      console.log(`  ⏭ Skipping Clean EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
+      return outPath;
+    }
+    console.log(`▶ Rendering Clean Concat EpisodeMaster9x16 (${perVideoThreads} threads, cleanFeed=true)...`);
+    const vProps = { ...masterProps, fullBleedVertical: true, cleanFeed: true };
+    const comp = await selectComposition({
+      serveUrl: bundleLocation,
+      id: "EpisodeMaster9x16",
+      inputProps: vProps,
+    });
+    await renderMedia({
+      composition: comp,
+      serveUrl: bundleLocation,
+      codec: "h264",
+      colorSpace: "bt709",
+      pixelFormat: "yuv420p",
+      jpegQuality: 98,
+      crf: 18,
+      outputLocation: outPath,
+      inputProps: vProps,
+      concurrency: perVideoThreads,
+      onProgress: makeProgressLogger("CleanMaster9x16"),
+    });
+    return outPath;
+  }
+
+  async function renderCleanMainEpisode() {
+    const outPath = path.join(distDir, "nle_clean_unmastered_16x9.mp4");
+    if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
+      console.log(`  ⏭ Skipping Clean EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
+      return outPath;
+    }
+    const safeThreads = Math.min(4, perVideoThreads);
+    console.log(`▶ Rendering Clean Concat EpisodeMaster16x9 (${safeThreads} threads, cleanFeed=true)...`);
+    const cProps = { ...masterProps, fullBleedVertical: false, burnSubtitles: false, cleanFeed: true };
+    const comp = await selectComposition({
+      serveUrl: bundleLocation,
+      id: "EpisodeMaster16x9",
+      inputProps: cProps,
+    });
+    await renderMedia({
+      composition: comp,
+      serveUrl: bundleLocation,
+      codec: "h264",
+      colorSpace: "bt709",
+      pixelFormat: "yuv420p",
+      jpegQuality: 98,
+      crf: 18,
+      outputLocation: outPath,
+      inputProps: cProps,
+      concurrency: safeThreads,
+      onProgress: makeProgressLogger("CleanMaster16x9"),
+    });
+    return outPath;
+  }
+
   await renderVerticalEpisode();
+  if (!cli.fromDraft && !cli.skipClean) {
+    await renderCleanVerticalEpisode();
+  }
   if (!cli.only9x16) {
     await renderMainEpisode();
+    if (!cli.fromDraft && !cli.skipClean) {
+      await renderCleanMainEpisode();
+    }
     await renderShortsTeaser();
     await renderThumbnails();
   }

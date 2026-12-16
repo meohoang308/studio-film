@@ -21,6 +21,8 @@ export interface EpisodeMasterProps {
   filmGrainOpacity?: number;
   burnSubtitles?: boolean;
   fullBleedVertical?: boolean;
+  alreadyIntroducedCharIds?: string[];
+  cleanFeed?: boolean;
 }
 
 export interface WordTiming {
@@ -470,7 +472,7 @@ const BrandWatermark9x16: React.FC<{
             textShadow: "0 2px 5px rgba(0, 0, 0, 0.78), 0 0 2px rgba(9, 13, 22, 0.9)",
           }}
         >
-          @XomKhoiHop
+          @XomDatSet
         </span>
       </div>
     </AbsoluteFill>
@@ -643,19 +645,29 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
   storyboard,
   burnSubtitles = false,
   fullBleedVertical = false,
+  alreadyIntroducedCharIds = [],
+  cleanFeed = false,
 }) => {
   const { fps } = useVideoConfig();
 
-  // Build exact shot timeline + continuous BGM spans + continuous Zone Ambience spans + Tactical Silence windows!
+  // Build exact shot timeline (+ optional 03i BRIDGE AI continuous camera glides) + continuous BGM/Ambience spans!
   let cursorFrames = 0;
   const scheduledShots = storyboard.shots.map((shot, idx) => {
-    const rawClipSec = (shot.artifacts as Record<string, unknown>).actual_duration_sec as number | undefined;
+    const art = shot.artifacts as Record<string, unknown>;
+    const bridgeRel = (art.bridge_before_mp4 as string | null | undefined) || null;
+    const bridgeSec = bridgeRel ? Number(art.bridge_duration_sec || 0) : 0;
+    const bridgeFrames = bridgeSec > 0.2 ? Math.max(12, Math.round(bridgeSec * fps)) : 0;
+    const bridgeRate = Number(art.bridge_playback_rate || 1.6);
+    const bridgeStartFrame = cursorFrames;
+    cursorFrames += bridgeFrames;
+
+    const rawClipSec = art.actual_duration_sec as number | undefined;
     const baseSec = rawClipSec ? Math.min(shot.duration_sec, rawClipSec) : shot.duration_sec;
     const effectiveSec = Math.max(1.2, baseSec - (shot.artifacts.trim_end_sec || 0));
     const durFrames = Math.max(18, Math.round(effectiveSec * fps));
     const startFrame = cursorFrames;
     cursorFrames += durFrames;
-    return { shot, idx, startFrame, durFrames };
+    return { shot, idx, bridgeRel, bridgeStartFrame, bridgeFrames, bridgeRate, startFrame, durFrames };
   });
 
   // Collect Pre-Impact Tactical Silence windows (0.8s-1.2s dead silence right before catastrophe/punchline!)
@@ -676,21 +688,23 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
   const isInTacticalSilence = (absFrame: number): boolean =>
     tacticalSilenceWindows.some((w) => absFrame >= w.start && absFrame < w.end);
 
-  // Merge consecutive same-mood BGM spans across shots
+  // Merge consecutive same-mood BGM spans across shots (including 03i bridge camera glides)
   const bgmSpans: Array<{ file: string; loopFrames: number; volume: number; startFrame: number; durationInFrames: number }> = [];
   for (const item of scheduledShots) {
     const mood = resolveBgmMood(item.shot.narrative_phase);
     const loopFrames = Math.max(24, Math.round(mood.loopSec * fps));
+    const itemSpanFrames = item.bridgeFrames + item.durFrames;
+    const itemSpanStart = item.bridgeStartFrame;
     const prev = bgmSpans[bgmSpans.length - 1];
     if (prev && prev.file === mood.file) {
-      prev.durationInFrames += item.durFrames;
+      prev.durationInFrames += itemSpanFrames;
     } else {
       bgmSpans.push({
         file: mood.file,
         loopFrames,
         volume: mood.volume,
-        startFrame: item.startFrame,
-        durationInFrames: item.durFrames,
+        startFrame: itemSpanStart,
+        durationInFrames: itemSpanFrames,
       });
     }
   }
@@ -701,24 +715,26 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
     const ambFile = item.shot.audio_direction?.room_ambience_file || "amb_apartment_room_tone.wav";
     const ambDb = Number(item.shot.audio_direction?.room_ambience_gain_db ?? -34);
     const fullPath = `audio_bank/${ambFile}`;
+    const itemSpanFrames = item.bridgeFrames + item.durFrames;
+    const itemSpanStart = item.bridgeStartFrame;
     const prev = ambSpans[ambSpans.length - 1];
     if (prev && prev.file === fullPath) {
-      prev.durationInFrames += item.durFrames;
+      prev.durationInFrames += itemSpanFrames;
     } else {
       ambSpans.push({
         file: fullPath,
         gainLin: dbToLinear(ambDb),
         loopFrames: Math.round(11.5 * fps),
-        startFrame: item.startFrame,
-        durationInFrames: item.durFrames,
+        startFrame: itemSpanStart,
+        durationInFrames: itemSpanFrames,
       });
     }
   }
 
-  // First-appearance Character Bio Cards (once per character)
-  const seenIntros = new Set<string>();
+  // Series-Wide First-Appearance Character Bio Cards (strictly ONCE per character across the entire series; disabled in cleanFeed!)
+  const seenIntros = new Set<string>(alreadyIntroducedCharIds);
   const introOverlays: Array<{ charId: string; fromFrame: number; durFrames: number }> = [];
-  if (fullBleedVertical) {
+  if (fullBleedVertical && !cleanFeed) {
     for (const item of scheduledShots) {
       const sp =
         item.shot.characters_left_to_right.find((c) => c.mouth_state === "speaking") ||
@@ -764,16 +780,23 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
         </Sequence>
       ))}
 
-      {/* 2. Frame-0 Lip-Sync Video Track & 0-Credit Motion-Still Inserts (100% Untouched Raw Colors) */}
-      {scheduledShots.map(({ shot, idx, startFrame, durFrames }) => {
+      {/* 2. Frame-0 Lip-Sync Video Track, 03i BRIDGE AI Continuous Glides, 03h J-Cut & Motion-Stills (100% Untouched Raw Colors) */}
+      <AbsoluteFill style={{ zIndex: 5 }}>
+      {scheduledShots.map(({ shot, idx, bridgeRel, bridgeStartFrame, bridgeFrames, bridgeRate, startFrame, durFrames }) => {
         const isMotionStill = (shot as Record<string, unknown>).video_render_tier === "REMOTION_MOTION_STILL_0CREDIT";
         const videoRel = isMotionStill ? null : shot.artifacts.color_matched_mp4 || shot.artifacts.raw_video_mp4;
         const fallbackImg = shot.artifacts.keyframe_start_png || shot.artifacts.guide_start_png;
         const motionStillPreset = ((shot as Record<string, unknown>).motion_still_preset as string | undefined) || "ken_burns_push_in";
         const rawSec = (shot.artifacts as Record<string, unknown>).actual_duration_sec as number | undefined;
         const rawFrames = rawSec ? Math.max(1, Math.round(rawSec * fps)) : durFrames;
-        const playFrames = Math.min(durFrames, rawFrames);
-        const holdFrames = Math.max(0, durFrames - playFrames);
+        // Skill 03h Law 5 + 03i: Disable J-Cut overhang if next shot opens with a 03i BRIDGE AI camera glide (already 0px continuous!)
+        const nextItem = idx + 1 < scheduledShots.length ? scheduledShots[idx + 1] : null;
+        const nextJCutSec = Number((nextItem?.shot.audio_direction as Record<string, unknown> | undefined)?.j_cut_lead_sec || 0);
+        const nextHasBridge = Boolean(nextItem && nextItem.bridgeFrames > 0);
+        const overhangFrames = !isMotionStill && !nextHasBridge && nextJCutSec > 0.04 ? Math.min(5, Math.round(nextJCutSec * fps)) : 0;
+        const visualSpanFrames = durFrames + overhangFrames;
+        const playFrames = Math.min(visualSpanFrames, rawFrames);
+        const holdFrames = Math.max(0, visualSpanFrames - playFrames);
         const vp = (shot as Record<string, unknown>).visual_polish as
           | { impact_shake_at_sec?: number | null; impact_shake_intensity?: number; dust_motes?: boolean }
           | undefined;
@@ -781,7 +804,69 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
         const showDust = Boolean(vp?.dust_motes) && fullBleedVertical;
 
         return (
-          <Sequence key={`vis-${shot.shot_id}-${idx}`} from={startFrame} durationInFrames={durFrames}>
+          <React.Fragment key={`vis-wrap-${shot.shot_id}-${idx}`}>
+            {/* Skill 03i: Cross-Shot BRIDGE AI Continuous Camera Glide (KF_prev -> KF_curr, 100% Untouched Raw Veo Color) */}
+            {bridgeRel && bridgeFrames > 0 && (
+              <Sequence
+                key={`bridge-${shot.shot_id}-${idx}`}
+                from={bridgeStartFrame}
+                durationInFrames={bridgeFrames}
+                style={{ zIndex: 1000 - idx }}
+              >
+                {fullBleedVertical ? (
+                  <AbsoluteFill>
+                    <OffthreadVideo
+                      src={staticFile(bridgeRel)}
+                      muted
+                      playbackRate={bridgeRate}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  </AbsoluteFill>
+                ) : (
+                  <AbsoluteFill style={{ backgroundColor: "#0c0e14", overflow: "hidden" }}>
+                    <AbsoluteFill style={{ overflow: "hidden", zIndex: 1 }}>
+                      <OffthreadVideo
+                        src={staticFile(bridgeRel)}
+                        muted
+                        playbackRate={bridgeRate}
+                        style={{
+                          width: "100%",
+                          height: "100%",
+                          objectFit: "cover",
+                          filter: "blur(28px) brightness(0.42)",
+                          transform: "scale(1.08)",
+                        }}
+                      />
+                    </AbsoluteFill>
+                    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", zIndex: 2 }}>
+                      <div
+                        style={{
+                          position: "relative",
+                          height: "100%",
+                          aspectRatio: "9 / 16",
+                          overflow: "hidden",
+                          boxShadow: "0 0 48px rgba(0, 0, 0, 0.72)",
+                        }}
+                      >
+                        <OffthreadVideo
+                          src={staticFile(bridgeRel)}
+                          muted
+                          playbackRate={bridgeRate}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        />
+                      </div>
+                    </AbsoluteFill>
+                  </AbsoluteFill>
+                )}
+              </Sequence>
+            )}
+
+            <Sequence
+              key={`vis-${shot.shot_id}-${idx}`}
+              from={startFrame}
+              durationInFrames={visualSpanFrames}
+              style={{ zIndex: 1000 - idx }}
+            >
             <ImpactShakeWrapper shakeFrame={shakeFrame} intensity={vp?.impact_shake_intensity ?? 5}>
               {videoRel ? (
                 fullBleedVertical ? (
@@ -893,8 +978,10 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
               ) : null}
             </ImpactShakeWrapper>
           </Sequence>
+          </React.Fragment>
         );
       })}
+      </AbsoluteFill>
 
       {/* 3. Episode-Level Dialogue Audio Spans + J-Cut Foley Cues + Word-Timing-Synced BouncingCaptions */}
       {scheduledShots.map(({ shot, startFrame, durFrames }) => {
@@ -926,8 +1013,11 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
               </Sequence>
             )}
 
-            {/* Episode-level Foley & Spot SFX (up to 4 cues/shot, supporting J-Cut early lead up to 8 frames!) */}
-            {(ad.sfx_cues || []).slice(0, 4).map((cue, cIdx) => {
+            {/* Episode-level Foley & Spot SFX (up to 4 cues/shot; suppress cliffhanger slams in cleanFeed for smooth full-movie seams!) */}
+            {(ad.sfx_cues || [])
+              .filter((c) => !(cleanFeed && /cliffhanger/i.test(c.file)))
+              .slice(0, 4)
+              .map((cue, cIdx) => {
               const rawAt = Math.round(cue.at_sec * fps);
               const absFrom = Math.max(0, startFrame + rawAt - (cIdx === 0 ? jCutFrames : 0));
               const cueDur = Math.max(12, durFrames - rawAt + jCutFrames + 6);
@@ -939,9 +1029,9 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
             })}
 
             <Sequence from={startFrame} durationInFrames={durFrames}>
-              {fullBleedVertical && speaker?.dialogue_vi && chunks.length > 0 ? (
+              {!cleanFeed && fullBleedVertical && speaker?.dialogue_vi && chunks.length > 0 ? (
                 <BouncingCaptions charId={speaker.id} chunks={chunks} />
-              ) : burnSubtitles && speaker?.dialogue_vi ? (
+              ) : !cleanFeed && burnSubtitles && speaker?.dialogue_vi ? (
                 <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 64 }}>
                   <div
                     style={{
@@ -965,15 +1055,16 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
         );
       })}
 
-      {/* 4. First-Appearance Character Intro Cards + 3D Cube @XomKhoiHop Watermark */}
-      {fullBleedVertical &&
+      {/* 4. Series-First-Appearance Character Intro Cards + 3D Cube @XomDatSet Watermark (omitted in cleanFeed) */}
+      {!cleanFeed &&
+        fullBleedVertical &&
         introOverlays.map((ov) => (
           <Sequence key={`intro-${ov.charId}`} from={ov.fromFrame} durationInFrames={ov.durFrames}>
             <CharacterIntroCard9x16 charId={ov.charId} totalFrames={ov.durFrames} />
           </Sequence>
         ))}
 
-      {fullBleedVertical && <BrandWatermark9x16 activeBioWindows={introOverlays} />}
+      {!cleanFeed && fullBleedVertical && <BrandWatermark9x16 activeBioWindows={introOverlays} />}
     </AbsoluteFill>
   );
 };
