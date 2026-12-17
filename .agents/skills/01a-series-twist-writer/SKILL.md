@@ -28,7 +28,11 @@ Use this skill at **Stage 1** when drafting or revising an episode script (`scri
    ```powershell
    uv run python scripts/audit_story_gate.py --series <slug> --episode <ep_id>
    ```
-   Do not proceed to Stage 1b until `STORY_AUDIT_PASS` is recorded in `pipeline_state.json`.
+   Do not proceed to Stage 2 until `STORY_AUDIT_PASS` is recorded in `pipeline_state.json`.
+
+## Pure Hanoi Northern Dialect & Anti-Caps Lock (Enforced by Gate 1)
+- **Zero Southern Dialect Triggers**: Ban regional Southern particles/exclamations (`má ơi`, `tía ơi`, `ủa`, `coi kìa`, `nghen`, `hông`, `dữ vậy`, `bả`, `ổng`, `tui`, `chời ơi`) — they hijack Google Flow Omni 1.2 Native Audio into Saigon accent mid-episode! Always write natural Hanoi Northern Vietnamese (`Ối mẹ ơi`, `Ối giời ơi`, `Ơ kìa`, `Anh Xám nhìn này`).
+- **Anti-Caps & Syllable Discipline**: Strictly `<= 20` syllables/turn (ideal `<= 16` so Omni 1.2 Flash's exact `4s/5s/6s/7s/8s` 1s slider minimizes credit cost!), strictly `< 4` ALL-CAPS words per line, and zero voice-breaking adjectives (`screaming`, `shrieking`, `raspy`, `hoarse`, `gravelly`, `high-pitched`, `squeaky`, `khàn`, `panicked`, `frantic`). Reference [veo31_vn_native_audio_prompting.md](./references/veo31_vn_native_audio_prompting.md).
 
 ## Script Logic, Motivation & Physical Causality Gate (Mandatory Pre-Audit)
 Before finalizing any episode script or running Gate 1, verify all 5 causality rules on every scene:

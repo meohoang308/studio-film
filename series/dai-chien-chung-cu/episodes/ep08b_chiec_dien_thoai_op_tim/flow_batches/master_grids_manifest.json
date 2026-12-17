@@ -1,0 +1,103 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep08b_chiec_dien_thoai_op_tim",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 24,
+  "total_grids": 2,
+  "grid_covered_shots": 8,
+  "solo_shot_ids": [
+    "ep08_sc03_sh29",
+    "ep08_sc03_sh30_rx1",
+    "ep08_sc03_sh31_ins1",
+    "ep08_sc03_sh32_rx1",
+    "ep08_sc03_sh34",
+    "ep08_sc03_sh35",
+    "ep08_sc03_sh35_ins1",
+    "ep08_sc03_sh36",
+    "ep08_sc03_sh36_ins1",
+    "ep08_sc03_sh37",
+    "ep08_sc04_sh38",
+    "ep08_sc04_sh39_rx1",
+    "ep08_sc04_sh42",
+    "ep08_sc04_sh43",
+    "ep08_sc04_sh44",
+    "ep08_sc04_sh45"
+  ],
+  "solo_reasons": {
+    "ep08_sc03_sh29": "motion_still_0credit",
+    "ep08_sc03_sh30_rx1": "motion_still_0credit",
+    "ep08_sc03_sh31_ins1": "motion_still_0credit",
+    "ep08_sc03_sh32_rx1": "motion_still_0credit",
+    "ep08_sc03_sh34": "motion_still_0credit",
+    "ep08_sc03_sh35_ins1": "motion_still_0credit",
+    "ep08_sc03_sh36": "dense_ensemble_4chars",
+    "ep08_sc03_sh36_ins1": "motion_still_0credit",
+    "ep08_sc03_sh37": "dense_ensemble_5chars",
+    "ep08_sc04_sh38": "motion_still_0credit",
+    "ep08_sc04_sh39_rx1": "motion_still_0credit",
+    "ep08_sc04_sh43": "motion_still_0credit",
+    "ep08_sc04_sh44": "dense_ensemble_4chars",
+    "ep08_sc04_sh45": "motion_still_0credit",
+    "ep08_sc03_sh35": "same_room_remainder_or_limit",
+    "ep08_sc04_sh42": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 18,
+  "phase1_call_reduction_pct": 25.0,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_HALLWAY_802"
+      ],
+      "lighting_zones": [
+        "SET_HALLWAY_802::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep08_sc03_sh30",
+        "ep08_sc03_sh31",
+        "ep08_sc03_sh32",
+        "ep08_sc03_sh33"
+      ],
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "REF_GA_NHON",
+        "REF_ME_VUONG",
+        "REF_MUOP_CAM"
+      ],
+      "prompt_chars": 2258,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Corridor confrontation escalates as bandaged villain threatens to call animal capture squad while lanky dad pulls out his phone [PANEL 2 (TOP-RIGHT)]: Corridor confrontation escalates as bandaged villain threatens to call animal capture squad while lanky dad pulls out his phone [PANEL 3 (BOTTOM-LEFT)]: Corridor confrontation escalates as bandaged villain threatens to call animal capture squad while lanky dad pulls out his phone [PANEL 4 (BOTTOM-RIGHT)]: Corridor confrontation escalates as bandaged villain threatens to call animal capture squad while lanky dad pulls out his phone"
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_HALLWAY_802"
+      ],
+      "lighting_zones": [
+        "SET_HALLWAY_802::DAY"
+      ],
+      "unique_cast_count": 2,
+      "shot_ids": [
+        "ep08_sc04_sh39",
+        "ep08_sc04_sh40",
+        "ep08_sc04_sh40_tr1",
+        "ep08_sc04_sh41"
+      ],
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "REF_BO_COI",
+        "REF_GA_NHON"
+      ],
+      "prompt_chars": 2031,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt; Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas. [PANEL 1 (TOP-LEFT)]: Dad's thumb hovers over phone transfer button in corridor right as giant-headed tiny round clay baby waddles out holding villain's sparkly purple rhinestone phone [PANEL 2 (TOP-RIGHT)]: Dad's thumb hovers over phone transfer button in corridor right as giant-headed tiny round clay baby waddles out holding villain's sparkly purple rhinestone phone [PANEL 3 (BOTTOM-LEFT)]: Silent low worm's-eye floor-level eye-trace beat in 8th-floor apartment corridor outside solid oak door 802 and opposite unit 804: the slender clay Dad and the clay Neighbor exchange a sharp silent side-eye glance angled 3/4 toward each other on the honey-oak floor beside sturdy wooden furniture legs, keeping mouths tightly sealed. [PANEL 4 (BOTTOM-RIGHT)]: Close-up in hallway: lanky dad's trembling thumb hovers above a blank glowing solid green button on a clean minimalist smartphone screen with zero text or numbers"
+    }
+  ]
+}

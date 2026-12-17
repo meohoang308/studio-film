@@ -3,17 +3,19 @@
   "episode_id": "ep02a_an_nhan_gam_ghe_cuu_quy_den",
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
-  "total_shots": 22,
+  "total_shots": 24,
   "total_grids": 1,
   "grid_covered_shots": 4,
   "solo_shot_ids": [
     "ep02_sc01_sh01",
     "ep02_sc01_sh02",
+    "ep02_sc01_sh02_rx1",
     "ep02_sc01_sh03",
     "ep02_sc01_sh04",
     "ep02_sc01_sh05",
     "ep02_sc01_sh06",
     "ep02_sc01_sh07",
+    "ep02_sc01_sh07_ins1",
     "ep02_sc01_sh08",
     "ep02_sc01_sh09",
     "ep02_sc02_sh10",
@@ -29,8 +31,10 @@
   "solo_reasons": {
     "ep02_sc01_sh01": "dense_ensemble_4chars",
     "ep02_sc01_sh02": "dense_ensemble_4chars",
+    "ep02_sc01_sh02_rx1": "motion_still_0credit",
     "ep02_sc01_sh03": "dense_ensemble_4chars",
     "ep02_sc01_sh06": "motion_still_0credit",
+    "ep02_sc01_sh07_ins1": "motion_still_0credit",
     "ep02_sc02_sh10": "motion_still_0credit",
     "ep02_sc02_sh15": "motion_still_0credit",
     "ep02_sc02_sh19": "dense_ensemble_5chars",
@@ -47,8 +51,8 @@
     "ep02_sc02_sh14": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 19,
-  "phase1_call_reduction_pct": 13.6,
+  "estimated_phase1_calls": 21,
+  "phase1_call_reduction_pct": 12.5,
   "grids": [
     {
       "grid_id": "GRID_01",
@@ -74,8 +78,8 @@
         "REF_CUC_BOT",
         "REF_ME_VUONG"
       ],
-      "prompt_chars": 3295,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, STRICTLY ZERO glossy vinyl/plastic sheen, ZERO smooth Pixar CGI sheen, ZERO plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (STRICTLY ZERO glossy vinyl/plastic sheen, ZERO smooth Pixar 3D CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Toddler = tiny round-headed clay toddler in yellow duckling onesie; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (STRICTLY ZERO glossy vinyl/plastic sheen, ZERO smooth Pixar 3D CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Wide morning kitchen standoff at the oak dining table: the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT holds up a sleek white digital gram scale earnestly toward plump grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT beside the silver fridge, [PANEL 2 (TOP-RIGHT)]: Wide morning kitchen standoff beside the silver fridge and oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT gestures earnestly beside a steaming broth spoon toward the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT behind the table, [PANEL 3 (BOTTOM-LEFT)]: Wide morning kitchen standoff at the oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) on the LEFT gestures proudly raising one finger toward the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT behind the table with the white baby porridge bowl and gram scale, while the tiny round clay baby sits happily inside the 4-legged pastel-yellow highchair. [PANEL 4 (BOTTOM-RIGHT)]: Wide full-room morning kitchen shot centered around the oak dining table: the compact plump clay Grandma (in lavender shirt) stands on the LEFT beside the silver fridge watching closely, the tiny round clay baby sits in the 4-legged pastel-yellow highchair foreground, and the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT holds up a sleek white digital salinity meter pen in her right hand above the white"
+      "prompt_chars": 3389,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Toddler = tiny round-headed matte plasticine clay toddler in yellow duckling onesie; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Wide morning kitchen standoff at the oak dining table: the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT holds up a sleek white digital gram scale earnestly toward plump grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT beside the silver fridge, while tiny round clay baby the tiny round clay baby sits quietly inside the 4-legged pastel-yellow baby highchair in foreground. [PANEL 2 (TOP-RIGHT)]: Wide morning kitchen standoff beside the silver fridge and oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT gestures earnestly beside a steaming broth spoon toward the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT behind the table, [PANEL 3 (BOTTOM-LEFT)]: Wide morning kitchen standoff at the oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) on the LEFT gestures proudly raising one finger toward the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT behind the table with the white baby porridge bowl and gram scale, while the tiny round clay baby sits happily inside the 4-legged pastel-yellow highchair. [PANEL 4 (BOTTOM-RIGHT)]: Wide full-room morning kitchen shot centered around the oak dining table: the compact plump clay Grandma (in lavender shirt) stands on the LEFT beside the silver fridge watching closely, the tiny round clay baby sits in the 4-legged pastel-yellow highchair foreground, and the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT holds up a sleek white digital salinity meter pen in her right hand above the white baby porridg"
     }
   ]
 }

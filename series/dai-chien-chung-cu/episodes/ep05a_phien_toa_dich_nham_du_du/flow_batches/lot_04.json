@@ -1,0 +1,41 @@
+{
+  "lot_index": 4,
+  "shot_range": "ep05_sc02_sh25..ep05_sc02_sh25",
+  "subagent_instruction": "Invoke with Model='flash', open 1 Flow tab, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot, SKIP any job with skipFlowVideo=true.",
+  "phase1_images": [
+    {
+      "shotId": "ep05_sc02_sh25",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep05_sc02_sh25",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG"
+      ],
+      "prompt": "STRICT BIPEDAL PUPPY POSTURE LOCK: @CauVang MUST stand upright anthropomorphically on TWO short hind legs like a standing teddy-bear doll matching @REF_CAU_VANG (both front arms hanging/gesturing freely at his sides, belly button visible below short red knitted vest — STRICTLY NEVER standing or sitting on four legs like a real quadruped dog!). Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC WORM'S-EYE LOW-ANGLE (pet-height floor perspective): camera resting near the honey-oak floor planks tilting gently upward to emphasize the towering height difference between tiny bipedal pets in foreground and compact humans/doorway rising above. Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: subtle softly-defocused extreme corner edge of a warm-oak chair/leaf in the outer 10% foreground margin framing the razor-sharp mid-room clay cast on honey-oak planks, receding deep to the balcony glass and breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [WIDE PET ROOM LOCK]: continuous warm honey-oak wooden floor planks (NO ceramic tiles); floor pet occupies ONLY 11%-14% of frame height with head/ears strictly BELOW the wooden stool seat and sofa cushion. CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). UNIFIED LIVING-ROOM RUG LOCK: floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug beside the round wooden stool on continuous warm honey-oak planks (TV cabinet stays strictly flush against the right wall with its top surface 100% EMPTY and ZERO vase). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. STRICT CAST LOCK: ONLY the listed clay pet character(s) appear — strictly ZERO humans in frame! CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    }
+  ],
+  "phase2_videos": [
+    {
+      "shotId": "ep05_sc02_sh25",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 8,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep05_sc02_sh25",
+        "VOICE_MUOP_CAM"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the orange clay cat moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. PET SCALE LOCK: orange cat stays compact and shorter than yellow puppy on two short hind legs at exact Frame-0 sizes and spots. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_MUOP_CAM (bipedal pear-shaped orange striped matte plasticine clay cat on two stubby legs, tiny head, flat ears, matte-black bead eyes, lime-green bib on the left, angled 3/4 right): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation, sounding smug, cheeky, and lively in a steady consistent pitch: \"Nhìn cái bụng nó căng tròn ngang ngửa bụng thái tử của em luôn rồi anh Xám ơi...\". Silent cast listens silently with lips sealed: on the right bipedal yellow clay puppy (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    }
+  ]
+}

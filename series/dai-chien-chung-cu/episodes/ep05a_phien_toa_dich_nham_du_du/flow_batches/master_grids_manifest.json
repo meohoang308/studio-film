@@ -1,0 +1,106 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep05a_phien_toa_dich_nham_du_du",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 25,
+  "total_grids": 2,
+  "grid_covered_shots": 8,
+  "solo_shot_ids": [
+    "ep05_sc01_sh01",
+    "ep05_sc01_sh02",
+    "ep05_sc01_sh03",
+    "ep05_sc01_sh04",
+    "ep05_sc01_sh05",
+    "ep05_sc01_sh06",
+    "ep05_sc02_sh08",
+    "ep05_sc02_sh13",
+    "ep05_sc02_sh17",
+    "ep05_sc02_sh18",
+    "ep05_sc02_sh19",
+    "ep05_sc02_sh20",
+    "ep05_sc02_sh21",
+    "ep05_sc02_sh22",
+    "ep05_sc02_sh23",
+    "ep05_sc02_sh24",
+    "ep05_sc02_sh25"
+  ],
+  "solo_reasons": {
+    "ep05_sc01_sh01": "dense_ensemble_4chars",
+    "ep05_sc01_sh02": "dense_ensemble_4chars",
+    "ep05_sc01_sh03": "dense_ensemble_4chars",
+    "ep05_sc01_sh04": "dense_ensemble_4chars",
+    "ep05_sc01_sh05": "dense_ensemble_4chars",
+    "ep05_sc01_sh06": "motion_still_0credit",
+    "ep05_sc02_sh08": "motion_still_0credit",
+    "ep05_sc02_sh13": "motion_still_0credit",
+    "ep05_sc02_sh17": "dense_ensemble_4chars",
+    "ep05_sc02_sh18": "motion_still_0credit",
+    "ep05_sc02_sh19": "dense_ensemble_4chars",
+    "ep05_sc02_sh20": "dense_ensemble_4chars",
+    "ep05_sc02_sh21": "motion_still_0credit",
+    "ep05_sc02_sh22": "dense_ensemble_5chars",
+    "ep05_sc02_sh24": "motion_still_0credit",
+    "ep05_sc02_sh25": "climax_payoff_or_thumbnail",
+    "ep05_sc02_sh23": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 19,
+  "phase1_call_reduction_pct": 24.0,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep05_sc01_sh07",
+        "ep05_sc02_sh09",
+        "ep05_sc02_sh10",
+        "ep05_sc02_sh11"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_XAM_DAI_CA",
+        "REF_CAU_VANG",
+        "REF_BO_COI"
+      ],
+      "prompt_chars": 2138,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt. [PANEL 1 (TOP-LEFT)]: Living room investigation: lanky dad holds smartphone beside unplugged wall camera cord while puppy sits earnestly in center [PANEL 2 (TOP-RIGHT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans [PANEL 3 (BOTTOM-LEFT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans [PANEL 4 (BOTTOM-RIGHT)]: Floor-level close-up beside sofa cushion: golden puppy puffs chest wide then sucks belly flat mimicking a skinny stick-legged villain"
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep05_sc02_sh12",
+        "ep05_sc02_sh14",
+        "ep05_sc02_sh15",
+        "ep05_sc02_sh16"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_CAU_VANG",
+        "REF_BO_COI",
+        "REF_BA_TRON"
+      ],
+      "prompt_chars": 2383,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt; Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag. [PANEL 1 (TOP-LEFT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans [PANEL 2 (TOP-RIGHT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans [PANEL 3 (BOTTOM-LEFT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans [PANEL 4 (BOTTOM-RIGHT)]: Family courtroom circle in living room: rural puppy stands upright pantomiming wide shoulders and patting his slim belly before puzzled humans"
+    }
+  ]
+}

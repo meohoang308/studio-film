@@ -30,6 +30,7 @@ Adapts the **`TAKE + BRIDGE AI (Veo 3.1 First & Last Frame)`** one-take camera t
 - NEVER bridge across a closed exterior hallway door (`SET_HALLWAY` unless door is explicitly open).
 - NEVER bridge into the final hard-cut cliffhanger (`true_payoff_cliffhanger`) unless explicitly overridden with `"bridge_from_prev": true`.
 - NEVER bridge when either adjacent shot is `REMOTION_MOTION_STILL_0CREDIT` or `REUSE_CACHED_VIDEO_0CREDIT`.
+- **Anti-Character-Drop Bridge Guard**: NEVER auto-bridge same-room shots when an active character in `KF_prev` disappears from `KF_curr` (e.g., 2-character floor dialogue -> 1-character tight perch shot, except pure 0-char prop `MACRO_INSERT`/`TOP_DOWN_INSERT`), because Veo 3.1 First & Last Frame interprets the omitted character as walking/running off-screen mid-conversation!
 
 ---
 

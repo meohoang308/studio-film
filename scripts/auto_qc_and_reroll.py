@@ -46,11 +46,15 @@ def main() -> None:
     parser.add_argument("--stage", choices=["images", "pro-draft", "ultra-final"], required=True)
     parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="auto", help="Phase 1 image batching mode (hybrid 2x2 + solo 2K exceptions vs all solo)")
     parser.add_argument("--max-retries", type=int, default=2)
-    parser.add_argument("--workers", type=int, default=None, help="Override worker count (default: 2 for pro-*, 1 for ultra-final)")
+    parser.add_argument("--workers", type=int, default=None, help="Override worker count (1..8; default: auto Pro pool count up to 8 for pro-*, 1 for ultra-final)")
+    parser.add_argument("--projects", type=int, default=None, help="Optional parallel Flow projects per account (1..3, opens separate Chrome windows)")
+    parser.add_argument("--only-accounts", default=None, help="Optional comma-separated account IDs or emails (e.g. acc_qt or acc2,acc3,acc4)")
+    parser.add_argument("--video-mode", choices=["frames", "auto", "ingredients"], default=None, help="Override Phase 2 Flow video mode (default from studio.config.json: frames)")
     parser.add_argument("--only", default=None, help="Optional comma-separated shot IDs")
     parser.add_argument("--skip-render", action="store_true", help="Only run QC + targeted rerolls on existing outputs")
     parser.add_argument("--skip-pro-draft-gate", action="store_true", help="Pass --skip-pro-draft-gate through on ultra-final")
     parser.add_argument("--no-stream-postproc", action="store_true", help="Disable async local GPU streaming QC/RVC sidecar during Flow video rendering")
+    parser.add_argument("--no-batch-upload", action="store_true", help="Disable shard-aware batch multi-file pre-upload before wave start")
     parser.add_argument("--dry-check", action="store_true", help="Validate Flow manifest & credit shield without rendering or mutating state")
     args = parser.parse_args()
 
@@ -59,21 +63,29 @@ def main() -> None:
     ep_dir = get_episode_dir(series_slug, args.episode)
     report_path = ep_dir / "dist" / "qc_04d_report.json"
 
+    flow_pool = cfg.get("providers", {}).get("video_image", {}).get("options", {}).get("google-flow-cdp", {}).get("flow_account_pool", [])
+    pro_pool_count = sum(
+        1
+        for a in flow_pool
+        if a.get("enabled", True) is not False and not a.get("manual_only") and str(a.get("tier", "")).lower() == "pro"
+    )
+    default_pro_workers = max(2, min(8, pro_pool_count or 2))
+
     if args.stage == "images":
         phase = "images"
         tier = "pro-only"
         qc_mode = "keyframe"
-        workers = args.workers or 2
+        workers = max(1, min(8, args.workers or default_pro_workers))
     elif args.stage == "pro-draft":
         phase = "videos"
         tier = "pro-draft"
         qc_mode = "video-draft"
-        workers = args.workers or 2
+        workers = max(1, min(8, args.workers or default_pro_workers))
     else:
         phase = "videos"
         tier = "ultra-final"
         qc_mode = "video-final"
-        workers = 1
+        workers = max(1, min(8, args.workers or 1))
 
     flow_base = [
         "node",
@@ -89,6 +101,14 @@ def main() -> None:
         "--workers",
         str(workers),
     ]
+    if args.projects is not None:
+        flow_base.extend(["--projects", str(max(1, min(3, args.projects)))])
+    if args.only_accounts:
+        flow_base.extend(["--only-accounts", args.only_accounts])
+    if phase == "videos" and args.video_mode:
+        flow_base.extend(["--video-mode", args.video_mode])
+    if args.no_batch_upload:
+        flow_base.append("--no-batch-upload")
     if phase == "images":
         flow_base.extend(["--grid-mode", args.grid_mode])
     if args.stage == "ultra-final" and args.skip_pro_draft_gate:

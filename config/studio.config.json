@@ -47,7 +47,8 @@
     "dialogue_and_voice_style": "ep_01_short_4layer_immutable_vocal_lock",
     "four_layer_voice_lock_all_series": {
       "enabled": true,
-      "video_two_chip_only": true,
+      "default_video_mode": "frames",
+      "video_two_chip_only": false,
       "max_speakers_per_shot": 1,
       "require_verbatim_immutable_vocal_anchor": true,
       "require_unhurried_distinct_syllables": true,
@@ -142,11 +143,28 @@
               "project_url": "https://flow.google.com/project/fa996a02-af5b-4dcf-8203-df800444affb",
               "project_urls": [
                 "https://flow.google.com/project/fa996a02-af5b-4dcf-8203-df800444affb",
-                "https://flow.google.com/project/68629459-0a74-4151-acf8-52c446c95765",
-                "https://flow.google.com/project/3b19b81f-d490-4872-ab04-fddb37f8580f"
+                "https://flow.google.com/project/68629459-0a74-4151-acf8-52c446c95765"
               ],
               "manual_only": true,
               "enabled": true
+            },
+            {
+              "id": "acc_735",
+              "expected_email": "saodoingoi735@gmail.com",
+              "label": "saodoingoi735@gmail.com (port 9227)",
+              "tier": "ultra",
+              "has_video_watermark": false,
+              "cdp_url": "http://127.0.0.1:9227",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-735",
+              "launcher_cmd": "scripts\\open_chrome_flow_735.cmd",
+              "project_url": "https://flow.google.com/project/ac7ef146-c67e-4494-8a89-ce8a04e0e780",
+              "manual_only": true,
+              "enabled": true,
+              "project_urls": [
+                "https://flow.google.com/project/ac7ef146-c67e-4494-8a89-ce8a04e0e780",
+                "https://flow.google.com/project/3c48616c-89ee-4c2a-b509-848619c13148",
+                "https://flow.google.com/project/c5fa862b-47e8-4474-867f-42d9853aa63b"
+              ]
             }
           ],
           "keyframe_model": "nano-banana-3",
@@ -182,10 +200,13 @@
           "longform_youtube_export": "16:9-and-9:16",
           "allowed_durations_sec": [
             4,
+            5,
             6,
+            7,
             8
           ],
-          "video_two_chip_lock": true,
+          "default_video_mode": "frames",
+          "video_two_chip_lock": false,
           "use_flash_browser_subagent_on_dom_change": true
         },
         "local-comfy-wan22": {
@@ -338,12 +359,18 @@
     "abort_on_quality_or_pro_model": true,
     "enforce_x1_output_count": true,
     "enforce_360p_generation": true,
+    "auto_per_shot_recommended_gen_res": true,
+    "small_speaker_head_720p_max_px": 60,
+    "small_speaker_body_720p_max_pct": 12,
+    "dense_wide_720p_min_chars": 4,
     "forbid_paid_upscale": true,
     "preferred_free_download_resolution": "1080p",
     "enable_zero_credit_motion_stills": true,
     "auto_min_duration_bucket": true,
-    "short_dialogue_max_syllables_for_4s": 9,
-    "medium_dialogue_max_syllables_for_6s": 15,
+    "short_dialogue_max_syllables_for_4s": 6,
+    "medium_short_max_syllables_for_5s": 9,
+    "medium_dialogue_max_syllables_for_6s": 12,
+    "medium_long_max_syllables_for_7s": 15,
     "enable_preflight_prompt_firewall": true,
     "pro_draft_before_ultra_master": true
   },

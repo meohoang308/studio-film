@@ -88,18 +88,26 @@ def classify_video_tier(
                 return "REMOTION_MOTION_STILL_0CREDIT", shot.get("motion_still_preset") or "ken_burns_push_in", float(shot.get("motion_still_duration_sec") or 2.0), 4
         return "VEO_FAST_SILENT", None, None, 4 if auto_min_dur else int(shot["duration_sec"])
 
-    # Speaking shot routing -> OMNI_FLASH_DIALOGUE with safe minimum duration bucket (never clips speech!)
+    # Speaking shot routing -> OMNI_FLASH_DIALOGUE with exact 1s Omni 1.2 Flash slider (4s/5s/6s/7s/8s -> 1 credit/sec at 360p)
     dur_bucket = int(shot["duration_sec"])
     if auto_min_dur:
         syl = count_vn_syllables(speaker.get("dialogue_vi") or "")
         pre_sil = float((shot.get("audio_direction") or {}).get("pre_impact_silence_sec") or 0.0)
         is_climax = shot.get("narrative_phase") == "true_payoff_cliffhanger"
-        if pre_sil >= 0.6 or is_climax or syl >= 14:
+        max_4s = int(opt_cfg.get("short_dialogue_max_syllables_for_4s", 6))
+        max_5s = int(opt_cfg.get("medium_short_max_syllables_for_5s", 9))
+        max_6s = int(opt_cfg.get("medium_dialogue_max_syllables_for_6s", 12))
+        max_7s = int(opt_cfg.get("medium_long_max_syllables_for_7s", 15))
+        if pre_sil >= 0.6 or is_climax or syl > max_7s:
             dur_bucket = 8
-        elif syl <= 6:
+        elif syl <= max_4s:
             dur_bucket = 4
-        else:
+        elif syl <= max_5s:
+            dur_bucket = 5
+        elif syl <= max_6s:
             dur_bucket = 6
+        else:
+            dur_bucket = 7
     return "OMNI_FLASH_DIALOGUE", None, None, dur_bucket
 
 
@@ -183,7 +191,11 @@ def select_cinematic_bridge_transitions(
                 "past the terracotta breeze-block partition from the starting room zone into the ending room zone "
                 "with rich 3-layer foreground-midground-background parallax"
             )
-        elif prev_room == cur_room and (prev_type == "HIGH_ANGLE_PERCH") != (cur_type == "HIGH_ANGLE_PERCH"):
+        elif (
+            prev_room == cur_room
+            and (prev_type == "HIGH_ANGLE_PERCH") != (cur_type == "HIGH_ANGLE_PERCH")
+            and len(prev_s.get("characters_left_to_right", [])) <= len(cur_s.get("characters_left_to_right", []))
+        ):
             prio = 85
             btype = "ELEVATION_CRANE_BRIDGE"
             motion_desc = (
@@ -202,6 +214,13 @@ def select_cinematic_bridge_transitions(
             )
 
         if prio > 0:
+            # Universal 03i Anti-Character-Drop Guard: never auto-bridge same-room shots if an active foreground character
+            # disappears in cur_s (except 0-character pure prop MACRO/TOP_DOWN inserts), preventing Veo First-Last-Frame from walking/running them off-screen!
+            if prio < 100 and prev_room == cur_room and cur_type not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+                prev_char_ids = {c["id"] for c in prev_s.get("characters_left_to_right", [])}
+                cur_char_ids = {c["id"] for c in cur_s.get("characters_left_to_right", [])}
+                if prev_char_ids and not prev_char_ids.issubset(cur_char_ids):
+                    continue
             candidates.append(
                 (
                     prio,
@@ -244,9 +263,17 @@ def select_cinematic_bridge_transitions(
     return {sid: info for _, sid, info in chosen}
 
 
-def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool = False, dry_run: bool = False) -> Optional[Path]:
+def export_macros(
+    series_slug: str,
+    episode_id: str,
+    use_3d_layout_guide: bool = False,
+    dry_run: bool = False,
+    video_mode: Optional[str] = None,
+) -> Optional[Path]:
     cfg = load_studio_config(series_slug)
     opt_cfg = cfg.get("omni_credit_optimizer", {})
+    flow_opts = cfg.get("providers", {}).get("video_image", {}).get("options", {}).get("google-flow-cdp", {})
+    resolved_video_mode = str(video_mode or flow_opts.get("default_video_mode") or "frames").strip().lower()
     bridge_cfg = cfg.get("director_and_grid_defaults", {}).get("bridge_ai_continuous_camera", {})
     ep_dir = get_episode_dir(series_slug, episode_id)
     sb_path = ep_dir / "compiled_storyboard.json"
@@ -317,14 +344,19 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
         ]
         prop_chips: List[str] = []
         raw_act_low = (shot.get("raw_action_detail") or "").lower()
+        is_shattered_vase_shot = any(
+            kw in raw_act_low
+            for kw in ("shattered", "shards", "broken ceramic", "vỡ tan", "completely shattered", "completely smashed")
+        )
         for pid in shot.get("active_prop_ids", []):
             if pid == "prop_dep_to_ong_hong":
                 prop_chips.append("REF_PROP_DEP_TO_ONG_HONG")
             elif pid == "prop_binh_gom_quy_den_15cu":
-                prop_chips.append("REF_BINH_GOM_THAP")
-            elif any(kw in raw_act_low for kw in ("bracelet", "jewelry", "banknotes", "duck ring", "vàng", "vòng vịt")):
+                if not is_shattered_vase_shot:
+                    prop_chips.append("REF_BINH_GOM_THAP")
+            elif not is_shattered_vase_shot and any(kw in raw_act_low for kw in ("bracelet", "jewelry", "banknotes", "duck ring", "vàng", "vòng vịt")):
                 prop_chips.append("REF_HERO_PROPS")
-        if "banknotes" in raw_act_low and "REF_HERO_PROPS" not in prop_chips:
+        if "banknotes" in raw_act_low and not is_shattered_vase_shot and "REF_HERO_PROPS" not in prop_chips:
             prop_chips.append("REF_HERO_PROPS")
 
         room_chip = f"REF_{shot['room_anchor_id'].upper()}"
@@ -405,6 +437,11 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
             p1_prompt = re.sub(r"beside the compact short-necked celadon vase,?", "on the completely empty oak TV cabinet top,", p1_prompt, flags=re.I)
             p1_prompt = re.sub(r"with the celadon vase", "with the cabinet top completely empty (NO vase)", p1_prompt, flags=re.I)
             p1_prompt += " CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+        if is_shattered_vase_shot:
+            p1_prompt += (
+                " STRICT SHATTERED CERAMIC LOCK: the celadon vase has smashed 100% into flat and curved jagged broken pale-green ceramic shards scattered on the wooden floor — "
+                "STRICTLY ZERO intact whole vase, ZERO unshattered round pot or jar body remaining anywhere on the floor or cabinet!"
+            )
 
         if has_3d_start:
             guide_chip = f"GUIDE_{sid}"
@@ -581,21 +618,61 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
             )
             continue
 
-        # Phase 2 STRICT 2-CHIP LOCK + 4-Tier Credit Routing
+        # Phase 2 Video Routing: Default `frames` (Khung hình 1-Chip [KF_*] + Local RVC v2 Timbre Lock) or `ingredients` override
         voice_chip = f"VOICE_{speaker['id'].replace('char_', '').upper()}" if speaker else None
-        video_chips = [kf_name, voice_chip] if voice_chip else [kf_name]
+        raw_p2_prompt = shot["prompts"]["veo_movement_prompt"]
+        use_frames_default = resolved_video_mode == "frames"
+        if use_frames_default:
+            video_chips = [kf_name]
+            p2_prompt = re.sub(r"\s{2,}", " ", re.sub(r"@VOICE_[A-Z0-9_]+\s*", "", raw_p2_prompt)).strip()
+            force_frames = True
+        else:
+            video_chips = [kf_name, voice_chip] if voice_chip else [kf_name]
+            p2_prompt = raw_p2_prompt
+            force_frames = tier == "VEO_FAST_SILENT"
         skip_flow_video = tier in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT")
+        dense_min_chars = int(opt_cfg.get("dense_wide_720p_min_chars", 4))
+        max_head_px = float(opt_cfg.get("small_speaker_head_720p_max_px", 60))
+        max_body_pct = float(opt_cfg.get("small_speaker_body_720p_max_pct", 12.0))
+        head_box = (speaker.get("projected_head_bbox_start") or {}) if speaker else {}
+        sp_head_w = float(head_box.get("width") or 999.0)
+        sp_head_h = float(head_box.get("height") or 999.0)
+        sp_body_pct = float(speaker.get("projected_body_height_pct_start") or 999.0) if speaker else 999.0
+        is_small_mouth_speaker = (
+            not skip_flow_video
+            and speaker is not None
+            and shot_type_up not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH")
+            and (min(sp_head_w, sp_head_h) < max_head_px or sp_body_pct <= max_body_pct)
+        )
+        is_dense_wide = (
+            not skip_flow_video
+            and len(shot.get("characters_left_to_right", [])) >= dense_min_chars
+            and shot_type_up not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH", "WORMS_EYE_LOW")
+        )
+        rec_res = "720p" if (is_small_mouth_speaker or is_dense_wide) else "360p"
+        rec_reason = (
+            "small_speaker_mouth"
+            if is_small_mouth_speaker
+            else ("dense_wide_ensemble" if is_dense_wide else "default_360p")
+        )
         p2_jobs.append(
             {
                 "shotId": sid,
                 "videoRenderTier": tier,
+                "useFramesMode": force_frames,
+                "forceFramesMode": force_frames,
+                "voiceChip": voice_chip,
+                "affinitySpeaker": voice_chip,
                 "skipFlowVideo": skip_flow_video,
                 "motionStillPreset": still_preset,
                 "motionStillDurationSec": still_dur,
                 "preferredModel": "veo-fast" if tier == "VEO_FAST_SILENT" else "omni-flash",
                 "durationBucketSec": dur_bucket,
+                "recommendedGenRes": rec_res,
+                "recommendedGenResReason": rec_reason,
                 "chips": video_chips,
-                "prompt": shot["prompts"]["veo_movement_prompt"],
+                "prompt": p2_prompt,
+                "rawIngredientsPrompt": raw_p2_prompt,
             }
         )
 
@@ -611,19 +688,28 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
     zero_credit_saved = tier_counts["REMOTION_MOTION_STILL_0CREDIT"] + tier_counts["REUSE_CACHED_VIDEO_0CREDIT"]
     savings_pct = round((zero_credit_saved / max(1, total_shots)) * 100.0, 1)
 
-    # Estimate relative credit units (baseline: every shot on 8s Omni = 100%; Fast silent/bridge 4s = 40%, 6s Omni = 75%, 4s Omni = 50%, 0-credit = 0%)
-    baseline_units = total_shots * 1.0
-    optimized_units = 0.0
+    # Exact Omni 1.2 Flash credit model: 1 credit/sec at 360p (+ Free 1080p/720p Upscale), 3 credits/sec at 720p
+    baseline_720p_8s_credits = total_shots * 24
+    est_credits_default_360p = 0
+    est_credits_hybrid_720p_wide = 0
+    recommended_720p_wide_shots: List[str] = []
+    small_mouth_720p_shots: List[str] = []
     for j in p2_jobs:
-        t = j["videoRenderTier"]
-        if t in ("REMOTION_MOTION_STILL_0CREDIT", "REUSE_CACHED_VIDEO_0CREDIT"):
+        if j.get("skipFlowVideo"):
             continue
-        elif t in ("VEO_FAST_SILENT", "VEO_BRIDGE_FIRST_LAST"):
-            optimized_units += 0.40
+        d = int(j.get("durationBucketSec") or 6)
+        est_credits_default_360p += d
+        if j.get("recommendedGenRes") == "720p":
+            recommended_720p_wide_shots.append(j["shotId"])
+            if j.get("recommendedGenResReason") == "small_speaker_mouth":
+                small_mouth_720p_shots.append(j["shotId"])
+            est_credits_hybrid_720p_wide += d * 3
         else:
-            d = j["durationBucketSec"]
-            optimized_units += 0.55 if d == 4 else (0.78 if d == 6 else 1.0)
-    weighted_savings_pct = round((1.0 - (optimized_units / max(0.01, baseline_units))) * 100.0, 1)
+            est_credits_hybrid_720p_wide += d
+    weighted_savings_pct = round(
+        (1.0 - (est_credits_default_360p / max(1.0, float(baseline_720p_8s_credits)))) * 100.0,
+        1,
+    )
 
     # Build Smart Hybrid 2x2 Master Grid Phase 1 Plan (2x2 2K grids + crisp 2K solo exceptions for Motion-Stills & >=4-char ensembles)
     from scripts.ai_director_continuity_engine import plan_hybrid_2x2_grids
@@ -703,6 +789,7 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
     manifest = {
         "series_slug": series_slug,
         "episode_id": episode_id,
+        "default_video_mode": resolved_video_mode,
         "total_shots": total_shots,
         "use_3d_layout_guide": use_3d_layout_guide,
         "tail_chained_image_savings": sum(1 for j in p1_jobs if j["skip_due_to_tail_chain"]),
@@ -713,6 +800,11 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
             "zero_credit_video_shots_saved": zero_credit_saved,
             "direct_call_reduction_pct": savings_pct,
             "weighted_credit_savings_pct": weighted_savings_pct,
+            "est_credits_default_360p": est_credits_default_360p,
+            "est_credits_hybrid_720p_wide": est_credits_hybrid_720p_wide,
+            "baseline_720p_8s_credits": baseline_720p_8s_credits,
+            "recommended_720p_wide_shots": recommended_720p_wide_shots,
+            "small_mouth_720p_shots": small_mouth_720p_shots,
             "tier_breakdown": tier_counts,
             "zero_credit_motion_still_ids": motion_still_ids,
             "zero_credit_cached_reuse_ids": cached_reuse_ids,
@@ -727,10 +819,12 @@ def export_macros(series_slug: str, episode_id: str, use_3d_layout_guide: bool =
     if dry_run:
         rep = manifest["credit_budget_report"]
         console.print(
-            f"[bold cyan]🔍 [DRY-RUN] Flow Export Summary ({episode_id}, use_3d_layout_guide={use_3d_layout_guide})[/bold cyan]\n"
+            f"[bold cyan]🔍 [DRY-RUN] Flow Export Summary ({episode_id}, video_mode={resolved_video_mode}, use_3d_layout_guide={use_3d_layout_guide})[/bold cyan]\n"
             f"  • Phase 1 jobs={len(p1_jobs)} | 3D Guide chips attached={rep['combo_ab_guides_attached']}\n"
             f"  • Combo B Bridge AI shots={len(rep['combo_b_bridge_shots'])} {rep['combo_b_bridge_shots']}\n"
             f"  • Sample P1 chips: {[(j['shotId'], j['chips']) for j in p1_jobs[:4]]}\n"
+            f"  • Sample P2 jobs: {[(j['shotId'], j['videoRenderTier'], 'frames' if j.get('useFramesMode') else 'ingredients', j.get('recommendedGenRes', '360p'), j.get('recommendedGenResReason', 'default_360p'), j['chips']) for j in p2_jobs[:6]]}\n"
+            f"  • Auto-720p Shots ({len(rep['recommended_720p_wide_shots'])} total | {len(rep.get('small_mouth_720p_shots', []))} small-mouth <60px): {rep['recommended_720p_wide_shots']}\n"
             f"  • Sample P2 Bridge: {[(j['shotId'], j['videoRenderTier'], j['chips']) for j in p2_jobs if j.get('videoRenderTier') == 'VEO_BRIDGE_FIRST_LAST'][:3]}"
         )
         return None
@@ -764,6 +858,7 @@ def main() -> None:
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--use-3d-layout-guide", action="store_true", help="Attach 3D Metric Standee guides (Combo A+B) to Phase 1/2 jobs")
+    parser.add_argument("--video-mode", choices=["frames", "ingredients", "auto"], default=None, help="Override Phase 2 Flow video mode (default from studio.config.json: frames)")
     parser.add_argument("--dry-run", action="store_true", help="Print export plan without modifying episode JSON files")
     args = parser.parse_args()
     cfg = load_studio_config(args.series)
@@ -772,6 +867,7 @@ def main() -> None:
         args.episode,
         use_3d_layout_guide=args.use_3d_layout_guide,
         dry_run=args.dry_run,
+        video_mode=args.video_mode,
     )
     if mp is None:
         return
@@ -783,7 +879,8 @@ def main() -> None:
         f"[bold green]✔ Exported Zero-Token & Credit-Optimized Flow Manifest -> {mp.parent}[/bold green]\n"
         f"  • Phase 1 Hybrid 2x2: {p1h.get('grid_count', 0)} Grid(s) ({p1h.get('grid_covered_shots', 0)} shots) + {p1h.get('solo_count', 0)} Solo 2K "
         f"= {p1h.get('total_phase1_calls', rep['total_shots'])}/{rep['total_shots']} image calls ({p1h.get('phase1_call_reduction_pct', 0.0)}% Phase 1 call reduction)\n"
-        f"  • Phase 2 Videos: Total Shots={rep['total_shots']} | Flow Video Calls Needed={rep['flow_video_calls_needed']} | 0-Credit Video Saved={rep['zero_credit_video_shots_saved']} ({rep['direct_call_reduction_pct']}% calls / ~{rep['weighted_credit_savings_pct']}% est. credit burn)\n"
+        f"  • Phase 2 Videos: Total Shots={rep['total_shots']} | Flow Video Calls Needed={rep['flow_video_calls_needed']} | 0-Credit Video Saved={rep['zero_credit_video_shots_saved']} ({rep['direct_call_reduction_pct']}% calls)\n"
+        f"  • Omni 360p+FreeUpscale Credits: ~{rep.get('est_credits_default_360p', 0)} cr (all-360p) | ~{rep.get('est_credits_hybrid_720p_wide', 0)} cr (auto-720p on {len(rep.get('recommended_720p_wide_shots', []))} shots incl. {len(rep.get('small_mouth_720p_shots', []))} small-mouth <60px) vs {rep.get('baseline_720p_8s_credits', 0)} cr baseline 720p/8s (-{rep['weighted_credit_savings_pct']}%)\n"
         f"  • Tiers: OMNI_FLASH_DIALOGUE={tb['OMNI_FLASH_DIALOGUE']} | VEO_FAST_SILENT={tb['VEO_FAST_SILENT']} | VEO_BRIDGE_FIRST_LAST={tb.get('VEO_BRIDGE_FIRST_LAST', 0)} {rep.get('combo_b_bridge_shots', [])} | REMOTION_MOTION_STILL_0CREDIT={tb['REMOTION_MOTION_STILL_0CREDIT']} {rep['zero_credit_motion_still_ids']} | REUSE_CACHED_VIDEO_0CREDIT={tb['REUSE_CACHED_VIDEO_0CREDIT']}"
     )
 

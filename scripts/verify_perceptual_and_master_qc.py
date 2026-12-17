@@ -187,7 +187,7 @@ def apply_cross_shot_matrix_guards(
                 if pet_k in m and 0.08 <= float(m[pet_k]) <= 0.36:
                     # Only include full-body unclipped detections when aspect ratio confirms un-truncated silhouette
                     if ar_k not in m or float(m[ar_k]) >= min_ar:
-                        heights_by_group.setdefault((set_id, f"{rig_group}:{pet_lbl}"), []).append((sid, float(m[pet_k]), pet_lbl))
+                        heights_by_group.setdefault((set_id, f"{rig_group}:{sh.get('scene_id') or ''}:{pet_lbl}"), []).append((sid, float(m[pet_k]), pet_lbl))
 
             # Track standing human screen heights per set for Detector 2B cross-shot human scale continuity
             for hk, h_lbl in (

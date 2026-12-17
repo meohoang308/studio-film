@@ -31,5 +31,5 @@ if %ERRORLEVEL% EQU 2 (
 
 echo Launching Chrome-Flow-Studio at "%PROFILE_DIR%" on CDP port %CDP_PORT%...
 echo Sign into your Google account once in this isolated profile window.
-start "" "%CHROME_EXE%" --remote-debugging-port=%CDP_PORT% --user-data-dir="%PROFILE_DIR%" --no-first-run --no-default-browser-check "%TARGET_URL%"
+start "" "%CHROME_EXE%" --remote-debugging-port=%CDP_PORT% --user-data-dir="%PROFILE_DIR%" --no-first-run --no-default-browser-check --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding "%TARGET_URL%"
 endlocal

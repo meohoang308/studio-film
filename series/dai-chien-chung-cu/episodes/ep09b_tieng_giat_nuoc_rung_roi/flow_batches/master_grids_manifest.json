@@ -1,0 +1,85 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep09b_tieng_giat_nuoc_rung_roi",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 24,
+  "total_grids": 1,
+  "grid_covered_shots": 4,
+  "solo_shot_ids": [
+    "ep09_sc02_sh28",
+    "ep09_sc02_sh29",
+    "ep09_sc02_sh30",
+    "ep09_sc02_sh30_rx1",
+    "ep09_sc02_sh31",
+    "ep09_sc03_sh32",
+    "ep09_sc03_sh33_rx1",
+    "ep09_sc03_sh35_ins1",
+    "ep09_sc03_sh37",
+    "ep09_sc03_sh38",
+    "ep09_sc03_sh39",
+    "ep09_sc03_sh40",
+    "ep09_sc04_sh41",
+    "ep09_sc04_sh42",
+    "ep09_sc04_sh42_tr1",
+    "ep09_sc04_sh43",
+    "ep09_sc04_sh43_ins1",
+    "ep09_sc04_sh44",
+    "ep09_sc04_sh45",
+    "ep09_sc04_sh46"
+  ],
+  "solo_reasons": {
+    "ep09_sc02_sh29": "motion_still_0credit",
+    "ep09_sc02_sh30": "dense_ensemble_4chars",
+    "ep09_sc02_sh30_rx1": "motion_still_0credit",
+    "ep09_sc03_sh32": "motion_still_0credit",
+    "ep09_sc03_sh33_rx1": "motion_still_0credit",
+    "ep09_sc03_sh35_ins1": "motion_still_0credit",
+    "ep09_sc03_sh37": "motion_still_0credit",
+    "ep09_sc03_sh40": "dense_ensemble_4chars",
+    "ep09_sc04_sh41": "motion_still_0credit",
+    "ep09_sc04_sh43_ins1": "motion_still_0credit",
+    "ep09_sc04_sh44": "dense_ensemble_4chars",
+    "ep09_sc04_sh45": "dense_ensemble_4chars",
+    "ep09_sc04_sh46": "motion_still_0credit",
+    "ep09_sc02_sh28": "same_room_remainder_or_limit",
+    "ep09_sc02_sh31": "same_room_remainder_or_limit",
+    "ep09_sc03_sh38": "same_room_remainder_or_limit",
+    "ep09_sc03_sh39": "same_room_remainder_or_limit",
+    "ep09_sc04_sh42": "same_room_remainder_or_limit",
+    "ep09_sc04_sh42_tr1": "same_room_remainder_or_limit",
+    "ep09_sc04_sh43": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 21,
+  "phase1_call_reduction_pct": 12.5,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep09_sc03_sh33",
+        "ep09_sc03_sh34",
+        "ep09_sc03_sh35",
+        "ep09_sc03_sh36"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_BA_TRON",
+        "REF_ME_VUONG",
+        "REF_BO_COI"
+      ],
+      "prompt_chars": 2234,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt. [PANEL 1 (TOP-LEFT)]: startled family realizes the bathroom door is ajar with running water sounds coming from inside [PANEL 2 (TOP-RIGHT)]: startled family realizes the bathroom door is ajar with running water sounds coming from inside [PANEL 3 (BOTTOM-LEFT)]: startled family realizes the bathroom door is ajar with running water sounds coming from inside [PANEL 4 (BOTTOM-RIGHT)]: startled family realizes the bathroom door is ajar with running water sounds coming from inside"
+    }
+  ]
+}

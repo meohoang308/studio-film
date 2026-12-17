@@ -1,0 +1,123 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep03b_phi_vu_the_tu_den_804",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 24,
+  "total_grids": 3,
+  "grid_covered_shots": 12,
+  "solo_shot_ids": [
+    "ep03_sc03_sh27",
+    "ep03_sc03_sh28_rx1",
+    "ep03_sc03_sh32",
+    "ep03_sc03_sh33_ins1",
+    "ep03_sc03_sh34_ins1",
+    "ep03_sc04_sh36",
+    "ep03_sc04_sh41",
+    "ep03_sc04_sh42",
+    "ep03_sc04_sh43",
+    "ep03_sc04_sh43_rx1",
+    "ep03_sc04_sh44",
+    "ep03_sc04_sh45"
+  ],
+  "solo_reasons": {
+    "ep03_sc03_sh27": "motion_still_0credit",
+    "ep03_sc03_sh28_rx1": "motion_still_0credit",
+    "ep03_sc03_sh32": "motion_still_0credit",
+    "ep03_sc03_sh33_ins1": "motion_still_0credit",
+    "ep03_sc03_sh34_ins1": "motion_still_0credit",
+    "ep03_sc04_sh36": "motion_still_0credit",
+    "ep03_sc04_sh41": "motion_still_0credit",
+    "ep03_sc04_sh43_rx1": "motion_still_0credit",
+    "ep03_sc04_sh44": "dense_ensemble_4chars",
+    "ep03_sc04_sh45": "motion_still_0credit",
+    "ep03_sc04_sh42": "same_room_remainder_or_limit",
+    "ep03_sc04_sh43": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 15,
+  "phase1_call_reduction_pct": 37.5,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep03_sc03_sh28",
+        "ep03_sc03_sh29",
+        "ep03_sc03_sh30",
+        "ep03_sc03_sh31"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt_chars": 2253,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Floor-level close-up under spa towel rack: orange cat hides behind white towels clutching his shaved belly stripe grumpy-faced [PANEL 2 (TOP-RIGHT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels [PANEL 3 (BOTTOM-LEFT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels [PANEL 4 (BOTTOM-RIGHT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels"
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep03_sc03_sh33",
+        "ep03_sc03_sh34",
+        "ep03_sc03_sh35",
+        "ep03_sc04_sh38_tr1"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt_chars": 2511,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels [PANEL 2 (TOP-RIGHT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels [PANEL 3 (BOTTOM-LEFT)]: Three compact pets squeezed behind the crimson velvet VIP storage curtain under stacked fluffy white spa towels [PANEL 4 (BOTTOM-RIGHT)]: Silent low worm's-eye floor-level eye-trace beat in Unit 802 honey-oak living room with beige fabric sofa and terracotta breeze-block partition: the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) exchange a sharp silent side-eye glance angled 3/4 toward each other on the honey-oak floor beside sturdy wooden furniture legs, keeping mouths tightly sealed."
+    },
+    {
+      "grid_id": "GRID_03",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep03_sc04_sh37",
+        "ep03_sc04_sh38",
+        "ep03_sc04_sh39",
+        "ep03_sc04_sh40"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_GA_NHON",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt_chars": 2015,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Medium close-up at dim back doorway: spiky spiky-haired villain neighbor smirks holding up a matte-black cloned RFID keycard [PANEL 2 (TOP-RIGHT)]: Close-up of sharp drill-chinned neighbor tapping the black RFID keycard against his palm with a sly scheming smirk [PANEL 3 (BOTTOM-LEFT)]: Close-up of sharp drill-chinned neighbor tapping the black RFID keycard against his palm with a sly scheming smirk [PANEL 4 (BOTTOM-RIGHT)]: Through towel rack gap at dim back doorway of spa: sharp-chinned villain neighbor in purple silk pajamas pockets a matte-black cloned RFID keycard"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "lot_index": 1,
+  "shot_range": "ep06_sc02_sh27..ep06_sc02_sh32_ins1",
+  "subagent_instruction": "Invoke with Model='flash', open 1 Flow tab, execute via single evaluate_script(waitForStableDom=false), NEVER call take_screenshot, SKIP any job with skipFlowVideo=true.",
+  "phase1_images": [
+    {
+      "shotId": "ep06_sc02_sh27",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh27",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Medium full-room interior view of hurried neighbor tangled in torn fake-gold wallpaper scrambling to tap off his smartphone livestream amid instant-noodle boxes CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh27_rx1",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh27_rx1",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "KF_ep06_sc02_sh27",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC BLANK-FACED REACTION CUTAWAY: crisp expressive character reaction shot holding steady eye-line with subtle brow/ear micro-acting. Silent deadpan ensemble reaction cutaway in 8th-floor apartment corridor outside solid oak door 802 and opposite unit 804: the inverted-triangle neighbor stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish, subtle visible thumbprints and uneven clay facets, broad shoulders, sharp pointy chin, spiky matte-black hair, and matte-purple pajamas with green coin emblems, the compact rectangular cube-bodied blue-grey British Shorthair clay cat with a solid square-block torso, hand-sculpted chalky matte plasticine finish with subtle fingerprints and clay facets, and tiny round black sunglasses pushed up resting flat on his boxy forehead above eyebrows leaving eyes, pink nose, and mouth 100% unobstructed freeze in comical disbelief angled 3/4 toward one another with wide matte-clay bead eyes and lips tightly sealed, letting the previous line land. CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @KF_ep06_sc02_sh27. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh28",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh28",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "KF_ep06_sc02_sh27",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Medium full-room interior view of hurried neighbor tangled in torn fake-gold wallpaper scrambling to tap off his smartphone livestream amid instant-noodle boxes CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @KF_ep06_sc02_sh27. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh29",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh29",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "KF_ep06_sc02_sh27",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC BLANK-FACED REACTION CUTAWAY: crisp expressive character reaction shot holding steady eye-line with subtle brow/ear micro-acting. Deadpan silent reaction cutaway inside set_neighbor: characters freeze exchanging stunned side-glances with lips tightly sealed. CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @KF_ep06_sc02_sh27. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh30",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh30",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "KF_ep06_sc02_sh27",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Messy instant-noodle bachelor room staged in one corner with cheap fake gold-palace wallpaper and glowing LED ring-light tripod CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @KF_ep06_sc02_sh27. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh31",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh31",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "KF_ep06_sc02_sh27",
+        "REF_GA_NHON",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Messy instant-noodle bachelor room staged in one corner with cheap fake gold-palace wallpaper and glowing LED ring-light tripod CONVERSATIONAL 3/4 EYELINE LOCK: the clay neighbor (on the left) is angled 3/4 screen-right facing the boxy grey clay cat with direct eye contact; the boxy grey clay cat (on the right) is angled 3/4 screen-left facing the clay neighbor with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @KF_ep06_sc02_sh27. CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh32",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh32",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC BALCONY-CORNER TV-CONSOLE PERCH MEDIUM-CLOSE FRAME (faithful 1:1 to @REF_SET_LIVING_V2 architecture): camera steps forward into the living room looking 3/4 toward the SINGLE low 4-legged warm-oak TV console cabinet that sits flush against the right cream wall directly between the closed black-framed sliding glass balcony door on the left and the red terracotta breeze-block partition column on the right (clean honey-oak floor planks visible in front of the console's 4 short wooden legs — STRICTLY ONLY ONE wooden TV console in the entire room, ZERO foreground wooden table, ZERO foreground counter, ZERO duplicate cabinet!). Messy instant-noodle bachelor room staged in one corner with cheap fake gold-palace wallpaper and glowing LED ring-light tripod 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. STRICT CAST LOCK: ONLY the listed clay pet character(s) appear — strictly ZERO humans in frame! CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    },
+    {
+      "shotId": "ep06_sc02_sh32_ins1",
+      "isGridJob": false,
+      "combo3dMode": null,
+      "outputKeyframeName": "KF_ep06_sc02_sh32_ins1",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "REMOTION_MOTION_STILL_0CREDIT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_HALLWAY_802"
+      ],
+      "prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference. CINEMATIC TACTILE MACRO INSERT (miniature shallow depth-of-field close-up): tight dramatic detail framing isolating the key prop/paw/insect action with crisp matte plasticine clay texture and creamy background bokeh. Tight tactile miniature macro insert along the tiled floor and oak door threshold in 8th-floor apartment corridor outside solid oak door 802 and opposite unit 804: metallic door handle, matte keycard slot, and crisp corridor floor seam sit in sharp focus under cool 5600K hallway light and warm 3200K spill, building silent detective tension. AUTO SCALE-CAGE [SET_NEIGHBOR LOCK]: narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces). MIDNIGHT MOONLIT GOBO COLOR SCRIPT: deep cool moonlit indoor darkness casting soft diagonal terracotta breeze-block lattice gobo shadows across honey-oak floor planks, contrasted by crisp warm golden rim highlights on dramatic doorway reveals. Motivated practical lighting: 3200K faint warm moonlit interior practical accent with ceiling lamps OFF contrasting against 5600K cool deep-blue moonlight casting soft terracotta breeze-block lattice shadows across honey-oak planks, plus crisp subtle moonlight rim highlight separating smooth matte-clay silhouettes from dark oak furniture. Foreground repoussoir: blurred dark wooden table leg occupying 11% of foreground edge. All characters in this resting start frame have relaxed closed mouths. STRICT CAST LOCK: ONLY the listed human character(s) appear — strictly ZERO cats, ZERO dogs, ZERO pets anywhere on the floor or in the frame! CRITICAL VASE CONTINUITY: the oak TV cabinet top is COMPLETELY EMPTY — strictly ZERO celadon vase or pot on the TV cabinet (it already shattered in Episode 1B)."
+    }
+  ],
+  "phase2_videos": [
+    {
+      "shotId": "ep06_sc02_sh27",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep06_sc02_sh27",
+        "VOICE_GA_NHON"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay neighbor moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_GA_NHON (broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas on the left, angled 3/4 right): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding flustered, animated, and expressive in a steady: \"Chết cha rách toạc phông nền cung điện rồi!\". Silent cast listens silently with lips sealed: on the right boxy grey clay cat (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    },
+    {
+      "shotId": "ep06_sc02_sh28",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 8,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep06_sc02_sh28",
+        "VOICE_GA_NHON"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay neighbor moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_GA_NHON (broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas on the left, angled 3/4 right): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding flustered, animated, and expressive in a steady: \"Lộ sạch đống thùng mì tôm với hóa đơn nợ điện trước năm trăm mắt xem!\". Silent cast listens silently with lips sealed: on the right boxy grey clay cat (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    },
+    {
+      "shotId": "ep06_sc02_sh30",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 7,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep06_sc02_sh30",
+        "VOICE_GA_NHON"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay neighbor moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_GA_NHON (broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas on the left, angled 3/4 right): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding smug, cheeky, and lively in a steady consistent pitch: \"Cái lắc này vía nặng quá, tháo vứt tạm lên bàn trà đã!\". Silent cast listens silently with lips sealed: on the right boxy grey clay cat (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    },
+    {
+      "shotId": "ep06_sc02_sh31",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 7,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep06_sc02_sh31",
+        "VOICE_GA_NHON"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay neighbor moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_GA_NHON (broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas on the left, angled 3/4 right): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding smug, cheeky, and lively in a steady consistent pitch: \"Vào nhà tắm rửa mặt đắp miếng mặt nạ trấn hồn cái đã!\". Silent cast listens silently with lips sealed: on the right boxy grey clay cat (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    },
+    {
+      "shotId": "ep06_sc02_sh32",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 7,
+      "recommendedGenRes": "360p",
+      "chips": [
+        "KF_ep06_sc02_sh32",
+        "VOICE_XAM_DAI_CA"
+      ],
+      "prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the boxy grey clay cat moves and speaks (Expressive clay gesture synchronized cleanly with dialogue); all other characters stay still with lips sealed. SOLO FRAME (one clay puppet only, empty corners). FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_XAM_DAI_CA (cube-bodied blue-grey matte plasticine clay cat puppet with round black sunglasses pushed up on forehead in the center): expressive clay gesture, speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation, sounding smug, cheeky, and lively in a steady consistent pitch: \"Mục tiêu rời phòng khách và tháo vàng để trên bàn trà rồi!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
+    }
+  ]
+}

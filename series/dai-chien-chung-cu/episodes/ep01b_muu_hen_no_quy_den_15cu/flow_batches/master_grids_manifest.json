@@ -3,150 +3,73 @@
   "episode_id": "ep01b_muu_hen_no_quy_den_15cu",
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
-  "total_shots": 28,
-  "total_grids": 4,
-  "grid_covered_shots": 16,
+  "total_shots": 29,
+  "total_grids": 0,
+  "grid_covered_shots": 0,
   "solo_shot_ids": [
+    "ep02_sc01_sh01",
+    "ep02_sc01_sh01b",
+    "ep02_sc01_sh02",
     "ep02_sc01_sh03",
+    "ep02_sc01_sh04",
     "ep02_sc01_sh04b",
+    "ep02_sc01_sh05",
     "ep02_sc02_sh06",
+    "ep02_sc02_sh07",
+    "ep02_sc03_sh08",
     "ep02_sc03_sh08b",
     "ep02_sc03_sh09",
+    "ep02_sc03_sh10",
+    "ep02_sc03_sh12",
     "ep02_sc03_sh13",
+    "ep02_sc03_sh14",
     "ep02_sc03_sh15",
+    "ep02_sc03_sh16",
+    "ep02_sc03_sh11",
+    "ep02_sc04_sh17",
+    "ep02_sc04_sh18",
+    "ep02_sc04_sh19",
+    "ep02_sc04_sh20",
     "ep02_sc04_sh20b",
     "ep02_sc05_sh21",
     "ep02_sc05_sh21b",
+    "ep02_sc05_sh22",
     "ep02_sc05_sh23",
     "ep02_sc05_sh24"
   ],
   "solo_reasons": {
+    "ep02_sc01_sh01": "dense_ensemble_4chars",
+    "ep02_sc01_sh01b": "dense_ensemble_4chars",
+    "ep02_sc01_sh02": "dense_ensemble_4chars",
     "ep02_sc01_sh03": "motion_still_0credit",
+    "ep02_sc01_sh04": "dense_ensemble_4chars",
     "ep02_sc01_sh04b": "motion_still_0credit",
+    "ep02_sc01_sh05": "dense_ensemble_4chars",
     "ep02_sc02_sh06": "dense_ensemble_4chars",
     "ep02_sc03_sh08b": "motion_still_0credit",
+    "ep02_sc03_sh09": "dense_ensemble_4chars",
+    "ep02_sc03_sh12": "motion_still_0credit",
+    "ep02_sc03_sh13": "anchor_or_explicit_solo",
+    "ep02_sc03_sh14": "anchor_or_explicit_solo",
     "ep02_sc03_sh15": "motion_still_0credit",
-    "ep02_sc04_sh20b": "hero_prop_macro_insert",
-    "ep02_sc05_sh21": "climax_payoff_or_thumbnail",
+    "ep02_sc03_sh16": "anchor_or_explicit_solo",
+    "ep02_sc04_sh17": "anchor_or_explicit_solo",
+    "ep02_sc04_sh18": "anchor_or_explicit_solo",
+    "ep02_sc04_sh19": "anchor_or_explicit_solo",
+    "ep02_sc04_sh20": "anchor_or_explicit_solo",
+    "ep02_sc04_sh20b": "motion_still_0credit",
+    "ep02_sc05_sh21": "anchor_or_explicit_solo",
     "ep02_sc05_sh21b": "motion_still_0credit",
-    "ep02_sc05_sh24": "climax_payoff_or_thumbnail",
-    "ep02_sc05_sh23": "same_room_remainder_or_limit",
-    "ep02_sc03_sh09": "same_room_remainder_or_limit",
-    "ep02_sc03_sh13": "same_room_remainder_or_limit"
+    "ep02_sc05_sh23": "anchor_or_explicit_solo",
+    "ep02_sc05_sh24": "anchor_or_explicit_solo",
+    "ep02_sc02_sh07": "same_room_remainder_or_limit",
+    "ep02_sc03_sh08": "same_room_remainder_or_limit",
+    "ep02_sc05_sh22": "same_room_remainder_or_limit",
+    "ep02_sc03_sh11": "same_room_remainder_or_limit",
+    "ep02_sc03_sh10": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 16,
-  "phase1_call_reduction_pct": 42.9,
-  "grids": [
-    {
-      "grid_id": "GRID_01",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_KITCHEN"
-      ],
-      "lighting_zones": [
-        "SET_KITCHEN::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc01_sh01",
-        "ep02_sc01_sh02",
-        "ep02_sc01_sh04",
-        "ep02_sc01_sh05"
-      ],
-      "chips": [
-        "REF_SET_KITCHEN",
-        "REF_MUOP_CAM",
-        "REF_ME_VUONG",
-        "REF_CAU_VANG",
-        "REF_PROP_DEP_TO_ONG_HONG"
-      ],
-      "prompt_chars": 3121,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top); Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Low floor-level shot beside the wooden dining table legs and stainless-steel bowl of brown kibble on honey-oak planks: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) stands upright on two short stubby hind legs leaning backward in comic alarm with both stubby orange arms raised defensively as a glossy dark-brown insect buzzes up off the wooden floor right in front of him. [PANEL 2 (TOP-RIGHT)]: Wide full-room bright kitchen shot on continuous honey-oak wooden floor planks: the compact A-line clay Young Mom (in pastel-pink apron) stands in mid-room depth behind the wooden dining table looking stunned as her spherical matte-black top hair bun is ruffled into a messy tousled puff with her pink comb tilted crookedly. Freshly claws-ruffled bird-nest hair bun right after the startled orange cat leaps off onto the oak floor. [PANEL 3 (BOTTOM-LEFT)]: Low floor-level action shot beside the lower white kitchen cabinet baseboard corner on honey-oak planks: the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) stands upright on two short hind legs calmly pressing a pastel-pink rubber honeycomb indoor slipper flat onto the wooden floor over a dark-brown insect. [PANEL 4 (BOTTOM-RIGHT)]: Low floor-level shot beside the wooden dining table legs on honey-oak planks: the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) stands neatly upright on two short hind legs right beside the pastel-pink rubber honeycomb indoor slipper on the floor, raising one front paw in a crisp salute."
-    },
-    {
-      "grid_id": "GRID_02",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_LIVING"
-      ],
-      "lighting_zones": [
-        "SET_LIVING::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc02_sh07",
-        "ep02_sc03_sh08",
-        "ep02_sc03_sh10",
-        "ep02_sc04_sh17"
-      ],
-      "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_XAM_DAI_CA",
-        "REF_BO_COI",
-        "REF_CAU_VANG",
-        "REF_BINH_GOM_THAP"
-      ],
-      "prompt_chars": 2578,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grey Cat = compact rectangular cube-bodied blue-grey clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows; Dad = slender C-curved clay dad with small oval head, round black glasses, matte sky-blue T-shirt; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Elevated shot atop the warm-oak TV cabinet shelf against the clean cream living-room wall: the boxy Grey Cat (with sunglasses on forehead) sits squarely right beside the intact pale-green crackle-glaze celadon ceramic vase, bringing two square grey paws together in a slow deadpan clap. [PANEL 2 (TOP-RIGHT)]: Wide full-room warm evening living room shot on honey-oak planks: the slender clay Dad stands in mid-room depth beside the low warm-oak TV cabinet glancing cautiously over his shoulder while gently patting the intact pale-green crackle-glaze celadon ceramic vase resting on the cabinet top. [PANEL 3 (BOTTOM-LEFT)]: Low moonlit floor-level shot right beside the round wooden stool on honey-oak planks: the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) sits cozily upright like a sleepy tiny round chibi clay kid on the fluffy oval fluffy cream-white sheepskin rug (two short hind legs resting forward on the cushion, red wool vest and belly button visible, resting his cheek contentedly). [PANEL 4 (BOTTOM-RIGHT)]: Elevated moonlit shot atop the warm-oak TV cabinet shelf right beside the intact pale-green crackle-glaze celadon ceramic vase: the boxy Grey Cat (with sunglasses on forehead) sits squarely in calm moonlit shadow blocking the path along the wooden shelf."
-    },
-    {
-      "grid_id": "GRID_03",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_LIVING"
-      ],
-      "lighting_zones": [
-        "SET_LIVING::DAY"
-      ],
-      "unique_cast_count": 2,
-      "shot_ids": [
-        "ep02_sc03_sh11",
-        "ep02_sc03_sh12",
-        "ep02_sc03_sh14",
-        "ep02_sc03_sh16"
-      ],
-      "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_MUOP_CAM",
-        "REF_CAU_VANG",
-        "REF_BINH_GOM_THAP"
-      ],
-      "prompt_chars": 3330,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Low moonlit floor-level physical comedy shot beside the round wooden stool on honey-oak planks: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) on the left stands upright on two short stubby hind legs tugging the corner of the fluffy oval fluffy cream-white sheepskin rug with both stubby orange paws, while sleeping the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) on the right sits heavily upright with eyes peacefully closed in the middle of the cushion weighing it down flat. [PANEL 2 (TOP-RIGHT)]: Wide moonlit living-room contrast shot on honey-oak planks (ceiling lights OFF): in the foreground left on a rough brown coir doormat right beside the leg of the round wooden stool (100% of cat's tiny head and flat ears MUST stay STRICTLY BELOW the round wooden stool tabletop!), the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) sits upright on two short stubby hind legs with stubby arms crossed gloomily; [PANEL 3 (BOTTOM-LEFT)]: Wide moonlit living-room shot right beside the round wooden stool on continuous honey-oak planks (STRICT STOOL-HORIZON SCALE LOCK: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) stands upright on two short stubby hind legs on the EXACT SAME floor-plank depth line right beside the right leg of the round wooden stool so 100% of his head and flat horizontal ears stay STRICTLY BELOW the round wooden stool tabletop, [PANEL 4 (BOTTOM-RIGHT)]: Low moonlit living-room floor-level shot on honey-oak planks: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) (small compact scale with 100% of his head and flat ears STRICTLY BELOW the wooden TV cabinet top surface and below the round wooden stool!) stands upright on two short stubby hind legs tiptoeing stealthily beside the wooden TV cabinet leg while glancing upward at the small compact squat round-bellied short-necked pale-green crackle-glaze celadon jar-vase above."
-    },
-    {
-      "grid_id": "GRID_04",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_LIVING"
-      ],
-      "lighting_zones": [
-        "SET_LIVING::DAY"
-      ],
-      "unique_cast_count": 2,
-      "shot_ids": [
-        "ep02_sc04_sh18",
-        "ep02_sc04_sh19",
-        "ep02_sc04_sh20",
-        "ep02_sc05_sh22"
-      ],
-      "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_MUOP_CAM",
-        "REF_XAM_DAI_CA",
-        "REF_BINH_GOM_THAP"
-      ],
-      "prompt_chars": 3058,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Elevated moonlit two-character shot atop the warm-oak TV cabinet shelf beside the intact pale-green crackle-glaze celadon ceramic vase: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) stands upright on two short stubby hind legs on the left leaning in conspiratorially toward the boxy Grey Cat (with sunglasses on forehead) sitting squarely on the right. [PANEL 2 (TOP-RIGHT)]: Elevated moonlit two-character shot atop the warm-oak TV cabinet shelf beside the intact pale-green crackle-glaze celadon ceramic vase: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) stands upright on two short stubby hind legs on the left while the boxy Grey Cat (with sunglasses on forehead) sitting squarely on the right raises one square grey paw urgently to stop him. [PANEL 3 (BOTTOM-LEFT)]: Elevated moonlit medium shot atop the warm-oak TV cabinet shelf matching the exact camera distance and scale of the shelf two-shots: the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) stands upright on two short stubby hind legs on the left pressing both stubby orange paws stubbornly against the side of the SMALL, COMPACT, SQUAT, PLUMP ROUND-BELLIED, VERY SHORT-NECKED pale-green crackle-glaze celadon ceramic jar-vase right at the shelf brink (STRICT VASE SCALE LOCK: the squat short-necked round-bellied celadon vase is STRICTLY SHORTER than the orange cat, reaching ONLY up to the cat's lime-green cloth bib / shoulder level — NEVER taller than the cat and STRICTLY NO tall elongated neck!). [PANEL 4 (BOTTOM-RIGHT)]: Elevated moonlit shot atop the completely bare empty warm-oak TV cabinet shelf (100% empty wooden tabletop with STRICTLY NO vase and NO objects beside him): the boxy Grey Cat (with sunglasses on forehead) sits squarely pressing one square grey paw flat against his boxy forehead in solemn dread."
-    }
-  ]
+  "estimated_phase1_calls": 29,
+  "phase1_call_reduction_pct": 0.0,
+  "grids": []
 }

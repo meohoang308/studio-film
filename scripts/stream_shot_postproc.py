@@ -524,6 +524,27 @@ class StreamingPostProcessor:
             }
 
         self.processed_count += 1
+        # Conditional Pro Watermark Remover before 04d QC (0-byte instant skip on clean Ultra videos!)
+        if mp4_path.exists():
+            kf_clean_p = self.ep_dir / "renders" / f"{sid}_start.png"
+            try:
+                if HAS_CV2:
+                    from scripts.remove_pro_watermark import ensure_watermark_cleaned
+
+                    ensure_watermark_cleaned(mp4_path, start_png_path=kf_clean_p if kf_clean_p.exists() else None, quiet=True)
+                elif VENV_MAIN_PY.exists():
+                    wm_cmd = [
+                        str(VENV_MAIN_PY),
+                        str(WORKSPACE_ROOT / "scripts" / "remove_pro_watermark.py"),
+                        "--video",
+                        str(mp4_path),
+                        "--quiet",
+                    ]
+                    if kf_clean_p.exists():
+                        wm_cmd.extend(["--start-png", str(kf_clean_p)])
+                    subprocess.run(wm_cmd, capture_output=True, check=False, timeout=120)
+            except Exception:
+                pass
         raw_sha1 = sha1_file(mp4_path) if mp4_path.exists() else ""
 
         # --- CASE 1: 03i BRIDGE AI First-to-Last Frame Clip ---

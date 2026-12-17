@@ -4,22 +4,38 @@
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
   "total_shots": 48,
-  "total_grids": 7,
-  "grid_covered_shots": 28,
+  "total_grids": 3,
+  "grid_covered_shots": 12,
   "solo_shot_ids": [
     "ep02_sc01_sh01",
+    "ep02_sc01_sh02",
+    "ep02_sc01_sh02_rx1",
+    "ep02_sc01_sh03",
+    "ep02_sc01_sh04",
+    "ep02_sc01_sh05",
     "ep02_sc01_sh06",
     "ep02_sc01_sh07",
+    "ep02_sc01_sh07_ins1",
     "ep02_sc01_sh08",
     "ep02_sc01_sh09",
     "ep02_sc02_sh10",
     "ep02_sc02_sh15",
+    "ep02_sc02_sh19",
     "ep02_sc02_sh20",
+    "ep02_sc02_sh22",
+    "ep02_sc02_sh23",
+    "ep02_sc02_sh24",
     "ep02_sc02_sh25",
+    "ep02_sc02_sh26",
+    "ep02_sc02_sh26_rx1",
+    "ep02_sc02_sh27",
+    "ep02_sc02_sh28",
     "ep02_sc02_sh29",
+    "ep02_sc02_sh30",
     "ep02_sc02_sh31",
-    "ep02_sc02_sh32",
+    "ep02_sc02_sh33",
     "ep02_sc03_sh34",
+    "ep02_sc03_sh38",
     "ep02_sc03_sh39",
     "ep02_sc04_sh40",
     "ep02_sc04_sh44",
@@ -30,59 +46,48 @@
   ],
   "solo_reasons": {
     "ep02_sc01_sh01": "dense_ensemble_4chars",
+    "ep02_sc01_sh02": "dense_ensemble_4chars",
+    "ep02_sc01_sh02_rx1": "motion_still_0credit",
+    "ep02_sc01_sh03": "dense_ensemble_4chars",
     "ep02_sc01_sh06": "motion_still_0credit",
+    "ep02_sc01_sh07_ins1": "motion_still_0credit",
     "ep02_sc02_sh10": "motion_still_0credit",
     "ep02_sc02_sh15": "motion_still_0credit",
-    "ep02_sc02_sh20": "motion_still_0credit",
+    "ep02_sc02_sh19": "dense_ensemble_5chars",
+    "ep02_sc02_sh20": "dense_ensemble_5chars",
+    "ep02_sc02_sh22": "dense_ensemble_5chars",
+    "ep02_sc02_sh23": "dense_ensemble_5chars",
+    "ep02_sc02_sh24": "dense_ensemble_5chars",
     "ep02_sc02_sh25": "motion_still_0credit",
+    "ep02_sc02_sh26": "dense_ensemble_5chars",
+    "ep02_sc02_sh26_rx1": "motion_still_0credit",
+    "ep02_sc02_sh27": "dense_ensemble_5chars",
+    "ep02_sc02_sh28": "dense_ensemble_5chars",
     "ep02_sc02_sh29": "motion_still_0credit",
+    "ep02_sc02_sh30": "dense_ensemble_5chars",
     "ep02_sc02_sh31": "motion_still_0credit",
+    "ep02_sc02_sh33": "dense_ensemble_5chars",
     "ep02_sc03_sh34": "motion_still_0credit",
+    "ep02_sc03_sh38": "dense_ensemble_4chars",
     "ep02_sc03_sh39": "motion_still_0credit",
     "ep02_sc04_sh40": "motion_still_0credit",
     "ep02_sc04_sh45": "motion_still_0credit",
+    "ep02_sc04_sh46": "dense_ensemble_4chars",
     "ep02_sc04_sh47": "hero_prop_macro_insert",
     "ep02_sc04_sh48": "motion_still_0credit",
+    "ep02_sc01_sh04": "same_room_remainder_or_limit",
+    "ep02_sc01_sh09": "same_room_remainder_or_limit",
+    "ep02_sc01_sh05": "same_room_remainder_or_limit",
     "ep02_sc01_sh07": "same_room_remainder_or_limit",
     "ep02_sc01_sh08": "same_room_remainder_or_limit",
-    "ep02_sc01_sh09": "same_room_remainder_or_limit",
-    "ep02_sc02_sh32": "same_room_remainder_or_limit",
-    "ep02_sc04_sh44": "same_room_remainder_or_limit",
-    "ep02_sc04_sh46": "same_room_remainder_or_limit"
+    "ep02_sc04_sh44": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 27,
-  "phase1_call_reduction_pct": 43.8,
+  "estimated_phase1_calls": 39,
+  "phase1_call_reduction_pct": 18.8,
   "grids": [
     {
       "grid_id": "GRID_01",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_LIVING"
-      ],
-      "lighting_zones": [
-        "SET_LIVING::NIGHT"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc01_sh02",
-        "ep02_sc01_sh03",
-        "ep02_sc01_sh04",
-        "ep02_sc01_sh05"
-      ],
-      "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_ME_VUONG",
-        "REF_CAU_VANG",
-        "REF_BO_COI"
-      ],
-      "prompt_chars": 2618,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Dad = slender C-curved clay dad with small oval head, round black glasses, matte sky-blue T-shirt. [PANEL 1 (TOP-LEFT)]: Wide full-room interior shot in dark midnight-blue living room sliced by a warm golden bedroom doorway light beam across the honey-oak floor: startled young mom steps out pointing down at shattered pale-green ceramic shards while small yellow puppy lies flattened belly-down hiding sky-blue blue paper slips underneath [PANEL 2 (TOP-RIGHT)]: Wide full-room interior shot in dark midnight-blue living room sliced by warm golden bedroom doorway light: nervous lanky dad sweats behind his thick round glasses waving gently to usher his wife back to bed after spotting one tiny sky-blue blue paper slip corner peeking out on the dark honey-oak floor [PANEL 3 (BOTTOM-LEFT)]: Floor-level close-up beside wooden sofa base and round wooden stool in dark midnight-blue interior sliced by a warm golden doorway floor beam: small yellow puppy lies flat on his belly hiding the sky-blue blue paper slips underneath with a relieved blink [PANEL 4 (BOTTOM-RIGHT)]: Wide living-room shot in dark midnight-blue interior sliced by warm golden bedroom doorway light: lanky dad kneels quietly handing a beef sausage to the ankle-high yellow puppy while stuffing sky-blue blue paper slips and one folded pale-yellow sticky note drawn ONLY with a red heart icon and tiny armchair doodle into his pocket"
-    },
-    {
-      "grid_id": "GRID_02",
       "layout": "2x2",
       "resolution": "2K",
       "aspect_ratio": "9:16",
@@ -97,16 +102,43 @@
         "ep02_sc02_sh11",
         "ep02_sc02_sh12",
         "ep02_sc02_sh13",
-        "ep02_sc02_sh14"
+        "ep02_sc02_sh18"
       ],
       "chips": [
         "REF_SET_KITCHEN",
         "REF_BA_TRON",
-        "REF_ME_VUONG",
-        "REF_XAM_DAI_CA"
+        "REF_CUC_BOT",
+        "REF_ME_VUONG"
       ],
-      "prompt_chars": 1964,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Grey Cat = compact rectangular cube-bodied blue-grey clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Medium close-up at kitchen table: modern young mom holds up a sleek white digital gram scale earnestly toward plump grandmother [PANEL 2 (TOP-RIGHT)]: Medium close-up at kitchen counter: warm grandmother gestures earnestly beside a steaming bone-broth ladle and traditional fish-sauce bottle [PANEL 3 (BOTTOM-LEFT)]: Medium close-up at kitchen counter: warm grandmother gestures earnestly beside a steaming bone-broth ladle and traditional fish-sauce bottle [PANEL 4 (BOTTOM-RIGHT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table"
+      "prompt_chars": 3389,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Toddler = tiny round-headed matte plasticine clay toddler in yellow duckling onesie; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Wide morning kitchen standoff at the oak dining table: the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT holds up a sleek white digital gram scale earnestly toward plump grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT beside the silver fridge, while tiny round clay baby the tiny round clay baby sits quietly inside the 4-legged pastel-yellow baby highchair in foreground. [PANEL 2 (TOP-RIGHT)]: Wide morning kitchen standoff beside the silver fridge and oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) standing on the LEFT gestures earnestly beside a steaming broth spoon toward the compact A-line clay Young Mom (in pastel-pink apron) standing on CENTER-RIGHT behind the table, [PANEL 3 (BOTTOM-LEFT)]: Wide morning kitchen standoff at the oak dining table: warm grandmother the compact plump clay Grandma (in lavender shirt) on the LEFT gestures proudly raising one finger toward the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT behind the table with the white baby porridge bowl and gram scale, while the tiny round clay baby sits happily inside the 4-legged pastel-yellow highchair. [PANEL 4 (BOTTOM-RIGHT)]: Wide full-room morning kitchen shot centered around the oak dining table: the compact plump clay Grandma (in lavender shirt) stands on the LEFT beside the silver fridge watching closely, the tiny round clay baby sits in the 4-legged pastel-yellow highchair foreground, and the compact A-line clay Young Mom (in pastel-pink apron) on CENTER-RIGHT holds up a sleek white digital salinity meter pen in her right hand above the white baby porridg"
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_KITCHEN"
+      ],
+      "lighting_zones": [
+        "SET_KITCHEN::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep02_sc02_sh14",
+        "ep02_sc02_sh32",
+        "ep02_sc03_sh35",
+        "ep02_sc03_sh36"
+      ],
+      "chips": [
+        "REF_SET_KITCHEN",
+        "REF_XAM_DAI_CA",
+        "REF_BA_TRON",
+        "REF_ME_VUONG"
+      ],
+      "prompt_chars": 2395,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows; Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Morning kitchen standoff beside yellow tiny round clay baby highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 2 (TOP-RIGHT)]: Morning kitchen standoff beside yellow tiny round clay baby highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 3 (BOTTOM-LEFT)]: Grandmother testing actual porridge bowl cleanly at kitchen table while tiny round clay baby sits happily in yellow highchair [PANEL 4 (BOTTOM-RIGHT)]: Grandmother testing actual porridge bowl cleanly at kitchen table while tiny round clay baby sits happily in yellow highchair"
     },
     {
       "grid_id": "GRID_03",
@@ -121,115 +153,7 @@
       ],
       "unique_cast_count": 3,
       "shot_ids": [
-        "ep02_sc02_sh16",
-        "ep02_sc02_sh17",
-        "ep02_sc02_sh26",
-        "ep02_sc02_sh30"
-      ],
-      "chips": [
-        "REF_SET_KITCHEN",
-        "REF_ME_VUONG",
-        "REF_CUC_BOT",
-        "REF_BO_COI"
-      ],
-      "prompt_chars": 2017,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Toddler = tiny round-headed clay toddler in yellow duckling onesie; Dad = slender C-curved clay dad with small oval head, round black glasses, matte sky-blue T-shirt. [PANEL 1 (TOP-LEFT)]: Medium close-up at yellow tiny round chibi clay kid highchair: giant-headed tiny round chibi clay kid in duckling onesie giggles happily banging his plastic-wrapped TV remote on the tray while adults debate [PANEL 2 (TOP-RIGHT)]: Wide full-room morning kitchen shot beside the pastel-yellow baby highchair: nervous lanky dad puts one finger to his lips gesturing quietly toward a separate small dark saucer of leftover braised beef sauce tucked behind the teapot on the far edge of the oak dining table, completely separate from the clean white baby porridge bowl. [PANEL 3 (BOTTOM-LEFT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 4 (BOTTOM-RIGHT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table"
-    },
-    {
-      "grid_id": "GRID_04",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_KITCHEN"
-      ],
-      "lighting_zones": [
-        "SET_KITCHEN::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc02_sh18",
-        "ep02_sc02_sh19",
-        "ep02_sc02_sh22",
-        "ep02_sc02_sh23"
-      ],
-      "chips": [
-        "REF_SET_KITCHEN",
-        "REF_BA_TRON",
-        "REF_ME_VUONG",
-        "REF_MUOP_CAM"
-      ],
-      "prompt_chars": 2757,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Medium close-up of young mom holding up a sleek white digital salinity meter pen like a strict detective [PANEL 2 (TOP-RIGHT)]: Wide full-room morning kitchen shot beside the oak dining table: while young mom turns her face away arguing with grandma, bipedal pear-shaped orange cat stands upright on two short hind legs beside the table edge and physically lunges and shoves the small dark saucer of leftover braised beef sauce sliding smoothly across the table right under young mom's descending salinity pen! [PANEL 3 (BOTTOM-LEFT)]: Wide full-room morning kitchen shot at the oak dining table: still looking sideways toward grandma mid-debate without glancing down at her hand, young mom lowers the white digital salinity pen straight into the dark braised beef sauce saucer that orange cat just slid beneath her tip—the pen flashes bright red LED and beeps loudly while the clean white baby porridge bowl sits untouched beside it. [PANEL 4 (BOTTOM-RIGHT)]: Wide full-room morning kitchen shot at the oak dining table: startled young mom finally glances down from her debate with grandma and freezes seeing the red-flashing salinity pen dipped inside the dark five-spice braised beef saucer beside the completely untouched white baby porridge bowl."
-    },
-    {
-      "grid_id": "GRID_05",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_KITCHEN"
-      ],
-      "lighting_zones": [
-        "SET_KITCHEN::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc02_sh21",
-        "ep02_sc02_sh24",
-        "ep02_sc02_sh27",
-        "ep02_sc02_sh28"
-      ],
-      "chips": [
-        "REF_SET_KITCHEN",
-        "REF_ME_VUONG",
-        "REF_CAU_VANG",
-        "REF_BA_TRON"
-      ],
-      "prompt_chars": 2161,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag. [PANEL 1 (TOP-LEFT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 2 (TOP-RIGHT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 3 (BOTTOM-LEFT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 4 (BOTTOM-RIGHT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table"
-    },
-    {
-      "grid_id": "GRID_06",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_KITCHEN"
-      ],
-      "lighting_zones": [
-        "SET_KITCHEN::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc02_sh33",
-        "ep02_sc03_sh35",
-        "ep02_sc03_sh36",
-        "ep02_sc03_sh37"
-      ],
-      "chips": [
-        "REF_SET_KITCHEN",
-        "REF_MUOP_CAM",
-        "REF_ME_VUONG",
-        "REF_BA_TRON"
-      ],
-      "prompt_chars": 2231,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, glossy black bead eyes, no white muzzle, wearing lime-green baby bib (strictly below wooden stool top); Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron; Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag. [PANEL 1 (TOP-LEFT)]: Morning kitchen standoff beside yellow tiny round chibi clay kid highchair with digital gram scale and electronic salinity pen on wooden dining table [PANEL 2 (TOP-RIGHT)]: Grandmother testing actual porridge bowl cleanly at kitchen table while tiny round chibi clay kid sits happily in yellow highchair [PANEL 3 (BOTTOM-LEFT)]: Grandmother testing actual porridge bowl cleanly at kitchen table while tiny round chibi clay kid sits happily in yellow highchair [PANEL 4 (BOTTOM-RIGHT)]: Floor-level shot beneath solid oak kitchen dining table legs: orange cat whispers to golden puppy while a cheap bright-yellow plastic tiny round chibi clay kid toy ring molded with a tiny duck head lies visibly beside the puppy's front paw"
-    },
-    {
-      "grid_id": "GRID_07",
-      "layout": "2x2",
-      "resolution": "2K",
-      "aspect_ratio": "9:16",
-      "room_anchors": [
-        "SET_KITCHEN"
-      ],
-      "lighting_zones": [
-        "SET_KITCHEN::DAY"
-      ],
-      "unique_cast_count": 3,
-      "shot_ids": [
-        "ep02_sc03_sh38",
+        "ep02_sc03_sh37",
         "ep02_sc04_sh41",
         "ep02_sc04_sh42",
         "ep02_sc04_sh43"
@@ -237,11 +161,11 @@
       "chips": [
         "REF_SET_KITCHEN",
         "REF_BA_TRON",
-        "REF_CUC_BOT",
-        "REF_ME_VUONG"
+        "REF_ME_VUONG",
+        "REF_MUOP_CAM"
       ],
-      "prompt_chars": 2013,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Handcrafted 3D soft-matte clay and designer vinyl toy miniature finish, rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese clay grandmother (~24% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Toddler = tiny round-headed clay toddler in yellow duckling onesie; Young Mom = compact slender A-line clay young mom (~25% panel height, head well below doorway/fridge top), smooth soft-matte clay-vinyl skin, spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Wide full-room interior shot at the pastel-yellow baby highchair: giant-headed tiny round chibi clay kid in yellow duckling onesie sits inside the highchair suddenly coughing and spitting a spoonful of white porridge onto the yellow highchair tray [PANEL 2 (TOP-RIGHT)]: Tense kitchen huddle around the tiny round chibi clay kid highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge [PANEL 3 (BOTTOM-LEFT)]: Tense kitchen huddle around the tiny round chibi clay kid highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge [PANEL 4 (BOTTOM-RIGHT)]: Tense kitchen huddle around the tiny round chibi clay kid highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge"
+      "prompt_chars": 2705,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Floor-level shot beneath solid oak kitchen dining table legs: orange cat whispers to golden puppy while a cheap bright-yellow plastic tiny round clay baby toy ring molded with a tiny duck head lies visibly beside the puppy's front paw [PANEL 2 (TOP-RIGHT)]: Tense kitchen huddle around the tiny round clay baby highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge [PANEL 3 (BOTTOM-LEFT)]: Tense kitchen huddle around the tiny round clay baby highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge [PANEL 4 (BOTTOM-RIGHT)]: Tense kitchen huddle around the tiny round clay baby highchair tray as grey brick cat inspects a shiny tiny gold skull screw in the porridge"
     }
   ]
 }

@@ -1,0 +1,153 @@
+{
+  "ep01_sc01_sh02": {
+    "shot_id": "ep01_sc01_sh02",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "46a699a46f357818",
+    "trimmed_mp4_sha1": "cbccffcc8358e702",
+    "vocal_mp3_sha1": "3e8e9dd09d9923b9",
+    "trim_start": 1.27,
+    "spoken_dur": 6.51,
+    "keep_vid_dur": 6.73,
+    "word_timings": [
+      {
+        "word": "Anh",
+        "start_sec": 0.095,
+        "end_sec": 0.396
+      },
+      {
+        "word": "Xám",
+        "start_sec": 0.366,
+        "end_sec": 0.605
+      },
+      {
+        "word": "nhìn",
+        "start_sec": 0.575,
+        "end_sec": 0.787
+      },
+      {
+        "word": "này!",
+        "start_sec": 0.757,
+        "end_sec": 0.995
+      },
+      {
+        "word": "Đời",
+        "start_sec": 1.375,
+        "end_sec": 1.563
+      },
+      {
+        "word": "mèo",
+        "start_sec": 1.533,
+        "end_sec": 1.753
+      },
+      {
+        "word": "phố",
+        "start_sec": 1.723,
+        "end_sec": 2.003
+      },
+      {
+        "word": "hết",
+        "start_sec": 1.973,
+        "end_sec": 2.201
+      },
+      {
+        "word": "nước",
+        "start_sec": 2.171,
+        "end_sec": 2.415
+      },
+      {
+        "word": "chấm,",
+        "start_sec": 2.505,
+        "end_sec": 2.825
+      },
+      {
+        "word": "sáng",
+        "start_sec": 3.275,
+        "end_sec": 3.436
+      },
+      {
+        "word": "súp",
+        "start_sec": 3.406,
+        "end_sec": 3.655
+      },
+      {
+        "word": "thưởng,",
+        "start_sec": 3.765,
+        "end_sec": 3.985
+      },
+      {
+        "word": "tối",
+        "start_sec": 4.345,
+        "end_sec": 4.705
+      },
+      {
+        "word": "độc",
+        "start_sec": 4.815,
+        "end_sec": 5.09
+      },
+      {
+        "word": "chiếm",
+        "start_sec": 5.06,
+        "end_sec": 5.41
+      },
+      {
+        "word": "đệm",
+        "start_sec": 5.38,
+        "end_sec": 5.615
+      },
+      {
+        "word": "cừu!",
+        "start_sec": 6.045,
+        "end_sec": 6.325
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Anh xám như này, nơi mèo phố hết nước chấm, sáng suốt thường, tối độc chiếm đệm kêu.",
+      "word_overlap": 0.72,
+      "len_ratio": 1.0,
+      "expected_words": 18,
+      "asr_words": 18,
+      "speech_start_sec": 0.14,
+      "speech_end_sec": 6.35,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep01_sc01_sh02_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.06,
+      "internal_drift_mae": 2.06,
+      "max_025s_jump_mae": 1.92,
+      "f0_mae": 3.63,
+      "f0_dsat": 3.4,
+      "f0_dval": 2.1,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.06,
+      "video_mean_sat": 118.8,
+      "video_mean_val": 150.4,
+      "video_black_p05": 69.0,
+      "video_wood_sat": 163.0,
+      "video_wood_val": 144.0,
+      "video_warmth_rb": 63.7,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 27.7,
+      "muop_bbox_h_ratio": 0.086,
+      "video_muop_max_ar": 3.02,
+      "muop_height_growth": 1.02,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 1.78,
+        "silence_ratio": 0.223,
+        "active_speech_sec": 6.22
+      }
+    },
+    "updated_at": 1797494125.1999917
+  }
+}

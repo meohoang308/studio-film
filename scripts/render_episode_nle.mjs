@@ -265,9 +265,21 @@ async function main() {
   async function renderVerticalEpisode() {
     const outName = cli.fromDraft ? "nle_prodraft_unmastered_9x16.mp4" : "nle_unmastered_9x16.mp4";
     const outPath = path.join(distDir, outName);
+    const mastered9x16Path = path.join(distDir, "episode_master_9x16.mp4");
+    const sbMtime = fs.statSync(path.join(epDir, "compiled_storyboard.json")).mtimeMs;
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
+    }
+    if (
+      cli.resume &&
+      !cli.fromDraft &&
+      fs.existsSync(mastered9x16Path) &&
+      fs.statSync(mastered9x16Path).size > 5_000_000 &&
+      fs.statSync(mastered9x16Path).mtimeMs >= sbMtime
+    ) {
+      console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: approved episode_master_9x16.mp4 is already up to date).`);
+      return mastered9x16Path;
     }
     console.log(`▶ Rendering EpisodeMaster9x16 (${perVideoThreads} threads)...`);
     const vProps = { ...masterProps, fullBleedVertical: true };
@@ -298,7 +310,7 @@ async function main() {
       console.log(`  ⏭ Skipping EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
     }
-    const safeThreads = Math.min(4, perVideoThreads);
+    const safeThreads = Math.min(6, perVideoThreads);
     console.log(`▶ Rendering EpisodeMaster16x9 (${safeThreads} threads)...`);
     const comp = await selectComposition({
       serveUrl: bundleLocation,
@@ -406,7 +418,7 @@ async function main() {
       console.log(`  ⏭ Skipping Clean EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
     }
-    const safeThreads = Math.min(4, perVideoThreads);
+    const safeThreads = Math.min(6, perVideoThreads);
     console.log(`▶ Rendering Clean Concat EpisodeMaster16x9 (${safeThreads} threads, cleanFeed=true)...`);
     const cProps = { ...masterProps, fullBleedVertical: false, burnSubtitles: false, cleanFeed: true };
     const comp = await selectComposition({

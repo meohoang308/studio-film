@@ -53,7 +53,6 @@ TIGHT_CAM_TYPES = {
     "HIGH_ANGLE_PERCH",
     "MACRO_INSERT",
     "TOP_DOWN_INSERT",
-    "WORMS_EYE_LOW",
 }
 
 EXIT_TRIGGER_RE = re.compile(

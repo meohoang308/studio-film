@@ -399,14 +399,16 @@ def build_scale_cage(
             if is_elevated or present_codes == ["XAM_DAI_CA"]:
                 if is_post_vase_break or any(k in low for k in ("empty", "bare", "shattered", "no vase")):
                     return (
-                        "AUTO SCALE-CAGE [ELEVATED PET CLOSEUP — EMPTY SHELF AFTER VASE SHATTERED]: "
-                        "perched atop the completely bare empty warm-oak TV cabinet shelf against the clean cream wall "
-                        "(STRICTLY NO vase and NO objects remaining on top of the wooden TV cabinet!)."
+                        "AUTO SCALE-CAGE [SINGLE BALCONY-CORNER TV CONSOLE PERCH — EMPTY SHELF AFTER VASE SHATTERED]: "
+                        "perched atop the ONLY low 3-bay 4-legged 140cm warm-oak TV console cabinet against the right cream wall "
+                        "right between the closed black-framed glass balcony door on the left and the red terracotta breeze-block column on the right "
+                        "with its wooden top surface 100% BARE AND EMPTY (STRICTLY NO celadon vase remaining on top, ZERO second foreground wooden table or counter, and STRICTLY NO small round wooden/bamboo stool anywhere in the room!). "
+                        "MINIATURE HOUSECAT-TO-140CM-CONSOLE PROPORTION LOCK: the long 3-bay oak TV console is 140cm wide while perched clay cat (@XamDaiCa / @MuopCam) is a SMALL COMPACT HOUSECAT (~22-24cm tall) occupying ONLY 15%-18% of the TV console's horizontal length (width narrower than ONE single wooden cabinet door panel, height ONLY ~55% of cabinet height, leaving >70% of the long wooden tabletop open around the cat — STRICTLY NEVER a giant oversized cat filling half the cabinet!)."
                     )
                 return (
-                    "AUTO SCALE-CAGE [SINGLE BALCONY-CORNER TV CONSOLE PERCH]: perched atop the ONLY low 4-legged warm-oak TV console cabinet against the right cream wall "
-                    "right between the closed black-framed glass balcony door on the left and the red terracotta breeze-block column on the right beside the 30cm pale-green celadon vase "
-                    "(cat height roughly matches the 30cm celadon vase; clean honey-oak floor planks in foreground — STRICTLY NO second foreground wooden table or counter!)."
+                    "AUTO SCALE-CAGE [SINGLE BALCONY-CORNER TV CONSOLE PERCH]: perched atop the ONLY low 3-bay 4-legged 140cm warm-oak TV console cabinet against the right cream wall "
+                    "right between the closed black-framed glass balcony door on the left and the red terracotta breeze-block column on the right beside the FULL-SIZED plump round-bellied crackle-glaze pale-green celadon money-jar vase (~26cm tall — EQUAL IN HEIGHT TO OR SLIGHTLY TALLER THAN the cat's head and wide enough to hold thick banknote bundles, NEVER a tiny teacup-sized vase); "
+                    "MINIATURE HOUSECAT-TO-140CM-CONSOLE PROPORTION LOCK: each perched clay cat is a SMALL COMPACT HOUSECAT (~22-24cm tall) occupying ONLY 15%-18% of the 140cm TV console's horizontal length (width narrower than ONE single wooden cabinet door panel, height ONLY ~55% of cabinet height, leaving >65% of the long wooden tabletop open — STRICTLY NEVER a giant oversized cat!); clean open honey-oak floor planks in front with STRICTLY NO small round wooden/bamboo stool anywhere in the room!"
                 )
             if set_id == "SET_KITCHEN":
                 return (
@@ -414,19 +416,18 @@ def build_scale_cage(
                     "top of pet's head and ears stays STRICTLY BELOW the 45cm wooden chair seat and reaches ONLY 38%-42% up the 75cm oak dining table legs."
                 )
             return (
-                "AUTO SCALE-CAGE [TRIPLE-TIER STOOL-HORIZON LOCK: PET < 42CM STOOL < 60CM SOFA ARMREST]: "
-                "on continuous warm honey-oak wooden floor planks (NO ceramic tiles), the 42cm round wooden stool on the left stays STRICTLY 25%-30% LOWER than the 60cm beige sofa armrest behind it; "
-                "the pet stands/sits on the EXACT SAME floor-plank depth line right beside the right leg of the 42cm wooden stool (NEVER closer to camera in front of the stool!), "
-                "and 100% of the pet's head AND upright ear tips MUST stay STRICTLY BELOW the 42cm round wooden stool tabletop."
+                "AUTO SCALE-CAGE [SOFA-CUSHION HORIZON LOCK — NO WOODEN STOOL]: "
+                "continuous warm honey-oak wooden floor planks (NO ceramic tiles) with STRICTLY NO small round wooden or bamboo stool anywhere in front of the beige sofa; "
+                "floor pet occupies ONLY 11%-14% of frame height with 100% of head and ear tips staying STRICTLY BELOW the 45cm beige fabric sofa seat cushion height and BELOW the 45cm oak TV console tabletop."
             )
         return (
-            "AUTO SCALE-CAGE [WIDE PET ROOM LOCK]: continuous warm honey-oak wooden floor planks (NO ceramic tiles); "
-            "floor pet occupies ONLY 11%-14% of frame height with head/ears strictly BELOW the 42cm wooden stool seat and 45cm sofa cushion."
+            "AUTO SCALE-CAGE [WIDE PET ROOM LOCK — NO WOODEN STOOL]: continuous warm honey-oak wooden floor planks (NO ceramic tiles) with STRICTLY NO small round wooden or bamboo stool anywhere in the room; "
+            "floor pet occupies ONLY 11%-14% of frame height with head/ears strictly BELOW the 45cm beige sofa seat cushion and BELOW the 45cm oak TV console tabletop."
         )
 
     clauses = [
         "AUTO SCALE-CAGE [CHAIR-FIT & FRIDGE-WIDTH PROPORTIONAL LOCK — NATURAL HARMONIOUS SMALL HUMAN SCALE, ZERO BLOATED HEADS]: "
-        "wide full-room interior view on continuous warm honey-oak wooden floor planks (NO ceramic tiles); "
+        "wide full-room interior view on continuous warm honey-oak wooden floor planks (NO ceramic tiles) with STRICTLY NO small round wooden/bamboo stool in the living room; "
         "standing adults in mid-room depth occupy ONLY 23%-26% of vertical 9:16 image height (waist aligns with the 75cm oak dining tabletop, "
         "human hip/shoulder width matches ONE single wooden dining chair width ~12%-14% of frame width, human head width stays narrower than chair backrest, "
         "and top of hair/bun stays strictly BELOW ~78%-82% of the silver refrigerator top edge — STRICTLY NO giant bloated heads and NO tight portrait framing!)."
@@ -434,7 +435,7 @@ def build_scale_cage(
     if has_pet:
         clauses.append(
             "Accompanying house-pet occupies ONLY 11%-13% of vertical frame height, with top of pet's head/ears strictly at human knee / lower shin level "
-            "(matching the 42cm wooden stool height, NEVER reaching human waist)."
+            "(strictly below the 45cm dining chair seat / sofa seat cushion, NEVER reaching human waist)."
         )
     return " ".join(clauses)
 
@@ -461,6 +462,7 @@ def compile_shot_prompts(
     shot: Dict[str, Any],
     roster_map: Dict[str, Dict[str, Any]],
     props_map: Dict[str, Dict[str, Any]],
+    is_post_vase_break_override: Optional[bool] = None,
 ) -> Tuple[str, List[str]]:
     shot_id = shot["shot_id"]
     chars = shot["characters_left_to_right"]
@@ -477,9 +479,11 @@ def compile_shot_prompts(
     )
 
     raw_action = shot.get("raw_action_detail") or ""
-    is_post_vase_break = bool(re.match(r"^ep0[2-9]|^ep1\d", shot_id, re.I)) and not any(
-        "binh_gom" in str(p).lower() for p in shot.get("active_prop_ids", [])
-    )
+    has_vase_prop = any("binh_gom" in str(p).lower() for p in shot.get("active_prop_ids", []))
+    if is_post_vase_break_override is not None:
+        is_post_vase_break = bool(is_post_vase_break_override) and not has_vase_prop
+    else:
+        is_post_vase_break = bool(re.match(r"^ep0[2-9]|^ep1\d", shot_id, re.I)) and not has_vase_prop
     expanded_action = expand_action_with_char_labels(raw_action, present_codes, set_id)
     scale_cage = build_scale_cage(present_codes, set_id, raw_action, lens_mm, is_post_vase_break=is_post_vase_break)
 
@@ -495,7 +499,8 @@ def compile_shot_prompts(
     else:
         pos_labels = ["on the left", "in the center-left", "in the center-right", "on the right"]
     guide_clauses = []
-    veo_clauses = []
+    speaker_veo_clauses = []
+    silent_veo_clauses = []
 
     expects_lying_dog = bool(re.search(r"pancake|belly-down|sprawling|lying\s+flat|sleeping|nằm\s+bẹp", raw_action, re.I))
 
@@ -567,7 +572,12 @@ def compile_shot_prompts(
                 dir_p1 = f"angled 3/4 screen-right tilting head up toward the {tgt_noun} on the oak TV shelf"
                 dir_p2 = "angled 3/4 up-right"
             elif code_cur == "XAM_DAI_CA" and set_id == "SET_LIVING" and code_tgt != "XAM_DAI_CA":
-                dir_p1 = f"perched high up on top of the right-wall low oak TV console shelf beside the celadon vase (STRICTLY up on the wooden TV cabinet top, NEVER down on the floor!), angled 3/4 screen-left looking down toward the {tgt_noun}"
+                vase_shelf_phrase = (
+                    "on the bare empty oak TV console top (STRICTLY NO celadon vase!)"
+                    if is_post_vase_break
+                    else "beside the celadon vase"
+                )
+                dir_p1 = f"perched high up on top of the right-wall low oak TV console shelf {vase_shelf_phrase} (STRICTLY up on the wooden TV cabinet top, NEVER down on the floor!), angled 3/4 screen-left looking down toward the {tgt_noun}"
                 dir_p2 = "angled 3/4 down-left"
             elif i_c < t_idx:
                 dir_p1 = f"angled 3/4 screen-right facing the {tgt_noun} with direct eye contact"
@@ -575,7 +585,8 @@ def compile_shot_prompts(
             else:
                 dir_p1 = f"angled 3/4 screen-left facing the {tgt_noun} with direct eye contact"
                 dir_p2 = "angled 3/4 left"
-            eyeline_p1_clauses.append(f"the {self_noun} ({pos_labels[min(i_c, len(pos_labels) - 1)]}) is {dir_p1}")
+            sealed_suffix = " with lips 100% closed sealed" if (sp_idx_03h is not None and i_c != sp_idx_03h) else ""
+            eyeline_p1_clauses.append(f"the {self_noun} ({pos_labels[min(i_c, len(pos_labels) - 1)]}) is {dir_p1}{sealed_suffix}")
             eyeline_p2_by_idx[i_c] = dir_p2
 
     for idx, ch in enumerate(chars):
@@ -628,8 +639,10 @@ def compile_shot_prompts(
                 raw_prosody = raw_prosody[:62].rsplit(" ", 1)[0]
             sp_label = short_bg if len(chars) >= 3 else clay_video_label
             sp_eyeline = f", {eyeline_p2_by_idx[idx]}" if idx in eyeline_p2_by_idx else ""
-            veo_clauses.append(
+            mouth_lock_full = "using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), "
+            speaker_veo_clauses.append(
                 f"{v_tag} ({sp_label} {slot}{sp_eyeline}): {clean_beat[:56]}, "
+                f"{mouth_lock_full}"
                 f"speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent "
                 f"with {v_anchor}, {raw_prosody}: \"{clean_spoken_vi}\"."
             )
@@ -641,12 +654,12 @@ def compile_shot_prompts(
                 and not any(k in raw_act_low_chk for k in ("face", "head", "eyes", "snout", "beetle", "insect"))
             )
             if is_lower_paw_macro:
-                veo_clauses.append(
+                silent_veo_clauses.append(
                     f"Macro {slot}: lock Frame-0 lower clay paws (no zoom out; keeps mouth tightly closed)."
                 )
             else:
                 ls_eyeline = f" ({eyeline_p2_by_idx[idx]})" if idx in eyeline_p2_by_idx and len(chars) <= 3 else ""
-                veo_clauses.append(
+                silent_veo_clauses.append(
                     f"{slot} {short_bg}{ls_eyeline} keeps mouth tightly closed."
                 )
 
@@ -674,9 +687,6 @@ def compile_shot_prompts(
     )
     shot_type_key = (shot.get("camera_shot_type") or "").upper()
     shot_type_clause = f" {CAMERA_SHOT_TYPE_DIRECTIVES[shot_type_key]}" if shot_type_key in CAMERA_SHOT_TYPE_DIRECTIVES else ""
-    is_post_vase_break = bool(re.match(r"^ep0[2-9]|^ep1\d", shot_id, re.I)) and not any(
-        "binh_gom" in str(p).lower() for p in shot.get("active_prop_ids", [])
-    )
     if is_post_vase_break and shot_type_key == "HIGH_ANGLE_PERCH":
         shot_type_clause = shot_type_clause.replace(
             "beside the compact short-necked celadon vase",
@@ -736,8 +746,13 @@ def compile_shot_prompts(
                 "through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff."
             )
 
+    shelf_vase_suffix = (
+        "with the wooden TV cabinet top surface completely bare and empty (STRICTLY NO celadon vase!)"
+        if is_post_vase_break
+        else "beside the short-necked pale-green celadon vase"
+    )
     shelf_cat_lock = (
-        " TV CONSOLE SHELF LOCK: boxy blue-grey clay cat @XamDaiCa MUST sit perched HIGH UP ON TOP OF the low oak TV console cabinet against the right wall beside the short-necked pale-green celadon vase (STRICTLY on top of the TV cabinet, NEVER sitting down on the wooden floor planks!)."
+        f" TV CONSOLE SHELF LOCK: boxy blue-grey clay cat @XamDaiCa MUST sit perched HIGH UP ON TOP OF the low oak TV console cabinet against the right wall {shelf_vase_suffix} (STRICTLY on top of the TV cabinet, NEVER sitting down on the wooden floor planks!)."
         if ("XAM_DAI_CA" in present_codes and set_id == "SET_LIVING" and len(chars) >= 2 and shot_type_key != "HIGH_ANGLE_PERCH")
         else ""
     )
@@ -819,30 +834,49 @@ def compile_shot_prompts(
         )
 
     concrete_motion_raw = sanitize_video_motion_text(str(shot.get("raw_motion_detail") or "").strip(), present_codes)
-    if len(concrete_motion_raw) > 130:
-        concrete_motion_raw = concrete_motion_raw[:127].rsplit(" ", 1)[0]
-    concrete_action_clause = (
-        f"ACTION: {concrete_motion_raw}. "
-        if concrete_motion_raw
-        else ""
-    )
+    if sp_idx_03h is not None:
+        sp_code_act = chars[sp_idx_03h]["id"].replace("char_", "").upper()
+        sp_noun_act = short_partner_noun.get(sp_code_act, "speaker")
+        if len(concrete_motion_raw) > 95:
+            concrete_motion_raw = concrete_motion_raw[:92].rsplit(" ", 1)[0]
+        if concrete_motion_raw:
+            concrete_action_clause = (
+                f"ACTION: ONLY the {sp_noun_act} moves and speaks ({concrete_motion_raw}); "
+                f"all other characters stay still with lips sealed. "
+            )
+        else:
+            concrete_action_clause = f"ACTION: ONLY the {sp_noun_act} speaks; all other characters stay still with lips sealed. "
+    else:
+        if len(concrete_motion_raw) > 130:
+            concrete_motion_raw = concrete_motion_raw[:127].rsplit(" ", 1)[0]
+        concrete_action_clause = f"ACTION: {concrete_motion_raw}. " if concrete_motion_raw else ""
 
     color_lock_clause = (
         "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. "
         if is_night_shot
         else "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. "
     )
-    silent_lead = "Silent cast listens silently with lips sealed: " if any(c["mouth_state"] == "closed_silent" for c in chars) else ""
+    veo_parts = []
+    if speaker_veo_clauses:
+        veo_parts.append(" ".join(speaker_veo_clauses))
+    if silent_veo_clauses:
+        veo_parts.append(f"Silent cast listens silently with lips sealed: {' '.join(silent_veo_clauses)}")
+    ordered_veo_block = " ".join(veo_parts)
 
     veo_prompt = (
         f"STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with {strict_cam_lock}, 1-take uncut (lock layout and heights to Frame 0, zero clones). "
         f"Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. "
         f"{concrete_action_clause}{solo_video_clause}{pet_video_scale_lock}"
-        f"{color_lock_clause}{disney_motion_clause}{silent_lead}{' '.join(veo_clauses)} "
+        f"{color_lock_clause}{disney_motion_clause}{ordered_veo_block} "
         f"Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles."
     )
     if "CAU_VANG" in present_codes and len(present_codes) >= 2:
         veo_prompt = re.sub(r"\b(winged|wing-cases|wings|feathers)\b", "buzzing", veo_prompt, flags=re.IGNORECASE)
+    if len(veo_prompt) > 1835:
+        veo_prompt = veo_prompt.replace(
+            "using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), ",
+            "with small subtle clay lip movements, ",
+        )
 
     shot["prompts"] = {
         "nano_banana_start_prompt": start_prompt,
@@ -941,12 +975,19 @@ def compile_shot_prompts(
     if len(veo_prompt) > 1850:
         violations.append(f"[{shot_id}] [03g-BLOAT] Video prompt too long ({len(veo_prompt)} chars > 1850 ceiling)")
 
-    # Skill 03h: Conversational 3/4 Eyeline Vector Gate
+    # Skill 03h: Conversational 3/4 Eyeline Vector & Visible Speaker Face Gate
     if len(chars) >= 2 and len(speaking_chars) == 1 and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
         if "angled 3/4" not in start_prompt.lower() or "angled 3/4" not in veo_without_quotes.lower():
             violations.append(f"[{shot_id}] [03h-EYELINE-LOCK] Multi-character dialogue shot missing explicit 'angled 3/4' conversational eyeline vector!")
         if re.search(r"\b(?:staring|looking|facing)\s+straight\s+(?:at|into)\s+(?:the\s+)?(?:camera|lens)\b", start_without_quotes + " " + veo_without_quotes, flags=re.IGNORECASE):
             violations.append(f"[{shot_id}] [03h-EYELINE-LOCK] Dialogue shot instructs character to stare straight into the camera lens!")
+    if len(speaking_chars) == 1 and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+        # Strip explicit negative prohibitions ("NEVER ... from behind") before checking positive rear-head staging
+        pos_raw_action = re.sub(r"\b(?:never|strictly\s+no|not)\b[^.;,)]*", "", raw_action, flags=re.IGNORECASE)
+        if re.search(r"\b(?:3/4\s+back-(?:right|left)|back\s+to\s+(?:the\s+)?camera|turned\s+away\s+from\s+(?:the\s+)?camera|from\s+behind)\b", pos_raw_action, flags=re.IGNORECASE):
+            violations.append(
+                f"[{shot_id}] [03h-SPEAKER-FACE-VISIBLE] Speaking character is staged facing away from camera (causes Veo face-spin hallucination); use open 3/4 front-left/front-right profile!"
+            )
 
     return shot_id, violations
 
@@ -973,8 +1014,16 @@ def compile_single_episode(series_slug: str, episode_id: str, cfg: Dict[str, Any
 
     workers = int(cfg["concurrency"].get("vision_qc_async_workers", 6))
     all_errors: List[str] = []
+    # Track celadon vase shatter causally across the episode: intact in ep01a & pre-shatter ep01b, broken post-shatter & ep02..ep10b
+    vase_broken = bool(re.match(r"^ep0[2-9]|^ep1\d", episode_id, re.I))
+    shot_tasks = []
+    for s in sb["shots"]:
+        low_ra = (s.get("raw_action_detail") or "").lower()
+        if any(k in low_ra for k in ("shattered", "vỡ tan", "broken ceramic", "broken green vase")):
+            vase_broken = True
+        shot_tasks.append((s, vase_broken))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(lambda s: compile_shot_prompts(s, roster_map, props_map), sb["shots"]))
+        results = list(pool.map(lambda pair: compile_shot_prompts(pair[0], roster_map, props_map, is_post_vase_break_override=pair[1]), shot_tasks))
 
     for sid, errs in results:
         if errs:

@@ -203,6 +203,7 @@ def main() -> None:
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--upscale-4k", action="store_true")
+    parser.add_argument("--only-9x16", action="store_true", help="Fast review pass: master ONLY episode_master_9x16.mp4 (-14 LUFS) before rendering 16:9 & Clean.")
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -224,6 +225,22 @@ def main() -> None:
 
     target_lufs = float(cfg["audio_standards"].get("final_youtube_lufs", -14.0))
     tp = float(cfg["audio_standards"].get("final_true_peak_dbtp", -1.0))
+
+    if args.only_9x16:
+        if not raw_v_master.exists():
+            console.print(f"[bold red]✘ Missing {raw_v_master.name}. Run render_episode_nle.mjs --only-9x16 --skip-clean first.[/bold red]")
+            sys.exit(1)
+        measured_lufs = master_video_loudnorm_sync(raw_v_master, final_v_master, target_lufs, tp, False)
+        raw_v_master.unlink(missing_ok=True)
+        vi_srt, en_srt = export_bilingual_srt(sb, dist_dir)
+        if not final_v_master.exists() or abs(measured_lufs - target_lufs) > 1.5:
+            console.print(f"[bold red]✘ REVIEW-9x16 LUFS out of bounds ({measured_lufs:.1f} LUFS vs {target_lufs:.1f})[/bold red]")
+            sys.exit(1)
+        console.print(
+            f"[bold green]✔ Stage 6B REVIEW-9x16 READY: {final_v_master.name} ({measured_lufs:.1f} LUFS, -c:v copy) | "
+            f"SRTs=({vi_srt.name}, {en_srt.name}) — awaiting user approval before full 16:9 & Clean finalize![/bold green]"
+        )
+        return
 
     # Master Social + Clean Concatenation Masters (9:16 & 16:9) + Shorts Loudness IN PARALLEL (-c:v copy, -14 LUFS)
     with ThreadPoolExecutor(max_workers=5) as pool:

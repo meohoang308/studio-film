@@ -1,0 +1,96 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep08a_man_an_va_gai_xuong_rong",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 30,
+  "total_grids": 1,
+  "grid_covered_shots": 4,
+  "solo_shot_ids": [
+    "ep08_sc01_sh01",
+    "ep08_sc01_sh02",
+    "ep08_sc01_sh02_rx1",
+    "ep08_sc01_sh03",
+    "ep08_sc01_sh04",
+    "ep08_sc01_sh05",
+    "ep08_sc01_sh06",
+    "ep08_sc01_sh07",
+    "ep08_sc01_sh07_ins1",
+    "ep08_sc01_sh08",
+    "ep08_sc02_sh09",
+    "ep08_sc02_sh14",
+    "ep08_sc02_sh15",
+    "ep08_sc02_sh16",
+    "ep08_sc02_sh17",
+    "ep08_sc02_sh18",
+    "ep08_sc02_sh19",
+    "ep08_sc02_sh20",
+    "ep08_sc02_sh21",
+    "ep08_sc02_sh22",
+    "ep08_sc02_sh23",
+    "ep08_sc02_sh24",
+    "ep08_sc02_sh25",
+    "ep08_sc02_sh26",
+    "ep08_sc02_sh27",
+    "ep08_sc02_sh28"
+  ],
+  "solo_reasons": {
+    "ep08_sc01_sh01": "dense_ensemble_4chars",
+    "ep08_sc01_sh02": "dense_ensemble_4chars",
+    "ep08_sc01_sh02_rx1": "motion_still_0credit",
+    "ep08_sc01_sh03": "dense_ensemble_4chars",
+    "ep08_sc01_sh04": "dense_ensemble_4chars",
+    "ep08_sc01_sh06": "motion_still_0credit",
+    "ep08_sc01_sh07_ins1": "motion_still_0credit",
+    "ep08_sc01_sh08": "dense_ensemble_4chars",
+    "ep08_sc02_sh09": "motion_still_0credit",
+    "ep08_sc02_sh14": "motion_still_0credit",
+    "ep08_sc02_sh17": "dense_ensemble_4chars",
+    "ep08_sc02_sh18": "dense_ensemble_4chars",
+    "ep08_sc02_sh19": "motion_still_0credit",
+    "ep08_sc02_sh20": "dense_ensemble_4chars",
+    "ep08_sc02_sh21": "dense_ensemble_4chars",
+    "ep08_sc02_sh22": "dense_ensemble_4chars",
+    "ep08_sc02_sh23": "motion_still_0credit",
+    "ep08_sc02_sh24": "dense_ensemble_5chars",
+    "ep08_sc02_sh25": "motion_still_0credit",
+    "ep08_sc02_sh26": "dense_ensemble_5chars",
+    "ep08_sc02_sh27": "dense_ensemble_5chars",
+    "ep08_sc02_sh28": "dense_ensemble_5chars",
+    "ep08_sc01_sh05": "same_room_remainder_or_limit",
+    "ep08_sc01_sh07": "same_room_remainder_or_limit",
+    "ep08_sc02_sh15": "same_room_remainder_or_limit",
+    "ep08_sc02_sh16": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 27,
+  "phase1_call_reduction_pct": 10.0,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_HALLWAY_802"
+      ],
+      "lighting_zones": [
+        "SET_HALLWAY_802::DAY"
+      ],
+      "unique_cast_count": 2,
+      "shot_ids": [
+        "ep08_sc02_sh10",
+        "ep08_sc02_sh11",
+        "ep08_sc02_sh12",
+        "ep08_sc02_sh13"
+      ],
+      "chips": [
+        "REF_SET_HALLWAY_802",
+        "REF_GA_NHON",
+        "REF_BO_COI"
+      ],
+      "prompt_chars": 1782,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas; Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt. [PANEL 1 (TOP-LEFT)]: Medium close-up in corridor: villain with thick white mummy bandages wrapped under his pointy chin waves dramatically crying fake tears [PANEL 2 (TOP-RIGHT)]: Apartment 8th-floor corridor outside unit 802: villain wrapped in ridiculous mummy-style white head bandages wails dramatically before the family [PANEL 3 (BOTTOM-LEFT)]: Apartment 8th-floor corridor outside unit 802: villain wrapped in ridiculous mummy-style white head bandages wails dramatically before the family [PANEL 4 (BOTTOM-RIGHT)]: Apartment 8th-floor corridor outside unit 802: villain wrapped in ridiculous mummy-style white head bandages wails dramatically before the family"
+    }
+  ]
+}

@@ -13,12 +13,15 @@ Every generated video's `t=0.0s` frame MUST match its approved `renders/<shot_id
 - **Frame-0 Color Match**: `|ΔSat| <= 7.5` and `|ΔVal| <= 8.5` against `renders/<shot_id>_start.png`.
 - Note: Verified pixel-locked Omni clips routinely score `F0_MAE = 3.5–6.0`, whereas reframed clips score `19.0–41.1`.
 
-## 2. Two-Stage Render + Hybrid `Frames-to-Video` Fallback (`scripts/flow_browser_zero_token.mjs`)
-1. **Primary Mode (`OMNI_FLASH_DIALOGUE` with strict 2-Chip Lock)**:
-   - Uses `Thành phần` (`Ingredients`) + `["KF_<SID>_<hash>", "VOICE_<SPEAKER>"]` + `Omni 1.2 Flash` (`9:16`, `x1`).
-2. **Automatic `Khung hình` (`Frames`) Fallback (`--video-mode frames`, `"forceFramesMode": true`, or `[POLICY REJECT]` / `[WRONG CARD GUARD]` Auto-Retry)**:
-   - Whenever a speaking shot hits Google Flow's uploaded-video speech policy rejection (`[POLICY REJECT]` triggered intermittently when attaching uploaded `VOICE_*.mp4` video ingredients in `Thành phần` mode, `0` credits charged), fails `[04d-F0-REFRAME]` / `[WRONG CARD GUARD]`, or runs with `--video-mode frames`, `flow_browser_zero_token.mjs`:
-     - Switches Google Flow Video tab to **`Khung hình` (`Frames`)**, selects **`Omni 1.2 Flash`** (`9:16`, `720p` or `360p`, `x1`, exact `4s/6s/8s` duration slider `val = sec - 3`) for `OMNI_FLASH_DIALOGUE` shots (and **`Veo 3.1 - Lite` / `Veo 3.1 - Fast`** for non-dialogue silent/BRIDGE shots),
-     - Uploads/attaches ONLY `KF_<SID>_<hash>` into the **`Bắt đầu` (`Start`)** frame slot (never attaching `.mp4` `VOICE_*` video ingredients!),
-     - Strips `@VOICE_*` chip syntax from the prompt while retaining the Northern Vietnamese dialogue text, lip-articulation cues, and dry room acoustics,
-     - Produces a **100% geometry- and color-locked Frame-0 native `720p` video (`F0_MAE ~ 3.4–6.0`)** with crisp native Vietnamese speech (`mean -19..-25 dB`, `0` policy rejections), whose speaker vocal timbre is then locked 100% to the series cast in Stage 5 via `05c-local-rvc-seedvc-timbre-and-accent-lock` (`BS-RoFormer` + local `RVC v2 40 kHz RMVPE`, `cos_ref 0.87–0.99`, `0.0ms` lip-sync drift, `$0` API).
+## 2. Default `Khung hình` (`frames`) Pixel-Lock Mode & Optional `Ingredients` Override (`scripts/flow_browser_zero_token.mjs`)
+1. **Universal Default Mode (`default_video_mode: "frames"` in `config/studio.config.json`, active on all future episodes)**:
+   - Runs **all** Phase 2 shots directly in **`Khung hình` (`Frames`)** — selecting **`Omni 1.2 Flash`** (`9:16`, `360p` default or `720p`, `x1`, exact `4s/6s/8s` duration slider `val = sec - 3`) for `OMNI_FLASH_DIALOGUE` shots and **`Veo 3.1 - Lite` / `Veo 3.1 - Fast`** (at `720p`) or **`Omni 1.2 Flash`** (at `360p`) for non-dialogue silent/BRIDGE shots,
+   - Uploads/attaches ONLY `KF_<SID>_<hash>` into the **`Bắt đầu` (`Start`)** frame slot (`[KF_prev, KF_curr]` for `VEO_BRIDGE_FIRST_LAST`, zero `.mp4` `VOICE_*` uploads!),
+   - Strips `@VOICE_*` chip syntax from the prompt while retaining the Northern Vietnamese dialogue text, lip-articulation cues, and dry room acoustics,
+   - Produces **100% geometry- and color-locked Frame-0 video (`F0_MAE ~ 3.4–6.0`)** with crisp native Vietnamese speech (`0` uploaded-video policy rejections, `0%` Frame-0 zoom-in reframes), whose speaker vocal timbre is locked 100% to the series cast automatically via `05c-local-rvc-seedvc-timbre-and-accent-lock` (`BS-RoFormer` + local `RVC v2 40 kHz RMVPE`, `cos_ref 0.87–0.99`, `0.0ms` lip-sync drift, `$0` API).
+2. **Optional Reversible Override (`--video-mode ingredients`)**:
+   - Pass `--video-mode ingredients` to restore 2-Chip `Thành phần` (`["KF_<SID>_<hash>", "VOICE_<SPEAKER>"]`) with automatic single-shot retry fallback to `Khung hình` whenever `[POLICY REJECT]` or `[04d-F0-REFRAME]` occurs.
+
+## 3. Speaker-First Anti-Mouth-Hijack & Sealed-Listener Locks (`compile_and_audit_prompts.py`)
+- Because `Khung hình` (`Frames`) mode attaches ONLY `[KF_*]` without a `@VOICE_*` chip, `veo_movement_prompt` ALWAYS emits `ACTION: ONLY the <speaker_noun> moves and speaks (...); all other characters stay still with lips sealed.` at the top and groups all silent listeners AFTER the single speaker clause — preventing Veo from animating a standing human's mouth when a small pet speaks.
+- Phase 1 `nano_banana_start_prompt` automatically appends `with lips 100% closed sealed` on every silent listener (`mouth_state == "closed_silent"`) so Frame 0 never shows an open-mouthed listener behind the speaker.

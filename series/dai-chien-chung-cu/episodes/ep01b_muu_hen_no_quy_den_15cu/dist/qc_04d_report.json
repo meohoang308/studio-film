@@ -1,36 +1,455 @@
 {
   "series_slug": "dai-chien-chung-cu",
   "episode_id": "ep01b_muu_hen_no_quy_den_15cu",
-  "mode": "master",
-  "timestamp": "2026-12-11T06:52:40.585525+00:00",
-  "master_qc": {
-    "pass": true,
-    "masters": {
-      "episode_master_9x16.mp4": {
-        "size_mb": 71.4,
-        "resolution": "1080x1920",
-        "duration_sec": 135.97,
-        "yuv420p_clean": true,
-        "bt709": true,
-        "laplacian_sharpness_mean": 266.2,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 4206 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
-        "raw_omni_rgb_delta": {
-          "R": 3.33,
-          "G": 0.48,
-          "B": 3.22
+  "mode": "keyframe",
+  "timestamp": "2026-12-17T07:42:09.504624+00:00",
+  "keyframe_qc": {
+    "passed": 22,
+    "total": 29,
+    "failed_shots": [
+      "ep02_sc03_sh08b",
+      "ep02_sc03_sh13",
+      "ep02_sc04_sh19",
+      "ep02_sc05_sh21",
+      "ep02_sc01_sh01b",
+      "ep02_sc01_sh05",
+      "ep02_sc02_sh06"
+    ],
+    "shots": [
+      {
+        "shot_id": "ep02_sc01_sh01",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "floor_hist_corr": 0.81,
+          "ceil_b_minus_r": -65.0,
+          "mean_sat": 133.8,
+          "mean_val": 154.2,
+          "black_p05": 82.0,
+          "wood_sat": 158.0,
+          "wood_val": 154.0,
+          "warmth_rb": 76.7,
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.184,
+          "muop_aspect": 0.93,
+          "muop_specular_pct": 0.1,
+          "muop_sclera_pct": 0.0,
+          "muop_pear_ratio": 0.41
         }
       },
-      "episode_master_16x9.mp4": {
-        "size_mb": 41.0,
-        "resolution": "1920x1080",
-        "duration_sec": 135.97,
-        "yuv420p_clean": true,
-        "bt709": true,
-        "laplacian_sharpness_mean": 1016.4,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2330 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+      {
+        "shot_id": "ep02_sc01_sh01b",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-JUMP] Abrupt color shift from ep02_sc01_sh01 in SET_KITCHEN (dS=9.5, dV=2.5, dRB=5.9)"
+        ],
+        "metrics": {
+          "floor_hist_corr": 0.976,
+          "ceil_b_minus_r": -54.97,
+          "mean_sat": 124.3,
+          "mean_val": 156.7,
+          "black_p05": 75.0,
+          "wood_sat": 165.0,
+          "wood_val": 151.0,
+          "warmth_rb": 70.8,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc01_sh02",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "floor_hist_corr": 0.997,
+          "ceil_b_minus_r": -54.94,
+          "mean_sat": 123.1,
+          "mean_val": 159.8,
+          "black_p05": 82.0,
+          "wood_sat": 161.0,
+          "wood_val": 158.0,
+          "warmth_rb": 72.5,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc01_sh03",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "floor_hist_corr": 0.976,
+          "ceil_b_minus_r": -57.5,
+          "mean_sat": 125.7,
+          "mean_val": 160.4,
+          "black_p05": 81.0,
+          "wood_sat": 166.0,
+          "wood_val": 160.0,
+          "warmth_rb": 74.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.237,
+          "dog_aspect": 1.98,
+          "me_vuong_head_y_ratio": 0.413,
+          "me_vuong_h_ratio": 0.329,
+          "owl_dog_ar": 2.216
+        }
+      },
+      {
+        "shot_id": "ep02_sc01_sh04",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "floor_hist_corr": 0.991,
+          "ceil_b_minus_r": -55.81,
+          "mean_sat": 122.9,
+          "mean_val": 159.0,
+          "black_p05": 83.0,
+          "wood_sat": 163.0,
+          "wood_val": 153.0,
+          "warmth_rb": 71.7,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.152,
+          "dog_aspect": 2.89,
+          "owl_dog_ar": 1.733
+        }
+      },
+      {
+        "shot_id": "ep02_sc01_sh04b",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "ceil_b_minus_r": -66.87,
+          "mean_sat": 119.2,
+          "mean_val": 165.3,
+          "black_p05": 84.0,
+          "wood_sat": 156.0,
+          "wood_val": 170.0,
+          "warmth_rb": 72.6,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc01_sh05",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-JUMP] Abrupt color shift from ep02_sc01_sh04 in SET_KITCHEN (dS=10.5, dV=3.0, dRB=5.6)"
+        ],
+        "metrics": {
+          "floor_hist_corr": 0.723,
+          "ceil_b_minus_r": -72.72,
+          "mean_sat": 133.4,
+          "mean_val": 156.0,
+          "black_p05": 78.0,
+          "wood_sat": 157.0,
+          "wood_val": 158.0,
+          "warmth_rb": 77.3,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.187,
+          "dog_aspect": 2.65,
+          "owl_dog_ar": 1.943
+        }
+      },
+      {
+        "shot_id": "ep02_sc02_sh06",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-JUMP] Abrupt color shift from ep02_sc01_sh05 in SET_KITCHEN (dS=14.2, dV=6.6, dRB=5.5)"
+        ],
+        "metrics": {
+          "floor_hist_corr": 0.999,
+          "ceil_b_minus_r": -55.39,
+          "mean_sat": 119.2,
+          "mean_val": 162.6,
+          "black_p05": 87.0,
+          "wood_sat": 161.0,
+          "wood_val": 161.0,
+          "warmth_rb": 71.8,
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.179,
+          "muop_aspect": 1.04,
+          "muop_specular_pct": 0.01,
+          "muop_sclera_pct": 0.05,
+          "muop_pear_ratio": 0.33,
+          "dog_bbox_h_ratio": 0.223,
+          "dog_aspect": 4.05,
+          "owl_dog_ar": 2.066
+        }
+      },
+      {
+        "shot_id": "ep02_sc02_sh07",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "ceil_b_minus_r": -45.14,
+          "mean_sat": 95.8,
+          "mean_val": 151.2,
+          "black_p05": 42.0,
+          "wood_sat": 130.0,
+          "wood_val": 163.0,
+          "warmth_rb": 47.5,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh08",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "ceil_b_minus_r": -60.69,
+          "mean_sat": 115.6,
+          "mean_val": 158.6,
+          "black_p05": 83.0,
+          "wood_sat": 163.0,
+          "wood_val": 153.0,
+          "warmth_rb": 66.4,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh08b",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=123.7, R-B=59.5, V=140.4; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=123.7, R-B=59.5, V=140.4, wood_V=127.0, P05=33.0)",
+          "[04d-KF-LOGO] Pro ✦/AI watermark found on keyframe (peak=60.6, px=373) — render clean final keyframe on Ultra acc1!"
+        ],
+        "metrics": {
+          "ceil_b_minus_r": -64.78,
+          "mean_sat": 123.7,
+          "mean_val": 140.4,
+          "black_p05": 33.0,
+          "wood_sat": 145.0,
+          "wood_val": 127.0,
+          "warmth_rb": 59.5,
+          "has_sparkle_logo": true
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh09",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.169,
+          "muop_aspect": 1.17,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0,
+          "muop_pear_ratio": 0.37,
+          "bo_coi_head_y_ratio": 0.432,
+          "bo_coi_h_ratio": 0.289,
+          "owl_dog_ar": 2.047
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh10",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "owl_dog_ar": 2.077
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh11",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.155,
+          "muop_aspect": 0.97,
+          "muop_specular_pct": 0.04,
+          "muop_sclera_pct": 0.39,
+          "muop_pear_ratio": 0.66,
+          "dog_bbox_h_ratio": 0.064,
+          "dog_aspect": 0.47
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh12",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.173,
+          "muop_aspect": 2.44,
+          "muop_specular_pct": 0.25,
+          "muop_sclera_pct": 0.1
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh13",
+        "pass": false,
+        "errors": [
+          "[04d-SIZE] Solo MUOP_CAM too small in keyframe (6.6% < 13.5%)"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.066,
+          "muop_aspect": 0.68,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0,
+          "muop_pear_ratio": 0.52
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh14",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.137,
+          "muop_aspect": 1.18,
+          "muop_specular_pct": 0.04,
+          "muop_sclera_pct": 0.57
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh15",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.101,
+          "muop_aspect": 0.55,
+          "muop_specular_pct": 0.01,
+          "muop_sclera_pct": 0.35
+        }
+      },
+      {
+        "shot_id": "ep02_sc03_sh16",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.172,
+          "muop_aspect": 2.45,
+          "muop_specular_pct": 0.16,
+          "muop_sclera_pct": 0.04
+        }
+      },
+      {
+        "shot_id": "ep02_sc04_sh17",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc04_sh18",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.138,
+          "muop_aspect": 3.98,
+          "muop_specular_pct": 0.11,
+          "muop_sclera_pct": 0.0
+        }
+      },
+      {
+        "shot_id": "ep02_sc04_sh19",
+        "pass": false,
+        "errors": [
+          "[04d-CAT-SCLERA] White CGI eye sclera detected on MUOP_CAM (10.9% > 3.5%)"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.22,
+          "muop_aspect": 2.21,
+          "muop_specular_pct": 0.05,
+          "muop_sclera_pct": 10.86
+        }
+      },
+      {
+        "shot_id": "ep02_sc04_sh20",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.265,
+          "muop_aspect": 1.01,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.13
+        }
+      },
+      {
+        "shot_id": "ep02_sc04_sh20b",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.157,
+          "muop_aspect": 4.28,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0
+        }
+      },
+      {
+        "shot_id": "ep02_sc05_sh21",
+        "pass": false,
+        "errors": [
+          "[04d-CAT-SCLERA] White CGI eye sclera detected on MUOP_CAM (4.2% > 3.5%)"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.113,
+          "muop_aspect": 0.99,
+          "muop_specular_pct": 0.04,
+          "muop_sclera_pct": 4.17,
+          "muop_pear_ratio": 0.69,
+          "owl_dog_ar": 1.901
+        }
+      },
+      {
+        "shot_id": "ep02_sc05_sh21b",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc05_sh22",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep02_sc05_sh23",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.193,
+          "dog_aspect": 2.34,
+          "owl_dog_ar": 1.607
+        }
+      },
+      {
+        "shot_id": "ep02_sc05_sh24",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.388,
+          "muop_aspect": 2.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0,
+          "dog_bbox_h_ratio": 0.197,
+          "dog_aspect": 2.44,
+          "owl_dog_ar": 1.989
+        }
       }
-    },
-    "errors": []
+    ]
   },
-  "failed_shots": []
+  "failed_shots": [
+    "ep02_sc03_sh08b",
+    "ep02_sc03_sh13",
+    "ep02_sc04_sh19",
+    "ep02_sc05_sh21",
+    "ep02_sc01_sh01b",
+    "ep02_sc01_sh05",
+    "ep02_sc02_sh06"
+  ]
 }

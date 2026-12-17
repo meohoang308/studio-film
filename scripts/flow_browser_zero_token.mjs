@@ -39,7 +39,7 @@ function parseArgs() {
     projects: 1,
     accountTier: "auto",
     onlyAccounts: null,
-    videoMode: "auto",
+    videoMode: null,
     gridMode: "auto",
     skipProDraftGate: false,
     imageModel: null,
@@ -47,6 +47,10 @@ function parseArgs() {
     dlRes: null,
     streamPostproc: true,
     maxStreamRerolls: 2,
+    batchUpload: true,
+    batchUploadChunk: 8,
+    separateWindows: true,
+    affinityShard: true,
   };
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -59,7 +63,7 @@ function parseArgs() {
     else if (a === "--dry-check") out.dryCheck = true;
     else if (a === "--no-auto-launch") out.autoLaunch = false;
     else if (a === "--force") out.force = true;
-    else if (a === "--workers") out.workers = Math.max(1, Math.min(3, Number(args[++i] || 1)));
+    else if (a === "--workers") out.workers = Math.max(1, Math.min(8, Number(args[++i] || 1)));
     else if (a === "--projects") out.projects = Math.max(1, Math.min(3, Number(args[++i] || 1)));
     else if (a === "--account-tier") out.accountTier = String(args[++i] || "auto").toLowerCase();
     else if (a === "--video-mode") out.videoMode = String(args[++i] || "auto").toLowerCase();
@@ -68,13 +72,21 @@ function parseArgs() {
     else if (a === "--image-model") out.imageModel = String(args[++i] || "").trim().toLowerCase();
     else if (a === "--gen-res") out.genRes = String(args[++i] || "").trim().toLowerCase();
     else if (a === "--dl-res") out.dlRes = String(args[++i] || "").trim().toLowerCase();
+    else if (a === "--aspect-ratio") out.aspectRatio = String(args[++i] || "").trim();
     else if (a === "--stream-postproc") out.streamPostproc = true;
     else if (a === "--no-stream-postproc") out.streamPostproc = false;
     else if (a === "--max-stream-rerolls") out.maxStreamRerolls = Math.max(0, Math.min(3, Number(args[++i] || 0)));
+    else if (a === "--batch-upload") out.batchUpload = true;
+    else if (a === "--no-batch-upload") out.batchUpload = false;
+    else if (a === "--batch-upload-chunk") out.batchUploadChunk = Math.max(1, Math.min(12, Number(args[++i] || 8)));
+    else if (a === "--separate-windows") out.separateWindows = true;
+    else if (a === "--same-window-tabs") out.separateWindows = false;
+    else if (a === "--affinity-shard") out.affinityShard = true;
+    else if (a === "--no-affinity-shard") out.affinityShard = false;
   }
   if (!out.episode) {
     console.error(
-      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--grid-mode auto|hybrid|solo] [--account-tier auto|pro-only|pro-draft|ultra-final|all] [--skip-pro-draft-gate] [--workers 1|2|3] [--only sh01,sh04] [--force] [--dry-check]"
+      "Usage: node scripts/flow_browser_zero_token.mjs --episode <ep_id> [--phase images|videos] [--video-mode frames|auto|ingredients] [--grid-mode auto|hybrid|solo] [--account-tier auto|pro-only|pro-draft|ultra-final|all] [--skip-pro-draft-gate] [--workers 1..8] [--projects 1..3] [--no-batch-upload] [--batch-upload-chunk 8] [--same-window-tabs] [--only sh01,sh04] [--force] [--dry-check]"
     );
     process.exit(1);
   }
@@ -384,7 +396,7 @@ async function createNewFlowProjectPage(context, existingUuids, basePage = null)
   throw new Error(`Timed out waiting for new Flow /project/<uuid> URL (stuck at ${page.url()})`);
 }
 
-async function ensureMultiProjectPages(context, spec, desiredProjects) {
+async function ensureMultiProjectPages(context, spec, desiredProjects, browser = null, useSeparateWindows = true) {
   const targetCount = Math.max(1, Math.min(3, Number(desiredProjects || 1)));
   const pages = context.pages();
   const seenUuids = new Set();
@@ -421,7 +433,7 @@ async function ensureMultiProjectPages(context, spec, desiredProjects) {
     registerUrl(createdPage.url(), createdPage);
   }
 
-  // Close any leftover /chat/ or duplicate-UUID tabs so strictly 3 clean /project/<uuid> gallery tabs stay open
+  // Close any leftover /chat/ or duplicate-UUID tabs so strictly targetCount clean /project/<uuid> gallery slots stay open
   const keptPages = new Set(chosenEntries.map((e) => e.page).filter(Boolean));
   for (const p of context.pages()) {
     if (keptPages.has(p) || p === reusableLanding) continue;
@@ -431,25 +443,147 @@ async function ensureMultiProjectPages(context, spec, desiredProjects) {
     }
   }
 
-  const result = [];
-  for (let i = 0; i < targetCount; i++) {
-    const entry = chosenEntries[i];
-    let p = entry.page;
-    const cleanUrl = normalizeFlowProjectUrl(entry.url);
-    if (!p) {
-      p = reusableLanding || (await context.newPage());
-      reusableLanding = null;
-      await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
-    } else if (normalizeFlowProjectUrl(p.url()) !== p.url()) {
-      await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+  const wantsSplitWindows = Boolean(useSeparateWindows && targetCount > 1 && browser);
+  const browserCdp = wantsSplitWindows ? await browser.newBrowserCDPSession().catch(() => null) : null;
+  const usedWindowIds = new Set();
+
+  const getPageWindowInfo = async (pageRef) => {
+    if (!browserCdp || !pageRef) return null;
+    let pSess = null;
+    try {
+      pSess = await context.newCDPSession(pageRef);
+      const { targetInfo } = await pSess.send("Target.getTargetInfo");
+      const targetId = targetInfo?.targetId;
+      if (!targetId) return null;
+      const win = await browserCdp.send("Browser.getWindowForTarget", { targetId });
+      return { targetId, windowId: win?.windowId ?? null, bounds: win?.bounds || null };
+    } catch {
+      return null;
+    } finally {
+      if (pSess) await pSess.detach().catch(() => {});
     }
-    await p.bringToFront().catch(() => {});
-    await sleep(1000);
-    await dismissOverlays(p);
-    await closeRightAgentSidebar(p);
-    await ensureDirectStudioMode(p, spec?.cdp_url || "default");
-    await checkAntiBotOrRateLimit(p);
-    result.push({ page: p, projectUrl: normalizeFlowProjectUrl(isFlowProjectUrl(p.url()) ? p.url() : cleanUrl) });
+  };
+
+  const tileWindow = async (windowId, slotIdx) => {
+    if (!browserCdp || windowId == null) return;
+    await browserCdp.send("Browser.setWindowBounds", { windowId, bounds: { windowState: "normal" } }).catch(() => {});
+    await browserCdp
+      .send("Browser.setWindowBounds", {
+        windowId,
+        bounds: {
+          left: 20 + (slotIdx % 3) * 440,
+          top: 24 + (slotIdx % 2) * 32,
+          width: 980,
+          height: 900,
+        },
+      })
+      .catch(() => {});
+  };
+
+  const openPageInSeparateWindow = async (cleanUrl, slotIdx, oldDuplicatePage = null) => {
+    if (!browserCdp) return null;
+    try {
+      const beforePages = new Set(context.pages());
+      const created = await browserCdp.send("Target.createTarget", {
+        url: cleanUrl,
+        newWindow: true,
+        background: false,
+      });
+      const targetId = created?.targetId;
+      let newPage = null;
+      const tStart = Date.now();
+      while (Date.now() - tStart < 5000) {
+        const added = context.pages().filter((cand) => !beforePages.has(cand));
+        if (added.length === 1) {
+          newPage = added[0];
+          break;
+        }
+        if (added.length > 1) {
+          newPage = added.find((cand) => normalizeFlowProjectUrl(cand.url()) === cleanUrl) || added[added.length - 1];
+          break;
+        }
+        await sleep(150);
+      }
+      if (!newPage) return null;
+      if (oldDuplicatePage && oldDuplicatePage !== newPage) {
+        await oldDuplicatePage.close().catch(() => {});
+      }
+      let winId = null;
+      if (targetId) {
+        const win = await browserCdp.send("Browser.getWindowForTarget", { targetId }).catch(() => null);
+        winId = win?.windowId ?? null;
+      } else {
+        const info = await getPageWindowInfo(newPage);
+        winId = info?.windowId ?? null;
+      }
+      if (winId != null) {
+        usedWindowIds.add(winId);
+        await tileWindow(winId, slotIdx);
+      }
+      await newPage.waitForLoadState("domcontentloaded", { timeout: 60000 }).catch(() => {});
+      return { page: newPage, separateWindow: winId != null };
+    } catch {
+      return null;
+    }
+  };
+
+  const result = [];
+  try {
+    for (let i = 0; i < targetCount; i++) {
+      const entry = chosenEntries[i];
+      let p = entry.page;
+      const cleanUrl = normalizeFlowProjectUrl(entry.url);
+      let slotSeparateWindow = false;
+
+      if (browserCdp) {
+        const existingInfo = p ? await getPageWindowInfo(p) : null;
+        if (p && existingInfo && existingInfo.windowId != null && !usedWindowIds.has(existingInfo.windowId)) {
+          usedWindowIds.add(existingInfo.windowId);
+          await tileWindow(existingInfo.windowId, i);
+          slotSeparateWindow = true;
+          if (normalizeFlowProjectUrl(p.url()) !== p.url()) {
+            await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+          }
+        } else {
+          const splitRes = await openPageInSeparateWindow(cleanUrl, i, p);
+          if (splitRes?.page) {
+            p = splitRes.page;
+            slotSeparateWindow = Boolean(splitRes.separateWindow);
+          } else {
+            if (!p) {
+              p = reusableLanding || (await context.newPage());
+              reusableLanding = null;
+              await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+            } else if (normalizeFlowProjectUrl(p.url()) !== p.url()) {
+              await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+            }
+            slotSeparateWindow = false;
+          }
+        }
+      } else {
+        if (!p) {
+          p = reusableLanding || (await context.newPage());
+          reusableLanding = null;
+          await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+        } else if (normalizeFlowProjectUrl(p.url()) !== p.url()) {
+          await p.goto(cleanUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
+        }
+      }
+
+      await p.bringToFront().catch(() => {});
+      await sleep(1000);
+      await dismissOverlays(p);
+      await closeRightAgentSidebar(p);
+      await ensureDirectStudioMode(p, spec?.cdp_url || "default");
+      await checkAntiBotOrRateLimit(p);
+      result.push({
+        page: p,
+        projectUrl: normalizeFlowProjectUrl(isFlowProjectUrl(p.url()) ? p.url() : cleanUrl),
+        separateWindow: slotSeparateWindow,
+      });
+    }
+  } finally {
+    if (browserCdp) await browserCdp.detach().catch(() => {});
   }
   return result;
 }
@@ -612,7 +746,20 @@ async function checkAntiBotOrRateLimit(page) {
     if (bodyTxt.includes("hoạt động bất thường") || bodyTxt.includes("unusual activity")) {
       return "Google Flow displayed 'hoạt động bất thường' rate-limit banner.";
     }
-    if (/không đủ tín dụng|hết tín dụng|not enough credits|out of credits|insufficient credits/i.test(bodyTxt)) {
+    // Check ONLY live visible toast/snackbar/alert/dialog overlays (ignore stale historical failed cards in project scrollback!)
+    const liveAlertEls = Array.from(
+      document.querySelectorAll('.mat-mdc-snack-bar-container, [role="alert"], [role="alertdialog"], mat-dialog-container, .cdk-overlay-container')
+    );
+    const liveAlertTxt = liveAlertEls
+      .filter((el) => {
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 10 && r.height > 10;
+      })
+      .map((el) => el.innerText || "")
+      .join(" ")
+      .toLowerCase();
+    if (/không đủ tín dụng|hết tín dụng|not enough credits|out of credits|insufficient credits/i.test(liveAlertTxt)) {
       return "Google Flow account is out of credits.";
     }
     const visibleCaptcha = Array.from(document.querySelectorAll('iframe[src*="recaptcha"], iframe[src*="captcha"]')).some(
@@ -762,15 +909,66 @@ async function ensureSignedInAndProjectReady(page, projectUrl) {
   }
 }
 
-function prepareJobForVideoMode(job, phase, videoMode = "auto") {
+export function resolveJobGenRes(job, optCfg = {}) {
+  if (optCfg.explicit_gen_res) {
+    return String(optCfg.explicit_gen_res).trim().toLowerCase();
+  }
+  const baseRes = String(optCfg.video_generation_resolution || "360p").trim().toLowerCase();
+  if (optCfg.auto_per_shot_recommended_gen_res !== false && job) {
+    if (String(job.recommendedGenRes || "").trim().toLowerCase() === "720p") {
+      return "720p";
+    }
+    // Backward-compatible fallback for older manifests exported before small_speaker_mouth tagging
+    if (job.videoRenderTier === "OMNI_FLASH_DIALOGUE" && !job.recommendedGenResReason) {
+      const promptStr = String(job.prompt || "");
+      const spClause = promptStr.split(/speaks clearly/i)[0] || "";
+      const isPerchOrMacro = /HIGH_ANGLE_PERCH|MACRO_INSERT|perched\s+high\s+on\s+the\s+TV|on\s+top\s+of\s+the\s+right-wall\s+low\s+oak\s+TV/i.test(spClause);
+      if (
+        !isPerchOrMacro &&
+        /\b(orange\s+(?:striped\s+)?(?:matte\s+plasticine\s+)?clay\s+cat|yellow\s+(?:rural\s+)?(?:bipedal\s+)?clay\s+puppy|@MuopCam|@CauVang)\b/i.test(
+          spClause.slice(-360)
+        )
+      ) {
+        return "720p";
+      }
+    }
+  }
+  return baseRes;
+}
+
+function prepareJobForVideoMode(job, phase, videoMode = "frames") {
   if (phase !== "videos") return job;
   const isBridgeFirstLast = job.videoRenderTier === "VEO_BRIDGE_FIRST_LAST" && (job.chips || []).length === 2;
   if (isBridgeFirstLast) {
     return { ...job, useFramesMode: true };
   }
-  const wantFrames = videoMode === "frames" || (videoMode === "auto" && Boolean(job.forceFramesMode));
-  if (!wantFrames) return job;
   const kfOnly = (job.chips || []).filter((c) => /^(V\d+)?KF_/.test(c));
+  const voiceOrigin =
+    (job.chips || []).find((c) => String(c || "").startsWith("VOICE_")) ||
+    job.voiceChip ||
+    job.affinitySpeaker ||
+    null;
+
+  if (videoMode === "ingredients") {
+    if (job.videoRenderTier === "OMNI_FLASH_DIALOGUE" && voiceOrigin) {
+      return {
+        ...job,
+        useFramesMode: false,
+        forceFramesMode: false,
+        affinitySpeaker: voiceOrigin,
+        chips: kfOnly.length > 0 ? [kfOnly[0], voiceOrigin] : job.chips,
+        prompt: job.rawIngredientsPrompt || job.prompt,
+      };
+    }
+    return { ...job, useFramesMode: (job.chips || []).length === 1, affinitySpeaker: voiceOrigin };
+  }
+
+  const wantFrames =
+    videoMode === "frames" ||
+    (videoMode === "auto" && (Boolean(job.forceFramesMode) || Boolean(job.useFramesMode) || (job.chips || []).length === 1));
+  if (!wantFrames) {
+    return { ...job, affinitySpeaker: voiceOrigin };
+  }
   const cleanPrompt = String(job.prompt || "")
     .replace(/@VOICE_[A-Z0-9_]+\s*/g, "")
     .replace(/\s{2,}/g, " ")
@@ -778,6 +976,7 @@ function prepareJobForVideoMode(job, phase, videoMode = "auto") {
   return {
     ...job,
     useFramesMode: true,
+    affinitySpeaker: voiceOrigin,
     chips: kfOnly.length > 0 ? [kfOnly[0]] : job.chips,
     prompt: cleanPrompt,
   };
@@ -1212,16 +1411,17 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       await durOpt.click({ timeout: 3000 }).catch(() => {});
       await sleep(250);
     } else {
-      // Dec 2026 Flow Omni 1.2 Flash uses `<input type="range" aria-label="Độ dài" min="0" max="12">` (value = seconds - 3)
+      // Dec 2026 Flow Omni 1.2 Flash uses 1-second range slider (either min=0..max=12 meaning seconds-3, OR min=3..max=15 meaning literal seconds)
       const durSlider = page
-        .locator('.cdk-overlay-pane input[type="range"][aria-label*="Độ dài"], .cdk-overlay-pane input[type="range"][aria-label*="Duration"]')
+        .locator('.cdk-overlay-pane input[type="range"][aria-label*="Độ dài"], .cdk-overlay-pane input[type="range"][aria-label*="Duration"], .cdk-overlay-pane mat-slider input[type="range"], .cdk-overlay-pane input[type="range"]')
         .first();
       if ((await durSlider.count()) > 0) {
         await durSlider
           .evaluate((inp, targetSec) => {
-            const min = Number(inp.min || 0);
-            const max = Number(inp.max || 12);
-            const targetVal = Math.max(min, Math.min(max, Number(targetSec) - 3));
+            const min = Number(inp.min !== "" ? inp.min : 0);
+            const max = Number(inp.max !== "" ? inp.max : 12);
+            const offset = min === 0 && max <= 12 ? 3 : 0;
+            const targetVal = Math.max(min, Math.min(max, Number(targetSec) - offset));
             const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
             if (setter) setter.call(inp, String(targetVal));
             else inp.value = String(targetVal);
@@ -1230,6 +1430,17 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
           }, durationSec)
           .catch(() => {});
         await sleep(250);
+      } else {
+        const roleSlider = page.locator('.cdk-overlay-pane [role="slider"]').first();
+        if ((await roleSlider.count()) > 0) {
+          const steps = Math.max(0, Math.min(12, Number(durationSec) - 3));
+          await roleSlider.focus().catch(() => {});
+          await page.keyboard.press("Home").catch(() => {});
+          for (let k = 0; k < steps; k++) {
+            await page.keyboard.press("ArrowRight").catch(() => {});
+          }
+          await sleep(250);
+        }
       }
     }
 
@@ -1452,6 +1663,417 @@ async function uploadMissingIngredientFromDisk(page, chipName, localFilePath, up
   await sleep(1500);
   uploadedRegistry.set(chipName, true);
   return true;
+}
+
+/**
+ * Compute per-worker room/cast affinity shards so shots sharing VOICE_* or REF_SET_* chips
+ * land on the same worker (minimizing cross-account/cross-project uploads) while keeping
+ * work balance within ~15% and supporting work-stealing spillover at runtime.
+ */
+export function assignAffinityShards(items, workerCount, phase = "videos", enableAffinity = true) {
+  const list = Array.isArray(items) ? items : [];
+  const wCount = Math.max(1, Number(workerCount || 1));
+  const shards = Array.from({ length: wCount }, () => []);
+
+  const getJob = (it) => (it && it.job ? it.job : it || {});
+  const getChips = (it) => (Array.isArray(getJob(it).chips) ? getJob(it).chips : []);
+  const getReusableChips = (it) => getChips(it).filter((c) => /^(VOICE_|REF_)/.test(String(c || "")));
+  const getWeight = (it) => {
+    const j = getJob(it);
+    if (phase === "videos") return Math.max(1, Number(j.durationBucketSec || 6));
+    return j.isGridJob ? 1.4 : 1.0;
+  };
+  const getAffinityKey = (it) => {
+    const chips = getChips(it);
+    if (phase === "videos") {
+      const voice = chips.find((c) => String(c || "").startsWith("VOICE_")) || getJob(it).affinitySpeaker || getJob(it).voiceChip;
+      return voice || "__FRAMES_SILENT__";
+    }
+    const room = chips.find((c) => /^REF_SET_/i.test(String(c || "")));
+    if (room) return room;
+    const anyRef = chips.find((c) => /^REF_/i.test(String(c || "")));
+    return anyRef || "__SOLO_MISC__";
+  };
+
+  if (wCount === 1) {
+    shards[0] = [...list];
+  } else if (!enableAffinity || list.length <= 1) {
+    for (let i = 0; i < list.length; i++) {
+      shards[i % wCount].push(list[i]);
+    }
+  } else {
+    const groupsMap = new Map();
+    let totalWeight = 0;
+    let maxItemWeight = 0;
+    for (let origPos = 0; origPos < list.length; origPos++) {
+      const item = list[origPos];
+      const w = getWeight(item);
+      totalWeight += w;
+      if (w > maxItemWeight) maxItemWeight = w;
+      const key = getAffinityKey(item);
+      if (!groupsMap.has(key)) groupsMap.set(key, { key, items: [], weight: 0 });
+      const g = groupsMap.get(key);
+      g.items.push({ item, origPos, weight: w });
+      g.weight += w;
+    }
+
+    const avgWeight = totalWeight / wCount;
+    const maxShardWeight = Math.max(maxItemWeight, Math.ceil(avgWeight * 1.15));
+    const shardWeights = new Array(wCount).fill(0);
+    const shardTagged = Array.from({ length: wCount }, () => []);
+
+    const sortedGroups = Array.from(groupsMap.values()).sort((a, b) => b.weight - a.weight);
+    const pickLightestShard = () => {
+      let best = 0;
+      for (let s = 1; s < wCount; s++) {
+        if (shardWeights[s] < shardWeights[best]) best = s;
+      }
+      return best;
+    };
+
+    for (const grp of sortedGroups) {
+      let targetShard = pickLightestShard();
+      for (const entry of grp.items) {
+        const minNow = Math.min(...shardWeights);
+        if (
+          shardTagged[targetShard].length > 0 &&
+          shardWeights[targetShard] + entry.weight > maxShardWeight &&
+          minNow < avgWeight
+        ) {
+          targetShard = pickLightestShard();
+        }
+        shardTagged[targetShard].push(entry);
+        shardWeights[targetShard] += entry.weight;
+      }
+    }
+
+    for (let s = 0; s < wCount; s++) {
+      shardTagged[s].sort((a, b) => {
+        const ai = a.item?.idx ?? a.origPos;
+        const bi = b.item?.idx ?? b.origPos;
+        return ai - bi;
+      });
+      shards[s] = shardTagged[s].map((e) => e.item);
+    }
+  }
+
+  // Compute round-robin baseline vs affinity unique chip totals for diagnostics
+  const rrShards = Array.from({ length: wCount }, () => []);
+  for (let i = 0; i < list.length; i++) rrShards[i % wCount].push(list[i]);
+
+  const countUniqueChips = (sh, reusableOnly = false) =>
+    sh.map((q) => {
+      const set = new Set();
+      for (const it of q) {
+        const cs = reusableOnly ? getReusableChips(it) : getChips(it);
+        for (const c of cs) set.add(c);
+      }
+      return set.size;
+    });
+
+  const perWorkerTotalChips = countUniqueChips(shards, false);
+  const perWorkerReusableChips = countUniqueChips(shards, true);
+  const rrTotalChips = countUniqueChips(rrShards, false).reduce((a, b) => a + b, 0);
+  const rrReusableChips = countUniqueChips(rrShards, true).reduce((a, b) => a + b, 0);
+  const totalWorkerChips = perWorkerTotalChips.reduce((a, b) => a + b, 0);
+  const totalReusableChips = perWorkerReusableChips.reduce((a, b) => a + b, 0);
+
+  return {
+    shards,
+    stats: {
+      workerCount: wCount,
+      perWorkerShots: shards.map((q) => q.length),
+      perWorkerTotalChips,
+      perWorkerReusableChips,
+      totalWorkerChips,
+      roundRobinWorkerChips: rrTotalChips,
+      savedUploads: Math.max(0, rrTotalChips - totalWorkerChips),
+      savedPct: rrTotalChips > 0 ? Math.round(((rrTotalChips - totalWorkerChips) / rrTotalChips) * 1000) / 10 : 0,
+      totalReusableChips,
+      roundRobinReusableChips: rrReusableChips,
+      savedReusableUploads: Math.max(0, rrReusableChips - totalReusableChips),
+    },
+  };
+}
+
+/**
+ * Split missing upload descriptors into batches of <= chunkSize while keeping .mp4 (VOICE_*)
+ * separate from .png (REF_, KF_, GUIDE_) so image-only batches avoid the 9s video-indexing wait.
+ */
+export function planUploadChunks(missingItems, chunkSize = 8) {
+  const cap = Math.max(1, Math.min(12, Number(chunkSize || 8)));
+  const items = Array.isArray(missingItems) ? missingItems : [];
+  const videos = items.filter((x) => Boolean(x?.isVideo));
+  const images = items.filter((x) => !x?.isVideo);
+  const chunks = [];
+  for (const bucket of [videos, images]) {
+    for (let i = 0; i < bucket.length; i += cap) {
+      chunks.push(bucket.slice(i, i + cap));
+    }
+  }
+  return chunks;
+}
+
+async function scanPickerMatches(page, targetItems) {
+  if (!targetItems || targetItems.length === 0) return [];
+  return page
+    .evaluate((targets) => {
+      const pane =
+        document.querySelector("flow-add-menu-popover-content") ||
+        Array.from(document.querySelectorAll(".cdk-overlay-pane")).find((p) => p.querySelector("input")) ||
+        document.querySelector(".cdk-overlay-pane");
+      if (!pane) return [];
+      const btnTexts = Array.from(pane.querySelectorAll("button"))
+        .map((b) => (b.innerText || b.getAttribute("aria-label") || "").trim().toUpperCase())
+        .filter(
+          (txt) =>
+            txt &&
+            !txt.includes("TẢI NỘI DUNG") &&
+            !txt.includes("UPLOAD") &&
+            !txt.includes("THÊM VÀO") &&
+            !txt.includes("ADD TO")
+        );
+      const found = [];
+      for (const item of targets) {
+        const upper = String(item.effectiveChip || "").toUpperCase();
+        const escaped = upper.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(^|[^A-Z0-9_])${escaped}([^A-Z0-9_]|\\.(PNG|MP4)|$)`);
+        const hit = btnTexts.some((txt) => {
+          if (!re.test(txt)) return false;
+          if (item.isVideo && (txt.includes("HÌNH ẢNH") || txt.includes("IMAGE"))) return false;
+          return true;
+        });
+        if (hit) found.push(item.effectiveChip);
+      }
+      return found;
+    }, targetItems)
+    .catch(() => []);
+}
+
+async function batchPreUploadIngredientsForWorker(worker, shardItems, phase, aspectRatio, optCfg, cli, seriesDir, epDir) {
+  if (!cli.batchUpload || !Array.isArray(shardItems) || shardItems.length === 0) {
+    return { checked: 0, alreadyPresent: 0, uploaded: 0, chunks: 0 };
+  }
+
+  const neededMap = new Map();
+  for (const item of shardItems) {
+    const runJob = prepareJobForVideoMode(item.job || item, phase, cli.videoMode);
+    for (const rawChip of runJob.chips || []) {
+      const { effectiveChip, uploadPath } = resolveVersionedChip(rawChip, seriesDir, epDir);
+      if (worker.uploadedRegistry.has(effectiveChip) || neededMap.has(effectiveChip)) continue;
+      neededMap.set(effectiveChip, {
+        rawChip,
+        effectiveChip,
+        uploadPath,
+        isVideo: effectiveChip.startsWith("VOICE_"),
+      });
+    }
+  }
+
+  const neededList = Array.from(neededMap.values());
+  if (neededList.length === 0) {
+    return { checked: 0, alreadyPresent: 0, uploaded: 0, chunks: 0 };
+  }
+
+  const runInsideLock = async () => {
+    const page = worker.page;
+    if (worker.sharedBrowser) {
+      await page.bringToFront().catch(() => {});
+      await sleep(200);
+    }
+    await checkAntiBotOrRateLimit(page);
+    await dismissOverlays(page);
+    await ensureDirectStudioMode(page, worker.browserKey || worker.id);
+
+    // Ensure picker matches active phase (Frames/Khung hình for frames-mode .png keyframes; Ingredients for VOICE_*.mp4!)
+    const useFramesPicker = phase === "videos" && !neededList.some((x) => x.isVideo) && cli.videoMode === "frames";
+    if (phase === "images") {
+      await configureFlowSettings(page, "images", aspectRatio, 6, false, optCfg, false).catch(() => {});
+    } else if (neededList.some((x) => x.isVideo)) {
+      await configureFlowSettings(page, "videos", aspectRatio, 6, false, optCfg, true).catch(() => {});
+    } else if (useFramesPicker) {
+      await configureFlowSettings(page, "videos", aspectRatio, 6, true, optCfg, true).catch(() => {});
+      await clearComposer(page).catch(() => {});
+    }
+
+    const markHits = (hits) => {
+      for (const h of hits || []) worker.uploadedRegistry.set(h, true);
+    };
+    const getUnmatched = (list) => list.filter((x) => !worker.uploadedRegistry.has(x.effectiveChip));
+
+    // Step 1: Fast bulk presence scan inside a single asset picker session (empty + prefix queries + straggler check)
+    const opened = await openAssetPicker(page, useFramesPicker);
+    if (opened) {
+      const paneInput = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
+      if ((await paneInput.count()) > 0) {
+        await paneInput.fill("").catch(() => {});
+        await sleep(450);
+        markHits(await scanPickerMatches(page, getUnmatched(neededList)));
+
+        const prefixes = [];
+        if (getUnmatched(neededList).some((x) => x.effectiveChip.startsWith("VOICE_"))) prefixes.push("VOICE_");
+        if (getUnmatched(neededList).some((x) => x.effectiveChip.startsWith("REF_"))) prefixes.push("REF_");
+        if (getUnmatched(neededList).some((x) => /^(V\d+)?KF_/.test(x.effectiveChip))) prefixes.push("KF_");
+        if (getUnmatched(neededList).some((x) => x.effectiveChip.startsWith("GUIDE_"))) prefixes.push("GUIDE_");
+
+        for (const pfx of prefixes) {
+          const rem = getUnmatched(neededList);
+          if (rem.length === 0) break;
+          await paneInput.fill(pfx).catch(() => {});
+          await sleep(650);
+          markHits(await scanPickerMatches(page, rem));
+        }
+
+        // Check any still-unmatched chips individually (handles >30 items in CDK virtual scroll)
+        for (const item of getUnmatched(neededList)) {
+          await paneInput.fill(item.effectiveChip).catch(() => {});
+          await sleep(550);
+          markHits(await scanPickerMatches(page, [item]));
+        }
+      }
+      await dismissOverlays(page);
+    }
+
+    const missingItems = getUnmatched(neededList);
+    const alreadyPresent = neededList.length - missingItems.length;
+    if (missingItems.length === 0) {
+      console.log(
+        `  ⚡ [${worker.id}] Batch Pre-Check: ${neededList.length}/${neededList.length} chip(s) already indexed in Flow (0 uploads needed).`
+      );
+      return { checked: neededList.length, alreadyPresent, uploaded: 0, chunks: 0 };
+    }
+
+    // Validate local paths strictly for chips missing in Flow
+    for (const it of missingItems) {
+      if (!it.uploadPath || !fs.existsSync(it.uploadPath)) {
+        throw new Error(`Missing ingredient '${it.effectiveChip}' in Google Flow AND local file not found: ${it.uploadPath}`);
+      }
+      if (/\.(mp3|wav|m4a)$/i.test(it.uploadPath)) {
+        throw new Error(
+          `[FLOW UPLOAD GUARD] Cannot upload raw audio '${path.basename(it.uploadPath)}' directly to Google Flow (ignored by Flow media uploader). Pre-mux '${it.effectiveChip}.mp4' first!`
+        );
+      }
+    }
+
+    const chunks = planUploadChunks(missingItems, cli.batchUploadChunk);
+    console.log(
+      `  📦 [${worker.id}] Batch Pre-Upload: ${missingItems.length} missing chip(s) (${alreadyPresent} cached) -> ${chunks.length} chunk(s) of <=${cli.batchUploadChunk}...`
+    );
+
+    const uploadBtnSel =
+      'flow-add-menu-popover-content button:has-text("Tải nội dung nghe nhìn lên"), .cdk-overlay-pane button:has-text("Tải nội dung nghe nhìn lên"), flow-add-menu-popover-content button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload media"), .cdk-overlay-pane button:has-text("Upload")';
+    const agreeBtnSel =
+      '.cdk-overlay-pane button:has-text("I agree"), .cdk-overlay-pane button:has-text("Agree"), .cdk-overlay-pane button:has-text("Accept"), .cdk-overlay-pane button:has-text("Đồng ý"), .cdk-overlay-pane button:has-text("Tiếp tục")';
+
+    let uploadedCount = 0;
+    for (let ci = 0; ci < chunks.length; ci++) {
+      const chunk = chunks[ci];
+      await dismissOverlays(page);
+      const upOpen = await openAssetPicker(page, useFramesPicker);
+      if (!upOpen) {
+        console.warn(`  ⚠ [${worker.id}] Could not open asset picker for batch chunk ${ci + 1}/${chunks.length} — falling back to per-shot upload.`);
+        break;
+      }
+      const clearSearch = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
+      if ((await clearSearch.count()) > 0) {
+        await clearSearch.fill("").catch(() => {});
+        await sleep(300);
+      }
+      const uploadBtn = page.locator(uploadBtnSel).first();
+      const [chooser] = await Promise.all([
+        page.waitForEvent("filechooser", { timeout: 10000 }),
+        uploadBtn.click({ timeout: 4000 }),
+      ]);
+
+      const multiSupported = typeof chooser.isMultiple === "function" ? chooser.isMultiple() : false;
+      if (multiSupported || chunk.length === 1) {
+        await chooser.setFiles(chunk.length === 1 ? chunk[0].uploadPath : chunk.map((x) => x.uploadPath));
+        console.log(
+          `    📤 [${worker.id}] Chunk ${ci + 1}/${chunks.length} (${chunk.length} file(s), multi=${multiSupported}): ${chunk.map((x) => x.effectiveChip).join(", ")}`
+        );
+      } else {
+        console.log(
+          `    ℹ [${worker.id}] Flow file input is single-file; queuing ${chunk.length} file(s) back-to-back before single index wait...`
+        );
+        await chooser.setFiles(chunk[0].uploadPath);
+        await sleep(1400);
+        const agree0 = page.locator(agreeBtnSel).first();
+        if ((await agree0.count().catch(() => 0)) > 0) {
+          await agree0.click({ force: true, timeout: 3000 }).catch(() => {});
+          await sleep(600);
+        }
+        for (let k = 1; k < chunk.length; k++) {
+          await dismissOverlays(page);
+          const reOpen = await openAssetPicker(page, useFramesPicker);
+          if (!reOpen) break;
+          const upBtnK = page.locator(uploadBtnSel).first();
+          const [chooserK] = await Promise.all([
+            page.waitForEvent("filechooser", { timeout: 10000 }),
+            upBtnK.click({ timeout: 4000 }),
+          ]);
+          await chooserK.setFiles(chunk[k].uploadPath);
+          await sleep(1100);
+        }
+      }
+
+      await sleep(2000);
+      const agreeBtn = page.locator(agreeBtnSel).first();
+      if ((await agreeBtn.count().catch(() => 0)) > 0) {
+        await agreeBtn.click({ force: true, timeout: 3000 }).catch(() => {});
+      }
+
+      const hasVideo = chunk.some((x) => x.isVideo);
+      await sleep(hasVideo ? 9000 : Math.min(8000, 3500 + chunk.length * 450));
+      await dismissOverlays(page);
+
+      // Verify uploaded chips appeared in Flow asset picker (max 8 polls, breaking early once all confirmed)
+      for (let idxTry = 0; idxTry < 8; idxTry++) {
+        const pendingChunk = getUnmatched(chunk);
+        if (pendingChunk.length === 0) break;
+        const pOk = await openAssetPicker(page, useFramesPicker);
+        if (pOk) {
+          const pInput = page.locator("flow-add-menu-popover-content input, .cdk-overlay-pane input").first();
+          if ((await pInput.count()) > 0) {
+            await pInput.fill("").catch(() => {});
+            await sleep(450);
+            markHits(await scanPickerMatches(page, pendingChunk));
+            const stillLeft = getUnmatched(chunk);
+            if (stillLeft.length > 0) {
+              const pfx = hasVideo ? "VOICE_" : (stillLeft[0].effectiveChip.startsWith("REF_") ? "REF_" : "KF_");
+              await pInput.fill(pfx).catch(() => {});
+              await sleep(600);
+              markHits(await scanPickerMatches(page, stillLeft));
+            }
+            for (const lone of getUnmatched(chunk)) {
+              await pInput.fill(lone.effectiveChip).catch(() => {});
+              await sleep(500);
+              markHits(await scanPickerMatches(page, [lone]));
+            }
+          }
+          await dismissOverlays(page);
+        }
+        if (getUnmatched(chunk).length === 0) break;
+        await sleep(2000);
+      }
+
+      const confirmedNow = chunk.filter((x) => worker.uploadedRegistry.has(x.effectiveChip)).length;
+      uploadedCount += confirmedNow;
+      await page.evaluate(() => {
+        window.scrollTo(0, 0);
+        document.querySelectorAll("*").forEach((el) => {
+          if (el.scrollTop > 0) el.scrollTop = 0;
+        });
+      });
+      await sleep(700);
+    }
+
+    console.log(
+      `  ✔ [${worker.id}] Batch Pre-Upload done: ${uploadedCount}/${missingItems.length} confirmed (+${alreadyPresent} cached).`
+    );
+    return { checked: neededList.length, alreadyPresent, uploaded: uploadedCount, chunks: chunks.length };
+  };
+
+  return withBrowserUiLock(worker.browserKey, runInsideLock);
 }
 
 async function clearComposer(page) {
@@ -2131,6 +2753,32 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         try { fs.unlinkSync(destFile); } catch {}
         throw new Error(badReason);
       }
+      // Conditional Pro Logo/Watermark Remover: runs ONLY when Google Flow Pro `✦` logo is detected (0-byte no-op on Ultra!)
+      try {
+        const rendersRootWm = path.join(path.dirname(destFile), "..", "renders");
+        const kfWmPath = jobMeta?.bridgeStartKeyframe
+          ? path.join(rendersRootWm, jobMeta.bridgeStartKeyframe)
+          : path.join(rendersRootWm, `${String(jobMeta?.shotId || "").replace(/_bridge$/, "")}_start.png`);
+        const wmArgs = [
+          "run",
+          "python",
+          path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"),
+          "--video",
+          destFile,
+          ...(kfWmPath && fs.existsSync(kfWmPath) ? ["--start-png", kfWmPath] : []),
+          "--quiet",
+        ];
+        const wmRes = spawnSync("uv", wmArgs, { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 });
+        if (wmRes.status === 0 && wmRes.stdout) {
+          const lastLine = String(wmRes.stdout).trim().split(/\r?\n/).pop() || "";
+          const wmJson = JSON.parse(lastLine);
+          if (wmJson && wmJson.cleaned) {
+            console.log(
+              `    ✨ [Pro-Logo-Remover] Auto-cleaned Pro ✦ logo on ${path.basename(destFile)} (${wmJson.frames_modified}/${wmJson.total_frames} frames, remaining=${wmJson.remaining_watermark})`
+            );
+          }
+        }
+      } catch {}
       await dismissOverlays(page);
       return;
     } catch (err) {
@@ -2152,6 +2800,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
 async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg = {}, workerDlDir = null, lockOpts = {}) {
   const uiLock = typeof lockOpts.uiLock === "function" ? lockOpts.uiLock : (fn) => fn();
   const sharedBrowser = Boolean(lockOpts.sharedBrowser);
+  const separateWindow = Boolean(lockOpts.separateWindow);
   const cdpSess = lockOpts.cdpSess || null;
   const uploadedRegistry = lockOpts.uploadedRegistry || null;
   const rawChips = lockOpts.rawChips || null;
@@ -2166,7 +2815,12 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     await checkAntiBotOrRateLimit(page);
     const useFramesMode = phase === "videos" && (Boolean(job.useFramesMode) || (job.chips || []).length === 1);
     const isDialogueShot = phase === "videos" && job.videoRenderTier === "OMNI_FLASH_DIALOGUE";
-    await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, optCfg, isDialogueShot);
+    const shotGenRes = phase === "videos" ? resolveJobGenRes(job, optCfg) : optCfg.video_generation_resolution;
+    const shotOptCfg =
+      phase === "videos" && shotGenRes !== optCfg.video_generation_resolution
+        ? { ...optCfg, video_generation_resolution: shotGenRes }
+        : optCfg;
+    await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, shotOptCfg, isDialogueShot);
 
     let effectiveChips = job.chips || [];
     if (Array.isArray(rawChips) && uploadedRegistry && seriesDir && epDir) {
@@ -2348,7 +3002,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   while (Date.now() - t0 < timeoutMs) {
     await sleep(3000);
     pollTick++;
-    if (sharedBrowser && pollTick % 5 === 0) {
+    if (sharedBrowser && !separateWindow && pollTick % 5 === 0) {
       // Briefly surface background project tab so Chromium paints newly completed cards inside CDK virtual scroll
       await uiLock(async () => {
         await page.bringToFront().catch(() => {});
@@ -2584,6 +3238,8 @@ async function main() {
     keyframe_model_fallback: flowOpts.keyframe_model_fallback || "nano-banana-pro",
     image_download_resolution_order: imgDlOrder,
     video_generation_resolution: cli.genRes || flowOpts.video_generation_resolution || "360p",
+    explicit_gen_res: cli.genRes || null,
+    auto_per_shot_recommended_gen_res: studioCfg.omni_credit_optimizer?.auto_per_shot_recommended_gen_res !== false,
     video_download_resolution_order: dlOrder,
     forbid_paid_upscale: flowOpts.forbid_paid_upscale !== false && (studioCfg.omni_credit_optimizer?.forbid_paid_upscale !== false),
     prefer_omni_for_360p_silent: flowOpts.prefer_omni_for_360p_silent !== false,
@@ -2591,7 +3247,8 @@ async function main() {
   };
   const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
   const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
-  const aspectRatio = flowOpts.aspect_ratio || "9:16";
+  const aspectRatio = cli.aspectRatio || flowOpts.aspect_ratio || "9:16";
+  cli.videoMode = String(cli.videoMode || flowOpts.default_video_mode || "frames").trim().toLowerCase();
 
   // Apply 04c Omni Credit Optimizer: filter 0-credit Motion-Still & Cached-Reuse jobs before uploading or rendering!
   const skippedZeroCredit = [];
@@ -2648,8 +3305,20 @@ async function main() {
       cli.phase === "images"
         ? (optCfg.image_download_resolution_order || []).slice(0, 2).join(">")
         : (optCfg.video_download_resolution_order || []).slice(0, 2).join(">");
+    const resCounts = activeJobs.reduce(
+      (acc, j) => {
+        const r = cli.phase === "videos" ? resolveJobGenRes(j, optCfg) : optCfg.video_generation_resolution;
+        acc[r] = (acc[r] || 0) + 1;
+        return acc;
+      },
+      { "360p": 0, "720p": 0 }
+    );
+    const genResDisplay =
+      cli.phase === "videos" && !optCfg.explicit_gen_res && optCfg.auto_per_shot_recommended_gen_res
+        ? `auto(360p=${resCounts["360p"] || 0},720p=${resCounts["720p"] || 0})`
+        : optCfg.video_generation_resolution;
     console.log(
-      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}'${cli.phase === "images" ? ` | GridMode='${effectiveGridMode}'` : ""} | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | GenRes=${optCfg.video_generation_resolution} | DlOrder=${activeDlPreview} | FreeUpscaleOnly=${optCfg.forbid_paid_upscale !== false} | RequestedWorkers=${cli.workers} | ProjectsPerAcct=${cli.projects} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
+      `✔ Zero-Token CDP & 04c Credit Shield Verified: Phase='${cli.phase}'${cli.phase === "images" ? ` | GridMode='${effectiveGridMode}'` : ` | VideoMode='${cli.videoMode}'`} | AccountTier='${cli.accountTier}' | ActiveFlowJobs=${activeJobs.length}/${jobs.length} | Skipped0Credit=${skippedZeroCredit.length} | Aspect=${aspectRatio} | GenRes=${genResDisplay} | DlOrder=${activeDlPreview} | FreeUpscaleOnly=${optCfg.forbid_paid_upscale !== false} | RequestedWorkers=${cli.workers} | ProjectsPerAcct=${cli.projects} (TierPool=${selectedTierPool.map((a) => `${a.id}:${a.tier || "default"}`).join(",")})`
     );
     if (cli.phase === "images") {
       const gridJobsNow = activeJobs.filter((j) => j.isGridJob);
@@ -2681,10 +3350,24 @@ async function main() {
         `  👥 Account Pool: ${selectedTierPool.slice(0, cli.workers).map((a) => `${a.id}[${a.tier || "std"}](${a.cdp_url}, project=${a.project_url ? "SET" : "AUTO-DETECT"})`).join(" | ")}`
       );
     }
+    const simAccounts = Math.min(cli.workers, Math.max(1, selectedTierPool.length || 1));
+    const simWorkers = Math.max(1, simAccounts * Math.max(1, cli.projects));
+    const simPlan = assignAffinityShards(activeJobs, simWorkers, cli.phase, cli.affinityShard);
+    const shardSummary = simPlan.stats.perWorkerShots
+      .map((cnt, idx) => `W${idx + 1}=${cnt}sh(${simPlan.stats.perWorkerTotalChips[idx]}ch)`)
+      .join(" | ");
+    console.log(
+      `  📦 Batch Pre-Upload & Affinity Shards (${simWorkers} virtual worker(s), batchUpload=${cli.batchUpload ? `ON(chunk<=${cli.batchUploadChunk})` : "OFF"}, separateWindows=${cli.separateWindows ? "ON" : "OFF"}): ${shardSummary} [ChipDedup: ${simPlan.stats.totalWorkerChips} vs ${simPlan.stats.roundRobinWorkerChips} round-robin (-${simPlan.stats.savedPct}%)]`
+    );
     if (cli.phase === "videos" && rep.tier_breakdown) {
       console.log(
-        `  💰 Credit Budget: OMNI_FLASH_DIALOGUE=${rep.tier_breakdown.OMNI_FLASH_DIALOGUE || 0} | VEO_FAST_SILENT=${rep.tier_breakdown.VEO_FAST_SILENT || 0} | REMOTION_MOTION_STILL_0CREDIT=${rep.tier_breakdown.REMOTION_MOTION_STILL_0CREDIT || 0} | REUSE_CACHED_VIDEO_0CREDIT=${rep.tier_breakdown.REUSE_CACHED_VIDEO_0CREDIT || 0} (Est. Savings ~${rep.weighted_credit_savings_pct || 0}%)`
+        `  💰 Credit Budget: OMNI_FLASH_DIALOGUE=${rep.tier_breakdown.OMNI_FLASH_DIALOGUE || 0} | VEO_FAST_SILENT=${rep.tier_breakdown.VEO_FAST_SILENT || 0} | REMOTION_MOTION_STILL_0CREDIT=${rep.tier_breakdown.REMOTION_MOTION_STILL_0CREDIT || 0} | REUSE_CACHED_VIDEO_0CREDIT=${rep.tier_breakdown.REUSE_CACHED_VIDEO_0CREDIT || 0} | 360p+FreeUpscale=~${rep.est_credits_default_360p || "?"}cr (Hybrid720p=~${rep.est_credits_hybrid_720p_wide || "?"}cr vs ${rep.baseline_720p_8s_credits || "?"}cr baseline, -${rep.weighted_credit_savings_pct || 0}%)`
       );
+      if (Array.isArray(rep.recommended_720p_wide_shots) && rep.recommended_720p_wide_shots.length > 0) {
+        console.log(
+          `  🔎 Selective 720p Wide Upgrade (4-5ch only): --only ${rep.recommended_720p_wide_shots.join(",")} --gen-res 720p --force`
+        );
+      }
       if (skippedZeroCredit.length > 0) {
         console.log(`  ⏭ 0-Credit Skipped Shots: ${skippedZeroCredit.map((j) => `${j.shotId}[${j.videoRenderTier}]`).join(", ")}`);
       }
@@ -2786,94 +3469,73 @@ async function main() {
   const projectsPerAccount = Math.max(1, Math.min(3, cli.projects || 1));
   const desiredAccounts = Math.min(cli.workers, Math.max(1, selectedTierPool.length || 1));
 
-  if (selectedTierPool.length === 1 && selectedTierPool[0].id === "acc_qt" && cli.autoLaunch) {
-    const qtCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_qt.cmd");
-    if (fs.existsSync(qtCmd) && !(await isCdpEndpointReady(selectedTierPool[0].cdp_url))) {
-      console.log(`🚀 Launching Chrome-Flow-Studio-QT via ${qtCmd}...`);
-      const child = spawn("cmd.exe", ["/c", qtCmd], {
-        cwd: WORKSPACE_ROOT,
-        detached: true,
-        stdio: "ignore",
-      });
-      child.unref();
-      await sleep(3500);
-    }
-  } else if (desiredAccounts > 1 && cli.autoLaunch) {
-    const poolCmd = path.join(WORKSPACE_ROOT, "scripts", "open_chrome_flow_pool.cmd");
-    if (fs.existsSync(poolCmd)) {
-      const urls = [0, 1, 2].map((k) => configuredPoolAll[k]?.project_url || "https://flow.google.com");
-      console.log(`🚀 Ensuring Chrome-Flow-Studio Pool is open (${poolCmd})...`);
-      const child = spawn("cmd.exe", ["/c", poolCmd, urls[0], urls[1], urls[2]], {
-        cwd: WORKSPACE_ROOT,
-        detached: true,
-        stdio: "ignore",
-      });
-      child.unref();
-      await sleep(3500);
-    }
-  }
-
   let workerSpecs;
-  if (cli.accountTier === "all") {
-    workerSpecs = selectedTierPool.slice(0, desiredAccounts);
-  } else if (cli.accountTier === "pro-only" || isProDraftMode) {
-    workerSpecs = selectedTierPool.slice(0, desiredAccounts);
-  } else if (cli.accountTier === "ultra-final" || cli.accountTier === "ultra-only" || cli.accountTier === "auto") {
-    const ultraSpec = selectedTierPool[0];
-    workerSpecs = ultraSpec
-      ? [ultraSpec]
-      : [
-          {
-            id: "acc1",
-            label: "Primary Flow Account",
-            cdp_url: await ensureIsolatedChromeCdp(
-              cdpUrl,
-              projectUrl,
-              cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
-            ),
-            project_url: projectUrl,
-          },
-        ];
-  } else if (cli.phase === "images" && cli.accountTier === "auto") {
-    // Check which Pro endpoints are already reachable; if none, fall back cleanly to Ultra acc1
+  if (cli.phase === "images" && cli.accountTier === "auto" && cli.workers > 1 && proPool.length > 0) {
+    // Check which Pro endpoints are already reachable; if none, use selectedTierPool up to desiredAccounts
     const reachablePro = [];
     for (const pSpec of proPool) {
       if (await isCdpEndpointReady(pSpec.cdp_url)) reachablePro.push(pSpec);
     }
-    if (reachablePro.length > 0) {
-      workerSpecs = reachablePro.slice(0, cli.workers);
-    } else if (desiredAccounts > 1) {
-      workerSpecs = selectedTierPool.slice(0, desiredAccounts);
-    } else {
-      workerSpecs = [
-        {
-          id: "acc1",
-          label: "Primary Flow Account",
-          cdp_url: await ensureIsolatedChromeCdp(
-            cdpUrl,
-            projectUrl,
-            cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
-          ),
-          project_url: projectUrl,
-        },
-      ];
-    }
+    workerSpecs = reachablePro.length > 0 ? reachablePro.slice(0, cli.workers) : selectedTierPool.slice(0, desiredAccounts);
+  } else if (selectedTierPool.length > 0) {
+    workerSpecs = selectedTierPool.slice(0, desiredAccounts);
   } else {
-    workerSpecs =
-      desiredAccounts > 1
-        ? selectedTierPool.slice(0, desiredAccounts)
-        : [
-            {
-              id: selectedTierPool[0]?.id || "acc1",
-              label: selectedTierPool[0]?.label || "Primary Flow Account",
-              cdp_url: await ensureIsolatedChromeCdp(
-                selectedTierPool[0]?.cdp_url || cdpUrl,
-                selectedTierPool[0]?.project_url || projectUrl,
-                cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
-              ),
-              project_url: selectedTierPool[0]?.project_url || projectUrl,
-            },
-          ];
+    workerSpecs = [
+      {
+        id: "acc1",
+        label: "Primary Flow Account",
+        cdp_url: await ensureIsolatedChromeCdp(
+          cdpUrl,
+          projectUrl,
+          cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false
+        ),
+        project_url: projectUrl,
+      },
+    ];
+  }
+
+  // Launch any unready Chrome profiles strictly for the resolved workerSpecs (supports 1..8 accounts cleanly!)
+  if (cli.autoLaunch && flowOpts.auto_launch_isolated_chrome !== false) {
+    const unreadySpecs = [];
+    for (const spec of workerSpecs) {
+      if (!(await isCdpEndpointReady(spec.cdp_url))) {
+        unreadySpecs.push(spec);
+      }
+    }
+    if (unreadySpecs.length > 0) {
+      const customCmdSpecs = unreadySpecs.filter((s) => s.id === "acc_qt" || Boolean(s.launcher_cmd));
+      const otherSpecs = unreadySpecs.filter((s) => s.id !== "acc_qt" && !s.launcher_cmd);
+      let didSpawn = false;
+      for (const cSpec of customCmdSpecs) {
+        const relCmd = cSpec.launcher_cmd || "scripts\\open_chrome_flow_qt.cmd";
+        const absCmd = path.isAbsolute(relCmd) ? relCmd : path.join(WORKSPACE_ROOT, relCmd);
+        if (fs.existsSync(absCmd)) {
+          console.log(`🚀 Launching ${cSpec.id} via ${absCmd}...`);
+          const child = spawn("cmd.exe", ["/c", absCmd], {
+            cwd: WORKSPACE_ROOT,
+            detached: true,
+            stdio: "ignore",
+          });
+          child.unref();
+          didSpawn = true;
+        }
+      }
+      if (otherSpecs.length > 0) {
+        const poolScript = path.join(WORKSPACE_ROOT, "scripts", "launch_flow_chrome_pool.mjs");
+        if (fs.existsSync(poolScript)) {
+          const idsCsv = otherSpecs.map((s) => s.id).join(",");
+          console.log(`🚀 Launching Chrome-Flow-Studio Pool for [${idsCsv}] via launch_flow_chrome_pool.mjs...`);
+          const child = spawn(process.execPath, [poolScript, "--only", idsCsv, "--max", String(otherSpecs.length)], {
+            cwd: WORKSPACE_ROOT,
+            detached: true,
+            stdio: "ignore",
+          });
+          child.unref();
+          didSpawn = true;
+        }
+      }
+      if (didSpawn) await sleep(3500);
+    }
   }
 
   const connectedWorkers = [];
@@ -2905,7 +3567,7 @@ async function main() {
       if (projectsPerAccount > 1) {
         const probePage = context.pages()[0] || (await context.newPage());
         await verifyExpectedGoogleAccount(probePage, spec);
-        const projSlots = await ensureMultiProjectPages(context, spec, projectsPerAccount);
+        const projSlots = await ensureMultiProjectPages(context, spec, projectsPerAccount, browser, cli.separateWindows);
         const readySlots = [];
         for (let si = 0; si < projSlots.length; si++) {
           const slot = projSlots[si];
@@ -2933,13 +3595,16 @@ async function main() {
             browser,
             browserKey: endpoint,
             sharedBrowser: true,
+            separateWindow: Boolean(slot.separateWindow),
             cdpSess,
             page: slot.page,
             dlDir: workerDlDir,
             projectUrl: slot.projectUrl,
             uploadedRegistry: new Map(),
           });
-          console.log(`🔌 [${wid}] Ready on ${endpoint} -> ${slot.projectUrl} (0 LLM tokens, multi-project mode)`);
+          console.log(
+            `🔌 [${wid}] Ready on ${endpoint} -> ${slot.projectUrl} (0 LLM tokens, multi-project mode, window=${slot.separateWindow ? "SEPARATE" : "TAB"})`
+          );
         }
         if (readySlots.length === 0) {
           await browser.close();
@@ -3147,7 +3812,76 @@ async function main() {
     if (jobWaves.length > 1) {
       console.log(`  🌊 [03h Anchor-First Wave ${wIdx + 1}/${jobWaves.length}] Dispatching ${waveJobs.length} image job(s)...`);
     }
-    let queueCursor = 0;
+
+    const { shards: workerShards, stats: shardStats } = assignAffinityShards(
+      waveJobs,
+      connectedWorkers.length,
+      cli.phase,
+      cli.affinityShard
+    );
+    if (connectedWorkers.length > 1) {
+      const shardDesc = connectedWorkers
+        .map((w, i) => `${w.id}=${shardStats.perWorkerShots[i]}sh(${shardStats.perWorkerTotalChips[i]}ch)`)
+        .join(" | ");
+      console.log(
+        `  🧭 [Affinity Shards] ${shardDesc} (Cross-worker chip dedup: -${shardStats.savedPct}%, saved ${shardStats.savedUploads} upload(s))`
+      );
+    }
+
+    if (cli.batchUpload) {
+      await Promise.all(
+        connectedWorkers.map((w, idx) =>
+          batchPreUploadIngredientsForWorker(w, workerShards[idx], cli.phase, aspectRatio, optCfg, cli, seriesDir, epDir).catch(
+            (err) => {
+              const em = String(err?.message || err);
+              if (em.includes("[GUARDRAIL STOP]") || em.includes("[FLOW UPLOAD GUARD]")) {
+                fatalStopErr = err;
+                return;
+              }
+              console.warn(`  ⚠ [${w.id}] Batch Pre-Upload warning (${em.slice(0, 140)}) — per-shot fallback remains active.`);
+            }
+          )
+        )
+      );
+      if (fatalStopErr) break;
+    }
+
+    const hasPendingWaveWork = () => workerShards.some((q) => q.length > 0);
+    const claimNextWaveItem = (myIdx) => {
+      if (workerShards[myIdx] && workerShards[myIdx].length > 0) {
+        return workerShards[myIdx].shift();
+      }
+      // Work-stealing spillover: steal from the tail of the sibling worker with the longest queue
+      let bestDonor = -1;
+      let bestLen = 0;
+      for (let k = 0; k < workerShards.length; k++) {
+        if (k === myIdx) continue;
+        if (workerShards[k].length > bestLen) {
+          bestLen = workerShards[k].length;
+          bestDonor = k;
+        }
+      }
+      if (bestDonor >= 0) {
+        return workerShards[bestDonor].pop();
+      }
+      return null;
+    };
+
+    const pickRerollShardIdx = (jobObj) => {
+      const rawChips = Array.isArray(jobObj?.chips) ? jobObj.chips : [];
+      const resolved = rawChips.map((c) => resolveVersionedChip(c, seriesDir, epDir).effectiveChip);
+      let bestIdx = 0;
+      let bestHits = -1;
+      for (let i = 0; i < connectedWorkers.length; i++) {
+        const reg = connectedWorkers[i].uploadedRegistry;
+        const hits = resolved.reduce((acc, ch) => acc + (reg.has(ch) ? 1 : 0), 0);
+        if (hits > bestHits) {
+          bestHits = hits;
+          bestIdx = i;
+        }
+      }
+      return bestIdx;
+    };
 
     function dispatchToStreamSidecar(item) {
       if (!streamSidecar || cli.phase !== "videos") return;
@@ -3181,9 +3915,10 @@ async function main() {
               if (res.use_frames_fallback && !isBridge) {
                 job.forceFramesMode = true;
               }
-              waveJobs.push({ job, destFile, idx });
+              const targetShard = pickRerollShardIdx(job);
+              workerShards[targetShard].push({ job, destFile, idx });
               console.warn(
-                `  🔁 [STREAM-GPU AUTO-REROLL ${nReroll}/${cli.maxStreamRerolls}] [${job.shotId}] Failed local QC/ASR (${errTxt}) -> Re-queued to Flow pool immediately!`
+                `  🔁 [STREAM-GPU AUTO-REROLL ${nReroll}/${cli.maxStreamRerolls}] [${job.shotId}] Failed local QC/ASR (${errTxt}) -> Re-queued to ${connectedWorkers[targetShard]?.id || "Flow pool"} immediately!`
               );
             } else {
               console.error(
@@ -3200,20 +3935,21 @@ async function main() {
         });
     }
 
-    async function runWorkerLoop(worker) {
+    async function runWorkerLoop(worker, workerSlotIdx) {
       while (!fatalStopErr) {
-        if (queueCursor >= waveJobs.length) {
+        const nextItem = claimNextWaveItem(workerSlotIdx);
+        if (!nextItem) {
           if (inFlightStreamCount > 0) {
             await sleep(1000);
             continue;
           }
           break;
         }
-        const myCursor = queueCursor++;
-        const { job, destFile, idx } = waveJobs[myCursor];
+        const { job, destFile, idx } = nextItem;
 
+        const shotGenResLbl = cli.phase === "videos" ? ` · ${resolveJobGenRes(job, optCfg)}` : "";
         console.log(
-          `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s]...`
+          `▶ [${worker.id}] [${idx}/${activeJobs.length}] Rendering ${job.shotId} [${job.videoRenderTier || cli.phase} · ${job.durationBucketSec || "-"}s${shotGenResLbl}]...`
         );
         let shotOk = false;
         for (let attempt = 1; attempt <= 2; attempt++) {
@@ -3223,6 +3959,7 @@ async function main() {
             await executeShotOnPage(worker.page, runJob, cli.phase, destFile, aspectRatio, optCfg, worker.dlDir, {
               uiLock,
               sharedBrowser: Boolean(worker.sharedBrowser),
+              separateWindow: Boolean(worker.separateWindow),
               cdpSess: worker.cdpSess || null,
               uploadedRegistry: worker.uploadedRegistry,
               rawChips: runJob.chips || [],
@@ -3269,13 +4006,13 @@ async function main() {
             }
           }
         }
-        if (shotOk && queueCursor < waveJobs.length) {
+        if (shotOk && hasPendingWaveWork()) {
           await sleep(staggerMs);
         }
       }
     }
 
-    await Promise.all(connectedWorkers.map((w) => runWorkerLoop(w)));
+    await Promise.all(connectedWorkers.map((w, idx) => runWorkerLoop(w, idx)));
   }
   if (streamSidecar) {
     const fin = await streamSidecar.finalize();

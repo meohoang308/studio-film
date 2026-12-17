@@ -1,0 +1,93 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep09a_tham_tu_truong_nhan_vo",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 28,
+  "total_grids": 1,
+  "grid_covered_shots": 4,
+  "solo_shot_ids": [
+    "ep09_sc01_sh01",
+    "ep09_sc01_sh02",
+    "ep09_sc01_sh02_rx1",
+    "ep09_sc01_sh03",
+    "ep09_sc01_sh04",
+    "ep09_sc01_sh05",
+    "ep09_sc01_sh06",
+    "ep09_sc01_sh07",
+    "ep09_sc01_sh08",
+    "ep09_sc01_sh09",
+    "ep09_sc01_sh10",
+    "ep09_sc01_sh11",
+    "ep09_sc01_sh12",
+    "ep09_sc02_sh13",
+    "ep09_sc02_sh18",
+    "ep09_sc02_sh19",
+    "ep09_sc02_sh20",
+    "ep09_sc02_sh21",
+    "ep09_sc02_sh22",
+    "ep09_sc02_sh23",
+    "ep09_sc02_sh24",
+    "ep09_sc02_sh25",
+    "ep09_sc02_sh26",
+    "ep09_sc02_sh27"
+  ],
+  "solo_reasons": {
+    "ep09_sc01_sh01": "dense_ensemble_4chars",
+    "ep09_sc01_sh02": "dense_ensemble_4chars",
+    "ep09_sc01_sh02_rx1": "motion_still_0credit",
+    "ep09_sc01_sh03": "dense_ensemble_4chars",
+    "ep09_sc01_sh04": "dense_ensemble_4chars",
+    "ep09_sc01_sh05": "dense_ensemble_4chars",
+    "ep09_sc01_sh06": "motion_still_0credit",
+    "ep09_sc01_sh07": "dense_ensemble_4chars",
+    "ep09_sc01_sh08": "dense_ensemble_4chars",
+    "ep09_sc01_sh10": "dense_ensemble_4chars",
+    "ep09_sc01_sh11": "motion_still_0credit",
+    "ep09_sc01_sh12": "dense_ensemble_4chars",
+    "ep09_sc02_sh13": "motion_still_0credit",
+    "ep09_sc02_sh18": "motion_still_0credit",
+    "ep09_sc02_sh20": "dense_ensemble_4chars",
+    "ep09_sc02_sh21": "dense_ensemble_4chars",
+    "ep09_sc02_sh22": "dense_ensemble_4chars",
+    "ep09_sc02_sh23": "motion_still_0credit",
+    "ep09_sc02_sh24": "dense_ensemble_4chars",
+    "ep09_sc02_sh25": "dense_ensemble_4chars",
+    "ep09_sc02_sh26": "dense_ensemble_4chars",
+    "ep09_sc02_sh27": "motion_still_0credit",
+    "ep09_sc01_sh09": "same_room_remainder_or_limit",
+    "ep09_sc02_sh19": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 25,
+  "phase1_call_reduction_pct": 10.7,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep09_sc02_sh14",
+        "ep09_sc02_sh15",
+        "ep09_sc02_sh16",
+        "ep09_sc02_sh17"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_ME_VUONG",
+        "REF_BA_TRON",
+        "REF_MUOP_CAM"
+      ],
+      "prompt_chars": 2583,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Happy family celebration in living room as smug orange cat climbs onto the low table bragging before flipping up an empty crib pillow [PANEL 2 (TOP-RIGHT)]: Happy family celebration in living room as smug orange cat climbs onto the low table bragging before flipping up an empty crib pillow [PANEL 3 (BOTTOM-LEFT)]: Happy family celebration in living room as smug orange cat climbs onto the low table bragging before flipping up an empty crib pillow [PANEL 4 (BOTTOM-RIGHT)]: Happy family celebration in living room as smug orange cat climbs onto the low table bragging before flipping up an empty crib pillow"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep10a_trao_vong_nhua_don_banh_tet",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 27,
+  "total_grids": 1,
+  "grid_covered_shots": 4,
+  "solo_shot_ids": [
+    "ep10_sc01_sh01",
+    "ep10_sc01_sh02",
+    "ep10_sc01_sh02_rx1",
+    "ep10_sc01_sh03",
+    "ep10_sc01_sh04",
+    "ep10_sc01_sh05",
+    "ep10_sc01_sh06",
+    "ep10_sc01_sh07",
+    "ep10_sc01_sh08",
+    "ep10_sc01_sh09",
+    "ep10_sc01_sh10",
+    "ep10_sc01_sh11",
+    "ep10_sc01_sh12",
+    "ep10_sc02_sh13",
+    "ep10_sc02_sh18",
+    "ep10_sc02_sh19",
+    "ep10_sc02_sh20",
+    "ep10_sc02_sh21",
+    "ep10_sc02_sh22",
+    "ep10_sc02_sh23",
+    "ep10_sc02_sh24",
+    "ep10_sc02_sh25",
+    "ep10_sc02_sh26"
+  ],
+  "solo_reasons": {
+    "ep10_sc01_sh01": "dense_ensemble_4chars",
+    "ep10_sc01_sh02": "dense_ensemble_4chars",
+    "ep10_sc01_sh02_rx1": "motion_still_0credit",
+    "ep10_sc01_sh03": "dense_ensemble_4chars",
+    "ep10_sc01_sh04": "dense_ensemble_4chars",
+    "ep10_sc01_sh05": "dense_ensemble_5chars",
+    "ep10_sc01_sh06": "motion_still_0credit",
+    "ep10_sc01_sh09": "dense_ensemble_5chars",
+    "ep10_sc01_sh10": "dense_ensemble_5chars",
+    "ep10_sc01_sh11": "motion_still_0credit",
+    "ep10_sc01_sh12": "dense_ensemble_5chars",
+    "ep10_sc02_sh13": "motion_still_0credit",
+    "ep10_sc02_sh18": "motion_still_0credit",
+    "ep10_sc02_sh20": "dense_ensemble_4chars",
+    "ep10_sc02_sh21": "dense_ensemble_4chars",
+    "ep10_sc02_sh22": "dense_ensemble_4chars",
+    "ep10_sc02_sh23": "motion_still_0credit",
+    "ep10_sc02_sh24": "dense_ensemble_5chars",
+    "ep10_sc02_sh25": "dense_ensemble_5chars",
+    "ep10_sc02_sh26": "motion_still_0credit",
+    "ep10_sc01_sh07": "same_room_remainder_or_limit",
+    "ep10_sc01_sh08": "same_room_remainder_or_limit",
+    "ep10_sc02_sh19": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 24,
+  "phase1_call_reduction_pct": 11.1,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 2,
+      "shot_ids": [
+        "ep10_sc02_sh14",
+        "ep10_sc02_sh15",
+        "ep10_sc02_sh16",
+        "ep10_sc02_sh17"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_ME_VUONG",
+        "REF_BA_TRON"
+      ],
+      "prompt_chars": 2287,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag. [PANEL 1 (TOP-LEFT)]: Joyful living room celebration: mom tears up the printed bus ticket while grandma presents a tiny hand-knitted red wool vest to the eager orange cat [PANEL 2 (TOP-RIGHT)]: Joyful living room celebration: mom tears up the printed bus ticket while grandma presents a tiny hand-knitted red wool vest to the eager orange cat [PANEL 3 (BOTTOM-LEFT)]: Joyful living room celebration: mom tears up the printed bus ticket while grandma presents a tiny hand-knitted red wool vest to the eager orange cat [PANEL 4 (BOTTOM-RIGHT)]: Joyful living room celebration: mom tears up the printed bus ticket while grandma presents a tiny hand-knitted red wool vest to the eager orange cat"
+    }
+  ]
+}

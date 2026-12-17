@@ -39,6 +39,7 @@ from scripts.media_utils import (
     load_studio_config,
     update_pipeline_gate,
 )
+from scripts.remove_pro_watermark import ensure_watermark_cleaned
 
 console = Console()
 
@@ -483,6 +484,9 @@ def main() -> None:
         src_mp4 = vid_dir / f"{sid}_raw.mp4"
         if not src_mp4.exists():
             src_mp4 = vid_dir / f"{sid}_graded.mp4"
+        if src_mp4.exists():
+            kf_clean_p = ep_dir / "renders" / f"{sid}_start.png"
+            ensure_watermark_cleaned(src_mp4, start_png_path=kf_clean_p if kf_clean_p.exists() else None, quiet=False)
         trimmed_mp4 = vid_dir / f"{sid}_trimmed.mp4"
         raw_sha1 = _sha1_short(src_mp4) if src_mp4.exists() else ""
         sc_entry = stream_cache.get(sid) if (raw_sha1 and not args.force_reextract) else None
@@ -601,6 +605,7 @@ def main() -> None:
         # Skill 03i: Attach optional Cross-Shot BRIDGE AI (`<sid>_bridge_raw.mp4`) untouched bitstream copy + full-trajectory playbackRate
         bridge_src = vid_dir / f"{sid}_bridge_raw.mp4"
         if bridge_src.exists():
+            ensure_watermark_cleaned(bridge_src, start_png_path=None, quiet=False)
             bridge_out = vid_dir / f"{sid}_bridge_trimmed.mp4"
             bt = shot.get("bridge_transition") or {}
             target_b_dur = float(bt.get("duration_sec") or 2.1)

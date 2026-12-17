@@ -98,10 +98,14 @@ def main() -> None:
         help="Phase 1 image batching mode (default 'auto' -> config hybrid-2x2 + solo 2K exceptions)",
     )
     parser.add_argument("--tts-provider", default=None, choices=["gemini-tts", "elevenlabs", "edge-tts"])
-    parser.add_argument("--workers", type=int, default=None, help="Override Flow Pro worker count (default 2 for Pro, 1 for Ultra)")
+    parser.add_argument("--workers", type=int, default=None, help="Override Flow Pro worker count (1..8; default auto Pro pool count for Pro, 1 for Ultra)")
+    parser.add_argument("--projects", type=int, default=None, help="Optional parallel Flow projects per account (1..3, separate Chrome windows)")
+    parser.add_argument("--only-accounts", default=None, help="Optional comma-separated Flow account IDs or emails")
+    parser.add_argument("--video-mode", choices=["frames", "auto", "ingredients"], default=None, help="Override Phase 2 Flow video mode (default from studio.config.json: frames)")
     parser.add_argument("--max-retries", type=int, default=2, help="Max automated 04d QC reroll rounds per stage")
     parser.add_argument("--skip-pro-draft", action="store_true", help="Skip Pro-Draft video stage and pass --skip-pro-draft-gate on Ultra Final")
     parser.add_argument("--no-stream-postproc", action="store_true", help="Disable async local GPU streaming QC/RVC sidecar during Flow video rendering")
+    parser.add_argument("--no-batch-upload", action="store_true", help="Disable shard-aware batch multi-file pre-upload before wave start")
     parser.add_argument("--skip-master-qc", action="store_true", help="Skip Gate 4 master sharpness/bt709 QC check")
     parser.add_argument("--from-stage", choices=PIPELINE_STAGES, default=None, help="Resume pipeline starting at this stage")
     parser.add_argument("--to-stage", choices=PIPELINE_STAGES, default=None, help="Stop pipeline after completing this stage")
@@ -147,6 +151,14 @@ def main() -> None:
             cmd.extend(["--grid-mode", args.grid_mode])
         if args.workers is not None and stage_name in ("images", "pro-draft"):
             cmd.extend(["--workers", str(args.workers)])
+        if args.projects is not None:
+            cmd.extend(["--projects", str(args.projects)])
+        if args.only_accounts:
+            cmd.extend(["--only-accounts", args.only_accounts])
+        if stage_name in ("pro-draft", "ultra-final") and args.video_mode:
+            cmd.extend(["--video-mode", args.video_mode])
+        if args.no_batch_upload:
+            cmd.append("--no-batch-upload")
         if stage_name == "ultra-final" and args.skip_pro_draft:
             cmd.append("--skip-pro-draft-gate")
         if stage_name in ("pro-draft", "ultra-final") and args.no_stream_postproc:

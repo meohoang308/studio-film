@@ -19,11 +19,13 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
      ```powershell
      scripts\open_chrome_flow.cmd
      ```
-   - **3 Independent Google Flow Accounts (`3x` throughput, `3x` credit pool, `0` cross-tab mix-ups!)**:
+   - **Scalable Multi-Account Parallel Pool (`1..8` Independent Google Flow Accounts, `0` `uiLock` contention!)**:
      ```powershell
      scripts\open_chrome_flow_pool.cmd
+     # Or filter by tier / subset:
+     node scripts/launch_flow_chrome_pool.mjs --tier pro --max 6
      ```
-     *(Opens 3 isolated profiles: `Chrome-Flow-Studio` on port `9223`, `Chrome-Flow-Studio-2` on port `9224`, `Chrome-Flow-Studio-3` on port `9225`. Sign into each Google account & open/create 1 Flow Project per window ONCE — `flow_browser_zero_token.mjs --workers 3` automatically detects & saves each account's `/project/...` URL into `config/studio.config.json` and auto-uploads missing `REF_*`/`KF_*`/`VOICE_*` ingredients per worker!)*
+     *(Delegates to `scripts/launch_flow_chrome_pool.mjs`, dynamically reading up to `8` enabled non-`manual_only` profiles from `config/studio.config.json` with `--new-window --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding`. Sign into each Google account & open/create 1 Flow Project ONCE — `flow_browser_zero_token.mjs --workers <1..8>` automatically detects & saves each account's `/project/...` URL and runs shard-aware parallel batch pre-upload across all accounts!)*
 2. **Compile Clean Scale-Cage Prompts & Zero-Token Flow Manifest**:
    ```powershell
    uv run python scripts/compile_and_audit_prompts.py --series dai-chien-chung-cu --episode <ep_id>
@@ -36,17 +38,18 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
    ```
    *(To regenerate only specific shots after inspection: `node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase images --only ep01_sc01_sh04,ep01_sc02_sh08`)*
    -> **HARD STOP & SHOW CONTACT SHEET TO USER FOR PROPORTION APPROVAL!** Never run `--phase videos` before `IMAGES_APPROVED.flag` exists!
-4. **Phase 2 — Generate Videos (`Khung hình` for Silent + `Thành phần` 2-Chip Lock for Dialogue) After User Approval**:
+4. **Phase 2 — Generate Videos (Default `Khung hình` / `frames` 1-Chip Start-Frame Pixel-Lock + Local `RVC v2` Voice Lock) After User Approval**:
    ```powershell
    New-Item -ItemType File -Force series/dai-chien-chung-cu/episodes/<ep_id>/.harness/IMAGES_APPROVED.flag
    node scripts/flow_browser_zero_token.mjs --episode <ep_id> --phase videos
    uv run python scripts/verify_continuity_gate.py --series dai-chien-chung-cu --episode <ep_id> --mode video
    ```
-   - **Silent Shots (`mouth_state != "speaking"`) -> Force `Khung hình` (`Frames to Video`)**: Attach `KF_<SID>` into the `Bắt đầu` (`Start Frame`) slot for **100% Frame-0 pixel lock** and zero live-action drift.
-   - **Speaking Shots -> Strict 2-Chip `Thành phần` (`Ingredients`) + Exact `KF_<SID>` Rename/AssetKey Match**:
-     - Rename every approved Start-Frame in Flow to `KF_<SID>` (or match strictly by exact `assetKey` / uploaded `KF_<SID>.png` — NEVER search ambiguous auto-titles like `"Tabby cat..."` which collide across multiple cards!).
-     - Attach **ONLY `["KF_<SID>", "VOICE_<SPEAKER>"]`** (`chipCount === 2` verified before clicking `Bắt đầu tạo`!). **NEVER** attach 16:9 `REF_<CHAR>` in Phase 2.
-     - Every Phase 2 video prompt (`<= 1,850 chars`, `03g`) MUST include `STRICT START-FRAME & SCALE LOCK`, `12fps stop-motion animation filmed on twos, hand-sculpted matte plasticine clay miniature (chalky matte texture, visible thumbprints, zero specular highlights, zero CGI sheen, zero real fur/skin)`, `SOLO SINGLE-CHARACTER FRAME` (when 1 char), and **ZERO metric numbers (`42cm`, `1:3`)**.
+   - **Default Mode (`--video-mode frames`, configured via `default_video_mode: "frames"` in `studio.config.json`)**:
+     - Runs **ALL** Phase 2 shots (both silent AND speaking) in **`Khung hình` (`Frames to Video`)** using ONLY `KF_<SID>_<hash>` in the `Bắt đầu` (`Start`) slot (`[KF_prev, KF_curr]` for `VEO_BRIDGE_FIRST_LAST`) — guaranteeing **100% Frame-0 pixel/scale/color lock (`F0_MAE ~ 3.5–6.0`)**, **0 `VOICE_*.mp4` uploads**, **0 uploaded-video speech policy rejections**, and full compatibility with both `Omni 1.2 Flash` and `Veo 3.1 - Lite [Lower Priority]`.
+     - Speaker vocal timbre is locked 100% to the cast automatically in real time by the Streaming GPU Sidecar / Stage 5c (`BS-RoFormer` + `RVC v2 40kHz RMVPE`, `0.0ms` lip-sync drift).
+   - **Optional Legacy Override (`--video-mode ingredients`)**:
+     - If you explicitly want cloud `@VOICE_<SPEAKER>` audio conditioning on Flow, pass `--video-mode ingredients` to attach strict 2-Chip `["KF_<SID>", "VOICE_<SPEAKER>"]` in `Thành phần` (`Ingredients`) mode (`chipCount === 2`, NEVER attach 16:9 `REF_<CHAR>` in Phase 2).
+   - Every Phase 2 video prompt (`<= 1,850 chars`, `03g`) MUST include `STRICT START-FRAME & SCALE LOCK`, `12fps stop-motion animation filmed on twos, hand-sculpted matte plasticine clay miniature (chalky matte texture, visible thumbprints, zero specular highlights, zero CGI sheen, zero real fur/skin)`, `SOLO SINGLE-CHARACTER FRAME` (when 1 char), and **ZERO metric numbers (`42cm`, `1:3`)**.
    - **Asynchronous Cloud-to-Local Streaming GPU Sidecar (ON by default in `--phase videos`, disable via `--no-stream-postproc`)**:
      - Whenever `--phase videos` runs, `flow_browser_zero_token.mjs` spawns one persistent local GPU sidecar (`scripts/stream_shot_postproc.py --daemon`, `<= 1.8–3.8 GB` Peak VRAM on Dell 7760 8GB & GTX 1080 Ti 11GB).
      - Each downloaded `_raw.mp4` / `_bridge_raw.mp4` is dispatched non-blockingly (`0ms` wait on browser workers) to run per-shot `04d` Video QC + dead-silence check + FFmpeg untouched trim + `BS-RoFormer` + `RVC v2 40kHz (RMVPE)` + live CPU `faster-whisper-small` ASR verification concurrently while Google Flow renders subsequent clips!
@@ -63,8 +66,11 @@ Use this skill whenever generating Character Sheets, Set Plates, `Nano Banana Pr
    - Asset picker popover: target `<flow-add-menu-popover-content>` directly (dismiss `flow-change-log-modal` / tooltips that otherwise occupy `.cdk-overlay-pane[0]`).
    - Do NOT truncate gallery scans to `.slice(0, 24)` — left sidebar `40x40` `/asb/` thumbnails consume early slots; match strictly by `base(img.src)`.
    - Video model & duration controls: silent/BRIDGE `Khung hình` clips at `720p` use **`Veo 3.1 - Lite`** (`4 giây / 6 giây / 8 giây` buttons), while dialogue clips use **`Omni 1.2 Flash`** (`720p`) with duration range slider `<input type="range" aria-label="Độ dài">` where `value = seconds - 3` (e.g., `8s -> 5`).
-3. **Single-Account Multi-Project Pool (`--projects 3 --only-accounts <id>`)**:
-   - A single high-credit Google AI Ultra account (e.g., `acc_qt` on isolated profile `Chrome-Flow-Studio-QT`, port `9226`) can run **3 parallel `/project/<uuid>` tabs** (`ensureMultiProjectPages()`) guarded by a per-browser UI mutex (`withBrowserUiLock()`) + periodic `page.bringToFront()` to prevent Chrome background-tab throttling while executing 3x concurrent renders cleanly.
+3. **Single-Account Multi-Project Separate Windows (`--projects 2|3 --separate-windows --only-accounts <id>`)**:
+   - A single high-credit Google AI Ultra account (e.g., `acc_qt` on isolated profile `Chrome-Flow-Studio-QT`, port `9226`) opens **up to 3 separate top-level tiled Chrome windows** (`Target.createTarget({ newWindow: true })` + `Browser.setWindowBounds` `state: "normal"`, disable via `--same-window-tabs`). Because every project stays `document.hidden === false`, polling skips the 15-second `bringToFront()` lock interrupts completely and only holds `withBrowserUiLock` for `<2.5s` during composer submit/download.
+4. **Shard-Aware Room/Cast Affinity Scheduling & Parallel Batch Multi-File Pre-Upload (ON by default, disable via `--no-batch-upload`)**:
+   - At the start of each wave, `assignAffinityShards()` groups jobs by `REF_SET_*` (Phase 1) or `VOICE_*` speaker (Phase 2) onto dedicated worker queues (with tail work-stealing spillover once a worker drains its own shard), cutting duplicate cross-account/cross-project uploads by `25%–65%`.
+   - `batchPreUploadIngredientsForWorker()` runs a single-popover bulk prefix check (`""`, `VOICE_`, `REF_`, `KF_`) to skip already-indexed cloud chips in ~1.5s, then uploads missing files in chunks (`--batch-upload-chunk 8`, separating `.mp4` from `.png` batches) via `chooser.setFiles([...])` (with automatic `chooser.isMultiple()` check & single-file loop fallback). Independent Chrome profiles (`acc1..acc8`) run Batch Pre-Upload **100% in parallel** simultaneously!
 
 ---
 

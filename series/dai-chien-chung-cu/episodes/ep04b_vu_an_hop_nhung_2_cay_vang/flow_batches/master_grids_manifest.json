@@ -1,0 +1,85 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep04b_vu_an_hop_nhung_2_cay_vang",
+  "continuity_status": "CAUSAL_WORLD_STATE_PASS",
+  "planning_mode": "hybrid-2x2",
+  "total_shots": 24,
+  "total_grids": 1,
+  "grid_covered_shots": 4,
+  "solo_shot_ids": [
+    "ep04_sc03_sh30",
+    "ep04_sc03_sh31_rx1",
+    "ep04_sc03_sh32_ins1",
+    "ep04_sc03_sh33_rx1",
+    "ep04_sc03_sh34",
+    "ep04_sc03_sh35",
+    "ep04_sc03_sh36",
+    "ep04_sc03_sh36_ins1",
+    "ep04_sc03_sh37",
+    "ep04_sc03_sh38",
+    "ep04_sc04_sh39",
+    "ep04_sc05_sh40",
+    "ep04_sc05_sh41_rx1",
+    "ep04_sc05_sh42",
+    "ep04_sc05_sh42_tr1",
+    "ep04_sc05_sh43",
+    "ep04_sc05_sh44",
+    "ep04_sc05_sh45",
+    "ep04_sc05_sh46",
+    "ep04_sc05_sh47"
+  ],
+  "solo_reasons": {
+    "ep04_sc03_sh30": "motion_still_0credit",
+    "ep04_sc03_sh31_rx1": "motion_still_0credit",
+    "ep04_sc03_sh32_ins1": "motion_still_0credit",
+    "ep04_sc03_sh33_rx1": "motion_still_0credit",
+    "ep04_sc03_sh35": "motion_still_0credit",
+    "ep04_sc03_sh36": "dense_ensemble_4chars",
+    "ep04_sc03_sh36_ins1": "motion_still_0credit",
+    "ep04_sc03_sh37": "dense_ensemble_4chars",
+    "ep04_sc03_sh38": "dense_ensemble_5chars",
+    "ep04_sc04_sh39": "motion_still_0credit",
+    "ep04_sc05_sh40": "motion_still_0credit",
+    "ep04_sc05_sh41_rx1": "motion_still_0credit",
+    "ep04_sc05_sh43": "dense_ensemble_4chars",
+    "ep04_sc05_sh44": "dense_ensemble_4chars",
+    "ep04_sc05_sh45": "motion_still_0credit",
+    "ep04_sc05_sh46": "dense_ensemble_5chars",
+    "ep04_sc05_sh47": "motion_still_0credit",
+    "ep04_sc03_sh34": "same_room_remainder_or_limit",
+    "ep04_sc05_sh42": "same_room_remainder_or_limit",
+    "ep04_sc05_sh42_tr1": "same_room_remainder_or_limit"
+  },
+  "cached_reuse_shot_ids": [],
+  "estimated_phase1_calls": 21,
+  "phase1_call_reduction_pct": 12.5,
+  "grids": [
+    {
+      "grid_id": "GRID_01",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep04_sc03_sh31",
+        "ep04_sc03_sh32",
+        "ep04_sc03_sh33",
+        "ep04_sc05_sh41"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_BA_TRON",
+        "REF_BO_COI",
+        "REF_ME_VUONG"
+      ],
+      "prompt_chars": 2376,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Medium close-up of plump grandmother holding open a crimson velvet box displaying a gleaming thick gold dragon bracelet [PANEL 2 (TOP-RIGHT)]: Grandmother opens a crimson velvet jewelry box revealing a heavy 2-tael dragon gold cuff bracelet before placing it in the TV cabinet drawer [PANEL 3 (BOTTOM-LEFT)]: Grandmother opens a crimson velvet jewelry box revealing a heavy 2-tael dragon gold cuff bracelet before placing it in the TV cabinet drawer [PANEL 4 (BOTTOM-RIGHT)]: Medium close-up of stunned grandmother holding the open crimson velvet box containing only a plastic-bagged black TV remote"
+    }
+  ]
+}

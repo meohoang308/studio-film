@@ -3,46 +3,46 @@
   "gpu": "NVIDIA RTX A4000 Laptop GPU",
   "asr_engine_used": "faster-whisper-small",
   "peak_stem_vram_mb": 1238.9,
-  "peak_rvc_vram_mb": 1671.4,
-  "peak_seedvc_vram_mb": 1671.4,
+  "peak_rvc_vram_mb": 1711.0,
+  "peak_seedvc_vram_mb": 1711.0,
   "peak_whisper_vram_mb": 8.1,
-  "peak_total_vram_mb": 1671.4,
+  "peak_total_vram_mb": 1822.2,
   "fits_dell_7760_8gb_vram": true,
   "under_target_budget_mb": true,
-  "elapsed_sec": 152.5,
+  "elapsed_sec": 137.5,
   "items": [
     {
       "shot_id": "ep01_sc01_sh02",
       "speaker": "MUOP_CAM",
       "engine": "rvc_v2_40k_rmvpe",
       "pitch_shift_semi": -9,
-      "speech_dur_sec": 6.3827,
-      "raw_seedvc_drift_ms": -22.7,
+      "speech_dur_sec": 6.44,
+      "raw_seedvc_drift_ms": -20.0,
       "final_lip_drift_ms": 0.0,
-      "vocal_snr_db": 10.68,
+      "vocal_snr_db": 10.65,
       "before": {
-        "cos_ref": 0.621,
-        "f0_med": 275.9,
-        "f0_swing": -16.8
+        "cos_ref": 0.728,
+        "f0_med": 285.7,
+        "f0_swing": 34.0
       },
       "after": {
-        "cos_ref": 0.954,
-        "f0_med": 164.9,
-        "f0_1st": 170.2,
-        "f0_2nd": 160.0,
-        "f0_swing": -10.2
+        "cos_ref": 0.953,
+        "f0_med": 171.1,
+        "f0_1st": 156.9,
+        "f0_2nd": 175.8,
+        "f0_swing": 19.0
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc01_sh02_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Anh xám nhìn này, đời mèo phố hết nước chấm, sáng suốt thường, tối độc chiếm đệm cư.",
-        "word_overlap": 0.83,
+        "asr_text": "Anh xám như này, nơi mèo phố hết nước chấm, sáng suốt thường, tối độc chiếm đệm kêu.",
+        "word_overlap": 0.72,
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
         "speech_start_sec": 0.14,
-        "speech_end_sec": 6.3,
+        "speech_end_sec": 6.35,
         "asr_pass": true,
         "asr_warnings": []
       }
@@ -62,11 +62,11 @@
         "f0_swing": -25.2
       },
       "after": {
-        "cos_ref": 0.984,
-        "f0_med": 158.4,
-        "f0_1st": 164.9,
-        "f0_2nd": 137.3,
-        "f0_swing": -27.6
+        "cos_ref": 0.988,
+        "f0_med": 156.9,
+        "f0_1st": 164.1,
+        "f0_2nd": 136.2,
+        "f0_swing": -27.9
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc01_sh03_vocal.mp3",
       "before_file": null,
@@ -88,33 +88,33 @@
       "speaker": "MUOP_CAM",
       "engine": "rvc_v2_40k_rmvpe",
       "pitch_shift_semi": -10,
-      "speech_dur_sec": 6.4627,
-      "raw_seedvc_drift_ms": -22.7,
+      "speech_dur_sec": 5.625,
+      "raw_seedvc_drift_ms": -5.0,
       "final_lip_drift_ms": 0.0,
-      "vocal_snr_db": 10.59,
+      "vocal_snr_db": 10.68,
       "before": {
-        "cos_ref": 0.717,
+        "cos_ref": 0.535,
         "f0_med": 290.9,
-        "f0_swing": 7.7
+        "f0_swing": 33.0
       },
       "after": {
-        "cos_ref": 0.955,
-        "f0_med": 159.2,
-        "f0_1st": 155.3,
-        "f0_2nd": 161.6,
-        "f0_swing": 6.3
+        "cos_ref": 0.965,
+        "f0_med": 160.8,
+        "f0_1st": 151.7,
+        "f0_2nd": 175.8,
+        "f0_swing": 24.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc01_sh04_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Sời, trải chiếu là dọn sạp bày quả sinh nhật sớm cho thái tử mướp chứ gì?",
-        "word_overlap": 0.88,
+        "asr_text": "Sợi, trải chiếu là rọn sạp bày quả sinh nhật sớm cho thái tử mướp chứ gì?",
+        "word_overlap": 0.82,
         "len_ratio": 1.0,
         "expected_words": 17,
         "asr_words": 17,
-        "speech_start_sec": 0.06,
-        "speech_end_sec": 6.19,
+        "speech_start_sec": 0.1,
+        "speech_end_sec": 5.19,
         "asr_pass": true,
         "asr_warnings": []
       }
@@ -134,17 +134,17 @@
         "f0_swing": 24.0
       },
       "after": {
-        "cos_ref": 0.99,
-        "f0_med": 160.0,
-        "f0_1st": 144.8,
+        "cos_ref": 0.988,
+        "f0_med": 156.9,
+        "f0_1st": 144.1,
         "f0_2nd": 172.0,
-        "f0_swing": 27.2
+        "f0_swing": 27.9
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc01_sh05_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Xin nhật mày tháng 11. Còn ngoài hành lang vừa có tiếng thăng máy dừng kia kìa.",
+        "asr_text": "Xin nhật mày tháng 11, còn ngoài hành lang vừa có tiếng thăng máy dừng kia kìa.",
         "word_overlap": 0.78,
         "len_ratio": 0.94,
         "expected_words": 18,
@@ -171,17 +171,17 @@
       },
       "after": {
         "cos_ref": 0.972,
-        "f0_med": 210.5,
+        "f0_med": 207.8,
         "f0_1st": 205.1,
-        "f0_2nd": 214.8,
-        "f0_swing": 9.6
+        "f0_2nd": 216.2,
+        "f0_swing": 11.1
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc02_sh07_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Tới cửa 8 lẻ 2 rồi vàng ơi, đứng ngoan bà bóng chuông đừng xùa ầm nhé con.",
-        "word_overlap": 0.78,
+        "asr_text": "Tới cửa 8 lẻ 2 rồi vàng ơi, đứng ngoan bà bấm chuông, đừng xùa ầm nhé con.",
+        "word_overlap": 0.83,
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
@@ -206,26 +206,26 @@
         "f0_swing": -35.6
       },
       "after": {
-        "cos_ref": 0.943,
+        "cos_ref": 0.937,
         "f0_med": 210.5,
-        "f0_1st": 237.1,
+        "f0_1st": 231.9,
         "f0_2nd": 207.8,
-        "f0_swing": -29.3
+        "f0_swing": -24.1
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc02_sh09_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Ô, mẹ mới lên à? Đừng xa thế mà, mẹ còn xách cả làn quà quê thông nước.",
-        "word_overlap": 0.71,
+        "asr_text": "Ô, mẹ mới lên à? Đừng xa thế mà, mẹ còn xách cả làn qua quê thông nước.",
+        "word_overlap": 0.65,
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
         "speech_start_sec": 0.14,
-        "speech_end_sec": 5.09,
+        "speech_end_sec": 5.1,
         "asr_pass": false,
         "asr_warnings": [
-          "low_word_overlap:0.71<0.72"
+          "low_word_overlap:0.65<0.72"
         ]
       }
     },
@@ -245,10 +245,10 @@
       },
       "after": {
         "cos_ref": 0.968,
-        "f0_med": 225.4,
-        "f0_1st": 246.2,
+        "f0_med": 227.0,
+        "f0_1st": 250.0,
         "f0_2nd": 219.2,
-        "f0_swing": -27.0
+        "f0_swing": -30.8
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc02_sh10_vocal.mp3",
       "before_file": null,
@@ -260,7 +260,7 @@
         "expected_words": 17,
         "asr_words": 17,
         "speech_start_sec": 0.15,
-        "speech_end_sec": 5.88,
+        "speech_end_sec": 5.89,
         "asr_pass": true,
         "asr_warnings": []
       }
@@ -281,10 +281,10 @@
       },
       "after": {
         "cos_ref": 0.99,
-        "f0_med": 186.0,
-        "f0_1st": 196.3,
-        "f0_2nd": 181.8,
-        "f0_swing": -14.5
+        "f0_med": 188.2,
+        "f0_1st": 195.1,
+        "f0_2nd": 183.9,
+        "f0_swing": -11.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc02_sh12b_vocal.mp3",
       "before_file": null,
@@ -316,18 +316,18 @@
         "f0_swing": -5.4
       },
       "after": {
-        "cos_ref": 0.915,
-        "f0_med": 165.8,
-        "f0_1st": 170.2,
-        "f0_2nd": 161.6,
-        "f0_swing": -8.6
+        "cos_ref": 0.909,
+        "f0_med": 162.4,
+        "f0_1st": 163.3,
+        "f0_2nd": 160.0,
+        "f0_swing": -3.3
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc03_sh14_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Đứng yêm mép thảm kia củ lạ. Hưng, mày là chó hay cái hộp dày mặc áo len đấy.",
-        "word_overlap": 0.83,
+        "asr_text": "Đứng yêm mép thảm kia cổ lạ. Hưng, mày là chó hay cái hộp dày mặc áo len đấy.",
+        "word_overlap": 0.78,
         "len_ratio": 1.06,
         "expected_words": 18,
         "asr_words": 19,
@@ -352,8 +352,8 @@
         "f0_swing": 14.4
       },
       "after": {
-        "cos_ref": 0.988,
-        "f0_med": 183.9,
+        "cos_ref": 0.987,
+        "f0_med": 186.0,
         "f0_1st": 186.0,
         "f0_2nd": 183.9,
         "f0_swing": -2.1
@@ -368,7 +368,7 @@
         "expected_words": 18,
         "asr_words": 18,
         "speech_start_sec": 0.15,
-        "speech_end_sec": 6.38,
+        "speech_end_sec": 6.39,
         "asr_pass": true,
         "asr_warnings": []
       }
@@ -388,17 +388,17 @@
         "f0_swing": 36.5
       },
       "after": {
-        "cos_ref": 0.877,
+        "cos_ref": 0.862,
         "f0_med": 164.9,
-        "f0_1st": 155.3,
-        "f0_2nd": 174.9,
-        "f0_swing": 19.5
+        "f0_1st": 156.1,
+        "f0_2nd": 177.8,
+        "f0_swing": 21.7
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc03_sh16_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "À ạ, thằng nhà quê này láo. Đây là... là mèo quý tộc xanh mồi số 1 tầng 8 nha. Hmm.",
+        "asr_text": "À à, thằng nhà quê này láo. Đây là... là mèo quý tộc sanh mồi số 1 tầng 8 nha. Hhmmm.",
         "word_overlap": 0.74,
         "len_ratio": 1.11,
         "expected_words": 19,
@@ -424,22 +424,22 @@
         "f0_swing": -29.2
       },
       "after": {
-        "cos_ref": 0.984,
+        "cos_ref": 0.983,
         "f0_med": 179.8,
-        "f0_1st": 186.0,
-        "f0_2nd": 172.0,
-        "f0_swing": -14.0
+        "f0_1st": 187.1,
+        "f0_2nd": 173.9,
+        "f0_swing": -13.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc03_sh17_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Dạ quý tộc thật mà, ở quê em quả bí tròn cỡ bác là để danh cúng giam.",
-        "word_overlap": 0.89,
+        "asr_text": "Dạ quý tộc thật mà, ở quê em quả bí tròn cỡ bác là để dành cúng giam.",
+        "word_overlap": 0.94,
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
-        "speech_start_sec": 0.08,
+        "speech_start_sec": 0.15,
         "speech_end_sec": 5.16,
         "asr_pass": true,
         "asr_warnings": []
@@ -460,25 +460,27 @@
         "f0_swing": -14.8
       },
       "after": {
-        "cos_ref": 0.938,
-        "f0_med": 179.8,
-        "f0_1st": 183.9,
-        "f0_2nd": 175.8,
-        "f0_swing": -8.1
+        "cos_ref": 0.937,
+        "f0_med": 181.8,
+        "f0_1st": 186.0,
+        "f0_2nd": 173.9,
+        "f0_swing": -12.1
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc03_sh18_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Ơ kia? Khen thật hay khiện đều thái tử thế hả thằng cuốn quê kia?",
-        "word_overlap": 0.73,
+        "asr_text": "Ơ kia? Khên thật hay khiện đẩu thái tử thế hả thằng cuốn quê kia?",
+        "word_overlap": 0.67,
         "len_ratio": 1.0,
         "expected_words": 15,
         "asr_words": 15,
         "speech_start_sec": 0.14,
         "speech_end_sec": 4.8,
-        "asr_pass": true,
-        "asr_warnings": []
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.67<0.72"
+        ]
       }
     },
     {
@@ -496,11 +498,11 @@
         "f0_swing": -2.5
       },
       "after": {
-        "cos_ref": 0.986,
-        "f0_med": 158.4,
-        "f0_1st": 160.8,
-        "f0_2nd": 150.9,
-        "f0_swing": -9.9
+        "cos_ref": 0.985,
+        "f0_med": 154.6,
+        "f0_1st": 156.9,
+        "f0_2nd": 153.1,
+        "f0_swing": -3.7
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc03_sh19_vocal.mp3",
       "before_file": null,
@@ -512,7 +514,7 @@
         "expected_words": 19,
         "asr_words": 19,
         "speech_start_sec": 0.13,
-        "speech_end_sec": 5.82,
+        "speech_end_sec": 5.83,
         "asr_pass": true,
         "asr_warnings": []
       }
@@ -532,11 +534,11 @@
         "f0_swing": -5.2
       },
       "after": {
-        "cos_ref": 0.966,
-        "f0_med": 210.5,
+        "cos_ref": 0.965,
+        "f0_med": 213.3,
         "f0_1st": 216.2,
-        "f0_2nd": 205.1,
-        "f0_swing": -11.1
+        "f0_2nd": 206.5,
+        "f0_swing": -9.8
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh20_vocal.mp3",
       "before_file": null,
@@ -570,20 +572,20 @@
       "after": {
         "cos_ref": 0.987,
         "f0_med": 216.2,
-        "f0_1st": 213.3,
+        "f0_1st": 211.9,
         "f0_2nd": 219.2,
-        "f0_swing": 5.8
+        "f0_swing": 7.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh21_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Sợi mấy viên xỏi khô nhạt thách. Bà kho sẵn hộp cá dô đồng tương bần hết nước chấm.",
+        "asr_text": "Sợi mấy viên xỏi khô nhạt thách, bà kho sẵn hộp cá dô đồng tương bần hết nước chấm.",
         "word_overlap": 0.79,
         "len_ratio": 1.0,
         "expected_words": 19,
         "asr_words": 19,
-        "speech_start_sec": 0.12,
+        "speech_start_sec": 0.15,
         "speech_end_sec": 6.34,
         "asr_pass": true,
         "asr_warnings": []
@@ -604,11 +606,11 @@
         "f0_swing": -9.2
       },
       "after": {
-        "cos_ref": 0.875,
-        "f0_med": 156.9,
-        "f0_1st": 160.8,
-        "f0_2nd": 156.9,
-        "f0_swing": -3.9
+        "cos_ref": 0.884,
+        "f0_med": 158.4,
+        "f0_1st": 160.0,
+        "f0_2nd": 153.8,
+        "f0_swing": -6.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh22_vocal.mp3",
       "before_file": null,
@@ -645,8 +647,8 @@
         "cos_ref": 0.973,
         "f0_med": 183.9,
         "f0_1st": 195.1,
-        "f0_2nd": 179.8,
-        "f0_swing": -15.3
+        "f0_2nd": 177.8,
+        "f0_swing": -17.3
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh23_vocal.mp3",
       "before_file": null,
@@ -657,7 +659,7 @@
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
-        "speech_start_sec": 1.07,
+        "speech_start_sec": 1.11,
         "speech_end_sec": 7.19,
         "asr_pass": true,
         "asr_warnings": []
@@ -678,11 +680,11 @@
         "f0_swing": 46.3
       },
       "after": {
-        "cos_ref": 0.949,
+        "cos_ref": 0.946,
         "f0_med": 165.8,
-        "f0_1st": 152.4,
-        "f0_2nd": 173.0,
-        "f0_swing": 20.6
+        "f0_1st": 149.5,
+        "f0_2nd": 173.9,
+        "f0_swing": 24.4
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh25_vocal.mp3",
       "before_file": null,
@@ -703,34 +705,34 @@
       "shot_id": "ep01_sc04_sh26",
       "speaker": "CAU_VANG",
       "engine": "rvc_v2_40k_rmvpe",
-      "pitch_shift_semi": -9,
-      "speech_dur_sec": 4.7023,
-      "raw_seedvc_drift_ms": -22.3,
+      "pitch_shift_semi": -7,
+      "speech_dur_sec": 5.48,
+      "raw_seedvc_drift_ms": -20.0,
       "final_lip_drift_ms": 0.0,
       "vocal_snr_db": 10.68,
       "before": {
-        "cos_ref": 0.422,
-        "f0_med": 301.9,
+        "cos_ref": 0.553,
+        "f0_med": 285.7,
         "f0_swing": 0.0
       },
       "after": {
         "cos_ref": 0.992,
-        "f0_med": 176.8,
-        "f0_1st": 177.8,
-        "f0_2nd": 175.8,
-        "f0_swing": -2.0
+        "f0_med": 188.2,
+        "f0_1st": 188.2,
+        "f0_2nd": 186.1,
+        "f0_swing": -2.2
       },
       "locked_file": "E:\\CK\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep01a_khach_que_bam_chuong_802\\audio_tts\\ep01_sc04_sh26_vocal.mp3",
       "before_file": null,
       "asr": {
         "asr_engine": "faster-whisper-small",
-        "asr_text": "Ê, bác bí nô cẩn thận, dùng gián đất này sắp xe cánh bay thẳng vào mặt đấy.",
+        "asr_text": "Ê, bác bí nô cẩn thận. Dùng gián đất này sắp xoẹ cánh bay thẳng vào mặt đấy.",
         "word_overlap": 0.78,
         "len_ratio": 1.0,
         "expected_words": 18,
         "asr_words": 18,
-        "speech_start_sec": 0.15,
-        "speech_end_sec": 4.59,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.34,
         "asr_pass": true,
         "asr_warnings": []
       }
