@@ -181,11 +181,7 @@ function makeSkyTexture(isNight) {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
   if (isNight) {
-    ctx.fillStyle = "rgba(255,255,255,0.75)";
-    for (let i = 0; i < 36; i++) {
-      ctx.fillRect((i * 73) % 250, (i * 41) % 180, 2, 2);
-    }
-    // Distant city building silhouettes
+    // Soft distant city building silhouettes with subtle warm lit apartment windows (NO blocky square sky stars!)
     ctx.fillStyle = "#0e1b30";
     for (let b = 0; b < 8; b++) {
       const bh = 35 + ((b * 29) % 55);
@@ -264,7 +260,7 @@ function buildRecognizableFurniture(furn, showCeladonVase, occluders, tabletopPr
       ];
       const vaseMat = new THREE.MeshStandardMaterial({ color: 0x9ac0a4, roughness: 0.42 });
       const vase = new THREE.Mesh(new THREE.LatheGeometry(pts, 20), vaseMat);
-      vase.position.set(-sx * 0.24, sy, 0.04);
+      vase.position.set(0.0, sy, 0.04);
       g.add(vase);
     }
     occluders.push(body);
@@ -467,6 +463,10 @@ window.renderShotScene = async function(payload) {
     tabletopProps,
     floorPropPreset,
     mediumTableCloseup,
+    mediumConsoleCloseup,
+    macroPawVaseEdge,
+    cushionUnderConsole,
+    doorCrackLight,
   } = payload;
 
   if (!window._renderer) {
@@ -504,9 +504,21 @@ window.renderShotScene = async function(payload) {
   const rd = roomSpec.dimensions_m.depth || 5.8;
   const rh = roomSpec.dimensions_m.height || 2.85;
 
-  // Floor: Warm Honey-Oak Planks in standee mode, or classic grid in dummy mode
+  const setIdUp = String(setId || "SET_LIVING").toUpperCase();
+  const isFoyerOnly = setIdUp.includes("FOYER");
+  const isHallwaySet = setIdUp.includes("HALLWAY");
+  const isFoyerSet = isFoyerOnly || isHallwaySet;
+  const isKitchenSet = setIdUp.includes("KITCHEN");
+  const isBalconySet = setIdUp.includes("BALCONY");
+  const isBathroomSet = setIdUp.includes("BATHROOM");
+  const isSpaSet = setIdUp.includes("SPA");
+  const isNeighborSet = setIdUp.includes("NEIGHBOR");
+  const isLivingSet = !isFoyerSet && !isKitchenSet && !isBalconySet && !isBathroomSet && !isSpaSet && !isNeighborSet;
+
+  // Floor: Warm Honey-Oak Planks in standee mode (clean beige tiles in Hallway / Bathroom / Spa), or classic grid in dummy mode
   if (useStandee) {
-    const floorTex = makeWoodPlankTexture();
+    const floorHex = isHallwaySet ? "#dfd5c5" : (isBathroomSet || isSpaSet) ? "#eceae4" : isBalconySet ? "#b7b2a8" : "#bd8349";
+    const floorTex = makeWoodPlankTexture(floorHex, !(isBathroomSet || isSpaSet));
     const floorMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(rw, rd),
       new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.78 })
@@ -543,25 +555,26 @@ window.renderShotScene = async function(payload) {
 
   const occluders = [];
 
-  // Cream apartment walls + ceiling + North balcony glass sliding door
-  const wallMat = new THREE.MeshStandardMaterial({ color: isNight ? 0x9aa4b4 : 0xefe6d8, roughness: 0.92 });
+  // Cream apartment walls + ceiling (narrower corridor in Hallway, pastel in Spa/Bathroom)
+  const wallColorHex = isNight ? 0x9aa4b4 : isSpaSet ? 0xf6ebe4 : isBathroomSet ? 0xebe8e0 : isNeighborSet ? 0xdad5cc : 0xefe6d8;
+  const wallMat = new THREE.MeshStandardMaterial({ color: wallColorHex, roughness: 0.92 });
+  const effHalfW = useStandee && isHallwaySet ? 1.22 : rw / 2;
   const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, rh, rd), wallMat);
-  leftWall.position.set(-rw / 2, rh / 2, 0);
+  leftWall.position.set(-effHalfW, rh / 2, 0);
   scene.add(leftWall);
 
   const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, rh, rd), wallMat);
-  rightWall.position.set(rw / 2, rh / 2, 0);
+  rightWall.position.set(effHalfW, rh / 2, 0);
   scene.add(rightWall);
 
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(rw, rh, 0.12), wallMat);
   backWall.position.set(0, rh / 2, -rd / 2);
   scene.add(backWall);
 
-  const isFoyerSet = String(setId || "").includes("FOYER") || String(setId || "").includes("HALLWAY");
-  const isKitchenSet = String(setId || "").includes("KITCHEN");
-
-  // North Balcony Window & Sky Panel (living-room background only; excluded in Kitchen so no bright backlit window!)
-  if (!(useStandee && isKitchenSet)) {
+  // Strict Per-Room 3D Architectural Isolation (dccc-8th-floor-spatial-lore: zero balcony/sofa/TV leakage into Foyer/Hallway/Kitchen/Spa/Bath/Neighbor!)
+  const breezeTex = makeBreezeBlockTexture();
+  if (!useStandee || isLivingSet) {
+    // North Balcony Window & Sky Panel (Living Room only)
     const skyPanel = new THREE.Mesh(
       new THREE.PlaneGeometry(2.1, 2.2),
       new THREE.MeshBasicMaterial({ map: makeSkyTexture(isNight) })
@@ -577,7 +590,15 @@ window.renderShotScene = async function(payload) {
     const railBar = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.05, 0.05), frameMat);
     railBar.position.set(-0.65, 0.95, -rd / 2 + 0.10);
     scene.add(railBar);
-  } else {
+
+    // Canonical Terracotta Breeze-Block Lattice Divider (RIGHT in Living between TV Console and Silver Fridge)
+    const breezeWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, rh, 1.15),
+      new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
+    );
+    breezeWall.position.set(0.96, rh / 2, -1.08);
+    scene.add(breezeWall);
+  } else if (isKitchenSet) {
     // Match REF_SET_KITCHEN.png: warm cream tile backsplash, upper/lower cream cabinets & ceiling pendant lamp
     const cabMat = new THREE.MeshStandardMaterial({ color: 0xe6dccb, roughness: 0.72 });
     const upperCab = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.72, 0.42), cabMat);
@@ -590,24 +611,108 @@ window.renderShotScene = async function(payload) {
     const lampShade = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.16, 20, 1, true), lampMat);
     lampShade.position.set(0.32, 2.15, -1.45);
     scene.add(lampShade);
+    // Terracotta Breeze-Block Lattice Divider on LEFT in Kitchen
+    const breezeWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, rh, 1.15),
+      new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
+    );
+    breezeWall.position.set(-1.32, rh / 2, -1.15);
+    scene.add(breezeWall);
+  } else if (isFoyerOnly) {
+    // Dedicated Entrance Foyer: oak front door 802 at center-back, cream louvered shoe rack left, low shoe stool right (ZERO sofa/TV/balcony!)
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x9b6b3e, roughness: 0.72 });
+    const fDoor = new THREE.Mesh(new THREE.BoxGeometry(0.96, 2.15, 0.08), doorMat);
+    fDoor.position.set(0.0, 1.075, -2.42);
+    scene.add(fDoor);
+    const rackMat = new THREE.MeshStandardMaterial({ color: 0xe8dfd0, roughness: 0.82 });
+    const rack = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.85, 0.36), rackMat);
+    rack.position.set(-0.98, 0.425, -1.88);
+    scene.add(rack);
+    occluders.push(rack);
+  } else if (isHallwaySet) {
+    // Deep 8th-floor Apartment Corridor: Door 802 flush on left wall, brushed-steel elevator alcove far down the back
+    const doorMat = new THREE.MeshStandardMaterial({ color: 0x9b6b3e, roughness: 0.72 });
+    const hDoor = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.15, 0.94), doorMat);
+    hDoor.position.set(-1.14, 1.075, -1.35);
+    scene.add(hDoor);
+    const elevMat = new THREE.MeshStandardMaterial({ color: 0xb7c0c8, roughness: 0.42, metalness: 0.35 });
+    const elev = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.12, 0.08), elevMat);
+    elev.position.set(0.15, 1.06, -2.82);
+    scene.add(elev);
+  } else if (isBalconySet) {
+    // Open 8th-floor Balcony: full sky backdrop, steel vertical railing, potted plants, terracotta divider
+    const skyPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.2, 2.6),
+      new THREE.MeshBasicMaterial({ map: makeSkyTexture(isNight) })
+    );
+    skyPanel.position.set(0.0, 1.35, -rd / 2 + 0.08);
+    scene.add(skyPanel);
+    const railMat = new THREE.MeshStandardMaterial({ color: 0x30343a, roughness: 0.55 });
+    const topBar = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.06, 0.06), railMat);
+    topBar.position.set(0.0, 1.02, -2.32);
+    scene.add(topBar);
+    for (let rx = -1.6; rx <= 1.61; rx += 0.32) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.035, 1.02, 0.035), railMat);
+      post.position.set(rx, 0.51, -2.32);
+      scene.add(post);
+    }
+    const breezeWall = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, rh, 1.0),
+      new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
+    );
+    breezeWall.position.set(1.25, rh / 2, -1.65);
+    scene.add(breezeWall);
+  } else if (isBathroomSet) {
+    const ceramicMat = new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.38 });
+    const sinkVanity = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.78, 0.48), ceramicMat);
+    sinkVanity.position.set(-0.62, 0.39, -2.18);
+    scene.add(sinkVanity);
+    const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.82, 0.04), new THREE.MeshStandardMaterial({ color: 0xcfdbe6, roughness: 0.25 }));
+    mirror.position.set(-0.62, 1.38, -2.38);
+    scene.add(mirror);
+    const toilet = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.58), ceramicMat);
+    toilet.position.set(0.68, 0.24, -2.05);
+    scene.add(toilet);
+  } else if (isSpaSet) {
+    const spaMat = new THREE.MeshStandardMaterial({ color: 0xf3d8dc, roughness: 0.78 });
+    const groomTable = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.76, 0.62), spaMat);
+    groomTable.position.set(0.12, 0.38, -1.78);
+    scene.add(groomTable);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 0.32), new THREE.MeshStandardMaterial({ color: 0xe6ecec, roughness: 0.6 }));
+    shelf.position.set(-1.15, 1.12, -2.32);
+    scene.add(shelf);
+  } else if (isNeighborSet) {
+    // Unit 804: narrow 2m faux-gold livestream backdrop hiding cardboard noodle boxes
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.52, metalness: 0.22 });
+    const goldPanel = new THREE.Mesh(new THREE.BoxGeometry(2.05, 2.25, 0.08), goldMat);
+    goldPanel.position.set(0.0, 1.125, -2.28);
+    scene.add(goldPanel);
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0xb88c58, roughness: 0.9 });
+    const noodleBox = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.36), boxMat);
+    noodleBox.position.set(1.22, 0.17, -1.92);
+    scene.add(noodleBox);
   }
 
-  // Canonical Terracotta Breeze-Block Lattice Divider (vach gach bong gio): LEFT in Kitchen, RIGHT in Living
-  const breezeTex = makeBreezeBlockTexture();
-  const breezeWall = new THREE.Mesh(
-    new THREE.BoxGeometry(0.12, rh, 1.15),
-    new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
-  );
-  breezeWall.position.set(useStandee && isKitchenSet ? -1.32 : 0.95, rh / 2, useStandee && isKitchenSet ? -1.15 : -1.60);
-  scene.add(breezeWall);
-
   // Room Furniture from apartment_unit_spec.json
-  // Hide rear foyer entrance door/shoe-rack unless shot is explicitly SET_FOYER / SET_HALLWAY so wide cameras never clip into rear wall!
+  // Only add furniture belonging to the active room set so Foyer/Hallway/Balcony/Bath/Spa/Neighbor never leak living-room props!
   for (const furn of roomSpec.furniture || []) {
+    if (useStandee && !isLivingSet && !isKitchenSet && !isFoyerOnly) {
+      continue;
+    }
+    if (useStandee && isFoyerOnly) {
+      if (furn.id !== "wooden_stool_42cm") continue;
+      const foyerStool = { ...furn, pos_3d: [0.85, 0.0, -1.75] };
+      scene.add(buildRecognizableFurniture(foyerStool, false, occluders, null));
+      continue;
+    }
     if (!isFoyerSet && (furn.id === "front_entrance_door_802" || furn.id === "foyer_louvered_shoe_rack_85cm")) {
       continue;
     }
-    if (useStandee && isKitchenSet && (furn.id === "wooden_stool_42cm" || furn.id === "sheepskin_pet_cushion" || furn.id === "sofa_beige_plush" || furn.id === "tv_cabinet_oak")) {
+    if (useStandee && !isFoyerSet && furn.id === "wooden_stool_42cm") {
+      // Permanently removed round wooden/bamboo stool from living room & kitchen per series spatial canon
+      continue;
+    }
+    if (useStandee && isKitchenSet && (furn.id === "sheepskin_pet_cushion" || furn.id === "sofa_beige_plush" || furn.id === "tv_cabinet_oak")) {
       continue;
     }
     if (useStandee && !isKitchenSet && (furn.id === "dining_table_oak_75cm" || furn.id === "baby_highchair_yellow")) {
@@ -618,10 +723,17 @@ window.renderShotScene = async function(payload) {
       if (furn.id === "fridge_brushed_silver") useFurn = { ...furn, pos_3d: [-0.90, 0.0, -1.95] };
       else if (furn.id === "dining_table_oak_75cm") useFurn = { ...furn, pos_3d: [0.68, 0.0, -1.62] };
       else if (furn.id === "baby_highchair_yellow") useFurn = { ...furn, pos_3d: [0.04, 0.0, -0.96], rotation_deg_y: 32 };
-    } else if (useStandee && furn.id === "fridge_brushed_silver") {
-      useFurn = { ...furn, pos_3d: [1.35, 0.0, -2.25] };
-    } else if (useStandee && furn.id === "wooden_stool_42cm") {
-      useFurn = { ...furn, pos_3d: [-1.18, 0.0, -0.28] };
+    } else if (useStandee && isLivingSet) {
+      if (furn.id === "tv_cabinet_oak") {
+        // Flush along right living-room wall between balcony (-2.8m) and terracotta partition (-1.08m), matching MASTER_APT_802 & REF_SET_LIVING_V2
+        useFurn = { ...furn, size_m: [1.32, 0.54, 0.42], pos_3d: [0.62, 0.0, -1.88], rotation_deg_y: 90 };
+      } else if (furn.id === "fridge_brushed_silver") {
+        useFurn = { ...furn, pos_3d: [1.46, 0.0, -1.28] };
+      } else if (furn.id === "sheepskin_pet_cushion" && cushionUnderConsole) {
+        useFurn = { ...furn, pos_3d: [0.16, 0.0, -1.18] };
+      } else if (furn.id === "sheepskin_pet_cushion" && floorPropPreset === "broken_vase_shards") {
+        continue;
+      }
     }
     if (useStandee) {
       scene.add(buildRecognizableFurniture(useFurn, showCeladonVase, occluders, useFurn.id === "dining_table_oak_75cm" ? tabletopProps : null));
@@ -635,6 +747,22 @@ window.renderShotScene = async function(payload) {
       scene.add(box);
       occluders.push(box);
     }
+  }
+
+  // Off-camera foreground-right bedroom hallway warm golden light wedge on honey-oak floor (NEVER draws a door over the silver kitchen fridge!)
+  if (useStandee && isNight && doorCrackLight && isLivingSet) {
+    const wedgeGeo = new THREE.PlaneGeometry(1.15, 2.15);
+    const wedgeMat = new THREE.MeshBasicMaterial({
+      color: 0xffc46b,
+      transparent: true,
+      opacity: 0.38,
+      depthWrite: false,
+    });
+    const wedge = new THREE.Mesh(wedgeGeo, wedgeMat);
+    wedge.rotation.x = -Math.PI / 2;
+    wedge.rotation.z = 0.52;
+    wedge.position.set(0.65, 0.008, -0.25);
+    scene.add(wedge);
   }
 
   // Persistent Hero Props (#00FF66) - shown only in raw dummy mode so standee pre-comps stay clean for Nano Banana 3
@@ -755,8 +883,27 @@ window.renderShotScene = async function(payload) {
     const ch = characters[idx];
     const sMeta = standeeManifest?.characters?.[ch.id];
     const rMeta = rosterMap[ch.id] || {};
-    const totalH = sMeta?.visual_height_m || (rMeta.height_cm || 75) / 100.0;
-    const [cx, cy, cz] = ch.active_pos_3d;
+    let totalH = sMeta?.visual_height_m || (rMeta.height_cm || 75) / 100.0;
+    let [cx, cy, cz] = ch.active_pos_3d;
+    // Canonical 3D console alignment: snap legacy Xam perch [1.45, 0.54, -1.05] (which sits behind the terracotta wall / inside silver fridge)
+    // onto the canonical oak TV console top [0.62, 0.54, -1.68] in Living Room or visible right side in Kitchen/other sets!
+    if (useStandee && ch.id === "char_xam_dai_ca") {
+      if (isLivingSet && (cy >= 0.30 || cx > 0.90)) {
+        cx = 0.64;
+        cy = 0.54;
+        cz = -1.68;
+      } else if (isKitchenSet && cx > 1.10) {
+        cx = 0.86;
+        cy = cy >= 0.30 ? 0.75 : 0.0;
+        cz = -1.32;
+      } else if (!isLivingSet && !isKitchenSet && cx > 1.10) {
+        cx = 0.72;
+      }
+    }
+    // Compact housecat-to-140cm-console scale lock: perched cats on the 0.54m oak TV console stay compact (~0.23m, <=15% console width)
+    if (useStandee && isLivingSet && cy >= 0.45 && (ch.id === "char_xam_dai_ca" || ch.id === "char_muop_cam")) {
+      totalH = Math.min(totalH, 0.23);
+    }
 
     let viewName = ch.facing_view || "front";
     let desiredFacingDir = 0; // +1 = screen-right (+X), -1 = screen-left (-X), 0 = front
@@ -764,7 +911,9 @@ window.renderShotScene = async function(payload) {
       const targetIdx = findConversationalTargetIdx(idx);
       const isCenteredHighchairBaby = ch.id === "char_cuc_bot" && characters.length >= 3 && idx !== speakerIdx;
       const isTier3Observer = Number(ch.ensemble_tier || 1) === 3 && idx !== speakerIdx;
-      if (targetIdx >= 0 && !isCenteredHighchairBaby && !isTier3Observer) {
+      // Skill 03h-SPEAKER-FACE-VISIBLE: keep active speaker on 'front' standee (both eyes & mouth visible for lip-sync!)
+      // while silent listeners turn 'side' toward the speaker.
+      if (targetIdx >= 0 && idx !== speakerIdx && !isCenteredHighchairBaby && !isTier3Observer) {
         const dx = characters[targetIdx].active_pos_3d[0] - cx;
         if (Math.abs(dx) >= 0.14 && sMeta?.views?.side) {
           viewName = "side";
@@ -805,59 +954,114 @@ window.renderShotScene = async function(payload) {
     }
   }
 
-  // Skill 03h: Deterministic Locked Multi-Cam Rig (eliminates per-shot FOV oscillation across cuts in the same room!)
+  // Skill 03c + 03h: Deterministic Locked Multi-Cam Rig & Episode-1A Dynamic Camera Presets
   const shotTypeUp = String(shotType || "").toUpperCase();
   const isDiagonal3Q = shotTypeUp === "OTS_LOW" || shotTypeUp === "REACTION_CUTAWAY";
   const meanCharX = charEntries.length > 0 ? charEntries.reduce((acc, c) => acc + c.cx, 0) / charEntries.length : 0;
+  const meanCharZ = charEntries.length > 0 ? charEntries.reduce((acc, c) => acc + c.cz, 0) / charEntries.length : -1.25;
   const activeSpEntry = speakerIdx >= 0 ? charEntries[speakerIdx] : null;
-  // Shift camera >=25-30 deg horizontally on OTS_LOW / REACTION_CUTAWAY while keeping 100% locked focal length & Z-depth!
+  const hasHumanInShot = charEntries.some((ce) =>
+    ["char_ba_tron", "char_me_vuong", "char_bo_coi", "char_cuc_bot", "char_ga_nhon"].includes(ce.ch.id)
+  );
+  // Shift camera >=25-30 deg horizontally on OTS_LOW / REACTION_CUTAWAY while keeping locked focal depth
   const diagShiftX = isDiagonal3Q
     ? activeSpEntry && activeSpEntry.cx <= meanCharX
-      ? 0.44
-      : -0.44
+      ? 0.48
+      : -0.48
     : 0.0;
 
   let lockedRoomCam = false;
-  if (!camOverride && useStandee && isKitchenSet) {
+  if (!camOverride && useStandee && macroPawVaseEdge) {
+    // Tight macro tabletop corner edge framing ONLY the celadon vase edge on the single oak TV console
+    lockedRoomCam = true;
+    camPos.set(-0.08, 0.72, -1.55);
+    camLook.set(0.62, 0.62, -1.88);
+    fov = 40;
+  } else if (!camOverride && useStandee && mediumConsoleCloseup) {
+    // Medium TV-console + sleeping-dog-below camera (clear ~12%-22% tall cats on console + floor below!)
+    lockedRoomCam = true;
+    camPos.set(-0.42, 0.88, 0.24);
+    camLook.set(0.46, 0.44, -1.68);
+    fov = 56;
+  } else if (!camOverride && useStandee && shotTypeUp.includes("TOP_DOWN")) {
+    // Overhead 90-degree flat-lay insert matching ep01a #21 & ep01b #26
+    lockedRoomCam = true;
+    const tx = isKitchenSet ? 0.55 : meanCharX;
+    const tz = isKitchenSet ? -1.55 : Math.min(-0.85, meanCharZ);
+    camPos.set(tx, 1.95, tz + 0.16);
+    camLook.set(tx, 0.42, tz);
+    fov = 48;
+  } else if (!camOverride && useStandee && shotTypeUp.includes("PERCH") && isLivingSet) {
+    // Full 3-bay 140cm oak TV console framing for ALL HIGH_ANGLE_PERCH shots (1-char OR multi-char) so perched cats never inflate vs console!
+    lockedRoomCam = true;
+    camPos.set(-0.42, 0.88, 0.24);
+    camLook.set(0.46, 0.44, -1.68);
+    fov = 56;
+  } else if (!camOverride && useStandee && shotTypeUp.includes("WORMS_EYE")) {
+    // Pet-height low floor angle tilting gently upward (matching ep01a #03, #09)
+    lockedRoomCam = true;
+    const wx = Math.max(-0.55, Math.min(0.55, meanCharX + (activeSpEntry && activeSpEntry.cx <= meanCharX ? 0.30 : -0.30)));
+    camPos.set(wx, 0.34, 1.48);
+    camLook.set(meanCharX, hasHumanInShot ? 0.62 : 0.28, Math.min(-0.95, meanCharZ));
+    fov = 56;
+  } else if (!camOverride && useStandee && shotTypeUp.includes("MACRO") && !mediumTableCloseup) {
+    // Closer detail framing isolating focal character/prop action (matching ep01a #07, #10, #27)
+    lockedRoomCam = true;
+    const fx = activeSpEntry ? activeSpEntry.cx : meanCharX;
+    const fz = activeSpEntry ? activeSpEntry.cz : meanCharZ;
+    camPos.set(fx + 0.18, hasHumanInShot ? 0.92 : 0.46, Math.max(0.45, fz + 1.55));
+    camLook.set(fx, hasHumanInShot ? 0.72 : 0.24, fz);
+    fov = 46;
+  } else if (!camOverride && useStandee && isKitchenSet) {
     lockedRoomCam = true;
     if (mediumTableCloseup) {
       camPos.set(0.16, 1.15, 1.78);
       camLook.set(0.12, 0.64, -1.35);
       fov = 58;
+    } else if (isDiagonal3Q) {
+      camPos.set(-0.08 + diagShiftX, 1.06, 1.92);
+      camLook.set(0.06, 0.56, -1.28);
+      fov = 55;
     } else {
-      camPos.set(-0.08 + diagShiftX, 1.18, 2.28);
+      camPos.set(-0.08, 1.18, 2.28);
       camLook.set(0.02, 0.52, -1.25);
       fov = 58;
     }
-  } else if (!camOverride && useStandee && isFoyerSet && !shotTypeUp.includes("MACRO")) {
+  } else if (!camOverride && useStandee && isFoyerSet) {
     lockedRoomCam = true;
-    camPos.set(0.0 + diagShiftX * 0.75, 1.08, 2.32);
-    camLook.set(0.0, 0.74, -1.20);
-    fov = 58;
-  } else if (
-    !camOverride &&
-    useStandee &&
-    !isKitchenSet &&
-    !isFoyerSet &&
-    !shotTypeUp.includes("PERCH") &&
-    !shotTypeUp.includes("WORMS_EYE") &&
-    !shotTypeUp.includes("MACRO") &&
-    !shotTypeUp.includes("TOP_DOWN")
-  ) {
-    // Wide living-room Master-Cam matching REF_SET_LIVING_V2 (shows full ceiling, sofa, stool, empty TV cabinet & compact ~25% humans)
+    if (isDiagonal3Q) {
+      camPos.set(0.0 + diagShiftX * 0.78, hasHumanInShot ? 1.02 : 0.72, 1.88);
+      camLook.set(0.0, hasHumanInShot ? 0.72 : 0.34, -1.25);
+      fov = 55;
+    } else {
+      camPos.set(0.0, 1.08, 2.32);
+      camLook.set(0.0, 0.74, -1.20);
+      fov = 58;
+    }
+  } else if (!camOverride && useStandee && !isLivingSet) {
+    // Balcony / Bathroom / Spa / Neighbor locked standee framing
     lockedRoomCam = true;
-    camPos.set(-0.35 + diagShiftX, 1.05, 2.45);
-    camLook.set(-0.05, 0.78, -1.15);
-    fov = 62;
-  }
-
-  // Low knee-high oak TV console framing for HIGH_ANGLE_PERCH (exposes short tapered cabinet legs on oak floor so cabinet NEVER turns tall!)
-  if (!camOverride && autoFramePortrait && charEntries.length === 1 && shotTypeUp.includes("PERCH")) {
+    if (isDiagonal3Q) {
+      camPos.set(diagShiftX * 0.8, hasHumanInShot ? 0.98 : 0.68, 1.78);
+      camLook.set(meanCharX * 0.5, hasHumanInShot ? 0.66 : 0.34, -1.35);
+      fov = 55;
+    } else {
+      camPos.set(0.0, 1.05, 2.25);
+      camLook.set(0.0, 0.68, -1.35);
+      fov = 58;
+    }
+  } else if (!camOverride && useStandee && isLivingSet) {
+    // Living-room Master-Cam vs 30-deg OTS_LOW/REACTION_CUTAWAY conversational step-in (matching ep01a #11 vs #12/#13)
     lockedRoomCam = true;
-    const ce = charEntries[0];
-    camLook.set(ce.cx + 0.02, ce.cy - 0.06, ce.cz);
-    camPos.set(ce.cx - 0.72, ce.cy + 0.22, ce.cz + 1.38);
-    fov = 52;
+    if (isDiagonal3Q) {
+      camPos.set(-0.22 + diagShiftX, hasHumanInShot ? 1.02 : 0.74, 1.82);
+      camLook.set(Math.max(-0.4, Math.min(0.45, meanCharX * 0.6 + 0.10)), hasHumanInShot ? 0.68 : 0.36, -1.22);
+      fov = 56;
+    } else {
+      camPos.set(-0.35, 1.05, 2.45);
+      camLook.set(0.14, 0.76, -1.15);
+      fov = 64;
+    }
   }
 
   const camera = new THREE.PerspectiveCamera(fov, width / height, 0.08, 40);
@@ -932,7 +1136,11 @@ window.renderShotScene = async function(payload) {
   if (
     useStandee &&
     lockedRoomCam &&
+    !isDiagonal3Q &&
     !mediumTableCloseup &&
+    !mediumConsoleCloseup &&
+    !macroPawVaseEdge &&
+    !doorCrackLight &&
     !shotTypeUp.includes("PERCH") &&
     !shotTypeUp.includes("MACRO") &&
     !shotTypeUp.includes("TOP_DOWN") &&
@@ -949,7 +1157,7 @@ window.renderShotScene = async function(payload) {
         maxY: Math.max((-pL.y + 1) / 2, (-pB.y + 1) / 2),
       };
     });
-    if (!isKitchenSet && !isFoyerSet) {
+    if (isLivingSet) {
       // Extreme bottom-right warm-oak dining-chair corner edge in Living Room (9:16 halfW ~0.31m at dz=0.95m -> outer 9%-13% corner)
       const cornerBlocked = charBoxesScreen.some((b) => b.maxX > 0.82 && b.maxY > 0.72);
       if (!cornerBlocked) {
@@ -1012,7 +1220,15 @@ window.renderShotScene = async function(payload) {
           side: THREE.DoubleSide,
         });
         const cardMesh = new THREE.Mesh(cardGeo, cardMat);
-        cardMesh.position.y = totalH / 2;
+        const isSleepingDog =
+          ch.id === "char_cau_vang" &&
+          (Boolean(ch.is_sleeping_on_floor) || /sleeps|curled asleep|sleeping/i.test(ch.physical_acting_beat || ""));
+        if (isSleepingDog) {
+          cardMesh.rotation.z = -Math.PI / 2;
+          cardMesh.position.y = Math.max(0.11, cardW * 0.46);
+        } else {
+          cardMesh.position.y = totalH / 2;
+        }
         group.add(cardMesh);
 
         // Contact ground shadow disc strictly under feet
@@ -1439,6 +1655,10 @@ async function main() {
             tabletopProps: shot.tabletop_props || null,
             floorPropPreset: shot.floor_prop_preset || null,
             mediumTableCloseup: isMediumTableCloseup,
+            mediumConsoleCloseup: Boolean(shot.medium_console_closeup),
+            macroPawVaseEdge: Boolean(shot.macro_paw_vase_edge),
+            cushionUnderConsole: Boolean(shot.cushion_under_console),
+            doorCrackLight: rz.includes("door_crack"),
           }
         );
         const startRel = `guides_3d/${shotId}_start_guide.png`;
@@ -1481,6 +1701,10 @@ async function main() {
             tabletopProps: shot.tabletop_props_end || shot.tabletop_props || null,
             floorPropPreset: shot.floor_prop_preset || null,
             mediumTableCloseup: isMediumTableCloseup,
+            mediumConsoleCloseup: Boolean(shot.medium_console_closeup),
+            macroPawVaseEdge: Boolean(shot.macro_paw_vase_edge),
+            cushionUnderConsole: Boolean(shot.cushion_under_console),
+            doorCrackLight: rz.includes("door_crack"),
           }
         );
         const endRel = `guides_3d/${shotId}_end_guide.png`;

@@ -116,6 +116,19 @@ def main() -> None:
     if phase == "videos" and args.no_stream_postproc:
         flow_base.append("--no-stream-postproc")
 
+    # Gate 0 Mandatory Pre-Flight Live Skill-Catalog Scan & Cross-Episode Quality Sync
+    _run(
+        [
+            sys.executable,
+            "scripts/sync_and_audit_skills.py",
+            "--series",
+            series_slug,
+            "--episode",
+            args.episode,
+            "--check-only" if args.dry_check else "--auto-refresh",
+        ]
+    )
+
     if args.dry_check:
         cmd = list(flow_base) + ["--dry-check"]
         if args.only:

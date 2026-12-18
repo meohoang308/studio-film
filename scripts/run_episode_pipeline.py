@@ -38,6 +38,7 @@ from scripts.media_utils import WORKSPACE_ROOT, load_studio_config
 console = Console()
 
 PIPELINE_STAGES: Tuple[str, ...] = (
+    "skills-sync",
     "story",
     "previs",
     "blockout",
@@ -168,7 +169,23 @@ def main() -> None:
         return cmd
 
     for stage in selected_stages:
-        if stage == "story":
+        if stage == "skills-sync":
+            cmd = [
+                py,
+                "scripts/sync_and_audit_skills.py",
+                "--series",
+                series_slug,
+                "--episode",
+                args.episode,
+                "--check-only" if args.dry_run else "--auto-refresh",
+            ]
+            if args.dry_run:
+                console.print(f"  [dim]🧪 [DRY-RUN] 0. skills-sync -> {' '.join(cmd)}[/dim]")
+                timings.append(("0. Gate 0 Live Series Skill-Catalog Sync (dry-run)", 0.0))
+            else:
+                timings.append(run_step("0. Gate 0 Live Series Skill-Catalog Sync", cmd))
+
+        elif stage == "story":
             cmd = [py, "scripts/audit_story_gate.py", "--series", series_slug, "--episode", args.episode]
             if args.dry_run:
                 console.print(f"  [dim]🧪 [DRY-RUN] 1. story -> {' '.join(cmd)}[/dim]")
@@ -192,7 +209,17 @@ def main() -> None:
                     timings.append(f_sk.result())
 
         elif stage == "blockout":
-            cmd = ["node", "scripts/render_3d_layout.mjs", "--series", series_slug, "--episode", args.episode]
+            cmd = [
+                "node",
+                "scripts/render_3d_layout.mjs",
+                "--series",
+                series_slug,
+                "--episode",
+                args.episode,
+                "--mode",
+                "standee",
+                "--preview-sheet",
+            ]
             if args.dry_run:
                 console.print(f"  [dim]🧪 [DRY-RUN] 3. blockout -> {' '.join(cmd)}[/dim]")
                 timings.append(("3. Three.js 3D Blockout (dry-run)", 0.0))

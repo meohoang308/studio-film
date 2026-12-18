@@ -2164,6 +2164,8 @@ async function attachIngredientChip(page, chipName, useFramesStartSlot = false) 
   await dismissOverlays(page);
 }
 
+const SESSION_SEEN_VIDEO_SHA1 = new Map();
+
 function validateSavedMp4Integrity(mp4Path, job = null) {
   if (!fs.existsSync(mp4Path)) return "File does not exist after download";
   const st = fs.statSync(mp4Path);
@@ -2183,17 +2185,24 @@ function validateSavedMp4Integrity(mp4Path, job = null) {
   if (head.subarray(4, 8).toString("ascii") !== "ftyp") {
     return `Downloaded file lacks valid ISO MP4 'ftyp' header (got ${head.subarray(4, 8).toString("hex")})`;
   }
+  let currentSha = null;
+  const selfBase = path.basename(mp4Path);
   try {
-    const sha = crypto.createHash("sha1").update(fs.readFileSync(mp4Path)).digest("hex");
+    currentSha = crypto.createHash("sha1").update(fs.readFileSync(mp4Path)).digest("hex");
     const parentDir = path.dirname(mp4Path);
-    const selfBase = path.basename(mp4Path);
     for (const f of fs.readdirSync(parentDir)) {
-      if (f === selfBase || !f.endsWith("_raw.mp4")) continue;
+      if (!f.endsWith("_raw.mp4")) continue;
+      if (f === selfBase) continue;
       const otherPath = path.join(parentDir, f);
       const otherSha = crypto.createHash("sha1").update(fs.readFileSync(otherPath)).digest("hex");
-      if (otherSha === sha) {
-        return `[DUPLICATE VIDEO GUARD] Downloaded MP4 matches existing ${f} (sha1=${sha.slice(0, 12)}) — refusing duplicate save!`;
+      SESSION_SEEN_VIDEO_SHA1.set(otherSha, f);
+      if (otherSha === currentSha) {
+        return `[DUPLICATE VIDEO GUARD] Downloaded MP4 matches existing ${f} (sha1=${currentSha.slice(0, 12)}) — refusing duplicate save!`;
       }
+    }
+    const prevOwner = SESSION_SEEN_VIDEO_SHA1.get(currentSha);
+    if (prevOwner && prevOwner !== selfBase) {
+      return `[DUPLICATE VIDEO GUARD] Downloaded MP4 matches previously seen ${prevOwner} in this session (sha1=${currentSha.slice(0, 12)}) — refusing duplicate save!`;
     }
   } catch {}
   if (mp4Path.endsWith("_raw.mp4")) {
@@ -2254,6 +2263,9 @@ function validateSavedMp4Integrity(mp4Path, job = null) {
         }
       }
     } catch {}
+  }
+  if (currentSha) {
+    SESSION_SEEN_VIDEO_SHA1.set(currentSha, selfBase);
   }
   return null;
 }
@@ -2316,7 +2328,7 @@ async function waitForDownloadedImageFallback(dirs, dlStartMs, destFile) {
   return true;
 }
 
-async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase, workerDlDir = null, optCfg = {}, jobMeta = {}) {
+async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile, phase, workerDlDir = null, optCfg = {}, jobMeta = {}, seenMediaUrls = null) {
   let curTargetSrc = newAsbSrc;
   // Hover the target card first so Flow reveals its own 'Tuỳ chọn khác'/'More options' button (prevents sibling-card fallback!)
   const clickCardMoreBtnDom = async (targetUrl = curTargetSrc) => {
@@ -2787,8 +2799,46 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       console.warn(`    ⚠ Download attempt ${attempt}/3 warning: ${errMsg}`);
       await dismissOverlays(page);
       if (/DUPLICATE VIDEO GUARD|WRONG CARD GUARD/i.test(errMsg)) {
-        curTargetSrc = null;
+        if (seenMediaUrls && curTargetSrc) {
+          seenMediaUrls.add(String(curTargetSrc).split("?")[0]);
+        }
+        await page.mouse.move(2, 2).catch(() => {});
         await sleep(15000);
+        // Re-detect genuinely new top-leftmost portrait video card not in seenMediaUrls
+        const nextTop = await page.evaluate((knownArr) => {
+          window.scrollTo(0, 0);
+          const sc = document.querySelector(".cdk-virtual-scrollable.page-container");
+          if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
+          const base = (u) => String(u || "").split("?")[0];
+          const known = new Set(knownArr.map(base));
+          const badges = Array.from(document.querySelectorAll("*")).filter(
+            (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
+          );
+          const cards = [];
+          for (const b of badges) {
+            let cur = b;
+            for (let d = 0; d < 10 && cur; d++) {
+              const imgs = cur.querySelectorAll('img[src*="/asb/"]');
+              const vids = cur.querySelectorAll("video");
+              if (imgs.length + vids.length > 1) break;
+              if (imgs.length === 1 || vids.length === 1) {
+                if ((cur.innerText || "").includes("VOICE_")) break;
+                const m = imgs[0] || vids[0];
+                const r = m.getBoundingClientRect();
+                const src = m.currentSrc || m.src || m.poster || "";
+                if (src && r.height > r.width * 1.1 && r.height > 100) {
+                  cards.push({ src, top: r.top, left: r.left });
+                }
+                break;
+              }
+              cur = cur.parentElement;
+            }
+          }
+          cards.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
+          const top = cards[0];
+          return top && !known.has(base(top.src)) ? top.src : null;
+        }, seenMediaUrls ? Array.from(seenMediaUrls) : []).catch(() => null);
+        curTargetSrc = nextTop;
       } else {
         await sleep(1200);
       }
@@ -2803,6 +2853,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   const separateWindow = Boolean(lockOpts.separateWindow);
   const cdpSess = lockOpts.cdpSess || null;
   const uploadedRegistry = lockOpts.uploadedRegistry || null;
+  const seenMediaUrls = lockOpts.seenMediaUrls || new Set();
   const rawChips = lockOpts.rawChips || null;
   const seriesDir = lockOpts.seriesDir || null;
   const epDir = lockOpts.epDir || null;
@@ -2890,65 +2941,74 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     await sleep(2500);
 
     // Move mouse away from grid & force scroll to top AFTER chip upload+attach & prompt entry so hover doesn't swap cards!
-    await page.mouse.move(8, 8).catch(() => {});
-    await sleep(450);
+    await page.mouse.move(2, 2).catch(() => {});
+    await sleep(600);
     await page.evaluate(() => {
       window.scrollTo(0, 0);
       document.querySelectorAll("*").forEach((el) => {
         if (el.scrollTop > 0) el.scrollTop = 0;
       });
     });
-    await page.mouse.move(10, 10).catch(() => {});
-    await sleep(400);
+    await page.mouse.move(2, 2).catch(() => {});
+    await sleep(1000);
 
-    // Snapshot ALL matching media URLs + portrait video card count right BEFORE clicking Generate
+    // Snapshot ALL matching media URLs + hover-independent portrait video card count right BEFORE clicking Generate
     await page.evaluate(() => {
       window.scrollTo(0, 0);
       const sc = document.querySelector(".cdk-virtual-scrollable.page-container");
       if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
     });
-    await sleep(600);
+    await sleep(500);
     const baseSnapshot = await page.evaluate((isVid) => {
       const base = (u) => String(u || "").split("?")[0];
+      const urls = new Set();
+      for (const i of document.querySelectorAll('img[src*="/asb/"]')) {
+        const s = base(i.src);
+        if (s) urls.add(s);
+      }
       if (!isVid) {
         return {
-          urls: Array.from(document.querySelectorAll('img[src*="/asb/"]')).map((i) => base(i.src)).filter(Boolean),
+          urls: Array.from(urls),
           portraitVideoCount: 0,
         };
       }
-      const urls = [];
       for (const v of document.querySelectorAll("video")) {
-        const s = base(v.currentSrc || v.src || v.poster || "");
-        if (s) urls.push(s);
+        for (const cand of [v.currentSrc, v.src, v.poster]) {
+          const s = base(cand || "");
+          if (s) urls.add(s);
+        }
       }
+      // Hover-independent portrait video card count (does NOT rely on hover-only 'Tuỳ chọn khác' button!)
       const playBadges = Array.from(document.querySelectorAll("*")).filter(
         (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
       );
+      const seenCardNodes = new Set();
       let portraitVideoCount = 0;
       for (const badge of playBadges) {
         let cur = badge;
-        let matchedCard = null;
         for (let d = 0; d < 10 && cur; d++) {
-          const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
-          if (m > 1) break;
-          const img = cur.querySelector('img[src*="/asb/"]');
-          const vid = cur.querySelector("video");
-          if (img?.src) urls.push(base(img.src));
-          if (vid) {
-            const vs = base(vid.currentSrc || vid.src || vid.poster || "");
-            if (vs) urls.push(vs);
+          const imgs = cur.querySelectorAll('img[src*="/asb/"]');
+          const vids = cur.querySelectorAll("video");
+          if (imgs.length + vids.length > 1) break;
+          if (imgs.length === 1 || vids.length === 1) {
+            if (!seenCardNodes.has(cur) && !(cur.innerText || "").includes("VOICE_")) {
+              seenCardNodes.add(cur);
+              const m = imgs[0] || vids[0];
+              const mr = m.getBoundingClientRect();
+              if (mr.height > mr.width * 1.1 && mr.height > 100) {
+                portraitVideoCount++;
+              }
+            }
+            break;
           }
-          if (m === 1 || img || vid) matchedCard = cur;
-          if (m === 1) break;
           cur = cur.parentElement;
         }
-        if (matchedCard && !(matchedCard.innerText || "").includes("VOICE_")) {
-          const mr = (matchedCard.querySelector("video") || matchedCard.querySelector('img[src*="/asb/"]') || matchedCard).getBoundingClientRect();
-          if (mr.height > mr.width * 1.1) portraitVideoCount++;
-        }
       }
-      return { urls, portraitVideoCount };
+      return { urls: Array.from(urls), portraitVideoCount };
     }, phase === "videos");
+    for (const u of baseSnapshot.urls) {
+      seenMediaUrls.add(u);
+    }
     const snapRejectCount = await page.evaluate(() => {
       const txt = document.body?.innerText || "";
       return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
@@ -2986,7 +3046,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     }
 
     return {
-      prevAsbUrls: new Set(baseSnapshot.urls),
+      prevAsbUrls: new Set(seenMediaUrls),
       prevPortraitVideoCount: baseSnapshot.portraitVideoCount || 0,
       prevRejectCount: snapRejectCount,
     };
@@ -3033,50 +3093,49 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
           const playBadgesAll = Array.from(document.querySelectorAll("*")).filter(
             (n) => n.childElementCount === 0 && (n.innerText || "").trim() === "play_circle"
           );
-          let curPortraitCount = 0;
+          const portraitCards = [];
+          const seenCardNodes = new Set();
           for (const badge of playBadgesAll) {
             let cur = badge;
-            let card = null;
             for (let d = 0; d < 10 && cur; d++) {
-              const m = cur.querySelectorAll?.('button[aria-label="Tuỳ chọn khác"], button[aria-label="More options"]')?.length || 0;
-              if (m > 1) break;
-              if (m === 1) { card = cur; break; }
-              cur = cur.parentElement;
-            }
-            if (!card || (card.innerText || "").includes("VOICE_")) continue;
-            const mr = (card.querySelector("video") || card.querySelector('img[src*="/asb/"]') || card).getBoundingClientRect();
-            if (mr.height > mr.width * 1.1) curPortraitCount++;
-          }
-
-          const imgCands = [];
-          if (curPortraitCount > basePortraitCount) {
-            for (const v of document.querySelectorAll("video")) {
-              if (isVoiceCard(v)) continue;
-              const src = v.currentSrc || v.src || v.poster || "";
-              const rect = v.getBoundingClientRect();
-              if (src && !known.has(base(src)) && rect && rect.width > 60 && rect.top >= 0 && rect.top < 360) {
-                imgCands.push({ src, top: rect.top, left: rect.left });
-              }
-            }
-          }
-          for (const badge of playBadgesAll) {
-            let cur = badge;
-            for (let d = 0; d < 8 && cur; d++) {
-              if (cur.querySelectorAll('img[src*="/asb/"]').length > 1) break;
-              const img = cur.querySelector('img[src*="/asb/"]');
-              if (img && img.src && img.src.includes("/asb/") && !known.has(base(img.src)) && img.complete && img.naturalWidth > 140 && !isVoiceCard(img)) {
-                const rect = img.getBoundingClientRect();
-                if (curPortraitCount > basePortraitCount || (rect && rect.top < 360)) {
-                  imgCands.push({ src: img.src, top: rect.top, left: rect.left });
+              const imgs = cur.querySelectorAll('img[src*="/asb/"]');
+              const vids = cur.querySelectorAll("video");
+              if (imgs.length + vids.length > 1) break;
+              if (imgs.length === 1 || vids.length === 1) {
+                if (!seenCardNodes.has(cur) && !isVoiceCard(cur) && !(cur.innerText || "").includes("VOICE_")) {
+                  seenCardNodes.add(cur);
+                  const m = imgs[0] || vids[0];
+                  const mr = m.getBoundingClientRect();
+                  const isReadyImg = m.tagName !== "IMG" || (m.complete && m.naturalWidth > 140);
+                  const src = m.tagName === "IMG" ? (m.src || "") : (m.currentSrc || m.src || m.poster || "");
+                  if (mr.height > mr.width * 1.1 && mr.height > 100) {
+                    portraitCards.push({
+                      src,
+                      isReadyImg,
+                      top: mr.top,
+                      left: mr.left,
+                    });
+                  }
                 }
                 break;
               }
               cur = cur.parentElement;
             }
           }
-          if (imgCands.length > 0) {
-            imgCands.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
-            return { foundSrc: imgCands[0].src, rejected: false };
+          const curPortraitCount = portraitCards.length;
+          if (portraitCards.length > 0) {
+            portraitCards.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
+            // Strictly inspect Slot #0 (top-leftmost generated video card) so unhovering Card #1 at left>=400 NEVER triggers false detection!
+            const topCard = portraitCards[0];
+            const isSlotZero = topCard.left < 340;
+            if (
+              topCard.src &&
+              topCard.isReadyImg &&
+              !known.has(base(topCard.src)) &&
+              (curPortraitCount > basePortraitCount || isSlotZero)
+            ) {
+              return { foundSrc: topCard.src, rejected: false };
+            }
           }
         } else {
           const imgs = Array.from(document.querySelectorAll('img[src*="/asb/"]'));
@@ -3160,6 +3219,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
         }
       }
       newAsbSrc = pollState.foundSrc;
+      seenMediaUrls.add(String(newAsbSrc).split("?")[0]);
       await sleep(1000);
       break;
     }
@@ -3189,7 +3249,23 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
         })
         .catch(() => {});
     }
-    await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir, optCfg, job);
+    await renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTarget, destFile, phase, workerDlDir, optCfg, job, seenMediaUrls);
+    // Move mouse away immediately after download and record all current /asb/ + video URLs so hover-back never triggers false new card!
+    await page.mouse.move(2, 2).catch(() => {});
+    const postUrls = await page.evaluate(() => {
+      const base = (u) => String(u || "").split("?")[0];
+      const out = [];
+      for (const i of document.querySelectorAll('img[src*="/asb/"]')) {
+        if (i.src) out.push(base(i.src));
+      }
+      for (const v of document.querySelectorAll("video")) {
+        for (const c of [v.currentSrc, v.src, v.poster]) {
+          if (c) out.push(base(c));
+        }
+      }
+      return out;
+    }).catch(() => []);
+    for (const u of postUrls) seenMediaUrls.add(u);
   });
   const sizeKb = Math.round(fs.statSync(destFile).size / 1024);
   console.log(`  ✔ [${job.shotId}] Saved (${sizeKb} KB) -> ${path.relative(WORKSPACE_ROOT, destFile)}`);
@@ -3202,6 +3278,33 @@ async function main() {
   const seriesDir = path.join(WORKSPACE_ROOT, "series", seriesSlug);
   const epDir = path.join(seriesDir, "episodes", cli.episode);
   const manifestPath = path.join(epDir, "flow_batches", "flow_zero_token_manifest.json");
+
+  // Gate 0 Mandatory Pre-Flight Live Skill-Catalog Scan & Cross-Episode Quality Sync
+  if (studioCfg.director_and_grid_defaults?.mandatory_pre_render_skill_sync !== false) {
+    const syncArgs = [
+      "run",
+      "python",
+      "scripts/sync_and_audit_skills.py",
+      "--series",
+      seriesSlug,
+      "--episode",
+      cli.episode,
+      cli.dryCheck ? "--check-only" : "--auto-refresh",
+      "--quiet",
+    ];
+    const syncRes = spawnSync("uv", syncArgs, {
+      cwd: WORKSPACE_ROOT,
+      encoding: "utf8",
+    });
+    const syncOut = `${syncRes.stdout || ""}\n${syncRes.stderr || ""}`.trim();
+    if (syncRes.status !== 0) {
+      console.error(`✘ [SKILL-SYNC GATE BLOCKED] Episode '${cli.episode}' failed latest skill sync:\n${syncOut}`);
+      process.exit(1);
+    }
+    if (syncOut) {
+      console.log(`🔄 [SKILL-SYNC GATE] ${syncOut.split(/\r?\n/).pop()}`);
+    }
+  }
 
   if (!fs.existsSync(manifestPath)) {
     console.error(`✘ Manifest not found at ${manifestPath}. Run export_flow_dom_macros.py first.`);
@@ -3601,6 +3704,7 @@ async function main() {
             dlDir: workerDlDir,
             projectUrl: slot.projectUrl,
             uploadedRegistry: new Map(),
+            seenMediaUrls: new Set(),
           });
           console.log(
             `🔌 [${wid}] Ready on ${endpoint} -> ${slot.projectUrl} (0 LLM tokens, multi-project mode, window=${slot.separateWindow ? "SEPARATE" : "TAB"})`
@@ -3699,6 +3803,7 @@ async function main() {
         dlDir: workerDlDir,
         projectUrl: targetProjUrl || projectUrl,
         uploadedRegistry: new Map(),
+        seenMediaUrls: new Set(),
       });
     } catch (err) {
       if (String(err?.message || err).includes("[GUARDRAIL STOP]")) {
@@ -3962,6 +4067,7 @@ async function main() {
               separateWindow: Boolean(worker.separateWindow),
               cdpSess: worker.cdpSess || null,
               uploadedRegistry: worker.uploadedRegistry,
+              seenMediaUrls: worker.seenMediaUrls,
               rawChips: runJob.chips || [],
               seriesDir,
               epDir,

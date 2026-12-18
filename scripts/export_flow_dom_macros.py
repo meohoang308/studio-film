@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from rich.console import Console
 
 from scripts.media_utils import get_episode_dir, load_studio_config
+from scripts.sync_and_audit_skills import compute_skills_catalog_snapshot
 
 console = Console()
 
@@ -212,6 +213,17 @@ def select_cinematic_bridge_transitions(
                 "camera glides smoothly in one continuous 3D miniature dolly push/pull transition between the wide room staging "
                 "and the focused hero detail with natural shallow-to-deep miniature depth-of-field parallax"
             )
+        elif (
+            prev_room == cur_room
+            and (prev_type in ("TWO_TIER_ENSEMBLE", "STANDARD_WIDE")) != (cur_type in ("TWO_TIER_ENSEMBLE", "STANDARD_WIDE"))
+            and (prev_type in ("OTS_LOW", "WORMS_EYE_LOW") or cur_type in ("OTS_LOW", "WORMS_EYE_LOW"))
+        ):
+            prio = 70
+            btype = "DIAGONAL_DOLLY_BRIDGE"
+            motion_desc = (
+                "camera glides smoothly in one continuous 3D miniature diagonal dolly move across the room floor "
+                "between the wide ensemble framing and the 30-degree conversational angle with rich 3-layer miniature parallax"
+            )
 
         if prio > 0:
             # Universal 03i Anti-Character-Drop Guard: never auto-bridge same-room shots if an active foreground character
@@ -279,6 +291,32 @@ def export_macros(
     sb_path = ep_dir / "compiled_storyboard.json"
     sb = json.loads(sb_path.read_text(encoding="utf-8"))
     lot_size = int(cfg.get("low_token_browser_rules", {}).get("shots_per_subagent_lot", 8))
+
+    # Mandatory Series-Wide 3D Standee Blockout Pre-Flight Gate
+    if use_3d_layout_guide:
+        guides_dir = ep_dir / "guides_3d"
+        missing_guides = [
+            s["shot_id"]
+            for s in sb.get("shots", [])
+            if not (guides_dir / f"{s['shot_id']}_start_guide.png").exists()
+        ]
+        if missing_guides:
+            raise RuntimeError(
+                f"[3D-BLOCKOUT-GATE FAIL] Episode '{episode_id}' is missing {len(missing_guides)} mandatory 9:16 3D Standee guide(s): "
+                f"{missing_guides[:6]}{'...' if len(missing_guides) > 6 else ''}. "
+                f"Run: node scripts/render_3d_layout.mjs --series {series_slug} --episode {episode_id} --mode standee --preview-sheet"
+            )
+        if sb.get("shots"):
+            first_guide = guides_dir / f"{sb['shots'][0]['shot_id']}_start_guide.png"
+            from PIL import Image
+
+            with Image.open(first_guide) as im:
+                gw, gh = im.size
+            if gw >= gh:
+                raise RuntimeError(
+                    f"[3D-BLOCKOUT-GATE FAIL] Episode '{episode_id}' 3D guide '{first_guide.name}' is landscape ({gw}x{gh}) instead of 9:16 portrait! "
+                    f"Re-run: node scripts/render_3d_layout.mjs --series {series_slug} --episode {episode_id} --mode standee --preview-sheet"
+                )
 
     out_dir = ep_dir / "flow_batches"
     if not dry_run:
@@ -414,7 +452,7 @@ def export_macros(
         has_cau_vang = any(c["id"] == "char_cau_vang" for c in shot["characters_left_to_right"])
         expects_lying_dog = bool(re.search(r"pancake|belly-down|sprawling|lying\s+flat|sleeping|curled\s+up|asleep|nằm\s+bẹp", f"{raw_act_low} {p1_prompt}", re.I))
 
-        if not has_pets:
+        if has_humans and not has_pets:
             p1_prompt = re.sub(r"while tiny bipedal clay pets[^.]*\.", ".", p1_prompt, flags=re.I)
             p1_prompt = re.sub(r"Accompanying house-pet[^.]*\.", "", p1_prompt, flags=re.I)
             p1_prompt = re.sub(r"CANONICAL PET SCALE LOCK[^.]*\.", "", p1_prompt, flags=re.I)
@@ -443,7 +481,15 @@ def export_macros(
                 "STRICTLY ZERO intact whole vase, ZERO unshattered round pot or jar body remaining anywhere on the floor or cabinet!"
             )
 
-        if has_3d_start:
+        if has_3d_start and bool(shot.get("anchor_edit_prompt")):
+            if bool(shot.get("attach_3d_guide_with_anchor")):
+                guide_chip = f"GUIDE_{sid}"
+                p1_chips = ([guide_chip] + [c for c in p1_chips if c != guide_chip])[:6]
+                p1_prompt = (
+                    f"3D SPATIAL LAYOUT LOCK: strictly follow the camera framing, single-cabinet room architecture, "
+                    f"and character scale/positions of @{guide_chip}! "
+                ) + p1_prompt
+        elif has_3d_start:
             guide_chip = f"GUIDE_{sid}"
             if shot_type_up == "HIGH_ANGLE_PERCH":
                 # Sole spatial anchor for TV shelf perch shots: exclude wide REF_SET_* to avoid conflicting room/duplicate cabinet!
@@ -469,6 +515,8 @@ def export_macros(
                 )
             else:
                 base_chips = [c for c in p1_chips if c != guide_chip]
+                if len(base_chips) >= 6 and any(c.startswith("KF_") or c.startswith("V3KF_") for c in base_chips):
+                    base_chips = [c for c in base_chips if not c.startswith("REF_SET_")]
                 p1_chips = ([guide_chip] + base_chips)[:6]
                 perch_prefix = ""
 
@@ -786,9 +834,13 @@ def export_macros(
         "solo_reasons": solo_reasons,
     }
 
+    skills_snap = compute_skills_catalog_snapshot(series_slug)
     manifest = {
         "series_slug": series_slug,
         "episode_id": episode_id,
+        "skills_catalog_sha256": skills_snap["skills_catalog_sha256"],
+        "shared_skills_applied": [s["name"] for s in skills_snap["shared_skills"]],
+        "series_skills_applied": [s["name"] for s in skills_snap["series_skills"]],
         "default_video_mode": resolved_video_mode,
         "total_shots": total_shots,
         "use_3d_layout_guide": use_3d_layout_guide,
@@ -857,15 +909,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Export Zero-Token & Omni-Credit-Optimized Google Flow Batch Manifests")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
-    parser.add_argument("--use-3d-layout-guide", action="store_true", help="Attach 3D Metric Standee guides (Combo A+B) to Phase 1/2 jobs")
+    parser.add_argument("--use-3d-layout-guide", action="store_true", default=None, help="Attach 3D Metric Standee guides (Combo A+B) to Phase 1/2 jobs (ON by default via studio.config.json)")
+    parser.add_argument("--no-3d-layout-guide", action="store_true", help="Disable default 3D Metric Standee guide attachment")
     parser.add_argument("--video-mode", choices=["frames", "ingredients", "auto"], default=None, help="Override Phase 2 Flow video mode (default from studio.config.json: frames)")
     parser.add_argument("--dry-run", action="store_true", help="Print export plan without modifying episode JSON files")
     args = parser.parse_args()
     cfg = load_studio_config(args.series)
+    default_3d = bool(cfg.get("director_and_grid_defaults", {}).get("enforce_3d_layout_guides_all_episodes", True))
+    resolved_3d = False if args.no_3d_layout_guide else (True if args.use_3d_layout_guide else default_3d)
     mp = export_macros(
         cfg["active_series"],
         args.episode,
-        use_3d_layout_guide=args.use_3d_layout_guide,
+        use_3d_layout_guide=resolved_3d,
         dry_run=args.dry_run,
         video_mode=args.video_mode,
     )

@@ -1,0 +1,1384 @@
+{
+  "ep02_sc01_sh01": {
+    "shot_id": "ep02_sc01_sh01",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "3e17311f904f8966",
+    "trimmed_mp4_sha1": "bc40435e900f9ac9",
+    "vocal_mp3_sha1": "59b93576a976b89e",
+    "trim_start": 0.47,
+    "spoken_dur": 7.045,
+    "keep_vid_dur": 7.285,
+    "word_timings": [
+      {
+        "word": "Ối",
+        "start_sec": 0.085,
+        "end_sec": 0.307
+      },
+      {
+        "word": "mẹ",
+        "start_sec": 0.277,
+        "end_sec": 0.566
+      },
+      {
+        "word": "ơi",
+        "start_sec": 0.536,
+        "end_sec": 0.782
+      },
+      {
+        "word": "gián",
+        "start_sec": 0.752,
+        "end_sec": 1.045
+      },
+      {
+        "word": "chung",
+        "start_sec": 1.385,
+        "end_sec": 1.733
+      },
+      {
+        "word": "cư",
+        "start_sec": 1.703,
+        "end_sec": 2.01
+      },
+      {
+        "word": "biết",
+        "start_sec": 1.98,
+        "end_sec": 2.333
+      },
+      {
+        "word": "bay",
+        "start_sec": 2.303,
+        "end_sec": 2.585
+      },
+      {
+        "word": "thật!",
+        "start_sec": 2.555,
+        "end_sec": 2.805
+      },
+      {
+        "word": "Cứu",
+        "start_sec": 3.685,
+        "end_sec": 4.095
+      },
+      {
+        "word": "thái",
+        "start_sec": 4.065,
+        "end_sec": 4.542
+      },
+      {
+        "word": "tử",
+        "start_sec": 4.512,
+        "end_sec": 4.999
+      },
+      {
+        "word": "với",
+        "start_sec": 4.969,
+        "end_sec": 5.306
+      },
+      {
+        "word": "con",
+        "start_sec": 5.276,
+        "end_sec": 5.605
+      },
+      {
+        "word": "Sen",
+        "start_sec": 5.575,
+        "end_sec": 5.945
+      },
+      {
+        "word": "ơi!",
+        "start_sec": 6.405,
+        "end_sec": 6.545
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small-cpu-stream",
+      "asr_text": "Ôi mẹ ơi, rán chung cựu biết bay thật. Kiếu thái từ với con xe nơi.",
+      "word_overlap": 0.6,
+      "len_ratio": 1.0,
+      "expected_words": 16,
+      "asr_words": 16,
+      "speech_start_sec": 0.13,
+      "speech_end_sec": 6.56,
+      "asr_pass": false,
+      "asr_warnings": [
+        "low_word_overlap:0.60<0.72"
+      ]
+    },
+    "metrics": {
+      "video_path": "ep02_sc01_sh01_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 4.23,
+      "internal_drift_mae": 4.13,
+      "max_025s_jump_mae": 3.83,
+      "f0_mae": 3.54,
+      "f0_dsat": 0.6,
+      "f0_dval": 1.2,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 4.13,
+      "video_mean_sat": 126.8,
+      "video_mean_val": 159.2,
+      "video_black_p05": 71.0,
+      "video_wood_sat": 160.0,
+      "video_wood_val": 154.0,
+      "video_warmth_rb": 73.8,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 34.8,
+      "muop_bbox_h_ratio": 0.233,
+      "dog_bbox_h_ratio": 0.337,
+      "video_muop_max_ar": 0.95,
+      "muop_height_growth": 1.11,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 0,
+        "silence_ratio": 0.0,
+        "active_speech_sec": 8.0
+      }
+    },
+    "updated_at": 1797556778.2301004
+  },
+  "ep02_sc01_sh01b": {
+    "shot_id": "ep02_sc01_sh01b",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "2fbac8cefe988552",
+    "trimmed_mp4_sha1": "9b71109a473496a3",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc01_sh01b_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 3.56,
+      "internal_drift_mae": 3.56,
+      "max_025s_jump_mae": 2.49,
+      "f0_mae": 3.66,
+      "f0_dsat": 1.9,
+      "f0_dval": 0.2,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "video_mean_sat": 118.1,
+      "video_mean_val": 161.5,
+      "video_black_p05": 74.0,
+      "video_wood_sat": 156.0,
+      "video_wood_val": 159.0,
+      "video_warmth_rb": 69.6,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 42.3,
+      "muop_bbox_h_ratio": 0.065,
+      "dog_bbox_h_ratio": 0.216,
+      "video_muop_max_ar": 4.5,
+      "muop_height_growth": 1.0
+    },
+    "updated_at": 1797556861.482708
+  },
+  "ep02_sc02_sh06": {
+    "shot_id": "ep02_sc02_sh06",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "61219c00c34e882a",
+    "trimmed_mp4_sha1": "c219e280142ed117",
+    "vocal_mp3_sha1": "1cba2bfccba349c7",
+    "trim_start": 0.89,
+    "spoken_dur": 6.09,
+    "keep_vid_dur": 6.33,
+    "word_timings": [
+      {
+        "word": "Duyệt",
+        "start_sec": 0.095,
+        "end_sec": 0.435
+      },
+      {
+        "word": "luôn",
+        "start_sec": 0.405,
+        "end_sec": 0.692
+      },
+      {
+        "word": "mẹ",
+        "start_sec": 0.662,
+        "end_sec": 0.891
+      },
+      {
+        "word": "ơi!",
+        "start_sec": 0.861,
+        "end_sec": 1.095
+      },
+      {
+        "word": "Tối",
+        "start_sec": 1.505,
+        "end_sec": 1.718
+      },
+      {
+        "word": "nay",
+        "start_sec": 1.688,
+        "end_sec": 1.915
+      },
+      {
+        "word": "Vàng",
+        "start_sec": 1.885,
+        "end_sec": 2.193
+      },
+      {
+        "word": "nằm",
+        "start_sec": 2.163,
+        "end_sec": 2.461
+      },
+      {
+        "word": "đệm",
+        "start_sec": 2.431,
+        "end_sec": 2.707
+      },
+      {
+        "word": "lông",
+        "start_sec": 2.677,
+        "end_sec": 2.935
+      },
+      {
+        "word": "cừu,",
+        "start_sec": 3.015,
+        "end_sec": 3.355
+      },
+      {
+        "word": "còn",
+        "start_sec": 3.755,
+        "end_sec": 3.99
+      },
+      {
+        "word": "Mướp",
+        "start_sec": 3.96,
+        "end_sec": 4.165
+      },
+      {
+        "word": "ra",
+        "start_sec": 4.275,
+        "end_sec": 4.506
+      },
+      {
+        "word": "thảm",
+        "start_sec": 4.476,
+        "end_sec": 4.822
+      },
+      {
+        "word": "gai",
+        "start_sec": 4.792,
+        "end_sec": 4.987
+      },
+      {
+        "word": "nhịn",
+        "start_sec": 4.957,
+        "end_sec": 5.235
+      },
+      {
+        "word": "súp",
+        "start_sec": 5.345,
+        "end_sec": 5.455
+      },
+      {
+        "word": "thưởng!",
+        "start_sec": 5.555,
+        "end_sec": 5.925
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small-cpu-stream",
+      "asr_text": "Diệt luôn mẹ ơi, tối nay vàng nằm đệm lông cựu, còn mướp ra thảm gai nhịn xúc thưởng.",
+      "word_overlap": 0.84,
+      "len_ratio": 1.0,
+      "expected_words": 19,
+      "asr_words": 19,
+      "speech_start_sec": 0.14,
+      "speech_end_sec": 5.95,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc02_sh06_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 5.36,
+      "internal_drift_mae": 5.36,
+      "max_025s_jump_mae": 3.43,
+      "f0_mae": 3.82,
+      "f0_dsat": 0.9,
+      "f0_dval": 0.7,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 5.36,
+      "video_mean_sat": 130.4,
+      "video_mean_val": 159.9,
+      "video_black_p05": 68.0,
+      "video_wood_sat": 167.0,
+      "video_wood_val": 155.0,
+      "video_warmth_rb": 76.0,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 29.8,
+      "muop_bbox_h_ratio": 0.233,
+      "dog_bbox_h_ratio": 0.341,
+      "video_muop_max_ar": 0.95,
+      "muop_height_growth": 1.07,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.9,
+        "silence_ratio": 0.363,
+        "active_speech_sec": 5.1
+      }
+    },
+    "updated_at": 1797557261.2140718
+  },
+  "ep02_sc01_sh04": {
+    "shot_id": "ep02_sc01_sh04",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "d40cab761b912efd",
+    "trimmed_mp4_sha1": "91b33906ce2d7127",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc01_sh04_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 3.88,
+      "internal_drift_mae": 3.88,
+      "max_025s_jump_mae": 2.35,
+      "f0_mae": 3.63,
+      "f0_dsat": 1.0,
+      "f0_dval": 1.1,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "video_mean_sat": 120.1,
+      "video_mean_val": 161.6,
+      "video_black_p05": 75.0,
+      "video_wood_sat": 157.0,
+      "video_wood_val": 160.0,
+      "video_warmth_rb": 70.6,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 37.3,
+      "muop_bbox_h_ratio": 0.071,
+      "dog_bbox_h_ratio": 0.167,
+      "video_muop_max_ar": 1.28,
+      "muop_height_growth": 1.08
+    },
+    "updated_at": 1797557297.3730917
+  },
+  "ep02_sc01_sh05": {
+    "shot_id": "ep02_sc01_sh05",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "75fec0ea521e9f8b",
+    "trimmed_mp4_sha1": "8774ed7ebe795996",
+    "vocal_mp3_sha1": "514b2525e28b748c",
+    "trim_start": 1.14,
+    "spoken_dur": 6.68,
+    "keep_vid_dur": 6.86,
+    "word_timings": [
+      {
+        "word": "Báo",
+        "start_sec": 0.085,
+        "end_sec": 0.387
+      },
+      {
+        "word": "cáo",
+        "start_sec": 0.357,
+        "end_sec": 0.611
+      },
+      {
+        "word": "hai",
+        "start_sec": 0.581,
+        "end_sec": 0.855
+      },
+      {
+        "word": "bà",
+        "start_sec": 0.825,
+        "end_sec": 1.116
+      },
+      {
+        "word": "chủ,",
+        "start_sec": 1.086,
+        "end_sec": 1.315
+      },
+      {
+        "word": "cháu",
+        "start_sec": 1.715,
+        "end_sec": 2.005
+      },
+      {
+        "word": "mượn",
+        "start_sec": 1.975,
+        "end_sec": 2.313
+      },
+      {
+        "word": "tạm",
+        "start_sec": 2.283,
+        "end_sec": 2.65
+      },
+      {
+        "word": "dép",
+        "start_sec": 2.62,
+        "end_sec": 2.82
+      },
+      {
+        "word": "tổ",
+        "start_sec": 2.79,
+        "end_sec": 3.025
+      },
+      {
+        "word": "ong",
+        "start_sec": 3.295,
+        "end_sec": 3.585
+      },
+      {
+        "word": "chốt",
+        "start_sec": 3.555,
+        "end_sec": 3.836
+      },
+      {
+        "word": "gọn",
+        "start_sec": 3.806,
+        "end_sec": 4.153
+      },
+      {
+        "word": "quân",
+        "start_sec": 4.123,
+        "end_sec": 4.355
+      },
+      {
+        "word": "địch",
+        "start_sec": 4.445,
+        "end_sec": 4.747
+      },
+      {
+        "word": "ở",
+        "start_sec": 4.717,
+        "end_sec": 4.975
+      },
+      {
+        "word": "góc",
+        "start_sec": 5.525,
+        "end_sec": 5.825
+      },
+      {
+        "word": "tủ",
+        "start_sec": 5.795,
+        "end_sec": 6.051
+      },
+      {
+        "word": "rồi",
+        "start_sec": 6.021,
+        "end_sec": 6.262
+      },
+      {
+        "word": "ạ!",
+        "start_sec": 6.232,
+        "end_sec": 6.485
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Báo cáo hai bà chủ, chóng mượn tạm rép tổ ông chốt gọn quân địch ở góc tổ rồi ạ.",
+      "word_overlap": 0.8,
+      "len_ratio": 1.0,
+      "expected_words": 20,
+      "asr_words": 20,
+      "speech_start_sec": 0.11,
+      "speech_end_sec": 6.5,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc01_sh05_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 4.53,
+      "internal_drift_mae": 4.53,
+      "max_025s_jump_mae": 3.51,
+      "f0_mae": 3.76,
+      "f0_dsat": 1.3,
+      "f0_dval": 1.5,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 4.53,
+      "video_mean_sat": 130.0,
+      "video_mean_val": 158.8,
+      "video_black_p05": 67.0,
+      "video_wood_sat": 166.0,
+      "video_wood_val": 154.0,
+      "video_warmth_rb": 75.3,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 28.8,
+      "muop_bbox_h_ratio": 0.225,
+      "dog_bbox_h_ratio": 0.321,
+      "video_muop_max_ar": 0.95,
+      "muop_height_growth": 1.04,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.22,
+        "silence_ratio": 0.277,
+        "active_speech_sec": 5.78
+      }
+    },
+    "updated_at": 1797558377.2622776
+  },
+  "ep02_sc02_sh07": {
+    "shot_id": "ep02_sc02_sh07",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "7e40bf48fcb079f0",
+    "trimmed_mp4_sha1": "6724bd2ab0253cd4",
+    "vocal_mp3_sha1": "a7b45d698e83e71c",
+    "trim_start": 1.49,
+    "spoken_dur": 5.53,
+    "keep_vid_dur": 5.77,
+    "word_timings": [
+      {
+        "word": "Chúc",
+        "start_sec": 0.105,
+        "end_sec": 0.402
+      },
+      {
+        "word": "mừng",
+        "start_sec": 0.372,
+        "end_sec": 0.703
+      },
+      {
+        "word": "thợ",
+        "start_sec": 0.673,
+        "end_sec": 0.944
+      },
+      {
+        "word": "săn",
+        "start_sec": 0.914,
+        "end_sec": 1.195
+      },
+      {
+        "word": "châu",
+        "start_sec": 1.165,
+        "end_sec": 1.334
+      },
+      {
+        "word": "Âu.",
+        "start_sec": 1.304,
+        "end_sec": 1.485
+      },
+      {
+        "word": "Pha",
+        "start_sec": 2.425,
+        "end_sec": 2.606
+      },
+      {
+        "word": "rúc",
+        "start_sec": 2.576,
+        "end_sec": 2.835
+      },
+      {
+        "word": "gầm",
+        "start_sec": 3.035,
+        "end_sec": 3.355
+      },
+      {
+        "word": "bàn",
+        "start_sec": 3.325,
+        "end_sec": 3.585
+      },
+      {
+        "word": "ôm",
+        "start_sec": 3.765,
+        "end_sec": 3.988
+      },
+      {
+        "word": "chân",
+        "start_sec": 3.958,
+        "end_sec": 4.312
+      },
+      {
+        "word": "mẹ",
+        "start_sec": 4.282,
+        "end_sec": 4.465
+      },
+      {
+        "word": "mười",
+        "start_sec": 4.435,
+        "end_sec": 4.747
+      },
+      {
+        "word": "điểm",
+        "start_sec": 4.717,
+        "end_sec": 4.955
+      },
+      {
+        "word": "tròn.",
+        "start_sec": 5.075,
+        "end_sec": 5.285
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Chúc mừng Thợ San Châu Âu, pha giúp gầm bản ôm chân mẹ 10 điểm tròn.",
+      "word_overlap": 0.75,
+      "len_ratio": 1.0,
+      "expected_words": 16,
+      "asr_words": 16,
+      "speech_start_sec": 0.14,
+      "speech_end_sec": 5.35,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc02_sh07_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.05,
+      "internal_drift_mae": 2.05,
+      "max_025s_jump_mae": 1.99,
+      "f0_mae": 3.43,
+      "f0_dsat": 0.6,
+      "f0_dval": 1.9,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.05,
+      "video_mean_sat": 94.8,
+      "video_mean_val": 158.2,
+      "video_black_p05": 45.0,
+      "video_wood_sat": 129.0,
+      "video_wood_val": 156.0,
+      "video_warmth_rb": 48.2,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 32.1,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 3.3,
+        "silence_ratio": 0.412,
+        "active_speech_sec": 4.7
+      }
+    },
+    "updated_at": 1797558412.5039542
+  },
+  "ep02_sc03_sh16": {
+    "shot_id": "ep02_sc03_sh16",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "93e58e2603b2c5db",
+    "trimmed_mp4_sha1": "33f71b3b7590334a",
+    "vocal_mp3_sha1": "d87c384dd5f7f891",
+    "trim_start": 1.33,
+    "spoken_dur": 6.67,
+    "keep_vid_dur": 6.67,
+    "word_timings": [
+      {
+        "word": "Mẹ",
+        "start_sec": 0.095,
+        "end_sec": 0.34
+      },
+      {
+        "word": "Vuông",
+        "start_sec": 0.31,
+        "end_sec": 0.556
+      },
+      {
+        "word": "cưng",
+        "start_sec": 0.526,
+        "end_sec": 0.811
+      },
+      {
+        "word": "nhất",
+        "start_sec": 0.781,
+        "end_sec": 0.995
+      },
+      {
+        "word": "cái",
+        "start_sec": 1.075,
+        "end_sec": 1.274
+      },
+      {
+        "word": "bình",
+        "start_sec": 1.244,
+        "end_sec": 1.501
+      },
+      {
+        "word": "cổ",
+        "start_sec": 1.471,
+        "end_sec": 1.714
+      },
+      {
+        "word": "trên",
+        "start_sec": 1.684,
+        "end_sec": 1.942
+      },
+      {
+        "word": "kệ...",
+        "start_sec": 1.912,
+        "end_sec": 2.125
+      },
+      {
+        "word": "Nó",
+        "start_sec": 2.965,
+        "end_sec": 3.214
+      },
+      {
+        "word": "mà",
+        "start_sec": 3.184,
+        "end_sec": 3.485
+      },
+      {
+        "word": "vỡ",
+        "start_sec": 3.455,
+        "end_sec": 3.683
+      },
+      {
+        "word": "ngay",
+        "start_sec": 3.653,
+        "end_sec": 3.995
+      },
+      {
+        "word": "cạnh",
+        "start_sec": 3.965,
+        "end_sec": 4.375
+      },
+      {
+        "word": "mõm",
+        "start_sec": 4.345,
+        "end_sec": 4.654
+      },
+      {
+        "word": "thằng",
+        "start_sec": 4.624,
+        "end_sec": 5.045
+      },
+      {
+        "word": "Vàng",
+        "start_sec": 5.155,
+        "end_sec": 5.265
+      },
+      {
+        "word": "thì",
+        "start_sec": 5.385,
+        "end_sec": 5.605
+      },
+      {
+        "word": "xong",
+        "start_sec": 5.685,
+        "end_sec": 6.045
+      },
+      {
+        "word": "phim!",
+        "start_sec": 6.435,
+        "end_sec": 6.545
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Mẹ vuông cưng nhất cái bình cổ trên kệ. Nó mà vỡ ngay cạnh món thằng vàng thì xong phim.",
+      "word_overlap": 0.95,
+      "len_ratio": 1.0,
+      "expected_words": 20,
+      "asr_words": 20,
+      "speech_start_sec": 0.14,
+      "speech_end_sec": 6.57,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc03_sh16_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.87,
+      "internal_drift_mae": 2.87,
+      "max_025s_jump_mae": 2.06,
+      "f0_mae": 3.56,
+      "f0_dsat": 0.4,
+      "f0_dval": 1.9,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.87,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 32.0,
+      "muop_bbox_h_ratio": 0.196,
+      "video_muop_max_ar": 1.24,
+      "muop_height_growth": 1.0,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.11,
+        "silence_ratio": 0.264,
+        "active_speech_sec": 5.89
+      }
+    },
+    "updated_at": 1797558484.080572
+  },
+  "ep02_sc03_sh08": {
+    "shot_id": "ep02_sc03_sh08",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "f8501261c6d689bb",
+    "trimmed_mp4_sha1": "98dde5c09a533eaa",
+    "vocal_mp3_sha1": "010b1aecbda0614c",
+    "trim_start": 1.53,
+    "spoken_dur": 5.605,
+    "keep_vid_dur": 5.845,
+    "word_timings": [
+      {
+        "word": "May",
+        "start_sec": 0.065,
+        "end_sec": 0.381
+      },
+      {
+        "word": "quá",
+        "start_sec": 0.351,
+        "end_sec": 0.606
+      },
+      {
+        "word": "bình",
+        "start_sec": 0.576,
+        "end_sec": 0.945
+      },
+      {
+        "word": "vẫn",
+        "start_sec": 0.915,
+        "end_sec": 1.257
+      },
+      {
+        "word": "nguyên...",
+        "start_sec": 1.227,
+        "end_sec": 1.485
+      },
+      {
+        "word": "Góp",
+        "start_sec": 2.505,
+        "end_sec": 2.665
+      },
+      {
+        "word": "thêm",
+        "start_sec": 2.745,
+        "end_sec": 3.0
+      },
+      {
+        "word": "năm",
+        "start_sec": 2.97,
+        "end_sec": 3.275
+      },
+      {
+        "word": "củ",
+        "start_sec": 3.245,
+        "end_sec": 3.491
+      },
+      {
+        "word": "nữa",
+        "start_sec": 3.461,
+        "end_sec": 3.665
+      },
+      {
+        "word": "là",
+        "start_sec": 3.795,
+        "end_sec": 4.074
+      },
+      {
+        "word": "đủ",
+        "start_sec": 4.044,
+        "end_sec": 4.353
+      },
+      {
+        "word": "ghế",
+        "start_sec": 4.323,
+        "end_sec": 4.65
+      },
+      {
+        "word": "mát-xa",
+        "start_sec": 4.62,
+        "end_sec": 4.901
+      },
+      {
+        "word": "rồi!",
+        "start_sec": 4.871,
+        "end_sec": 5.095
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Mày quá, bình vẫn nguyên. Góp thêm 5 củ nữa là đủ ghế mắt xa rồi.",
+      "word_overlap": 0.81,
+      "len_ratio": 1.0,
+      "expected_words": 16,
+      "asr_words": 16,
+      "speech_start_sec": 0.11,
+      "speech_end_sec": 5.12,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc03_sh08_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.27,
+      "internal_drift_mae": 2.27,
+      "max_025s_jump_mae": 1.88,
+      "f0_mae": 3.52,
+      "f0_dsat": 1.7,
+      "f0_dval": 0.3,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.27,
+      "video_mean_sat": 112.0,
+      "video_mean_val": 158.7,
+      "video_black_p05": 78.0,
+      "video_wood_sat": 158.0,
+      "video_wood_val": 154.0,
+      "video_warmth_rb": 64.1,
+      "_is_daytime_color_checked": true,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 23.7,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 3.44,
+        "silence_ratio": 0.43,
+        "active_speech_sec": 4.56
+      }
+    },
+    "updated_at": 1797558586.8364725
+  },
+  "ep02_sc03_sh09": {
+    "shot_id": "ep02_sc03_sh09",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "7752eaacd7f47816",
+    "trimmed_mp4_sha1": "4195caa78686cfa6",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc03_sh09_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 5.22,
+      "internal_drift_mae": 5.22,
+      "max_025s_jump_mae": 3.53,
+      "f0_mae": 3.42,
+      "f0_dsat": 0.4,
+      "f0_dval": 1.8,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 27.7,
+      "muop_bbox_h_ratio": 0.151,
+      "dog_bbox_h_ratio": 0.25,
+      "video_muop_max_ar": 0.96,
+      "muop_height_growth": 1.0
+    },
+    "updated_at": 1797558783.427205
+  },
+  "ep02_sc03_sh14": {
+    "shot_id": "ep02_sc03_sh14",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "0ed2b2341e5a3049",
+    "trimmed_mp4_sha1": "1eb21aa2230626a0",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc03_sh14_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 4.11,
+      "internal_drift_mae": 4.11,
+      "max_025s_jump_mae": 2.8,
+      "f0_mae": 3.4,
+      "f0_dsat": 1.0,
+      "f0_dval": 1.9,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 32.0,
+      "muop_bbox_h_ratio": 0.198,
+      "dog_bbox_h_ratio": 0.257,
+      "video_muop_max_ar": 1.32,
+      "muop_height_growth": 1.0
+    },
+    "updated_at": 1797559008.065126
+  },
+  "ep02_sc05_sh23": {
+    "shot_id": "ep02_sc05_sh23",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "379fe68c69f90cb0",
+    "trimmed_mp4_sha1": "5a7444b9e4ad1d1c",
+    "vocal_mp3_sha1": "9ea2d2c5ff70a87c",
+    "trim_start": 0.32,
+    "spoken_dur": 5.82,
+    "keep_vid_dur": 6.06,
+    "word_timings": [
+      {
+        "word": "Hả?!",
+        "start_sec": 0.095,
+        "end_sec": 0.425
+      },
+      {
+        "word": "Sao",
+        "start_sec": 1.015,
+        "end_sec": 1.245
+      },
+      {
+        "word": "người",
+        "start_sec": 1.215,
+        "end_sec": 1.474
+      },
+      {
+        "word": "thành",
+        "start_sec": 1.444,
+        "end_sec": 1.761
+      },
+      {
+        "word": "phố",
+        "start_sec": 1.731,
+        "end_sec": 1.979
+      },
+      {
+        "word": "không",
+        "start_sec": 1.949,
+        "end_sec": 2.255
+      },
+      {
+        "word": "cất",
+        "start_sec": 2.345,
+        "end_sec": 2.531
+      },
+      {
+        "word": "tiền",
+        "start_sec": 2.501,
+        "end_sec": 2.812
+      },
+      {
+        "word": "vào",
+        "start_sec": 2.782,
+        "end_sec": 2.954
+      },
+      {
+        "word": "tủ",
+        "start_sec": 2.924,
+        "end_sec": 3.105
+      },
+      {
+        "word": "mà",
+        "start_sec": 3.575,
+        "end_sec": 3.801
+      },
+      {
+        "word": "đem",
+        "start_sec": 3.771,
+        "end_sec": 4.018
+      },
+      {
+        "word": "trồng",
+        "start_sec": 3.988,
+        "end_sec": 4.221
+      },
+      {
+        "word": "cả",
+        "start_sec": 4.191,
+        "end_sec": 4.503
+      },
+      {
+        "word": "xấp",
+        "start_sec": 4.473,
+        "end_sec": 4.764
+      },
+      {
+        "word": "trong",
+        "start_sec": 4.734,
+        "end_sec": 4.936
+      },
+      {
+        "word": "lọ",
+        "start_sec": 4.906,
+        "end_sec": 5.137
+      },
+      {
+        "word": "hoa",
+        "start_sec": 5.107,
+        "end_sec": 5.275
+      },
+      {
+        "word": "thế",
+        "start_sec": 5.245,
+        "end_sec": 5.522
+      },
+      {
+        "word": "bác?!",
+        "start_sec": 5.492,
+        "end_sec": 5.675
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Hả? Xong người thành phố không cấp tiền vào tủ, mà đem chồng cả sắp trong lọ hoa thế bác?",
+      "word_overlap": 0.8,
+      "len_ratio": 1.0,
+      "expected_words": 20,
+      "asr_words": 20,
+      "speech_start_sec": 0.14,
+      "speech_end_sec": 5.69,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc05_sh23_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.33,
+      "internal_drift_mae": 2.33,
+      "max_025s_jump_mae": 2.08,
+      "f0_mae": 3.51,
+      "f0_dsat": 0.1,
+      "f0_dval": 2.3,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.33,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 34.3,
+      "muop_bbox_h_ratio": 0.116,
+      "dog_bbox_h_ratio": 0.135,
+      "video_muop_max_ar": 1.09,
+      "muop_height_growth": 1.01,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.82,
+        "silence_ratio": 0.353,
+        "active_speech_sec": 5.18
+      }
+    },
+    "updated_at": 1797559084.7287114
+  },
+  "ep02_sc03_sh11": {
+    "shot_id": "ep02_sc03_sh11",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "ec738c11222c68b9",
+    "trimmed_mp4_sha1": "2dd9bdf140698bbc",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc03_sh11_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 5.67,
+      "internal_drift_mae": 5.67,
+      "max_025s_jump_mae": 4.08,
+      "f0_mae": 3.4,
+      "f0_dsat": 0.1,
+      "f0_dval": 1.9,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 28.7,
+      "muop_bbox_h_ratio": 0.163,
+      "dog_bbox_h_ratio": 0.285,
+      "video_muop_max_ar": 3.32,
+      "muop_height_growth": 1.07
+    },
+    "updated_at": 1797559237.3608308
+  },
+  "ep02_sc05_sh21": {
+    "shot_id": "ep02_sc05_sh21",
+    "is_spoken": false,
+    "qc_pass": true,
+    "raw_mp4_sha1": "028b0ced88d8df03",
+    "trimmed_mp4_sha1": "49e1f8638cdd5724",
+    "actual_duration_sec": 2.5,
+    "metrics": {
+      "video_path": "ep02_sc05_sh21_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 4.0,
+      "max_adjacent_mae": 2.92,
+      "internal_drift_mae": 2.92,
+      "max_025s_jump_mae": 3.12,
+      "f0_mae": 3.36,
+      "f0_dsat": 0.3,
+      "f0_dval": 1.7,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 32.7,
+      "muop_bbox_h_ratio": 0.103,
+      "video_muop_max_ar": 3.19,
+      "muop_height_growth": 1.13
+    },
+    "updated_at": 1797559445.986131
+  },
+  "ep02_sc04_sh19": {
+    "shot_id": "ep02_sc04_sh19",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "8d5debdd2edfb2bb",
+    "trimmed_mp4_sha1": "b71d002827b70c3e",
+    "vocal_mp3_sha1": "13b48f2671e78e2c",
+    "trim_start": 0.62,
+    "spoken_dur": 7.16,
+    "keep_vid_dur": 7.38,
+    "word_timings": [
+      {
+        "word": "Tao",
+        "start_sec": 0.095,
+        "end_sec": 0.309
+      },
+      {
+        "word": "không",
+        "start_sec": 0.279,
+        "end_sec": 0.619
+      },
+      {
+        "word": "ăn",
+        "start_sec": 0.589,
+        "end_sec": 0.849
+      },
+      {
+        "word": "hối",
+        "start_sec": 0.819,
+        "end_sec": 1.009
+      },
+      {
+        "word": "lộ.",
+        "start_sec": 0.979,
+        "end_sec": 1.155
+      },
+      {
+        "word": "Mà",
+        "start_sec": 2.095,
+        "end_sec": 2.322
+      },
+      {
+        "word": "cái",
+        "start_sec": 2.292,
+        "end_sec": 2.64
+      },
+      {
+        "word": "bình",
+        "start_sec": 2.61,
+        "end_sec": 2.927
+      },
+      {
+        "word": "rạn",
+        "start_sec": 2.897,
+        "end_sec": 3.157
+      },
+      {
+        "word": "đấy",
+        "start_sec": 3.127,
+        "end_sec": 3.355
+      },
+      {
+        "word": "không",
+        "start_sec": 3.465,
+        "end_sec": 3.785
+      },
+      {
+        "word": "rỗng",
+        "start_sec": 3.755,
+        "end_sec": 4.029
+      },
+      {
+        "word": "đâu,",
+        "start_sec": 3.999,
+        "end_sec": 4.225
+      },
+      {
+        "word": "tuần",
+        "start_sec": 4.665,
+        "end_sec": 4.976
+      },
+      {
+        "word": "nào",
+        "start_sec": 4.946,
+        "end_sec": 5.241
+      },
+      {
+        "word": "Bố",
+        "start_sec": 5.211,
+        "end_sec": 5.494
+      },
+      {
+        "word": "Còi",
+        "start_sec": 5.464,
+        "end_sec": 5.705
+      },
+      {
+        "word": "cũng",
+        "start_sec": 5.675,
+        "end_sec": 6.088
+      },
+      {
+        "word": "lén",
+        "start_sec": 6.058,
+        "end_sec": 6.395
+      },
+      {
+        "word": "nhét...",
+        "start_sec": 6.495,
+        "end_sec": 6.905
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Tao không ăn hối lộ, mà cái bình dạng đấy không rõng đâu, tuần nào bố còi cũng lén nhét.",
+      "word_overlap": 0.89,
+      "len_ratio": 1.0,
+      "expected_words": 20,
+      "asr_words": 20,
+      "speech_start_sec": 0.15,
+      "speech_end_sec": 6.95,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc04_sh19_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 1.92,
+      "internal_drift_mae": 1.92,
+      "max_025s_jump_mae": 2.09,
+      "f0_mae": 4.34,
+      "f0_dsat": 0.6,
+      "f0_dval": 3.4,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 1.92,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 29.7,
+      "video_muop_max_ar": 1.6,
+      "muop_height_growth": 1.07,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.13,
+        "silence_ratio": 0.267,
+        "active_speech_sec": 5.87
+      }
+    },
+    "updated_at": 1797559589.3596416
+  }
+}

@@ -43,6 +43,8 @@
       ]
     },
     "enable_multi_character_two_tier_ensembles": true,
+    "enforce_3d_layout_guides_all_episodes": true,
+    "mandatory_pre_render_skill_sync": true,
     "require_physical_action_payoff_chain": true,
     "dialogue_and_voice_style": "ep_01_short_4layer_immutable_vocal_lock",
     "four_layer_voice_lock_all_series": {
@@ -157,13 +159,13 @@
               "cdp_url": "http://127.0.0.1:9227",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-735",
               "launcher_cmd": "scripts\\open_chrome_flow_735.cmd",
-              "project_url": "https://flow.google.com/project/ac7ef146-c67e-4494-8a89-ce8a04e0e780",
+              "project_url": "https://flow.google.com/project/c5fa862b-47e8-4474-867f-42d9853aa63b",
               "manual_only": true,
               "enabled": true,
               "project_urls": [
+                "https://flow.google.com/project/c5fa862b-47e8-4474-867f-42d9853aa63b",
                 "https://flow.google.com/project/ac7ef146-c67e-4494-8a89-ce8a04e0e780",
-                "https://flow.google.com/project/3c48616c-89ee-4c2a-b509-848619c13148",
-                "https://flow.google.com/project/c5fa862b-47e8-4474-867f-42d9853aa63b"
+                "https://flow.google.com/project/3c48616c-89ee-4c2a-b509-848619c13148"
               ]
             }
           ],

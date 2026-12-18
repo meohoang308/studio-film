@@ -798,8 +798,15 @@ def compile_shot_prompts(
     pet_video_scale_lock = ""
     if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
         if expects_lying_dog:
+            _raw_act_low_v = (raw_action or "").lower()
+            _has_bills_v = any(k in _raw_act_low_v for k in ("banknote", "500k", "bills"))
+            _dog_lie_desc = (
+                "puppy stays belly-down over banknotes"
+                if _has_bills_v
+                else "puppy stays curled resting on his spot in exact Frame-0 posture and size"
+            )
             pet_video_scale_lock = (
-                "PET SCALE LOCK: puppy stays belly-down over banknotes; orange cat stays upright on two short legs at exact Frame-0 size and spot. "
+                f"PET SCALE LOCK: {_dog_lie_desc}; orange cat stays upright on two short legs at exact Frame-0 size and spot. "
             )
         else:
             pet_video_scale_lock = (
@@ -876,6 +883,16 @@ def compile_shot_prompts(
         veo_prompt = veo_prompt.replace(
             "using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), ",
             "with small subtle clay lip movements, ",
+        )
+    if len(veo_prompt) > 1835:
+        veo_prompt = veo_prompt.replace(
+            "pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and character sizes). ",
+            "pixel-locked 1:1 Frame 0 clay photo, locked static tripod camera (no zoom, pan, crop, or enlarging), 1-take uncut. ",
+        )
+    if len(veo_prompt) > 1835:
+        veo_prompt = veo_prompt.replace(
+            "Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ",
+            "Dry matte plasticine clay with thumbprints, ZERO photorealism. ",
         )
 
     shot["prompts"] = {

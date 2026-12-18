@@ -761,6 +761,7 @@ def _enforce_02b_03b_03h_continuity(
         if humans_active and only_pets_now and len(present_set) <= 2 and ct not in ("TWO_TIER_ENSEMBLE",):
             # Convert tight floor pet reaction/aside to WORMS_EYE_LOW (exempt from human wide occupancy & adds 03c angle variety!)
             s["camera_shot_type"] = "HIGH_ANGLE_PERCH" if present_codes == ["XAM_DAI_CA"] else "WORMS_EYE_LOW"
+            s["tight_framing_exempt"] = True
             active -= explicit_exits
             active.update(explicit_enters)
             continue
@@ -832,9 +833,142 @@ def _enforce_02b_03b_03h_continuity(
         active.update(_char_code(c["id"]) for c in chars)
         active.update(explicit_enters)
 
-    # 6. Prevent 03h-FLAT-JUMPCUT-RUN (5 identical static wide turns in same room/cast) & max_consec_flat_single > 2
-    for idx in range(len(shots)):
-        # Break 3 consecutive flat single-character spoken STANDARD_WIDE shots
+    # 6. Episode-1A Camera-Angle Transition Engine (03c + 03h):
+    # Enforce max 2 consecutive wide shots (TWO_TIER_ENSEMBLE / STANDARD_WIDE) per room,
+    # prevent <5% far-background console speakers via HIGH_ANGLE_PERCH + medium_console_closeup,
+    # and ensure >= 48% true non-wide specialty angles + >= 4 distinct camera archetypes!
+    wide_types = {"TWO_TIER_ENSEMBLE", "STANDARD_WIDE"}
+    non_wide_types = {
+        "OTS_LOW",
+        "HIGH_ANGLE_PERCH",
+        "WORMS_EYE_LOW",
+        "MACRO_INSERT",
+        "TOP_DOWN_INSERT",
+        "DOORWAY_BACKLIT",
+        "REACTION_CUTAWAY",
+    }
+    lens_by_type = {
+        "WORMS_EYE_LOW": 35,
+        "TWO_TIER_ENSEMBLE": 35,
+        "STANDARD_WIDE": 35,
+        "DOORWAY_BACKLIT": 35,
+        "OTS_LOW": 35,
+        "REACTION_CUTAWAY": 35,
+        "HIGH_ANGLE_PERCH": 50,
+        "MACRO_INSERT": 50,
+        "TOP_DOWN_INSERT": 50,
+    }
+    pet_ids = {"char_muop_cam", "char_cau_vang", "char_xam_dai_ca"}
+    prop_detail_kws = ("bowl", "note", "bill", "banknote", "ring", "slipper", "phone", "tablet", "collar", "shard", "box", "vase", "kibble", "cockroach")
+
+    def _assign_cam(shot_obj: Dict[str, Any], new_type: str, med_console: bool = False) -> None:
+        shot_obj["camera_shot_type"] = new_type
+        if med_console:
+            shot_obj["medium_console_closeup"] = True
+        cam3d = shot_obj.get("camera_3d")
+        if isinstance(cam3d, dict):
+            cam3d["lens_mm"] = lens_by_type.get(new_type, cam3d.get("lens_mm", 35))
+
+    def _pick_ep1a_angle(shot_obj: Dict[str, Any], pet_toggle: int, prev_type: str) -> Tuple[str, bool]:
+        chars_l = shot_obj.get("characters_left_to_right", [])
+        sp_obj = next((c for c in chars_l if c.get("mouth_state") == "speaking"), None)
+        ra_up = (shot_obj.get("room_anchor_id") or shot_obj.get("set_id") or "").upper()
+        rz_low = (shot_obj.get("room_zone") or "").lower()
+        act_low = (shot_obj.get("raw_action_detail") or "").lower()
+        char_id_set = {c.get("id") for c in chars_l}
+
+        if "door_crack" in rz_low or ("doorway" in act_low and ("shadow" in act_low or "backlit" in act_low or "night" in rz_low)):
+            return "DOORWAY_BACKLIT", False
+        if ra_up == "SET_LIVING" and (
+            (sp_obj and sp_obj.get("id") == "char_xam_dai_ca")
+            or ("char_xam_dai_ca" in char_id_set and any(k in act_low for k in ("tv cabinet", "tv console", "shelf", "perch", "atop")))
+        ):
+            return "HIGH_ANGLE_PERCH", len(chars_l) >= 2
+        if sp_obj is None:
+            if len(chars_l) <= 2 and any(k in act_low for k in prop_detail_kws):
+                if any(k in act_low for k in ("table", "floor", "shard", "flat-lay", "overhead", "scattered")):
+                    return ("TOP_DOWN_INSERT" if prev_type != "TOP_DOWN_INSERT" else "MACRO_INSERT"), False
+                return ("MACRO_INSERT" if prev_type != "MACRO_INSERT" else "REACTION_CUTAWAY"), False
+            return ("REACTION_CUTAWAY" if prev_type != "REACTION_CUTAWAY" else "WORMS_EYE_LOW"), False
+        if sp_obj.get("id") in pet_ids:
+            cand = "WORMS_EYE_LOW" if (pet_toggle % 2 == 1) else "OTS_LOW"
+            if cand == prev_type:
+                cand = "OTS_LOW" if cand == "WORMS_EYE_LOW" else "WORMS_EYE_LOW"
+            return cand, False
+        return ("OTS_LOW" if prev_type != "OTS_LOW" else "REACTION_CUTAWAY"), False
+
+    consec_wide = 0
+    prev_room_cam = ""
+    prev_assigned = ""
+    pet_alt = 0
+    # Pass 6A: Immediately upgrade far-background console speakers + break any > 2 consecutive wide shots in the same room
+    for idx, s in enumerate(shots):
+        ct = (s.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        ra = (s.get("room_anchor_id") or s.get("set_id") or "").upper()
+        chars_l = s.get("characters_left_to_right", [])
+        sp_obj = next((c for c in chars_l if c.get("mouth_state") == "speaking"), None)
+
+        if ra != prev_room_cam:
+            consec_wide = 0
+            prev_room_cam = ra
+
+        # Auto-upgrade Xam speaking on TV console in wide SET_LIVING shots so he never shrinks to <5% speck!
+        if ct in wide_types and ra == "SET_LIVING" and sp_obj and sp_obj.get("id") == "char_xam_dai_ca":
+            _assign_cam(s, "HIGH_ANGLE_PERCH", med_console=(len(chars_l) >= 2))
+            ct = "HIGH_ANGLE_PERCH"
+
+        if ct in wide_types:
+            consec_wide += 1
+            if consec_wide > 2:
+                new_ct, med_c = _pick_ep1a_angle(s, pet_alt, prev_assigned)
+                if sp_obj and sp_obj.get("id") in pet_ids:
+                    pet_alt += 1
+                _assign_cam(s, new_ct, med_console=med_c)
+                ct = new_ct
+                consec_wide = 0
+        else:
+            consec_wide = 0
+        prev_assigned = ct
+
+    # Pass 6B: Guarantee >= 48% true non-wide specialty angles & >= 4 distinct camera archetypes (matching ep01a's 63%)
+    non_wide_count = sum(1 for s in shots if (s.get("camera_shot_type") or "").upper() in non_wide_types)
+    first_room_wide_idx: Set[int] = set()
+    seen_room_keys: Set[Tuple[str, str]] = set()
+    for idx, s in enumerate(shots):
+        rk = (str(s.get("scene_id") or ""), (s.get("room_anchor_id") or s.get("set_id") or "").upper())
+        if rk not in seen_room_keys:
+            seen_room_keys.add(rk)
+            first_room_wide_idx.add(idx)
+
+    for idx, s in enumerate(shots):
+        distinct_types = {(x.get("camera_shot_type") or "STANDARD_WIDE").upper() for x in shots}
+        if non_wide_count / max(1, len(shots)) >= 0.50 and len(distinct_types) >= 4:
+            break
+        ct = (s.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        if ct not in wide_types or idx in first_room_wide_idx:
+            continue
+        prev_ct = (shots[idx - 1].get("camera_shot_type") or "").upper() if idx > 0 else ""
+        new_ct, med_c = _pick_ep1a_angle(s, pet_alt, prev_ct)
+        # Ensure at least 4 distinct camera archetypes across the episode
+        if len(distinct_types) < 4:
+            for desired in ("OTS_LOW", "WORMS_EYE_LOW", "REACTION_CUTAWAY", "HIGH_ANGLE_PERCH", "MACRO_INSERT"):
+                if desired not in distinct_types:
+                    if desired == "HIGH_ANGLE_PERCH" and (s.get("room_anchor_id") or "").upper() != "SET_LIVING":
+                        continue
+                    new_ct = desired
+                    med_c = desired == "HIGH_ANGLE_PERCH" and len(s.get("characters_left_to_right", [])) >= 2
+                    break
+        pet_alt += 1
+        _assign_cam(s, new_ct, med_console=med_c)
+        non_wide_count += 1
+
+    # Pass 6C: Convert remaining flat STANDARD_WIDE multi-char shots to TWO_TIER_ENSEMBLE, prevent 3 consecutive flat solo shots,
+    # and strictly normalize every shot's camera_3d.lens_mm into Pydantic Literal[35, 50]!
+    for idx, s in enumerate(shots):
+        ct = (s.get("camera_shot_type") or "STANDARD_WIDE").upper()
+        if ct == "STANDARD_WIDE" and len(s.get("characters_left_to_right", [])) >= 3:
+            _assign_cam(s, "TWO_TIER_ENSEMBLE")
+            ct = "TWO_TIER_ENSEMBLE"
         if idx >= 2:
             win3 = shots[idx - 2 : idx + 1]
             if all(
@@ -843,37 +977,10 @@ def _enforce_02b_03b_03h_continuity(
                 and any(ch.get("mouth_state") == "speaking" for ch in w.get("characters_left_to_right", []))
                 for w in win3
             ):
-                shots[idx - 1]["camera_shot_type"] = "OTS_LOW"
-
-        # Break 5 consecutive static wide spoken shots with identical room & cast
-        if idx >= 4:
-            win5 = shots[idx - 4 : idx + 1]
-            ra = (shots[idx].get("room_anchor_id") or shots[idx].get("set_id") or "").upper()
-            cast_ids = [c["id"] for c in shots[idx].get("characters_left_to_right", [])]
-            if all(
-                (w.get("room_anchor_id") or w.get("set_id") or "").upper() == ra
-                and ((w.get("camera_shot_type") or "STANDARD_WIDE").upper() in ("STANDARD_WIDE", "TWO_TIER_ENSEMBLE"))
-                and [c["id"] for c in w.get("characters_left_to_right", [])] == cast_ids
-                and any(ch.get("mouth_state") == "speaking" for ch in w.get("characters_left_to_right", []))
-                for w in win5
-            ):
-                shots[idx - 1]["camera_shot_type"] = "OTS_LOW"
-
-    # 7. Ensure >= 45% dynamic camera archetypes (03c requires >= 40%)
-    dyn_set = {
-        "OTS_LOW", "HIGH_ANGLE_PERCH", "WORMS_EYE_LOW", "MACRO_INSERT",
-        "TOP_DOWN_INSERT", "DOORWAY_BACKLIT", "TWO_TIER_ENSEMBLE", "REACTION_CUTAWAY",
-    }
-    dyn_count = sum(1 for s in shots if (s.get("camera_shot_type") or "").upper() in dyn_set)
-    for idx, s in enumerate(shots):
-        if dyn_count / max(1, len(shots)) >= 0.48:
-            break
-        if (s.get("camera_shot_type") or "STANDARD_WIDE").upper() == "STANDARD_WIDE":
-            if len(s.get("characters_left_to_right", [])) >= 3:
-                s["camera_shot_type"] = "TWO_TIER_ENSEMBLE" if idx % 2 == 0 else "OTS_LOW"
-            else:
-                s["camera_shot_type"] = "OTS_LOW"
-            dyn_count += 1
+                _assign_cam(shots[idx - 1], "OTS_LOW")
+        cam3d = s.get("camera_3d")
+        if isinstance(cam3d, dict) and cam3d.get("lens_mm") not in (35, 50):
+            cam3d["lens_mm"] = 50 if ct in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT") else 35
 
 
 def _enforce_narrative_arc_and_chekhov(sb: Dict[str, Any], episode_id: str, preserve_existing_valid: bool = False) -> None:
@@ -1078,10 +1185,10 @@ def main() -> None:
     intro_ledger = json.loads((sdir / ".harness" / "character_intro_ledger.json").read_text(encoding="utf-8"))
     canon_eps: List[str] = intro_ledger["canonical_episode_order"]
 
-    console.print(f"[bold cyan]Upgrading 19 canonical episodes (ep01b..ep10b) in {args.series}...[/bold cyan]")
+    console.print(f"[bold cyan]Upgrading 18 upcoming canonical episodes (ep02a..ep10b) in {args.series}...[/bold cyan]")
     for ep_id in canon_eps:
-        if ep_id == "ep01a_khach_que_bam_chuong_802":
-            console.print(f"  [dim]Skipping {ep_id} (already 100% locked & rendered)[/dim]")
+        if ep_id in ("ep01a_khach_que_bam_chuong_802", "ep01b_muu_hen_no_quy_den_15cu"):
+            console.print(f"  [dim]Skipping {ep_id} (already locked & rendered)[/dim]")
             continue
         res = upgrade_single_episode(ep_root / ep_id, ep_id, dlg_map, roster_by_code, world_lock_sha256)
         console.print(

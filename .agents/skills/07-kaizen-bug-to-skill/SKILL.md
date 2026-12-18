@@ -30,3 +30,10 @@ uv run python scripts/studio_ctl.py crystallize-skill `
 ## Step 3: Anti-Sprawl Consolidation Law (Update Core Skill First!)
 - **Default (`95%` of fixes)**: Fold new rules, thresholds, and banned tokens **directly into the canonical owning Core Skill (`01a`..`06`, `03h`, or series `dccc-*`)** AND append `[LEARNED-XXX]` to `.harness/lessons.md` — NEVER spawn redundant `learned-*` files that contradict or duplicate existing Core Skills!
 - **Standalone Skill Exception**: Create a new numbered domain skill (or `crystallize-skill`) ONLY when introducing an orthogonal pipeline subsystem with its own CLI/detectors; archive superseded `learned-*` drafts into `.agents/_archived_skills/` immediately after merging.
+
+## Step 4: Mandatory Series-Wide Skill Sync Propagation (`Gate 0`)
+- Immediately after creating or updating ANY shared or series skill, run:
+  ```powershell
+  uv run python scripts/sync_and_audit_skills.py --all-episodes --auto-refresh
+  ```
+- This recomputes `skills_catalog_sha256` across all `.agents/skills/*/SKILL.md` and `series/<slug>/.agents/skills/*/SKILL.md`, updates `series/<slug>/.harness/skills_sync_registry.json`, and refreshes stale manifests across every episode so every upcoming video run inherits the latest skill automatically!

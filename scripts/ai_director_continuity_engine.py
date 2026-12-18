@@ -53,6 +53,7 @@ TIGHT_CAM_TYPES = {
     "HIGH_ANGLE_PERCH",
     "MACRO_INSERT",
     "TOP_DOWN_INSERT",
+    "WORMS_EYE_LOW",
 }
 
 EXIT_TRIGGER_RE = re.compile(
@@ -267,21 +268,20 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
                     f"Convert one shot to OTS_LOW, HIGH_ANGLE_PERCH, WORMS_EYE_LOW, MACRO_INSERT, or TWO_TIER_ENSEMBLE."
                 )
 
-        # Skill 03h Law 3: 30-Degree Rule & Anti-Flat-Jump-Cut Run (>= 5 identical static wide dialogue turns in same room)
-        if idx >= 4:
-            win5 = shots[idx - 4 : idx + 1]
+        # Skill 03h Law 3: 30-Degree Rule & Anti-Flat-Jump-Cut Run (>= 4 consecutive spoken wide turns in same room)
+        if idx >= 3:
+            win4 = shots[idx - 3 : idx + 1]
             same_static_wide_run = all(
                 (w.get("room_anchor_id") or w.get("set_id") or "").upper() == room_anchor
                 and ((w.get("camera_shot_type") or "STANDARD_WIDE").upper() in ("STANDARD_WIDE", "TWO_TIER_ENSEMBLE"))
-                and [c["id"] for c in w.get("characters_left_to_right", [])] == [c["id"] for c in chars]
                 and any(ch.get("mouth_state") == "speaking" for ch in w.get("characters_left_to_right", []))
-                for w in win5
+                for w in win4
             )
             if same_static_wide_run:
                 violations.append(
-                    f"[{sid}] [03h-FLAT-JUMPCUT-RUN] 5 consecutive spoken turns ({[w['shot_id'] for w in win5]}) "
-                    f"share identical static wide framing in {room_anchor} with zero 30-degree camera shift! "
-                    f"Switch alternating turns to OTS_LOW (complementary 3/4 diagonal angle) or insert a REACTION_CUTAWAY / MACRO_INSERT."
+                    f"[{sid}] [03h-FLAT-JUMPCUT-RUN] 4 consecutive spoken turns ({[w['shot_id'] for w in win4]}) "
+                    f"share static wide framing in {room_anchor} with zero 30-degree camera shift! "
+                    f"Switch alternating turns to OTS_LOW (complementary 3/4 diagonal angle), WORMS_EYE_LOW, HIGH_ANGLE_PERCH, or REACTION_CUTAWAY."
                 )
 
         # 2. Physical Stunt -> Action-Payoff Continuity Check ("Say It -> Do It!")
@@ -332,6 +332,16 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
         violations.append(
             f"[CINEMATOGRAPHY_VARIETY] Only {dyn_count}/{len(shots)} ({dyn_ratio:.0%}) dynamic/multi-char/macro shots "
             f"(minimum 40% required by `03c-visual-comedy-cinematography`)."
+        )
+
+    # 4b. Episode-1A True Non-Wide Camera-Angle Variety Gate (excludes wide TWO_TIER_ENSEMBLE / STANDARD_WIDE)
+    true_non_wide_types = DYNAMIC_SHOT_TYPES - {"TWO_TIER_ENSEMBLE"}
+    non_wide_count = sum(1 for s in shots if (s.get("camera_shot_type") or "").upper() in true_non_wide_types)
+    non_wide_ratio = non_wide_count / max(1, len(shots))
+    if len(shots) >= 12 and non_wide_ratio < 0.35:
+        violations.append(
+            f"[03c-TRUE-ANGLE-VARIETY] Only {non_wide_count}/{len(shots)} ({non_wide_ratio:.0%}) true non-wide specialty camera angles "
+            f"(OTS_LOW / WORMS_EYE_LOW / HIGH_ANGLE_PERCH / REACTION_CUTAWAY / MACRO_INSERT / TOP_DOWN_INSERT / DOORWAY_BACKLIT; minimum 35% required)."
         )
 
     return violations, ledger

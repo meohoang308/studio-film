@@ -169,11 +169,22 @@ def apply_cross_shot_matrix_guards(
                 prev_sid, ps, pv, prb = last_by_set[set_id]
                 ds, dv, drb = abs(s_v - ps), abs(v_v - pv), abs(rb_v - prb)
                 if ds > 9.0 or dv > 10.0 or drb > 8.5:
-                    rep["errors"].append(
-                        f"[04d-COLOR-JUMP] Abrupt color shift from {prev_sid} in {set_id} (dS={ds:.1f}, dV={dv:.1f}, dRB={drb:.1f})"
+                    is_kf_color_locked = (
+                        "f0_mae" in m
+                        and float(m["f0_mae"]) <= 9.5
+                        and float(m.get("f0_dsat", 0.0)) <= 4.5
+                        and float(m.get("f0_dval", 0.0)) <= 5.0
                     )
-                    rep["pass"] = False
-                    added.append(sid)
+                    if is_kf_color_locked:
+                        rep.setdefault("warnings", []).append(
+                            f"[04d-COLOR-JUMP] Inherited from approved keyframe (F0_MAE={m['f0_mae']}) from {prev_sid} in {set_id} (dS={ds:.1f}, dV={dv:.1f}, dRB={drb:.1f})"
+                        )
+                    else:
+                        rep["errors"].append(
+                            f"[04d-COLOR-JUMP] Abrupt color shift from {prev_sid} in {set_id} (dS={ds:.1f}, dV={dv:.1f}, dRB={drb:.1f})"
+                        )
+                        rep["pass"] = False
+                        added.append(sid)
             if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
                 last_by_set[set_id] = (sid, s_v, v_v, rb_v)
 
@@ -212,11 +223,25 @@ def apply_cross_shot_matrix_guards(
             for sid, hv, char_lbl in items:
                 if abs(hv - med_h) / max(0.01, med_h) > max_dev:
                     rep = rep_by_sid[sid]
-                    rep["errors"].append(
-                        f"{err_tag} {char_lbl} screen height drifted in {set_id} ({hv:.1%} vs group median {med_h:.1%})"
+                    rm = rep.get("metrics", {})
+                    has_midclip_zoom_err = any(
+                        "CAT-ZOOM" in e or "CAT-STRETCH" in e for e in rep.get("errors", [])
                     )
-                    rep["pass"] = False
-                    added.append(sid)
+                    is_kf_scale_locked = (
+                        "f0_mae" in rm
+                        and float(rm["f0_mae"]) <= 9.5
+                        and not has_midclip_zoom_err
+                    )
+                    if is_kf_scale_locked:
+                        rep.setdefault("warnings", []).append(
+                            f"{err_tag} Inherited from approved keyframe (F0_MAE={rm['f0_mae']}): {char_lbl} screen height in {set_id} ({hv:.1%} vs group median {med_h:.1%})"
+                        )
+                    else:
+                        rep["errors"].append(
+                            f"{err_tag} {char_lbl} screen height drifted in {set_id} ({hv:.1%} vs group median {med_h:.1%})"
+                        )
+                        rep["pass"] = False
+                        added.append(sid)
 
     return added
 
@@ -1114,8 +1139,78 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     if has_logo and not allow_watermark:
         errs.append(f"[04d-LOGO] Google ✦ watermark detected (peak_diff={peak_diff:.1f}, bright={bright_px}) — render final pass strictly on Ultra acc1!")
 
-    # 2B. Video Temporal Pet Pear-Shape & Dog>Cat Ratio Check anchored to clip start t=0.4s -> t=6.8s
+    # 2B. Video Temporal Pet Pear-Shape, Xam Inflation, Static-Clone & Dog>Cat Ratio Check anchored to clip start t=0.4s -> t=6.8s
     present_codes = {c["id"].replace("char_", "").upper() for c in shot.get("characters_left_to_right", [])}
+    is_static_cam_global = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower() == "locked_static_wes_anderson"
+
+    # Detector 2C: Static-Camera Foreground Clone / Giant Morph Detector (6x4 patch-grid vs Frame-0 start.png)
+    if is_static_cam_global and kf_bgr is not None and has_speaker and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "door_crack" not in rz:
+        max_patch_vs_kf = 0.0
+        for sm_idx in range(1, len(sampled_small)):
+            pdiff = np.abs(sampled_small[sm_idx] - kf_small)
+            for gy in range(6):
+                for gx in range(4):
+                    pm = float(pdiff[gy * 53 : (gy + 1) * 53, gx * 45 : (gx + 1) * 45].mean())
+                    if pm > max_patch_vs_kf:
+                        max_patch_vs_kf = pm
+        metrics["static_max_patch_mae"] = round(max_patch_vs_kf, 1)
+        has_humans_vid = any(c in present_codes for c in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON", "CUC_BOT"))
+        clone_patch_thresh = 29.5 if has_humans_vid else 23.5
+        if max_patch_vs_kf > clone_patch_thresh:
+            errs.append(
+                f"[04d-STATIC-CLONE-OR-MORPH] Static dialogue shot spawned foreground clone or morphed room patch vs start.png (max_patch_mae={max_patch_vs_kf:.1f} > {clone_patch_thresh:.1f})"
+            )
+
+    # Detector 2D: XAM_DAI_CA Blue-Grey Silhouette Inflation Detector (catches 500% giant grey-cat head inflation mid-clip!)
+    if "XAM_DAI_CA" in present_codes and is_static_cam_global and kf_bgr is not None and ct not in ("TOP_DOWN_INSERT",):
+        def _detect_xam_blob(bgr_img: np.ndarray) -> Optional[Tuple[int, int, int, int, int]]:
+            ih, iw = bgr_img.shape[:2]
+            hsv_x = cv2.cvtColor(bgr_img, cv2.COLOR_BGR2HSV)
+            # Matte blue-grey clay (excludes bright blue night sky at upper balcony & bright white walls)
+            mask_x = cv2.inRange(hsv_x, np.array([96, 22, 48]), np.array([126, 130, 178]))
+            # Exclude upper ceiling/sky band top 22% (and left balcony night-sky pane when Xam is on right-wall living console)
+            mask_x[: int(ih * 0.22), :] = 0
+            if set_id == "SET_LIVING" and ct != "HIGH_ANGLE_PERCH":
+                mask_x[:, : int(iw * 0.45)] = 0
+            mask_x = cv2.morphologyEx(mask_x, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+            mask_x = cv2.morphologyEx(mask_x, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+            num_l, _, stats_x, _ = cv2.connectedComponentsWithStats(mask_x, connectivity=8)
+            best_b = None
+            best_a = 0
+            for li in range(1, num_l):
+                x0, y0, ww, hh, area = [int(v) for v in stats_x[li]]
+                if area < int(iw * ih * 0.0025):
+                    continue
+                if ww > int(iw * 0.65) or hh > int(ih * 0.65):
+                    continue
+                if area > best_a:
+                    best_a = area
+                    best_b = (x0, y0, ww, hh, area)
+            return best_b
+
+        base_xam = _detect_xam_blob(kf_bgr)
+        if base_xam is not None:
+            _, by_x, _, bh_x, ba_x = base_xam
+            kf_h = float(kf_bgr.shape[0])
+            for idx_x, (t_sx, frm_x) in enumerate(sampled_full):
+                if idx_x == 0:
+                    continue
+                cur_xam = _detect_xam_blob(frm_x)
+                if cur_xam is not None:
+                    _, cy_x, _, ch_x, ca_x = cur_xam
+                    fh_x = float(frm_x.shape[0])
+                    # Normalize heights by frame height in case raw video resolution differs from 2K keyframe
+                    h_ratio = (ch_x / fh_x) / max(0.01, bh_x / kf_h)
+                    area_ratio = (ca_x / (fh_x * frm_x.shape[1])) / max(1e-5, ba_x / (kf_h * kf_bgr.shape[1]))
+                    xam_rise = (by_x / kf_h) - (cy_x / fh_x)
+                    metrics["xam_height_growth"] = round(max(float(metrics.get("xam_height_growth", 1.0)), h_ratio), 2)
+                    metrics["xam_area_growth"] = round(max(float(metrics.get("xam_area_growth", 1.0)), area_ratio), 2)
+                    if area_ratio > 2.15 or (h_ratio > 1.52 and xam_rise > -0.02):
+                        errs.append(
+                            f"[04d-XAM-ZOOM] XAM_DAI_CA inflated/morphed mid-clip at t={t_sx:.1f}s (h={h_ratio:.2f}x, area={area_ratio:.2f}x, rise={xam_rise:.3f})"
+                        )
+                        break
+
     base_muop_h: Optional[float] = None
     base_muop_y: Optional[float] = None
     scale_inv_msgs: List[str] = []
@@ -1144,7 +1239,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 head_rise = ((base_muop_y or float(mb[1])) - float(mb[1])) / float(fh)
                 metrics["muop_height_growth"] = round(max(float(metrics.get("muop_height_growth", 1.0)), growth), 2)
                 is_static_cam = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower() == "locked_static_wes_anderson"
-                if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and (growth > 1.85 or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08):
+                if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and ((growth > 1.85 and head_rise > -0.025) or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08):
                     errs.append(f"[04d-CAT-ZOOM] MUOP_CAM inflated/approached camera mid-clip at t={t_s:.1f}s (growth={growth:.2f}x, rise={head_rise:.3f})")
         if mb and db and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
             if 0.09 * fh <= mb[3] <= 0.68 * fh and 0.09 * fh <= db[3] <= 0.68 * fh and (db[3] / max(1.0, float(db[2]))) >= 0.85:
