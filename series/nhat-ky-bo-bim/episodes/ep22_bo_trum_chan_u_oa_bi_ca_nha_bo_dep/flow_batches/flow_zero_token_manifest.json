@@ -1,0 +1,333 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep",
+  "visual_style_mode": "candid_live_action_smartphone",
+  "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
+  "shared_skills_applied": [
+    "01a-series-twist-writer",
+    "01c-cinematic-scene-expander",
+    "01d-script-beat-dedup-and-spoiler-gate",
+    "02b-camera-rig-and-persistent-world-ledger",
+    "02c-clay-reference-surface-lock",
+    "02d-furniture-anchor-and-layout-lock",
+    "03-clay-cinematic-director",
+    "03b-physical-staging-ensemble-director",
+    "03c-visual-comedy-cinematography",
+    "03d-disney-acting-and-color-script",
+    "03g-stopmotion-prompt-compressor",
+    "03h-cinematic-axis-eyeline-and-match-cut",
+    "03i-bridge-ai-continuous-camera",
+    "03j-shot-reverse-shot-subgroup-staging",
+    "04b-google-flow-low-token-browser",
+    "04c-omni-credit-optimizer",
+    "04d-perceptual-continuity-and-master-qc",
+    "04e-frame0-pixel-lock-video-engine",
+    "04f-pro-video-watermark-auto-remover",
+    "05b-disney-8layer-sound-and-polish",
+    "05c-local-rvc-seedvc-timbre-and-accent-lock",
+    "06-remotion-nle-packager",
+    "06b-single-source-multiplatform-viral-exporter",
+    "07-kaizen-bug-to-skill"
+  ],
+  "series_skills_applied": [
+    "nkbb-01-viral-reels-baby-comedy-hook",
+    "nkbb-02-iphone-isp-anti-ai-photorealism",
+    "nkbb-03-handheld-camerawork-and-unscripted-baby-acting",
+    "nkbb-04-live-action-cast-and-room-continuity",
+    "nkbb-05-content-engine-and-cross-episode-dedup",
+    "nkbb-06-apartment-spatial-lore-and-layout-lock"
+  ],
+  "default_video_mode": "frames",
+  "total_shots": 4,
+  "use_3d_layout_guide": false,
+  "tail_chained_image_savings": 0,
+  "phase1_hybrid_summary": {
+    "planning_mode": "solo-2k-live-action",
+    "total_shots": 4,
+    "grid_count": 0,
+    "grid_covered_shots": 0,
+    "solo_count": 4,
+    "cached_skipped_count": 0,
+    "total_phase1_calls": 4,
+    "phase1_call_reduction_pct": 0.0,
+    "solo_reasons": {
+      "ep22_sc01_sh01": "candid_live_action_2k_solo",
+      "ep22_sc01_sh02": "candid_live_action_2k_solo",
+      "ep22_sc01_sh03": "candid_live_action_2k_solo",
+      "ep22_sc01_sh04": "candid_live_action_2k_solo"
+    }
+  },
+  "credit_budget_report": {
+    "total_shots": 4,
+    "flow_video_calls_needed": 4,
+    "zero_credit_video_shots_saved": 0,
+    "direct_call_reduction_pct": 0.0,
+    "weighted_credit_savings_pct": 79.2,
+    "est_credits_default_360p": 20,
+    "est_credits_hybrid_720p_wide": 40,
+    "baseline_720p_8s_credits": 96,
+    "recommended_720p_wide_shots": [
+      "ep22_sc01_sh01",
+      "ep22_sc01_sh03"
+    ],
+    "small_mouth_720p_shots": [],
+    "tier_breakdown": {
+      "OMNI_FLASH_DIALOGUE": 2,
+      "VEO_FAST_SILENT": 2,
+      "VEO_BRIDGE_FIRST_LAST": 0,
+      "REMOTION_MOTION_STILL_0CREDIT": 0,
+      "REUSE_CACHED_VIDEO_0CREDIT": 0
+    },
+    "zero_credit_motion_still_ids": [],
+    "zero_credit_cached_reuse_ids": [],
+    "combo_ab_guides_attached": 0,
+    "combo_b_bridge_shots": []
+  },
+  "phase1_grid_jobs": [],
+  "phase1_hybrid_image_jobs": [
+    {
+      "shotId": "ep22_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BoMinh -> @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BoMinh (176cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright afternoon daylight inside the exact locked living room REF_SET_LIVING_PLAYMAT (sheer balcony curtain back-left, beige L-sofa with white muslin cloth, EVA playmat center, walnut TV console right): on the left kneels handsome 27yo @BoMinh (cream waffle-knit crewneck) playfully lifting a soft beige knitted throw blanket up toward his forehead ready to hide for peekaboo; left-center sits chubby 9-month @BeDau (cream bear-ear romper) looking cheerfully right; right-center kneels 4yo @ChiKem (double Na-tra space buns, peach pinafore dress) offering a pastel stacking ring; far-right sits warm 56yo @BaMai (reading glasses, dusty-rose linen blouse) smiling amusedly playing with the kids. Cast appearance lock (all resting mouths naturally closed in start frame): @BoMinh (left kneeling playfully on the left EVA playmat holding a soft beige knitted throw blanket up across his face and head getting ready for a big peekaboo): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | @BeDau (left-center sitting upright on the EVA playmat glancing briefly left at dad's blanket then turning happily toward grandma's colorful stacking rings): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (right-center kneeling cheerfully on the EVA playmat holding up a pastel mint plastic stacking ring showing baby): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (far-right seated warmly on the EVA playmat beside the kids beaming affectionately holding colorful stacking rings): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BeDau): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium-close handheld shot centered on chubby 9-month @BeDau seated on the EVA playmat (far-left @BoMinh and right-side @ChiKem/@BaMai cleanly cropped off-frame!): rosy mochi cheeks, bright cheerful eyes happily holding two colorful pastel stacking rings facing slightly right, soft edge of a beige knitted blanket visible on far left edge, walnut TV console softly visible behind right. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight medium-close shot seated on the EVA playmat cheerfully grasping two pastel stacking rings completely unbothered by the edge of dad's beige blanket visible on far left): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper; @ChiKem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair; @BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium three-shot favoring the right-center EVA playmat (far-left where @BoMinh hides under blanket is cleanly cropped out off-frame left!): left chubby 9-month @BeDau beams holding pastel stacking rings; center 4yo @ChiKem giggles stacking rings with him; right warm 56yo @BaMai (reading glasses, dusty-rose linen blouse) laughs warmly entertaining both grandkids. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (left tight waist-up beaming brightly clapping two pastel stacking rings together facing grandma and sister): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (center tight waist-up giggling happily stacking a ring onto the plastic cone with baby): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (right tight waist-up laughing warmly with amused crinkle-eyes waving playfully toward the kids): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; @BeDau in soft cream cotton bear-ear snap-button baby romper; @ChiKem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair; @BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BoMinh -> @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BoMinh (176cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Medium four-person family payoff shot on the EVA playmat inside REF_SET_LIVING_PLAYMAT: on the left kneels handsome 27yo @BoMinh pulling the beige knit blanket down onto his shoulders with both arms spread wide and a comical stunned dimpled smile; on the center-right chubby 9-month @BeDau, 4yo @ChiKem, and 56yo @BaMai are huddled happily facing each other clapping over pastel stacking rings completely oblivious to dad's peekaboo. Cast appearance lock (all resting mouths naturally closed in start frame): @BoMinh (left kneeling on the EVA mat pulling the soft beige knitted blanket off his head with arms spread wide in a grand peekaboo reveal, then blinking in hilarious amused confusion): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | @BeDau (left-center happily facing right laughing with grandma and sister totally oblivious to dad's grand reveal): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (right-center smiling brightly stacking the final pastel ring onto the tower facing baby and grandma): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (far-right applauding baby's stacking tower with a beaming joyful grandmother smile facing left toward the kids): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase1_image_jobs": [
+    {
+      "shotId": "ep22_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BoMinh -> @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BoMinh (176cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright afternoon daylight inside the exact locked living room REF_SET_LIVING_PLAYMAT (sheer balcony curtain back-left, beige L-sofa with white muslin cloth, EVA playmat center, walnut TV console right): on the left kneels handsome 27yo @BoMinh (cream waffle-knit crewneck) playfully lifting a soft beige knitted throw blanket up toward his forehead ready to hide for peekaboo; left-center sits chubby 9-month @BeDau (cream bear-ear romper) looking cheerfully right; right-center kneels 4yo @ChiKem (double Na-tra space buns, peach pinafore dress) offering a pastel stacking ring; far-right sits warm 56yo @BaMai (reading glasses, dusty-rose linen blouse) smiling amusedly playing with the kids. Cast appearance lock (all resting mouths naturally closed in start frame): @BoMinh (left kneeling playfully on the left EVA playmat holding a soft beige knitted throw blanket up across his face and head getting ready for a big peekaboo): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | @BeDau (left-center sitting upright on the EVA playmat glancing briefly left at dad's blanket then turning happily toward grandma's colorful stacking rings): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (right-center kneeling cheerfully on the EVA playmat holding up a pastel mint plastic stacking ring showing baby): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (far-right seated warmly on the EVA playmat beside the kids beaming affectionately holding colorful stacking rings): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BeDau): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium-close handheld shot centered on chubby 9-month @BeDau seated on the EVA playmat (far-left @BoMinh and right-side @ChiKem/@BaMai cleanly cropped off-frame!): rosy mochi cheeks, bright cheerful eyes happily holding two colorful pastel stacking rings facing slightly right, soft edge of a beige knitted blanket visible on far left edge, walnut TV console softly visible behind right. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight medium-close shot seated on the EVA playmat cheerfully grasping two pastel stacking rings completely unbothered by the edge of dad's beige blanket visible on far left): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper; @ChiKem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair; @BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium three-shot favoring the right-center EVA playmat (far-left where @BoMinh hides under blanket is cleanly cropped out off-frame left!): left chubby 9-month @BeDau beams holding pastel stacking rings; center 4yo @ChiKem giggles stacking rings with him; right warm 56yo @BaMai (reading glasses, dusty-rose linen blouse) laughs warmly entertaining both grandkids. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (left tight waist-up beaming brightly clapping two pastel stacking rings together facing grandma and sister): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (center tight waist-up giggling happily stacking a ring onto the plastic cone with baby): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (right tight waist-up laughing warmly with amused crinkle-eyes waving playfully toward the kids): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep22_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep22_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep22_sc01_sh01",
+      "chips": [
+        "REF_SET_LIVING_PLAYMAT",
+        "KF_ep22_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM",
+        "REF_BA_MAI"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep22_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; @BeDau in soft cream cotton bear-ear snap-button baby romper; @ChiKem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair; @BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights), and identical lived-in apartment lighting/furniture/clutter from @KF_ep22_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_LIVING_PLAYMAT, Left-to-Right order: @BoMinh -> @BeDau -> @ChiKem -> @BaMai): Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above. Strict metric scale proportions: @BoMinh (176cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @ChiKem (102cm); @BaMai (156cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Medium four-person family payoff shot on the EVA playmat inside REF_SET_LIVING_PLAYMAT: on the left kneels handsome 27yo @BoMinh pulling the beige knit blanket down onto his shoulders with both arms spread wide and a comical stunned dimpled smile; on the center-right chubby 9-month @BeDau, 4yo @ChiKem, and 56yo @BaMai are huddled happily facing each other clapping over pastel stacking rings completely oblivious to dad's peekaboo. Cast appearance lock (all resting mouths naturally closed in start frame): @BoMinh (left kneeling on the EVA mat pulling the soft beige knitted blanket off his head with arms spread wide in a grand peekaboo reveal, then blinking in hilarious amused confusion): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | @BeDau (left-center happily facing right laughing with grandma and sister totally oblivious to dad's grand reveal): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @ChiKem (right-center smiling brightly stacking the final pastel ring onto the tower facing baby and grandma): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee | @BaMai (far-right applauding baby's stacking tower with a beaming joyful grandmother smile facing left toward the kids): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse. Lived-in domestic details visible in frame: half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge; toppled clear plastic baby sippy cup with straw half-full of water; crumpled white cotton muslin burp cloth on left sofa armrest; two scattered pastel plastic stacking rings and a silicone teether on the mat.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase2_video_jobs": [
+    {
+      "shotId": "ep22_sc01_sh01",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_BO_MINH",
+      "affinitySpeaker": "VOICE_BO_MINH",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep22_sc01_sh01",
+        "VOICE_BO_MINH"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @BoMinh moves and speaks — playfully pulls the soft beige knitted throw blanket smoothly up over his face and shoulders ducking low to play peekaboo; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (playful theatrical enthusiastic cheerful Hanoi young father voice): \"Ú òa, bố Minh biến mất rồi!\". @BeDau stays non-speaking with relaxed closed lips: blinks once calmly at dad's blanket on left, then immediately turns cheerfully right toward grandma's pastel stacking rings. @ChiKem stays non-speaking with relaxed closed lips: smiles warmly handing a colorful pastel stacking ring to baby paying zero attention to dad under the blanket. @BaMai stays non-speaking with relaxed closed lips: beams with warm crinkle-eye grandmother humor entertaining both grandkids with stacking rings. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_BO_MINH (@BoMinh) moves and speaks — playfully pulls the soft beige knitted throw blanket smoothly up over his face and shoulders ducking low to play peekaboo; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (playful theatrical enthusiastic cheerful Hanoi young father voice): \"Ú òa, bố Minh biến mất rồi!\". @BeDau stays non-speaking with relaxed closed lips: blinks once calmly at dad's blanket on left, then immediately turns cheerfully right toward grandma's pastel stacking rings. @ChiKem stays non-speaking with relaxed closed lips: smiles warmly handing a colorful pastel stacking ring to baby paying zero attention to dad under the blanket. @BaMai stays non-speaking with relaxed closed lips: beams with warm crinkle-eye grandmother humor entertaining both grandkids with stacking rings. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep22_sc01_sh02",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 4,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep22_sc01_sh02"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): glances briefly left at the edge of dad's wiggling beige blanket with one calm unbothered blink; Beat 2 (1.2s-2.6s): immediately turns his cheerful round face right focusing 100% on clacking two pastel stacking rings together; Beat 3 (2.6s-4.0s): beams a delighted two-milk-teeth grin straight toward grandma off-right. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): glances briefly left at the edge of dad's wiggling beige blanket with one calm unbothered blink; Beat 2 (1.2s-2.6s): immediately turns his cheerful round face right focusing 100% on clacking two pastel stacking rings together; Beat 3 (2.6s-4.0s): beams a delighted two-milk-teeth grin straight toward grandma off-right. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep22_sc01_sh03",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_BA_MAI",
+      "affinitySpeaker": "VOICE_BA_MAI",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep22_sc01_sh03",
+        "VOICE_BA_MAI"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @BaMai moves and speaks — laughs fondly behind her thin glasses patting the playmat cheerfully inviting both grandkids to keep playing rings together; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm loving 56-year-old pure Hanoi Northern Vietnamese grandmother voice, gentle mellow cheerful female pitch, doting affectionate Hanoi Northern articulation (warm playful chuckling amused Hanoi grandmother voice): \"Kệ bố trùm chăn đi các cháu!\". @BeDau stays non-speaking with relaxed closed lips: bounces joyfully holding pastel stacking rings laughing happily with grandma and big sister. @ChiKem stays non-speaking with relaxed closed lips: giggles brightly sliding a pastel ring onto the stacking tower with her baby brother. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_BA_MAI (@BaMai) moves and speaks — laughs fondly behind her thin glasses patting the playmat cheerfully inviting both grandkids to keep playing rings together; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm loving 56-year-old pure Hanoi Northern Vietnamese grandmother voice, gentle mellow cheerful female pitch, doting affectionate Hanoi Northern articulation (warm playful chuckling amused Hanoi grandmother voice): \"Kệ bố trùm chăn đi các cháu!\". @BeDau stays non-speaking with relaxed closed lips: bounces joyfully holding pastel stacking rings laughing happily with grandma and big sister. @ChiKem stays non-speaking with relaxed closed lips: giggles brightly sliding a pastel ring onto the stacking tower with her baby brother. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep22_sc01_sh04",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 6,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep22_sc01_sh04"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BoMinh stays non-speaking with relaxed closed lips: pulls the beige throw blanket dramatically off his head spreading both arms wide for a grand surprise, freezes blinking twice seeing nobody looking, then chuckles sheepishly with closed lips. @BeDau stays non-speaking with relaxed closed lips: claps happily facing right admiring the colorful stacking ring tower with grandma and sister completely ignoring dad. @ChiKem stays non-speaking with relaxed closed lips: cheers softly clapping hands with baby and grandma totally absorbed in their stacking game. @BaMai stays non-speaking with relaxed closed lips: claps warmly cheering both grandkids with a radiant amused grandmother smile. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BoMinh stays non-speaking with relaxed closed lips: pulls the beige throw blanket dramatically off his head spreading both arms wide for a grand surprise, freezes blinking twice seeing nobody looking, then chuckles sheepishly with closed lips. @BeDau stays non-speaking with relaxed closed lips: claps happily facing right admiring the colorful stacking ring tower with grandma and sister completely ignoring dad. @ChiKem stays non-speaking with relaxed closed lips: cheers softly clapping hands with baby and grandma totally absorbed in their stacking game. @BaMai stays non-speaking with relaxed closed lips: claps warmly cheering both grandkids with a radiant amused grandmother smile. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    }
+  ]
+}

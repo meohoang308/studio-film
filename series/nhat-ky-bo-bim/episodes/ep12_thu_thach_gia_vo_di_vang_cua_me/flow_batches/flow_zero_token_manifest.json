@@ -1,0 +1,327 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep12_thu_thach_gia_vo_di_vang_cua_me",
+  "visual_style_mode": "candid_live_action_smartphone",
+  "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
+  "shared_skills_applied": [
+    "01a-series-twist-writer",
+    "01c-cinematic-scene-expander",
+    "01d-script-beat-dedup-and-spoiler-gate",
+    "02b-camera-rig-and-persistent-world-ledger",
+    "02c-clay-reference-surface-lock",
+    "02d-furniture-anchor-and-layout-lock",
+    "03-clay-cinematic-director",
+    "03b-physical-staging-ensemble-director",
+    "03c-visual-comedy-cinematography",
+    "03d-disney-acting-and-color-script",
+    "03g-stopmotion-prompt-compressor",
+    "03h-cinematic-axis-eyeline-and-match-cut",
+    "03i-bridge-ai-continuous-camera",
+    "03j-shot-reverse-shot-subgroup-staging",
+    "04b-google-flow-low-token-browser",
+    "04c-omni-credit-optimizer",
+    "04d-perceptual-continuity-and-master-qc",
+    "04e-frame0-pixel-lock-video-engine",
+    "04f-pro-video-watermark-auto-remover",
+    "05b-disney-8layer-sound-and-polish",
+    "05c-local-rvc-seedvc-timbre-and-accent-lock",
+    "06-remotion-nle-packager",
+    "06b-single-source-multiplatform-viral-exporter",
+    "07-kaizen-bug-to-skill"
+  ],
+  "series_skills_applied": [
+    "nkbb-01-viral-reels-baby-comedy-hook",
+    "nkbb-02-iphone-isp-anti-ai-photorealism",
+    "nkbb-03-handheld-camerawork-and-unscripted-baby-acting",
+    "nkbb-04-live-action-cast-and-room-continuity",
+    "nkbb-05-content-engine-and-cross-episode-dedup",
+    "nkbb-06-apartment-spatial-lore-and-layout-lock"
+  ],
+  "default_video_mode": "frames",
+  "total_shots": 4,
+  "use_3d_layout_guide": false,
+  "tail_chained_image_savings": 0,
+  "phase1_hybrid_summary": {
+    "planning_mode": "solo-2k-live-action",
+    "total_shots": 4,
+    "grid_count": 0,
+    "grid_covered_shots": 0,
+    "solo_count": 4,
+    "cached_skipped_count": 0,
+    "total_phase1_calls": 4,
+    "phase1_call_reduction_pct": 0.0,
+    "solo_reasons": {
+      "ep12_sc01_sh01": "candid_live_action_2k_solo",
+      "ep12_sc01_sh02": "candid_live_action_2k_solo",
+      "ep12_sc01_sh03": "candid_live_action_2k_solo",
+      "ep12_sc01_sh04": "candid_live_action_2k_solo"
+    }
+  },
+  "credit_budget_report": {
+    "total_shots": 4,
+    "flow_video_calls_needed": 4,
+    "zero_credit_video_shots_saved": 0,
+    "direct_call_reduction_pct": 0.0,
+    "weighted_credit_savings_pct": 80.2,
+    "est_credits_default_360p": 19,
+    "est_credits_hybrid_720p_wide": 39,
+    "baseline_720p_8s_credits": 96,
+    "recommended_720p_wide_shots": [
+      "ep12_sc01_sh01",
+      "ep12_sc01_sh03"
+    ],
+    "small_mouth_720p_shots": [],
+    "tier_breakdown": {
+      "OMNI_FLASH_DIALOGUE": 2,
+      "VEO_FAST_SILENT": 2,
+      "VEO_BRIDGE_FIRST_LAST": 0,
+      "REMOTION_MOTION_STILL_0CREDIT": 0,
+      "REUSE_CACHED_VIDEO_0CREDIT": 0
+    },
+    "zero_credit_motion_still_ids": [],
+    "zero_credit_cached_reuse_ids": [],
+    "combo_ab_guides_attached": 0,
+    "combo_b_bridge_shots": []
+  },
+  "phase1_grid_jobs": [],
+  "phase1_hybrid_image_jobs": [
+    {
+      "shotId": "ep12_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "REF_BA_MAI",
+        "REF_BE_DAU",
+        "REF_ME_LINH"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau -> @MeLinh): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @MeLinh (162cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright sunlit morning daylight inside the exact locked master bedroom REF_SET_BEDROOM_CRIB (oak nightstand left with thermos and formula tin, rumpled light-grey queen bed center, natural beechwood slatted baby crib behind right): on the left sits cheerful 56yo @BaMai (thin reading glasses, dusty-rose linen home blouse) supporting chubby 9-month @BeDau (center on the queen bed, cream bear-ear romper) who stares wide-eyed toward right where pretty 25yo @MeLinh (blush-cream knit cardigan over white tee, chestnut half-up claw-clip hair) stands with a woven beige shoulder tote bag waving bye-bye playfully. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left seated affectionately on the sunlit queen bed holding baby's waist gently with a warm kind smile): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (center seated upright on the queen bed mattress wearing his cream bear-ear romper staring wide-eyed toward mom at the right): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @MeLinh (right standing near the bedroom doorway edge wearing a woven beige shoulder tote bag waving bye-bye gently with a teasing fond smile): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BeDau): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in close-up handheld shot centered on chubby 9-month @BeDau seated on the sunlit queen bed (mom on right and far bedroom edges cropped cleanly off-frame): rosy mochi cheeks, huge shimmering round dark eyes staring wistfully right with an adorable wistful rosy-cheeked expression and closed lips, soft edge of @BaMai's dusty-rose sleeve comforting his left side, warm sunlight streaming across the wooden crib slats behind. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight close-up seated on the sunlit queen bed staring toward the right doorway edge with grandma's comforting hand softly on his left shoulder): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BA_MAI",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights; @BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium two-shot on the sunlit queen bed favoring left-center (mom on far right cleanly cropped out off-frame right!): left sits warm 56yo @BaMai (thin reading glasses, dusty-rose linen blouse) smiling tenderly pointing right; right-center sits chubby 9-month @BeDau with adorable wistful rosy cheeks turning his widening hopeful dark boba eyes right. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left tight waist-up smiling warmly patting the bed gently and pointing lovingly toward the right doorway edge): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (right-center tight waist-up seated on bed with a cute wistful expression following grandma's pointing finger rightward with widening hopeful eyes): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BA_MAI",
+        "REF_BE_DAU",
+        "REF_ME_LINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights; @BeDau in soft cream cotton bear-ear snap-button baby romper; @MeLinh in soft blush-cream cotton home knit cardigan over a clean white tee, chestnut-brown half-up hair with cream claw clip), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau -> @MeLinh): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @MeLinh (162cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in waist-up three-shot on the sunlit queen bed filling 75% of the vertical 9:16 mobile frame: left beams @BaMai warmly; center chubby 9-month @BeDau bursts into a heart-melting radiant sunshine smile showing two tiny lower milk teeth with both chubby arms outstretched wide toward right; right pretty 25yo @MeLinh (blush-cream cardigan, claw clip) leans happily in with arms open wide to hug him. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left tight waist-up beaming joyfully watching the sweet reunion): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (center tight waist-up bursting from wistful expression into a radiant beaming two-milk-teeth sunshine giggle leaning excitedly forward with both chubby arms outstretched toward mom): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @MeLinh (right tight waist-up popping happily back beside the bed reaching both arms wide open to scoop up her smiling baby): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase1_image_jobs": [
+    {
+      "shotId": "ep12_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "REF_BA_MAI",
+        "REF_BE_DAU",
+        "REF_ME_LINH"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau -> @MeLinh): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @MeLinh (162cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright sunlit morning daylight inside the exact locked master bedroom REF_SET_BEDROOM_CRIB (oak nightstand left with thermos and formula tin, rumpled light-grey queen bed center, natural beechwood slatted baby crib behind right): on the left sits cheerful 56yo @BaMai (thin reading glasses, dusty-rose linen home blouse) supporting chubby 9-month @BeDau (center on the queen bed, cream bear-ear romper) who stares wide-eyed toward right where pretty 25yo @MeLinh (blush-cream knit cardigan over white tee, chestnut half-up claw-clip hair) stands with a woven beige shoulder tote bag waving bye-bye playfully. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left seated affectionately on the sunlit queen bed holding baby's waist gently with a warm kind smile): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (center seated upright on the queen bed mattress wearing his cream bear-ear romper staring wide-eyed toward mom at the right): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @MeLinh (right standing near the bedroom doorway edge wearing a woven beige shoulder tote bag waving bye-bye gently with a teasing fond smile): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BeDau): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in close-up handheld shot centered on chubby 9-month @BeDau seated on the sunlit queen bed (mom on right and far bedroom edges cropped cleanly off-frame): rosy mochi cheeks, huge shimmering round dark eyes staring wistfully right with an adorable wistful rosy-cheeked expression and closed lips, soft edge of @BaMai's dusty-rose sleeve comforting his left side, warm sunlight streaming across the wooden crib slats behind. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight close-up seated on the sunlit queen bed staring toward the right doorway edge with grandma's comforting hand softly on his left shoulder): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BA_MAI",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights; @BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium two-shot on the sunlit queen bed favoring left-center (mom on far right cleanly cropped out off-frame right!): left sits warm 56yo @BaMai (thin reading glasses, dusty-rose linen blouse) smiling tenderly pointing right; right-center sits chubby 9-month @BeDau with adorable wistful rosy cheeks turning his widening hopeful dark boba eyes right. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left tight waist-up smiling warmly patting the bed gently and pointing lovingly toward the right doorway edge): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (right-center tight waist-up seated on bed with a cute wistful expression following grandma's pointing finger rightward with widening hopeful eyes): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep12_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep12_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep12_sc01_sh01",
+      "chips": [
+        "REF_SET_BEDROOM_CRIB",
+        "KF_ep12_sc01_sh01",
+        "REF_BA_MAI",
+        "REF_BE_DAU",
+        "REF_ME_LINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep12_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BaMai in soft dusty-rose breathable linen home blouse, lightweight thin reading glasses, neat short-waved dark hair with subtle silver highlights; @BeDau in soft cream cotton bear-ear snap-button baby romper; @MeLinh in soft blush-cream cotton home knit cardigan over a clean white tee, chestnut-brown half-up hair with cream claw clip), and identical lived-in apartment lighting/furniture/clutter from @KF_ep12_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_BEDROOM_CRIB, Left-to-Right order: @BaMai -> @BeDau -> @MeLinh): Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right. Strict metric scale proportions: @BaMai (156cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @MeLinh (162cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in waist-up three-shot on the sunlit queen bed filling 75% of the vertical 9:16 mobile frame: left beams @BaMai warmly; center chubby 9-month @BeDau bursts into a heart-melting radiant sunshine smile showing two tiny lower milk teeth with both chubby arms outstretched wide toward right; right pretty 25yo @MeLinh (blush-cream cardigan, claw clip) leans happily in with arms open wide to hug him. Cast appearance lock (all resting mouths naturally closed in start frame): @BaMai (left tight waist-up beaming joyfully watching the sweet reunion): warm cheerful 56-year-old East Asian grandmother with round kind face, thin lightweight reading glasses, amused affectionate eyes, neat soft short perm hair, wearing a soft dusty-rose linen home blouse | @BeDau (center tight waist-up bursting from wistful expression into a radiant beaming two-milk-teeth sunshine giggle leaning excitedly forward with both chubby arms outstretched toward mom): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @MeLinh (right tight waist-up popping happily back beside the bed reaching both arms wide open to scoop up her smiling baby): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee. Lived-in domestic details visible in frame: naturally rumpled light-grey duvet folds and slightly skewed pillowcases; baby formula tin and stainless warm-water thermos flask on left nightstand; folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase2_video_jobs": [
+    {
+      "shotId": "ep12_sc01_sh01",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_ME_LINH",
+      "affinitySpeaker": "VOICE_ME_LINH",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep12_sc01_sh01",
+        "VOICE_ME_LINH"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: ONLY @MeLinh moves and speaks — adjusts her woven beige shoulder tote bag and waves goodbye softly taking one playful step back toward the doorway edge; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with sweet cheerful 25-year-old pure Hanoi Northern Vietnamese young mother voice, clear bright affectionate female pitch, crisp natural Hanoi Northern articulation (gentle sweet teasing loving Hanoi young mother voice): \"Ở nhà ngoan với bà, mẹ đi nhé!\". @BaMai stays non-speaking with relaxed closed lips: supports the sitting baby safely on the grey cotton duvet smiling warmly with closed lips as mom playfully tests him. @BeDau stays non-speaking with relaxed closed lips: sits upright staring with huge wide sparkling dark eyes toward mom holding her handbag on the right, hands pausing mid-play with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: ONLY @VOICE_ME_LINH (@MeLinh) moves and speaks — adjusts her woven beige shoulder tote bag and waves goodbye softly taking one playful step back toward the doorway edge; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with sweet cheerful 25-year-old pure Hanoi Northern Vietnamese young mother voice, clear bright affectionate female pitch, crisp natural Hanoi Northern articulation (gentle sweet teasing loving Hanoi young mother voice): \"Ở nhà ngoan với bà, mẹ đi nhé!\". @BaMai stays non-speaking with relaxed closed lips: supports the sitting baby safely on the grey cotton duvet smiling warmly with closed lips as mom playfully tests him. @BeDau stays non-speaking with relaxed closed lips: sits upright staring with huge wide sparkling dark eyes toward mom holding her handbag on the right, hands pausing mid-play with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep12_sc01_sh02",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 4,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep12_sc01_sh02"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): freezes completely still staring rightward toward where mom stepped out; Beat 2 (1.2s-2.6s): blinks slowly with huge shimmering dark boba eyes as his brows tilt upward tenderly; Beat 3 (2.6s-4.0s): his tiny rosy lips gently quiver into an adorable tender wistful baby expression, strictly closed lips and calm. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): freezes completely still staring rightward toward where mom stepped out; Beat 2 (1.2s-2.6s): blinks slowly with huge shimmering dark boba eyes as his brows tilt upward tenderly; Beat 3 (2.6s-4.0s): his tiny rosy lips gently quiver into an adorable tender wistful baby expression, strictly closed lips and calm. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep12_sc01_sh03",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_BA_MAI",
+      "affinitySpeaker": "VOICE_BA_MAI",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep12_sc01_sh03",
+        "VOICE_BA_MAI"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @BaMai moves and speaks — smiles warmly with loving crinkle-eyes patting the baby's back gently while pointing playfully toward the right where mom is peeking back; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm loving 56-year-old pure Hanoi Northern Vietnamese grandmother voice, gentle mellow cheerful female pitch, doting affectionate Hanoi Northern articulation (warm comforting affectionate cheerful Hanoi grandmother voice): \"Mẹ Linh nấp ngay sau cửa kìa!\". @BeDau stays non-speaking with relaxed closed lips: follows grandma's gentle finger rightward, pauses 0.4s with a cute wistful expression as his eyes light up spotting mom peeking back, lips softly closed. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_BA_MAI (@BaMai) moves and speaks — smiles warmly with loving crinkle-eyes patting the baby's back gently while pointing playfully toward the right where mom is peeking back; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm loving 56-year-old pure Hanoi Northern Vietnamese grandmother voice, gentle mellow cheerful female pitch, doting affectionate Hanoi Northern articulation (warm comforting affectionate cheerful Hanoi grandmother voice): \"Mẹ Linh nấp ngay sau cửa kìa!\". @BeDau stays non-speaking with relaxed closed lips: follows grandma's gentle finger rightward, pauses 0.4s with a cute wistful expression as his eyes light up spotting mom peeking back, lips softly closed. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep12_sc01_sh04",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep12_sc01_sh04"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: Silent visual-comedy moment with zero spoken words. @BaMai stays non-speaking with relaxed closed lips: watches with a beaming warm crinkle-eye grandmother smile and closed lips gently steadying the excited baby. @BeDau stays non-speaking with relaxed closed lips: instantly dissolves his wistful expression into a dazzling heart-melting sunshine laugh showing two tiny lower milk teeth while wobbling eagerly forward with both chubby arms stretched wide open for mom's hug. @MeLinh stays non-speaking with relaxed closed lips: beams with a radiant crescent-eye motherly smile and closed lips opening both arms wide stepping forward to scoop the laughing baby into a warm hug. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: Silent visual-comedy moment with zero spoken words. @BaMai stays non-speaking with relaxed closed lips: watches with a beaming warm crinkle-eye grandmother smile and closed lips gently steadying the excited baby. @BeDau stays non-speaking with relaxed closed lips: instantly dissolves his wistful expression into a dazzling heart-melting sunshine laugh showing two tiny lower milk teeth while wobbling eagerly forward with both chubby arms stretched wide open for mom's hug. @MeLinh stays non-speaking with relaxed closed lips: beams with a radiant crescent-eye motherly smile and closed lips opening both arms wide stepping forward to scoop the laughing baby into a warm hug. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    }
+  ]
+}
