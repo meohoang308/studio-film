@@ -4,22 +4,19 @@
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
   "total_shots": 30,
-  "total_grids": 1,
-  "grid_covered_shots": 4,
+  "total_grids": 2,
+  "grid_covered_shots": 8,
   "solo_shot_ids": [
     "ep04_sc01_sh01",
     "ep04_sc01_sh02",
     "ep04_sc01_sh02_rx1",
-    "ep04_sc01_sh03",
-    "ep04_sc01_sh04",
-    "ep04_sc01_sh05",
     "ep04_sc01_sh06",
-    "ep04_sc01_sh07",
     "ep04_sc02_sh08",
+    "ep04_sc02_sh09",
+    "ep04_sc02_sh10",
+    "ep04_sc02_sh11",
+    "ep04_sc02_sh12",
     "ep04_sc02_sh13",
-    "ep04_sc02_sh14",
-    "ep04_sc02_sh15",
-    "ep04_sc02_sh16",
     "ep04_sc02_sh17",
     "ep04_sc02_sh18",
     "ep04_sc02_sh19",
@@ -30,7 +27,6 @@
     "ep04_sc02_sh24",
     "ep04_sc02_sh25",
     "ep04_sc02_sh26",
-    "ep04_sc02_sh27",
     "ep04_sc02_sh28",
     "ep04_sc02_sh29"
   ],
@@ -38,33 +34,29 @@
     "ep04_sc01_sh01": "dense_ensemble_4chars",
     "ep04_sc01_sh02": "dense_ensemble_4chars",
     "ep04_sc01_sh02_rx1": "motion_still_0credit",
-    "ep04_sc01_sh03": "dense_ensemble_4chars",
-    "ep04_sc01_sh05": "dense_ensemble_4chars",
     "ep04_sc01_sh06": "motion_still_0credit",
     "ep04_sc02_sh08": "motion_still_0credit",
+    "ep04_sc02_sh12": "dense_ensemble_4chars",
     "ep04_sc02_sh13": "motion_still_0credit",
-    "ep04_sc02_sh17": "dense_ensemble_4chars",
+    "ep04_sc02_sh17": "anchor_or_explicit_solo",
     "ep04_sc02_sh18": "motion_still_0credit",
-    "ep04_sc02_sh19": "dense_ensemble_4chars",
     "ep04_sc02_sh20": "dense_ensemble_4chars",
-    "ep04_sc02_sh21": "dense_ensemble_4chars",
     "ep04_sc02_sh22": "dense_ensemble_4chars",
     "ep04_sc02_sh23": "motion_still_0credit",
     "ep04_sc02_sh24": "dense_ensemble_4chars",
     "ep04_sc02_sh25": "dense_ensemble_4chars",
     "ep04_sc02_sh26": "motion_still_0credit",
-    "ep04_sc02_sh27": "dense_ensemble_5chars",
     "ep04_sc02_sh29": "motion_still_0credit",
-    "ep04_sc01_sh04": "same_room_remainder_or_limit",
-    "ep04_sc01_sh07": "same_room_remainder_or_limit",
-    "ep04_sc02_sh14": "same_room_remainder_or_limit",
-    "ep04_sc02_sh15": "same_room_remainder_or_limit",
-    "ep04_sc02_sh16": "same_room_remainder_or_limit",
-    "ep04_sc02_sh28": "same_room_remainder_or_limit"
+    "ep04_sc02_sh09": "same_room_remainder_or_limit",
+    "ep04_sc02_sh10": "same_room_remainder_or_limit",
+    "ep04_sc02_sh11": "same_room_remainder_or_limit",
+    "ep04_sc02_sh28": "same_room_remainder_or_limit",
+    "ep04_sc02_sh19": "same_room_remainder_or_limit",
+    "ep04_sc02_sh21": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 27,
-  "phase1_call_reduction_pct": 10.0,
+  "estimated_phase1_calls": 24,
+  "phase1_call_reduction_pct": 20.0,
   "grids": [
     {
       "grid_id": "GRID_01",
@@ -72,26 +64,53 @@
       "resolution": "2K",
       "aspect_ratio": "9:16",
       "room_anchors": [
-        "SET_HALLWAY_802"
+        "SET_SPA"
       ],
       "lighting_zones": [
-        "SET_HALLWAY_802::DAY"
+        "SET_SPA::DAY"
       ],
       "unique_cast_count": 3,
       "shot_ids": [
-        "ep04_sc02_sh09",
-        "ep04_sc02_sh10",
-        "ep04_sc02_sh11",
-        "ep04_sc02_sh12"
+        "ep04_sc01_sh03",
+        "ep04_sc01_sh04",
+        "ep04_sc01_sh05",
+        "ep04_sc01_sh07"
       ],
       "chips": [
-        "REF_SET_HALLWAY_802",
-        "REF_GA_NHON",
-        "REF_ME_VUONG",
-        "REF_CAU_VANG"
+        "REF_SET_SPA",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA"
       ],
-      "prompt_chars": 2236,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Neighbor = inverted-triangle matte plasticine clay neighbor in purple pajamas; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron; Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Modern 8th-floor apartment corridor outside unit 802 as ankle-high puppy barks at fake-smiling neighbor and mom holds a soft fabric muzzle [PANEL 2 (TOP-RIGHT)]: Modern 8th-floor apartment corridor outside unit 802 as ankle-high puppy barks at fake-smiling neighbor and mom holds a soft fabric muzzle [PANEL 3 (BOTTOM-LEFT)]: Modern 8th-floor apartment corridor outside unit 802 as ankle-high puppy barks at fake-smiling neighbor and mom holds a soft fabric muzzle [PANEL 4 (BOTTOM-RIGHT)]: Medium shot in hallway: young mom kneels fastening a soft beige fabric muzzle strap gently around the ankle-high puppy's snout"
+      "prompt_chars": 3451,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, clean matte cream square ceramic spa floor tiles (ZERO wooden floor planks), ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Floor-level two-pet close-up beside the white spa towel shelf and crimson velvet VIP curtain in @REF_SET_SPA (Ga Nhon already gone!): on the LEFT plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib, on two short hind legs) (clearly sporting the wide pale-cream shaved fur stripe across his round belly) slumps exhaling in huge relief patting his shaved belly; [PANEL 2 (TOP-RIGHT)]: Tight spa towel-shelf perch close-up on boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA) sitting squarely on the open cream wooden spa shelf beside rolled white towels and the deep crimson velvet curtain in @REF_SET_SPA, pointing one short grey paw sharply briefing his two sidekicks. [PANEL 3 (BOTTOM-LEFT)]: Floor-level two-pet close-up beside the white towel rack and crimson velvet curtain in @REF_SET_SPA: on the RIGHT upright bipedal the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) flexes both furry paws fiercely jutting his square chin vowing to bite the sneaky neighbor in the hallway; on the LEFT plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib, [PANEL 4 (BOTTOM-RIGHT)]: Tight spa towel-shelf perch close-up on boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA) sitting squarely on the open cream wooden spa shelf beside neatly rolled white towels and the deep crimson velvet curtain in @REF_SET_SPA, wagging one short grey finger calmly warning Cau Vang not to bark without proof."
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::DAY"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep04_sc02_sh14",
+        "ep04_sc02_sh15",
+        "ep04_sc02_sh16",
+        "ep04_sc02_sh27"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG",
+        "REF_XAM_DAI_CA"
+      ],
+      "prompt_chars": 3399,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Floor-level two-pet close-up on the fluffy cream sheepskin rug and honey-oak floor planks inside Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal golden clay puppy the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) in red knit vest wearing a soft loose beige fabric muzzle strap around his square snout paws sadly at the beige fabric muzzle strap whining upward toward the TV console; [PANEL 2 (TOP-RIGHT)]: Low knee-high oak TV console perch shot inside Unit 802 living room (strictly empty console top, ZERO celadon vase!): boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (clearly displaying his TWO short chubby blue-grey clay arms/paws matching @REF_XAM_DAI_CA) sits calmly on the oak TV console between the balcony glass door and terracotta breeze-block divider tapping his temple with one paw hatching a clever scheme. [PANEL 3 (BOTTOM-LEFT)]: Low knee-high oak TV console perch shot inside Unit 802 living room (empty oak console top, ZERO celadon vase!): boxy blue-grey the boxy Grey Cat (with sunglasses on forehead) (with TWO short chubby blue-grey clay arms/paws) lifts both little paws near his cheeks demonstrating a serene polite smile. [PANEL 4 (BOTTOM-RIGHT)]: Floor-level two-pet close-up on honey-oak planks beside the wooden chair leg in Unit 802 living room: on the RIGHT upright bipedal golden clay puppy the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) in red knit vest wearing a soft loose beige fabric muzzle strap around his square snout tugs dramatically at the red leash tied to the wooden chair leg looking up complaining bitterly toward the TV console;"
     }
   ]
 }

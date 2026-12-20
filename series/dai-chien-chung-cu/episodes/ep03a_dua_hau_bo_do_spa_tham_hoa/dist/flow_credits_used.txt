@@ -1,0 +1,76 @@
+================================================================================================
+BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep03a_dua_hau_bo_do_spa_tham_hoa
+================================================================================================
+Series        : dai-chien-chung-cu
+Tên tập       : Tập 3A: Dưa Hấu Bổ Dở & Thảm Họa Spa Tầng Trệt
+Cập nhật lúc  : 2026-12-20T04:05:01.653Z
+Tổng số shot  : 27 shot (20 video Flow + 7 Motion-Still 0 tín dụng)
+
+1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
+------------------------------------------------------------------------------------------------
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 598 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :  33 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :  22 lượt tạo  —    474 tín dụng
+    • Phase 2 (Reroll / Tạo lại)   :   8 lượt tạo  —    124 tín dụng
+
+2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
+------------------------------------------------------------------------------------------------
+  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 648 tín dụng
+  • Tiết kiệm từ 7 shot Motion-Still (0 credit)  : 168 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 174 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 50 tín dụng
+  • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
+
+3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
+------------------------------------------------------------------------------------------------
+  Account ID     Email                        Gói     Ảnh  Vid  RR    Đã dùng     Số dư Flow
+  --------------------------------------------------------------------------------------------
+  acc_735        saodoingoi735@gmail.com      ULTRA    33    0   0          0      23.144 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 23:28 vào 17 thg 1
+  acc_732        saodoingoi732@gmail.com      PRO       0   22   8        598          44 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 06:08 vào 12 thg 1
+
+4. LỊCH SỬ PHIÊN CHẠY ĐO TRỰC TIẾP TỪ DOM FLOW
+------------------------------------------------------------------------------------------------
+  [2026-12-19T10:40:22.157Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T11:27:39.281Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T12:05:58.838Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T13:16:36.186Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T17:55:39.006Z] acc_732 (saodoingoi732@gmail.com) | phase=videos | Trước=1.050 -> Sau=528 | Thực trừ DOM=522 tín dụng
+  [2026-12-20T03:52:17.905Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-20T04:05:01.653Z] acc_732 (saodoingoi732@gmail.com) | phase=videos | Trước=72 -> Sau=44 | Thực trừ DOM=28 tín dụng
+
+5. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
+------------------------------------------------------------------------------------------------
+  STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
+  --------------------------------------------------------------------------------------------
+    1  ep03_sc01_sh01       VEO FAST SILENT      720p->1080p    4s         1        12  acc_735,acc_732
+    2  ep03_sc01_sh02       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+    3  ep03_sc01_sh02_rx1   0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+    4  ep03_sc01_sh03       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+    5  ep03_sc01_sh04       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+    6  ep03_sc01_sh05       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+    7  ep03_sc01_sh06       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+    8  ep03_sc01_sh07       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+    9  ep03_sc01_sh08       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+   10  ep03_sc02_sh09       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   11  ep03_sc02_sh10       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+   12  ep03_sc02_sh11       OMNI FLASH DIALOGUE  360p->1080p    8s     1+1rr        32  acc_735,acc_732
+   13  ep03_sc02_sh12       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+   14  ep03_sc02_sh13       OMNI FLASH DIALOGUE  360p->1080p    8s     1+1rr        32  acc_735,acc_732
+   15  ep03_sc02_sh14       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   16  ep03_sc02_sh15       OMNI FLASH DIALOGUE  720p->1080p    6s         1        18  acc_735,acc_732
+   17  ep03_sc02_sh16       OMNI FLASH DIALOGUE  720p->1080p    8s     1+2rr        72  acc_735,acc_732
+   18  ep03_sc02_sh17       OMNI FLASH DIALOGUE  360p->1080p    8s     1+3rr        80  acc_735,acc_732
+   19  ep03_sc02_sh18       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   20  ep03_sc02_sh19       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735,acc_732
+   21  ep03_sc02_sh20       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   22  ep03_sc02_sh21       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735,acc_732
+   23  ep03_sc02_sh22       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+   24  ep03_sc02_sh23       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735,acc_732
+   25  ep03_sc02_sh24       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735,acc_732
+   26  ep03_sc02_sh25       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   27  ep03_sc02_sh26       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_732
+   28  ep03_sc01_sh08_bridge VEO BRIDGE FIRST LA  720p->1080p    4s         1        12  acc_732
+   29  ep03_sc02_sh11_bridge VEO BRIDGE FIRST LA  360p->1080p    4s     1+1rr        16  acc_732
+================================================================================================

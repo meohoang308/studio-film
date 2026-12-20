@@ -18,35 +18,35 @@
     "ep03_sc01_sh08",
     "ep03_sc02_sh09",
     "ep03_sc02_sh14",
+    "ep03_sc02_sh15",
     "ep03_sc02_sh16",
     "ep03_sc02_sh18",
     "ep03_sc02_sh20",
-    "ep03_sc02_sh22",
     "ep03_sc02_sh23",
     "ep03_sc02_sh24",
     "ep03_sc02_sh25",
     "ep03_sc02_sh26"
   ],
   "solo_reasons": {
-    "ep03_sc01_sh01": "dense_ensemble_4chars",
-    "ep03_sc01_sh02": "dense_ensemble_4chars",
+    "ep03_sc01_sh01": "dense_ensemble_6chars",
     "ep03_sc01_sh02_rx1": "motion_still_0credit",
-    "ep03_sc01_sh03": "dense_ensemble_4chars",
-    "ep03_sc01_sh04": "dense_ensemble_4chars",
-    "ep03_sc01_sh05": "dense_ensemble_4chars",
+    "ep03_sc01_sh05": "dense_ensemble_6chars",
     "ep03_sc01_sh06": "motion_still_0credit",
-    "ep03_sc01_sh07": "dense_ensemble_4chars",
-    "ep03_sc01_sh08": "dense_ensemble_5chars",
     "ep03_sc02_sh09": "motion_still_0credit",
     "ep03_sc02_sh14": "motion_still_0credit",
-    "ep03_sc02_sh16": "dense_ensemble_4chars",
     "ep03_sc02_sh18": "motion_still_0credit",
     "ep03_sc02_sh20": "motion_still_0credit",
     "ep03_sc02_sh23": "dense_ensemble_5chars",
-    "ep03_sc02_sh24": "dense_ensemble_5chars",
     "ep03_sc02_sh25": "motion_still_0credit",
-    "ep03_sc02_sh26": "dense_ensemble_5chars",
-    "ep03_sc02_sh22": "same_room_remainder_or_limit"
+    "ep03_sc02_sh26": "climax_payoff_or_thumbnail",
+    "ep03_sc01_sh02": "same_room_remainder_or_limit",
+    "ep03_sc01_sh03": "same_room_remainder_or_limit",
+    "ep03_sc01_sh04": "same_room_remainder_or_limit",
+    "ep03_sc01_sh07": "same_room_remainder_or_limit",
+    "ep03_sc01_sh08": "same_room_remainder_or_limit",
+    "ep03_sc02_sh15": "same_room_remainder_or_limit",
+    "ep03_sc02_sh16": "same_room_remainder_or_limit",
+    "ep03_sc02_sh24": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
   "estimated_phase1_calls": 21,
@@ -58,10 +58,10 @@
       "resolution": "2K",
       "aspect_ratio": "9:16",
       "room_anchors": [
-        "SET_LIVING"
+        "SET_SPA"
       ],
       "lighting_zones": [
-        "SET_LIVING::DAY"
+        "SET_SPA::DAY"
       ],
       "unique_cast_count": 3,
       "shot_ids": [
@@ -71,13 +71,13 @@
         "ep03_sc02_sh13"
       ],
       "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_CAU_VANG",
+        "REF_SET_SPA",
         "REF_MUOP_CAM",
+        "REF_CAU_VANG",
         "REF_XAM_DAI_CA"
       ],
-      "prompt_chars": 2258,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Luxury pastel-pink pet grooming spa with stainless bubble tubs floating lemongrass stalks and wooden grooming stools [PANEL 2 (TOP-RIGHT)]: Luxury pastel-pink pet grooming spa with stainless bubble tubs floating lemongrass stalks and wooden grooming stools [PANEL 3 (BOTTOM-LEFT)]: Luxury pastel-pink pet grooming spa with stainless bubble tubs floating lemongrass stalks and wooden grooming stools [PANEL 4 (BOTTOM-RIGHT)]: Luxury pastel-pink pet grooming spa with stainless bubble tubs floating lemongrass stalks and wooden grooming stools"
+      "prompt_chars": 3450,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, clean matte cream square ceramic spa floor tiles (ZERO wooden floor planks), ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows. [PANEL 1 (TOP-LEFT)]: Tight direct zoom onto the center pastel-pink grooming table and center-right stainless-steel herbal bubble bath tub against pastel-pink & cream ceramic spa tiles (matching @REF_SET_SPA): on the RIGHT chest-deep in warm matte-white clay foam bubbles with green lemongrass stalks and ginger slices floating around him, golden puppy the bipedal Yellow Puppy (in red wool vest, on two short hind legs, [PANEL 2 (TOP-RIGHT)]: Tight grooming-table and herbal bubble-tub direct camera zoom inside the pastel-pink boutique pet spa matching @REF_SET_SPA (matte cream ceramic square floor tiles, ZERO wooden floor planks): on the LEFT standing proudly on the elevated pastel-pink & oak grooming table beside a folded pale-mint spa towel, plump orange clay cat the bipedal pear-shaped Orange Cat (in green bib, [PANEL 3 (BOTTOM-LEFT)]: Tight high perch close-up on boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA, wearing round black sunglasses pushed up on his forehead) sitting royally on the back-left open cream wooden spa shelf beside neatly rolled fluffy white clay towels and the deep crimson velvet VIP curtain (matching @REF_SET_SPA), [PANEL 4 (BOTTOM-RIGHT)]: Tight grooming-table and herbal bubble-tub direct camera zoom inside the pastel-pink boutique pet spa matching @REF_SET_SPA (matte cream ceramic square floor tiles, ZERO wooden floor planks): on the LEFT standing on the elevated pastel-pink & oak grooming table right beside a folded pale-mint spa towel and a sleek cordless white-and-silver electric pet clipper with a bright red speed dial resting on the tabletop corner,"
     },
     {
       "grid_id": "GRID_02",
@@ -85,26 +85,26 @@
       "resolution": "2K",
       "aspect_ratio": "9:16",
       "room_anchors": [
-        "SET_LIVING"
+        "SET_SPA"
       ],
       "lighting_zones": [
-        "SET_LIVING::DAY"
+        "SET_SPA::DAY"
       ],
       "unique_cast_count": 3,
       "shot_ids": [
-        "ep03_sc02_sh15",
+        "ep03_sc02_sh22",
         "ep03_sc02_sh17",
         "ep03_sc02_sh19",
         "ep03_sc02_sh21"
       ],
       "chips": [
-        "REF_SET_LIVING_V2",
-        "REF_CAU_VANG",
+        "REF_SET_SPA",
+        "REF_XAM_DAI_CA",
         "REF_MUOP_CAM",
-        "REF_CUC_BOT"
+        "REF_CAU_VANG"
       ],
-      "prompt_chars": 2298,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top); Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Toddler = tiny round-headed matte plasticine clay toddler in yellow duckling onesie. [PANEL 1 (TOP-LEFT)]: Medium close-up of giant-headed tiny round clay baby reaching a chubby hand toward a buzzing electric pet grooming clipper dial on the counter [PANEL 2 (TOP-RIGHT)]: Close-up on wooden grooming stool: orange pear-shaped cat stares down horrified at a wide pale shaved stripe running straight across the middle of his round wide round lower belly [PANEL 3 (BOTTOM-LEFT)]: Floor-level close-up beside spa towel stack: fluffy blow-dried golden puppy spins happily with chalky matte clean fur and red vest [PANEL 4 (BOTTOM-RIGHT)]: Floor-level close-up beside spa towel stack: fluffy blow-dried golden puppy spins happily with chalky matte clean fur and red vest"
+      "prompt_chars": 3321,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, clean matte cream square ceramic spa floor tiles (ZERO wooden floor planks), ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Tight high perch close-up on boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA) leaning one short blue-grey elbow calmly on neatly rolled white clay spa towels on the back-left cream wooden shelf beside the deep crimson velvet VIP curtain of @REF_SET_SPA, delivering a deadpan airport-runway quip. [PANEL 2 (TOP-RIGHT)]: Comic payoff close-up of the pastel-pink grooming table and herbal bubble tub inside @REF_SET_SPA (matte cream ceramic square floor tiles, ZERO wooden floor planks): on the LEFT standing on the elevated pastel-pink & oak grooming table, plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib, [PANEL 3 (BOTTOM-LEFT)]: Floor-level direct zoom on clean matte cream spa floor tiles beside the cream wooden towel shelf and deep crimson velvet curtain in @REF_SET_SPA (ZERO humans!): on the RIGHT freshly blow-dried upright bipedal golden puppy the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) in his clean red knit vest spreads both paws spinning joyfully with extra-fluffy clean matte golden fur; [PANEL 4 (BOTTOM-RIGHT)]: Floor-level direct zoom on matte cream spa floor tiles beside the cream towel shelf in @REF_SET_SPA: on the RIGHT fluffy upright bipedal the bipedal Yellow Puppy (in red wool vest, on two short hind legs, zero leash) points innocently with a big cheerful grin right toward plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib,"
     }
   ]
 }

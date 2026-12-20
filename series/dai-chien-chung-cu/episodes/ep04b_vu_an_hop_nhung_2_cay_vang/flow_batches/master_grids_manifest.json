@@ -4,19 +4,15 @@
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
   "total_shots": 24,
-  "total_grids": 1,
-  "grid_covered_shots": 4,
+  "total_grids": 2,
+  "grid_covered_shots": 8,
   "solo_shot_ids": [
     "ep04_sc03_sh30",
     "ep04_sc03_sh31_rx1",
     "ep04_sc03_sh32_ins1",
     "ep04_sc03_sh33_rx1",
-    "ep04_sc03_sh34",
     "ep04_sc03_sh35",
-    "ep04_sc03_sh36",
     "ep04_sc03_sh36_ins1",
-    "ep04_sc03_sh37",
-    "ep04_sc03_sh38",
     "ep04_sc04_sh39",
     "ep04_sc05_sh40",
     "ep04_sc05_sh41_rx1",
@@ -34,25 +30,21 @@
     "ep04_sc03_sh32_ins1": "motion_still_0credit",
     "ep04_sc03_sh33_rx1": "motion_still_0credit",
     "ep04_sc03_sh35": "motion_still_0credit",
-    "ep04_sc03_sh36": "dense_ensemble_4chars",
     "ep04_sc03_sh36_ins1": "motion_still_0credit",
-    "ep04_sc03_sh37": "dense_ensemble_4chars",
-    "ep04_sc03_sh38": "dense_ensemble_5chars",
     "ep04_sc04_sh39": "motion_still_0credit",
     "ep04_sc05_sh40": "motion_still_0credit",
     "ep04_sc05_sh41_rx1": "motion_still_0credit",
-    "ep04_sc05_sh43": "dense_ensemble_4chars",
-    "ep04_sc05_sh44": "dense_ensemble_4chars",
+    "ep04_sc05_sh43": "dense_ensemble_6chars",
     "ep04_sc05_sh45": "motion_still_0credit",
-    "ep04_sc05_sh46": "dense_ensemble_5chars",
     "ep04_sc05_sh47": "motion_still_0credit",
-    "ep04_sc03_sh34": "same_room_remainder_or_limit",
     "ep04_sc05_sh42": "same_room_remainder_or_limit",
-    "ep04_sc05_sh42_tr1": "same_room_remainder_or_limit"
+    "ep04_sc05_sh46": "same_room_remainder_or_limit",
+    "ep04_sc05_sh42_tr1": "same_room_remainder_or_limit",
+    "ep04_sc05_sh44": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 21,
-  "phase1_call_reduction_pct": 12.5,
+  "estimated_phase1_calls": 18,
+  "phase1_call_reduction_pct": 25.0,
   "grids": [
     {
       "grid_id": "GRID_01",
@@ -78,8 +70,35 @@
         "REF_BO_COI",
         "REF_ME_VUONG"
       ],
-      "prompt_chars": 2376,
-      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Medium close-up of plump grandmother holding open a crimson velvet box displaying a gleaming thick gold dragon bracelet [PANEL 2 (TOP-RIGHT)]: Grandmother opens a crimson velvet jewelry box revealing a heavy 2-tael dragon gold cuff bracelet before placing it in the TV cabinet drawer [PANEL 3 (BOTTOM-LEFT)]: Grandmother opens a crimson velvet jewelry box revealing a heavy 2-tael dragon gold cuff bracelet before placing it in the TV cabinet drawer [PANEL 4 (BOTTOM-RIGHT)]: Medium close-up of stunned grandmother holding the open crimson velvet box containing only a plastic-bagged black TV remote"
+      "prompt_chars": 3377,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grandma = compact plump rounded Vietnamese grandmother (~24% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), beauty mole near right lip, black velvet hair coil, lavender buttoned shirt & brown crossbody bag; Dad = slender C-curved matte plasticine clay dad (~26% panel height, head below fridge top) with small oval head, round black glasses, matte sky-blue T-shirt; Young Mom = compact slender A-line young mom (~25% panel height, head well below doorway/fridge top), hand-sculpted chalky matte plasticine and modeling-wax puppet with subtle visible fingerprints and uneven clay facets (zero specular highlights, zero smooth CGI sheen), spherical matte-black top hair bun with pink comb, pastel-pink apron. [PANEL 1 (TOP-LEFT)]: Tight waist-up two-shot in Unit 802 warm living room (cropped strictly waist-up — ZERO floor, ZERO pets!): on the LEFT plump the compact plump clay Grandma (in lavender shirt) holds open the crimson velvet jewelry box proudly displaying the gleaming thick 2-tael dragon gold cuff bracelet; on the RIGHT lanky the slender clay Dad leans in adjusting his round glasses awestruck with lips tightly sealed. [PANEL 2 (TOP-RIGHT)]: Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT the compact A-line clay Young Mom (in pastel-pink apron) clasps both clay hands near her cheeks marveling excitedly at the gleaming 2-tael dragon gold bracelet inside the crimson velvet box held by smiling the compact plump clay Grandma (in lavender shirt) on the LEFT. [PANEL 3 (BOTTOM-LEFT)]: Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT lanky the slender clay Dad gestures seriously toward the oak TV console advising the family to lock the 2-tael gold safely in the drawer; on the LEFT the compact A-line clay Young Mom (in pastel-pink apron) nods earnestly in agreement with lips tightly sealed. [PANEL 4 (BOTTOM-RIGHT)]: Tight waist-up two-shot in sunlit Unit 802 living room (ZERO floor, ZERO pets!): on the LEFT the compact plump clay Grandma (in lavender shirt) holds up the open deep crimson velvet jewelry box displaying ONLY a black TV remote wrapped in clear crinkly plastic with wide panicked eyes; on the RIGHT the compact A-line clay Young Mom (in pastel-pink apron) stares horrified clasping her cheeks with lips tightly sealed."
+    },
+    {
+      "grid_id": "GRID_02",
+      "layout": "2x2",
+      "resolution": "2K",
+      "aspect_ratio": "9:16",
+      "room_anchors": [
+        "SET_LIVING"
+      ],
+      "lighting_zones": [
+        "SET_LIVING::NIGHT"
+      ],
+      "unique_cast_count": 3,
+      "shot_ids": [
+        "ep04_sc03_sh34",
+        "ep04_sc03_sh36",
+        "ep04_sc03_sh37",
+        "ep04_sc03_sh38"
+      ],
+      "chips": [
+        "REF_SET_LIVING_V2",
+        "REF_XAM_DAI_CA",
+        "REF_MUOP_CAM",
+        "REF_CAU_VANG"
+      ],
+      "prompt_chars": 3261,
+      "prompt": "9:16 vertical 2x2 Master Storyboard Contact Sheet split into 4 equal-sized vertical 9:16 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL 4 PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish (hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. CAST SCALE LOCK: Grey Cat = compact rectangular cube-bodied blue-grey matte plasticine clay cat with tiny round black sunglasses resting flat on his boxy forehead above eyebrows; Orange Cat = compact bipedal inverted-pear-shaped orange striped clay tabby cat standing upright on two short stubby hind legs, small round head 3x narrower than wide round belly, flat horizontal airplane-wing ears, solid matte-black clay bead eyes (zero white sclera), no white muzzle, wearing matte lime-green baby bib (strictly below wooden stool top); Yellow Puppy = compact bipedal golden-yellow rural clay puppy standing upright on two short hind legs (NEVER four legs, ZERO leash), rectangular boxy head, single white lower snaggletooth, floppy left ear & upright right ear, red knitted wool vest & beige neck pouch (strictly below wooden stool top). [PANEL 1 (TOP-LEFT)]: Cool moonlit 1:00 AM midnight low knee-high oak TV console perch shot inside dark quiet Unit 802 living room (bare empty console top — STRICTLY ZERO celadon vase!): boxy blue-grey clay cat the boxy Grey Cat (with sunglasses on forehead) (with TWO distinct short chubby blue-grey clay arms/paws matching @REF_XAM_DAI_CA) stands sentinel between the dark blue-lit balcony glass door and terracotta breeze-block divider squinting alertly toward t [PANEL 2 (TOP-RIGHT)]: PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the LEFT plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib, [PANEL 3 (BOTTOM-LEFT)]: PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the LEFT plump pear-shaped orange clay cat the bipedal pear-shaped Orange Cat (in green bib, [PANEL 4 (BOTTOM-RIGHT)]: PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the RIGHT upright bipedal golden clay puppy the bipedal Yellow Puppy (in red wool vest, on two short hind legs,"
     }
   ]
 }

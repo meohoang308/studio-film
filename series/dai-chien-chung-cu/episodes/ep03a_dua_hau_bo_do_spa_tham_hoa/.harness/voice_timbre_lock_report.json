@@ -1,0 +1,709 @@
+{
+  "episode_id": "ep03a_dua_hau_bo_do_spa_tham_hoa",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "asr_engine_used": "faster-whisper-small",
+  "peak_stem_vram_mb": 1238.9,
+  "peak_rvc_vram_mb": 2002.7,
+  "peak_seedvc_vram_mb": 2002.7,
+  "peak_whisper_vram_mb": 8.1,
+  "peak_total_vram_mb": 2291.5,
+  "fits_dell_7760_8gb_vram": true,
+  "under_target_budget_mb": true,
+  "elapsed_sec": 113.6,
+  "items": [
+    {
+      "shot_id": "ep03_sc01_sh02",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 4,
+      "speech_dur_sec": 5.88,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.915,
+        "f0_med": 161.6,
+        "f0_swing": 21.0
+      },
+      "after": {
+        "cos_ref": 0.924,
+        "f0_med": 205.1,
+        "f0_1st": 186.0,
+        "f0_2nd": 207.8,
+        "f0_swing": 21.7
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh02_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Khoan đừng hoáng, viết đầu lâu mà vang dởm này rơi từ gọn kính lão nhọn, tối qua mượn khoan.",
+        "word_overlap": 0.68,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 5.75,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.68<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sc01_sh03",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -6,
+      "speech_dur_sec": 6.205,
+      "raw_seedvc_drift_ms": -5.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.952,
+        "f0_med": 290.9,
+        "f0_swing": 0.0
+      },
+      "after": {
+        "cos_ref": 0.946,
+        "f0_med": 205.1,
+        "f0_1st": 205.1,
+        "f0_2nd": 203.8,
+        "f0_swing": -1.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh03_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Hú Hồn con xin lỗi mẹ, lão hàng xóm đeo kính Mỹ ký dởm rơi ốc lung tung nguy hiểm.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.78,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc01_sh04",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 6.735,
+      "raw_seedvc_drift_ms": -15.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.939,
+        "f0_med": 213.3,
+        "f0_swing": 38.3
+      },
+      "after": {
+        "cos_ref": 0.989,
+        "f0_med": 186.0,
+        "f0_1st": 166.7,
+        "f0_2nd": 197.5,
+        "f0_swing": 30.9
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh04_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Láo cầm khoan mặc đồ ngủ tí mê hả? Nhìn cái tướng mắt la mày lém cháu ngứa dăng lắm.",
+        "word_overlap": 0.75,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.13,
+        "speech_end_sec": 6.57,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc01_sh05",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -5,
+      "speech_dur_sec": 6.58,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.886,
+        "f0_med": 275.9,
+        "f0_swing": -14.0
+      },
+      "after": {
+        "cos_ref": 0.959,
+        "f0_med": 205.1,
+        "f0_1st": 202.6,
+        "f0_2nd": 207.8,
+        "f0_swing": 5.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh05_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Cơ người vàng ám mùi buồn quê. Anh coi bế cục bột giắt cả 3 đứa xuống spa tắm ngay.",
+        "word_overlap": 0.8,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.43,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc01_sh07",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -8,
+      "speech_dur_sec": 4.8,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.485,
+        "f0_med": 290.9,
+        "f0_swing": -13.6
+      },
+      "after": {
+        "cos_ref": 0.985,
+        "f0_med": 181.8,
+        "f0_1st": 186.0,
+        "f0_2nd": 179.8,
+        "f0_swing": -6.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh07_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Đi Pate là được ăn bánh mì kẹp Pate gan nóng giòn Hà Bắc xá mời.",
+        "word_overlap": 0.62,
+        "len_ratio": 0.89,
+        "expected_words": 18,
+        "asr_words": 16,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 4.7,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.62<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sc01_sh08",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -9,
+      "speech_dur_sec": 6.84,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.644,
+        "f0_med": 285.7,
+        "f0_swing": 29.6
+      },
+      "after": {
+        "cos_ref": 0.924,
+        "f0_med": 168.4,
+        "f0_1st": 161.6,
+        "f0_2nd": 173.9,
+        "f0_swing": 12.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc01_sh08_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Đồ lúa nước. spa là chỗ thái tử nằm bồn hoa hồng, tiểu lông kiểu pháp đấy hiểu chưa?",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 19,
+        "asr_words": 19,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.75,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh10",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -7,
+      "speech_dur_sec": 6.2,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.508,
+        "f0_med": 285.7,
+        "f0_swing": -79.4
+      },
+      "after": {
+        "cos_ref": 0.979,
+        "f0_med": 188.3,
+        "f0_1st": 216.2,
+        "f0_2nd": 168.4,
+        "f0_swing": -47.8
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh10_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Ôi, cứu cháu! Nước nóng thả xả hừng thế này ở quê cháu là nội nấu giả cầy đấy.",
+        "word_overlap": 0.78,
+        "len_ratio": 1.0,
+        "expected_words": 19,
+        "asr_words": 19,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.11,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh11",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -6,
+      "speech_dur_sec": 6.78,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.777,
+        "f0_med": 235.3,
+        "f0_swing": -5.3
+      },
+      "after": {
+        "cos_ref": 0.944,
+        "f0_med": 163.3,
+        "f0_1st": 168.4,
+        "f0_2nd": 161.6,
+        "f0_swing": -6.8
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh11_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Quê một cục. Đấy là thảo mọc hữu môi fan cho mai, nhìn thái tử lên bàn tiểu lông này.",
+        "word_overlap": 0.7,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.71,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.70<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh12",
+      "speaker": "XAM_DAI_CA",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 2,
+      "speech_dur_sec": 6.28,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.941,
+        "f0_med": 139.1,
+        "f0_swing": -4.8
+      },
+      "after": {
+        "cos_ref": 0.992,
+        "f0_med": 155.3,
+        "f0_1st": 158.4,
+        "f0_2nd": 154.6,
+        "f0_swing": -3.8
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh12_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Bụng toàn mỡ tròn xe như quả bóng nhựa, thì tiểu kiểu gì cũng ra trái bị đào thôi em.",
+        "word_overlap": 0.8,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.13,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh13",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -10,
+      "speech_dur_sec": 5.96,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.346,
+        "f0_med": 301.9,
+        "f0_swing": 5.6
+      },
+      "after": {
+        "cos_ref": 0.883,
+        "f0_med": 168.4,
+        "f0_1st": 160.0,
+        "f0_2nd": 173.9,
+        "f0_swing": 13.9
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh13_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Chị thợ đâu, cảo tạo khối 6 múi sư tử pháp cho con chó quê kia lóa mắt hồ em.",
+        "word_overlap": 0.85,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.09,
+        "speech_end_sec": 5.81,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh15",
+      "speaker": "CUC_BOT",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -10,
+      "speech_dur_sec": 4.236,
+      "raw_seedvc_drift_ms": -16.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.64,
+      "before": {
+        "cos_ref": 0.276,
+        "f0_med": 372.1,
+        "f0_swing": 54.4
+      },
+      "after": {
+        "cos_ref": 0.811,
+        "f0_med": 210.5,
+        "f0_1st": 185.0,
+        "f0_2nd": 216.2,
+        "f0_swing": 31.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh15_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Xe đua kêu về về, cục bột vạn số to nhá!",
+        "word_overlap": 0.8,
+        "len_ratio": 1.0,
+        "expected_words": 11,
+        "asr_words": 11,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 4.11,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh16",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 5.515,
+      "raw_seedvc_drift_ms": -15.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.869,
+        "f0_med": 225.4,
+        "f0_swing": 21.4
+      },
+      "after": {
+        "cos_ref": 0.925,
+        "f0_med": 197.5,
+        "f0_1st": 186.1,
+        "f0_2nd": 205.1,
+        "f0_swing": 19.1
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh16_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Ê chết! Cụp bột! Đừng bấm lút tăng tốc tông đơ tông đơ của cô nhân viên con ơi!",
+        "word_overlap": 0.82,
+        "len_ratio": 1.12,
+        "expected_words": 17,
+        "asr_words": 19,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.03,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh17",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -12,
+      "speech_dur_sec": 7.08,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.103,
+        "f0_med": 333.3,
+        "f0_swing": -32.7
+      },
+      "after": {
+        "cos_ref": 0.891,
+        "f0_med": 168.4,
+        "f0_1st": 173.9,
+        "f0_2nd": 155.3,
+        "f0_swing": -18.6
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh17_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "À! À! Cái gì mắt lạnh thế? Sao giữa bụng em trắng héo như dưa hấu bổ rở thế kia? Hhmmm.",
+        "word_overlap": 0.78,
+        "len_ratio": 1.05,
+        "expected_words": 20,
+        "asr_words": 21,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.9,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh19",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -9,
+      "speech_dur_sec": 6.0587,
+      "raw_seedvc_drift_ms": -18.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.485,
+        "f0_med": 307.7,
+        "f0_swing": 30.2
+      },
+      "after": {
+        "cos_ref": 0.977,
+        "f0_med": 186.0,
+        "f0_1st": 173.0,
+        "f0_2nd": 197.5,
+        "f0_swing": 24.6
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh19_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Qua rõ ấm sấy bông lông, thơm mùi râu tay, thích mê luôn.",
+        "word_overlap": 0.69,
+        "len_ratio": 1.0,
+        "expected_words": 13,
+        "asr_words": 13,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.99,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.69<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh21",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -5,
+      "speech_dur_sec": 6.0187,
+      "raw_seedvc_drift_ms": -18.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.79,
+        "f0_med": 246.2,
+        "f0_swing": -19.3
+      },
+      "after": {
+        "cos_ref": 0.964,
+        "f0_med": 183.9,
+        "f0_1st": 192.8,
+        "f0_2nd": 175.8,
+        "f0_swing": -16.9
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh21_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Còn bộng bác mướp nhìn giống hệt quả dừa gọt vỏ giữa sân.",
+        "word_overlap": 0.92,
+        "len_ratio": 1.0,
+        "expected_words": 13,
+        "asr_words": 13,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.91,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh22",
+      "speaker": "XAM_DAI_CA",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 3,
+      "speech_dur_sec": 6.64,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.943,
+        "f0_med": 130.1,
+        "f0_swing": -16.6
+      },
+      "after": {
+        "cos_ref": 0.99,
+        "f0_med": 156.9,
+        "f0_1st": 168.4,
+        "f0_2nd": 148.1,
+        "f0_swing": -20.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh22_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Sáu muối sư tử Pháp chưa thấy đâu, chỉ thấy nguyên đường bằng sân bay nội bài giữa rốn em.",
+        "word_overlap": 0.89,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.11,
+        "speech_end_sec": 6.51,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh23",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 3,
+      "speech_dur_sec": 5.3987,
+      "raw_seedvc_drift_ms": -18.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.861,
+        "f0_med": 169.3,
+        "f0_swing": 7.2
+      },
+      "after": {
+        "cos_ref": 0.906,
+        "f0_med": 190.5,
+        "f0_1st": 190.5,
+        "f0_2nd": 192.8,
+        "f0_swing": 2.3
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh23_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Thôi chết bố xì lỗi mớp nhiều nhá. Tại cục bột nịch tay quá.",
+        "word_overlap": 0.71,
+        "len_ratio": 1.0,
+        "expected_words": 14,
+        "asr_words": 14,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.23,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.71<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh24",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 8,
+      "speech_dur_sec": 5.9387,
+      "raw_seedvc_drift_ms": -18.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.932,
+        "f0_med": 125.0,
+        "f0_swing": 28.5
+      },
+      "after": {
+        "cos_ref": 0.923,
+        "f0_med": 197.5,
+        "f0_1st": 177.8,
+        "f0_2nd": 211.9,
+        "f0_swing": 34.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh24_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Thôi, để về nhà bố dán tạm miếng bằng cá nhân che cho đỡ lạnh.",
+        "word_overlap": 0.93,
+        "len_ratio": 1.0,
+        "expected_words": 15,
+        "asr_words": 15,
+        "speech_start_sec": 0.09,
+        "speech_end_sec": 5.86,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep03_sc02_sh26",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -12,
+      "speech_dur_sec": 6.86,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.218,
+        "f0_med": 347.8,
+        "f0_swing": -40.5
+      },
+      "after": {
+        "cos_ref": 0.928,
+        "f0_med": 179.8,
+        "f0_1st": 195.1,
+        "f0_2nd": 170.2,
+        "f0_swing": -24.9
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep03a_dua_hau_bo_do_spa_tham_hoa\\audio_tts\\ep03_sc02_sh26_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Nhục không đẩy đâu cho hết. Cấm đứa nào cầm điện thoại, chụp cái bụng bổ đôi của tao đấy.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.72,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    }
+  ]
+}
