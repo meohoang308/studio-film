@@ -1,0 +1,327 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep09_lan_dau_nem_cam_chua_rung_minh",
+  "visual_style_mode": "candid_live_action_smartphone",
+  "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
+  "shared_skills_applied": [
+    "01a-series-twist-writer",
+    "01c-cinematic-scene-expander",
+    "01d-script-beat-dedup-and-spoiler-gate",
+    "02b-camera-rig-and-persistent-world-ledger",
+    "02c-clay-reference-surface-lock",
+    "02d-furniture-anchor-and-layout-lock",
+    "03-clay-cinematic-director",
+    "03b-physical-staging-ensemble-director",
+    "03c-visual-comedy-cinematography",
+    "03d-disney-acting-and-color-script",
+    "03g-stopmotion-prompt-compressor",
+    "03h-cinematic-axis-eyeline-and-match-cut",
+    "03i-bridge-ai-continuous-camera",
+    "03j-shot-reverse-shot-subgroup-staging",
+    "04b-google-flow-low-token-browser",
+    "04c-omni-credit-optimizer",
+    "04d-perceptual-continuity-and-master-qc",
+    "04e-frame0-pixel-lock-video-engine",
+    "04f-pro-video-watermark-auto-remover",
+    "05b-disney-8layer-sound-and-polish",
+    "05c-local-rvc-seedvc-timbre-and-accent-lock",
+    "06-remotion-nle-packager",
+    "06b-single-source-multiplatform-viral-exporter",
+    "07-kaizen-bug-to-skill"
+  ],
+  "series_skills_applied": [
+    "nkbb-01-viral-reels-baby-comedy-hook",
+    "nkbb-02-iphone-isp-anti-ai-photorealism",
+    "nkbb-03-handheld-camerawork-and-unscripted-baby-acting",
+    "nkbb-04-live-action-cast-and-room-continuity",
+    "nkbb-05-content-engine-and-cross-episode-dedup",
+    "nkbb-06-apartment-spatial-lore-and-layout-lock"
+  ],
+  "default_video_mode": "frames",
+  "total_shots": 4,
+  "use_3d_layout_guide": false,
+  "tail_chained_image_savings": 0,
+  "phase1_hybrid_summary": {
+    "planning_mode": "solo-2k-live-action",
+    "total_shots": 4,
+    "grid_count": 0,
+    "grid_covered_shots": 0,
+    "solo_count": 4,
+    "cached_skipped_count": 0,
+    "total_phase1_calls": 4,
+    "phase1_call_reduction_pct": 0.0,
+    "solo_reasons": {
+      "ep09_sc01_sh01": "candid_live_action_2k_solo",
+      "ep09_sc01_sh02": "candid_live_action_2k_solo",
+      "ep09_sc01_sh03": "candid_live_action_2k_solo",
+      "ep09_sc01_sh04": "candid_live_action_2k_solo"
+    }
+  },
+  "credit_budget_report": {
+    "total_shots": 4,
+    "flow_video_calls_needed": 4,
+    "zero_credit_video_shots_saved": 0,
+    "direct_call_reduction_pct": 0.0,
+    "weighted_credit_savings_pct": 80.2,
+    "est_credits_default_360p": 19,
+    "est_credits_hybrid_720p_wide": 39,
+    "baseline_720p_8s_credits": 96,
+    "recommended_720p_wide_shots": [
+      "ep09_sc01_sh01",
+      "ep09_sc01_sh03"
+    ],
+    "small_mouth_720p_shots": [],
+    "tier_breakdown": {
+      "OMNI_FLASH_DIALOGUE": 2,
+      "VEO_FAST_SILENT": 2,
+      "VEO_BRIDGE_FIRST_LAST": 0,
+      "REMOTION_MOTION_STILL_0CREDIT": 0,
+      "REUSE_CACHED_VIDEO_0CREDIT": 0
+    },
+    "zero_credit_motion_still_ids": [],
+    "zero_credit_cached_reuse_ids": [],
+    "combo_ab_guides_attached": 0,
+    "combo_b_bridge_shots": []
+  },
+  "phase1_grid_jobs": [],
+  "phase1_hybrid_image_jobs": [
+    {
+      "shotId": "ep09_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "REF_ME_LINH",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @MeLinh -> @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @MeLinh (162cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright morning daylight inside the exact locked open kitchen and dining room REF_SET_KITCHEN_HIGHCHAIR (white refrigerator left, white kitchen counter with kettle and bottle sterilizer behind, white-and-beechwood baby highchair center, oak dining table right): on the left sits pretty 25yo @MeLinh (blush-cream knit cardigan, claw clip) holding a small peeled bright-orange tangerine slice gently near the baby; in the center sits chubby 9-month @BeDau (pastel silicone bib over cream bear-ear romper) leaning curiously forward; on the right sits handsome 27yo @BoMinh (cream waffle-knit crewneck) at the oak dining table watching with an amused dimpled smile. Cast appearance lock (all resting mouths naturally closed in start frame): @MeLinh (left seated beside the white-and-beechwood highchair holding a small peeled bright-orange tangerine wedge gently near baby's mouth): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee | @BeDau (center seated upright in the white-and-beechwood highchair wearing a pastel silicone bib over cream bear-ear romper leaning curiously toward the orange slice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right seated on an oak dining chair beside the oak dining table leaning on one elbow watching with a warm amused dimpled grin): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @BeDau): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in close-up handheld shot filling 75% of the vertical 9:16 mobile frame on chubby 9-month @BeDau seated in the white highchair (wearing pastel silicone bib over cream bear-ear romper): rosy mochi cheeks puckered in a hilarious adorable sour squint mid-shudder with scrunched eyes and raised tiny shoulders, soft edge of @MeLinh's fingertips holding the small orange tangerine wedge visible on far left edge, kitchen counter softly legible behind. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight close-up in the white highchair right after tasting a tiny tangy drop of tangerine juice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper; @BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium two-shot favoring center-right of the dining table (@MeLinh on far left cropped cleanly off-frame left!): left-third sits chubby @BeDau waist-up in his white highchair staring intently toward the fruit; right-center sits handsome 27yo @BoMinh (cream waffle-knit crewneck) at the oak dining table laughing warmly gesturing gently to put the fruit away. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (left-third waist-up in the highchair recovering from his sour shudder and locking huge determined eyes back onto the orange wedge): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right-center tight waist-up at the oak dining table chuckling warmly gesturing gently to put the sour fruit away): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_ME_LINH",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@MeLinh in soft blush-cream cotton home knit cardigan over a clean white tee, chestnut-brown half-up hair with cream claw clip; @BeDau in soft cream cotton bear-ear snap-button baby romper; @BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @MeLinh -> @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @MeLinh (162cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in waist-up three-shot across the white highchair tray filling 75% of the vertical 9:16 mobile frame: left @MeLinh holds the bright-orange tangerine slice pulling back in delighted surprise; center chubby 9-month @BeDau leans eagerly left with sparkling wide eyes and both chubby arms reaching straight out demanding more; right @BoMinh grins in amused disbelief with closed lips. Cast appearance lock (all resting mouths naturally closed in start frame): @MeLinh (left tight waist-up pulling the tangerine slice gently back, bursting into an amused surprised smile as baby reaches desperately for it): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee | @BeDau (center waist-up in highchair leaning eagerly left with huge sparkling eyes and both chubby arms reaching straight for the tangerine slice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right tight waist-up bursting into a silent amused grin shaking his head in disbelief): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase1_image_jobs": [
+    {
+      "shotId": "ep09_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "REF_ME_LINH",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @MeLinh -> @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @MeLinh (162cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Bright morning daylight inside the exact locked open kitchen and dining room REF_SET_KITCHEN_HIGHCHAIR (white refrigerator left, white kitchen counter with kettle and bottle sterilizer behind, white-and-beechwood baby highchair center, oak dining table right): on the left sits pretty 25yo @MeLinh (blush-cream knit cardigan, claw clip) holding a small peeled bright-orange tangerine slice gently near the baby; in the center sits chubby 9-month @BeDau (pastel silicone bib over cream bear-ear romper) leaning curiously forward; on the right sits handsome 27yo @BoMinh (cream waffle-knit crewneck) at the oak dining table watching with an amused dimpled smile. Cast appearance lock (all resting mouths naturally closed in start frame): @MeLinh (left seated beside the white-and-beechwood highchair holding a small peeled bright-orange tangerine wedge gently near baby's mouth): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee | @BeDau (center seated upright in the white-and-beechwood highchair wearing a pastel silicone bib over cream bear-ear romper leaning curiously toward the orange slice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right seated on an oak dining chair beside the oak dining table leaning on one elbow watching with a warm amused dimpled grin): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @BeDau): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in close-up handheld shot filling 75% of the vertical 9:16 mobile frame on chubby 9-month @BeDau seated in the white highchair (wearing pastel silicone bib over cream bear-ear romper): rosy mochi cheeks puckered in a hilarious adorable sour squint mid-shudder with scrunched eyes and raised tiny shoulders, soft edge of @MeLinh's fingertips holding the small orange tangerine wedge visible on far left edge, kitchen counter softly legible behind. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (center tight close-up in the white highchair right after tasting a tiny tangy drop of tangerine juice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@BeDau in soft cream cotton bear-ear snap-button baby romper; @BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in medium two-shot favoring center-right of the dining table (@MeLinh on far left cropped cleanly off-frame left!): left-third sits chubby @BeDau waist-up in his white highchair staring intently toward the fruit; right-center sits handsome 27yo @BoMinh (cream waffle-knit crewneck) at the oak dining table laughing warmly gesturing gently to put the fruit away. Cast appearance lock (all resting mouths naturally closed in start frame): @BeDau (left-third waist-up in the highchair recovering from his sour shudder and locking huge determined eyes back onto the orange wedge): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right-center tight waist-up at the oak dining table chuckling warmly gesturing gently to put the sour fruit away): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep09_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep09_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep09_sc01_sh01",
+      "chips": [
+        "REF_SET_KITCHEN_HIGHCHAIR",
+        "KF_ep09_sc01_sh01",
+        "REF_ME_LINH",
+        "REF_BE_DAU",
+        "REF_BO_MINH"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep09_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (@MeLinh in soft blush-cream cotton home knit cardigan over a clean white tee, chestnut-brown half-up hair with cream claw clip; @BeDau in soft cream cotton bear-ear snap-button baby romper; @BoMinh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts), and identical lived-in apartment lighting/furniture/clutter from @KF_ep09_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus (zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_KITCHEN_HIGHCHAIR, Left-to-Right order: @MeLinh -> @BeDau -> @BoMinh): Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table. Strict metric scale proportions: @MeLinh (162cm); @BeDau (9-month infant, seated 44cm, standing 71cm); @BoMinh (176cm). Zero duplicate furniture, zero floating objects, preserve 180-degree room axis. Tight stepped-in waist-up three-shot across the white highchair tray filling 75% of the vertical 9:16 mobile frame: left @MeLinh holds the bright-orange tangerine slice pulling back in delighted surprise; center chubby 9-month @BeDau leans eagerly left with sparkling wide eyes and both chubby arms reaching straight out demanding more; right @BoMinh grins in amused disbelief with closed lips. Cast appearance lock (all resting mouths naturally closed in start frame): @MeLinh (left tight waist-up pulling the tangerine slice gently back, bursting into an amused surprised smile as baby reaches desperately for it): very pretty cute 25-year-old East Asian young mom, sweet oval face, clear radiant natural skin texture, big bright crescent-smiling dark eyes, delicate nose, soft rosy lips, chestnut-brown long hair clipped half-up with a cream claw clip and soft face-framing wisps, wearing a soft blush-cream home knit cardigan over a white tee | @BeDau (center waist-up in highchair leaning eagerly left with huge sparkling eyes and both chubby arms reaching straight for the tangerine slice): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | @BoMinh (right tight waist-up bursting into a silent amused grin shaking his head in disbelief): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck. Lived-in domestic details visible in frame: pastel silicone catch-pocket baby bib hanging over the highchair backrest; soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray; baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind; everyday tissue box and small condiment caddy on dining table.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase2_video_jobs": [
+    {
+      "shotId": "ep09_sc01_sh01",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_ME_LINH",
+      "affinitySpeaker": "VOICE_ME_LINH",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep09_sc01_sh01",
+        "VOICE_ME_LINH"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: ONLY @MeLinh moves and speaks — holds a small peeled juicy tangerine wedge gently toward the baby's curious lips with an affectionate playful smile; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with sweet cheerful 25-year-old pure Hanoi Northern Vietnamese young mother voice, clear bright affectionate female pitch, crisp natural Hanoi Northern articulation (sweet warm encouraging bright Hanoi young mother voice): \"Thử tí quýt ngọt xem sao nhé!\". @BeDau stays non-speaking with relaxed closed lips: leans forward eagerly with huge curious dark eyes and chubby hands resting on the white plastic tray touching his tiny lips lightly to the tangerine wedge. @BoMinh stays non-speaking with relaxed closed lips: watches the baby's first citrus taste with a warm doting closed-lip smile ready for the funny reaction. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: ONLY @VOICE_ME_LINH (@MeLinh) moves and speaks — holds a small peeled juicy tangerine wedge gently toward the baby's curious lips with an affectionate playful smile; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with sweet cheerful 25-year-old pure Hanoi Northern Vietnamese young mother voice, clear bright affectionate female pitch, crisp natural Hanoi Northern articulation (sweet warm encouraging bright Hanoi young mother voice): \"Thử tí quýt ngọt xem sao nhé!\". @BeDau stays non-speaking with relaxed closed lips: leans forward eagerly with huge curious dark eyes and chubby hands resting on the white plastic tray touching his tiny lips lightly to the tangerine wedge. @BoMinh stays non-speaking with relaxed closed lips: watches the baby's first citrus taste with a warm doting closed-lip smile ready for the funny reaction. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep09_sc01_sh02",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 4,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep09_sc01_sh02"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.0s): pauses completely motionless for 0.5s processing the tangy taste on his tongue with wide surprised eyes; Beat 2 (1.0s-2.6s): scrunches both eyes shut tightly, puckers his rosy lips into an adorable sour 'O', and executes one unmistakable funny full-shoulder shiver-shudder; Beat 3 (2.6s-4.0s): slowly opens his huge dark eyes looking stunned and intrigued with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.0s): pauses completely motionless for 0.5s processing the tangy taste on his tongue with wide surprised eyes; Beat 2 (1.0s-2.6s): scrunches both eyes shut tightly, puckers his rosy lips into an adorable sour 'O', and executes one unmistakable funny full-shoulder shiver-shudder; Beat 3 (2.6s-4.0s): slowly opens his huge dark eyes looking stunned and intrigued with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep09_sc01_sh03",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_BO_MINH",
+      "affinitySpeaker": "VOICE_BO_MINH",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep09_sc01_sh03",
+        "VOICE_BO_MINH"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @BoMinh moves and speaks — laughs softly with his dimpled smile waving one gentle hand toward mom suggesting putting the sour slice away with a fond gentle smile; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (warm chuckling protective everyday Hanoi young father voice): \"Chua thế thôi cất đi cho con.\". @BeDau stays non-speaking with relaxed closed lips: blinks rapidly shaking off the sour shiver, then immediately locks wide determined dark boba eyes back toward the tangerine slice off-left with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_BO_MINH (@BoMinh) moves and speaks — laughs softly with his dimpled smile waving one gentle hand toward mom suggesting putting the sour slice away with a fond gentle smile; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (warm chuckling protective everyday Hanoi young father voice): \"Chua thế thôi cất đi cho con.\". @BeDau stays non-speaking with relaxed closed lips: blinks rapidly shaking off the sour shiver, then immediately locks wide determined dark boba eyes back toward the tangerine slice off-left with closed lips. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep09_sc01_sh04",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep09_sc01_sh04"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: Silent visual-comedy moment with zero spoken words. @MeLinh stays non-speaking with relaxed closed lips: starts pulling the tangerine wedge back toward a small plate, then widens her eyes laughing silently with closed lips as the baby reaches happily after it. @BeDau stays non-speaking with relaxed closed lips: the instant mom pulls the fruit away, stretches both chubby arms eagerly leftward opening and closing his little fingers demanding another sour taste with an excited joyful baby face. @BoMinh stays non-speaking with relaxed closed lips: keeps mouth closed breaking into a huge amused dimpled smile shaking his head at the fearless little foodie. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, ages, proportions, locked outfits, room furniture coordinates, uneven indoor day lighting, and lived-in apartment clutter (zero morphing, zero beauty filter). Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement. ACTION: Silent visual-comedy moment with zero spoken words. @MeLinh stays non-speaking with relaxed closed lips: starts pulling the tangerine wedge back toward a small plate, then widens her eyes laughing silently with closed lips as the baby reaches happily after it. @BeDau stays non-speaking with relaxed closed lips: the instant mom pulls the fruit away, stretches both chubby arms eagerly leftward opening and closing his little fingers demanding another sour taste with an excited joyful baby face. @BoMinh stays non-speaking with relaxed closed lips: keeps mouth closed breaking into a huge amused dimpled smile shaking his head at the fearless little foodie. Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    }
+  ]
+}

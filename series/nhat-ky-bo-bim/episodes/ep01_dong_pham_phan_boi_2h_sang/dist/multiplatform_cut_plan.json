@@ -1,0 +1,82 @@
+{
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "next_scheduled_review": "2027-Q1",
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep01_dong_pham_phan_boi_2h_sang",
+  "total_shots": 4,
+  "total_duration_sec": 20.0,
+  "extra_flow_credits_required": 0,
+  "raw_veo_color_preserved_100pct": true,
+  "safe_zones_1080x1920": {
+    "youtube_shorts": {
+      "paddingBottom": 292,
+      "paddingLeft": 64,
+      "paddingRight": 104,
+      "top_hook_banner": false
+    },
+    "facebook_reels": {
+      "paddingBottom": 420,
+      "paddingLeft": 56,
+      "paddingRight": 148,
+      "top_hook_banner_sec": 2.2
+    },
+    "tiktok": {
+      "paddingBottom": 404,
+      "paddingLeft": 52,
+      "paddingRight": 156,
+      "top_hook_banner_sec": 1.8
+    }
+  },
+  "hook_banner_vi": "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
+  "tiktok_search_pill_vi": "Đồng Phạm Phản Bội Lúc 1",
+  "search_keywords_vi": [
+    "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
+    "nhật ký bố bỉm",
+    "bố trông con hài hước",
+    "em bé biểu cảm dễ thương",
+    "gia đình hài hước đời thường",
+    "trông con kiểu bố"
+  ],
+  "platforms": {
+    "youtube_shorts": {
+      "output_filename": "episode_master_9x16.mp4",
+      "shot_start_idx": 0,
+      "shot_end_idx": 4,
+      "duration_sec": 20.0,
+      "duration_status": "OK",
+      "target_platform": "youtube_shorts"
+    },
+    "facebook_reels": {
+      "split_applied": false,
+      "split_threshold_sec": 85.0,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "facebook_reels_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 4,
+          "duration_sec": 20.0,
+          "hook_banner_text": "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
+          "target_platform": "facebook_reels"
+        }
+      ]
+    },
+    "tiktok": {
+      "hook_cut_included": false,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "tiktok_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 4,
+          "duration_sec": 20.0,
+          "hook_banner_text": "Đồng Phạm Phản Bội Lúc 1",
+          "target_platform": "tiktok"
+        }
+      ]
+    }
+  }
+}
