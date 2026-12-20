@@ -46,7 +46,8 @@ def build_contact_sheet(series_slug: str, episode_id: str) -> tuple[Path, Path]:
     # Detect aspect ratio from first available keyframe
     is_portrait = False
     for s in shots:
-        rel_k = s.get("artifacts", {}).get("keyframe_start_png")
+        sid0 = s["shot_id"]
+        rel_k = s.get("artifacts", {}).get("keyframe_start_png") or f"renders/{sid0}_start.png"
         if rel_k and (ep_dir / rel_k).exists():
             sample = cv2.imread(str(ep_dir / rel_k))
             if sample is not None and sample.shape[0] > sample.shape[1]:
@@ -70,17 +71,17 @@ def build_contact_sheet(series_slug: str, episode_id: str) -> tuple[Path, Path]:
     for idx, s in enumerate(shots):
         r, c = divmod(idx, cols)
         sid = s["shot_id"]
+        kf_cand = s.get("artifacts", {}).get("keyframe_start_png") or f"renders/{sid}_start.png"
+        has_kf_file = (ep_dir / kf_cand).exists()
         rel_img = (
-            s.get("artifacts", {}).get("keyframe_start_png")
-            or s.get("artifacts", {}).get("guide_start_png")
-            or ""
+            kf_cand if has_kf_file else (s.get("artifacts", {}).get("guide_start_png") or "")
         )
         img_path = ep_dir / rel_img if rel_img else None
         if img_path and img_path.exists():
             im = cv2.imread(str(img_path))
             if im is not None:
                 thumb = fit_letterbox(im, thumb_w, thumb_h)
-                if s.get("artifacts", {}).get("keyframe_start_png"):
+                if has_kf_file:
                     rendered_count += 1
             else:
                 thumb = np.full((thumb_h, thumb_w, 3), (42, 46, 58), dtype=np.uint8)

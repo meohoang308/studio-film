@@ -103,26 +103,55 @@ function makeWoodPlankTexture(baseHex = "#bd8349", darkSeams = true) {
   const ctx = cv.getContext("2d");
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, 512, 512);
-  const tones = ["#c48a4f", "#b67c44", "#cc9257", "#ab723c", "#bf854b"];
-  const rows = 6;
+  const tones = ["#c88f52", "#be8449", "#d1985b", "#b57b42", "#c38a4e"];
+  const rows = 14;
   const plankH = 512 / rows;
-  const plankW = 128;
+  const plankW = 256;
   for (let r = 0; r < rows; r++) {
-    const offX = (r % 2) * 64;
-    for (let c = -1; c < 5; c++) {
+    const offX = (r % 2) * 128;
+    for (let c = -1; c < 4; c++) {
       ctx.fillStyle = tones[(r * 7 + c + 10) % tones.length];
-      ctx.fillRect(c * plankW + offX + 1, r * plankH + 1, plankW - 2, plankH - 2);
+      ctx.fillRect(c * plankW + offX, r * plankH, plankW, plankH);
       if (darkSeams) {
-        ctx.strokeStyle = "rgba(65, 38, 18, 0.40)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(c * plankW + offX, r * plankH, plankW, plankH);
+        ctx.strokeStyle = "rgba(92, 56, 26, 0.16)";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(c * plankW + offX + 0.5, r * plankH + 0.5, plankW - 1, plankH - 1);
       }
     }
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(4, 4);
+  tex.repeat.set(3, 4);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeCeramicTileTexture(baseHex = "#ece7dc", groutRgba = "rgba(155, 146, 134, 0.28)") {
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 512;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = baseHex;
+  ctx.fillRect(0, 0, 512, 512);
+  const n = 8;
+  const step = 512 / n;
+  const c = new THREE.Color(baseHex);
+  for (let r = 0; r < n; r++) {
+    for (let col = 0; col < n; col++) {
+      const shade = ((r * 3 + col * 5) % 3 - 1) * 0.015;
+      const tileCol = c.clone().offsetHSL(0, 0, shade);
+      ctx.fillStyle = "#" + tileCol.getHexString();
+      ctx.fillRect(col * step, r * step, step, step);
+      ctx.strokeStyle = groutRgba;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(col * step + 1, r * step + 1, step - 2, step - 2);
+    }
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 4);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -193,7 +222,7 @@ function makeSkyTexture(isNight) {
   return tex;
 }
 
-function buildRecognizableFurniture(furn, showCeladonVase, occluders, tabletopPreset = null) {
+function buildRecognizableFurniture(furn, showCeladonVase, occluders, tabletopPreset = null, hideFrontChairBacks = false) {
   const g = new THREE.Group();
   const [sx, sy, sz] = furn.size_m;
   const [px, py, pz] = furn.pos_3d;
@@ -303,9 +332,11 @@ function buildRecognizableFurniture(furn, showCeladonVase, occluders, tabletopPr
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.34), chMat);
       seat.position.set(cx, 0.44, cz);
       g.add(seat);
-      const cback = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.04), chMat);
-      cback.position.set(cx, 0.57, cz + 0.17);
-      g.add(cback);
+      if (!hideFrontChairBacks) {
+        const cback = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, 0.04), chMat);
+        cback.position.set(cx, 0.57, cz + 0.17);
+        g.add(cback);
+      }
     }
     if (tabletopPreset === "porridge_only") {
       // 1. White baby porridge bowl + spoon (left-front)
@@ -467,6 +498,7 @@ window.renderShotScene = async function(payload) {
     macroPawVaseEdge,
     cushionUnderConsole,
     doorCrackLight,
+    subgroupCamMode = "",
   } = payload;
 
   if (!window._renderer) {
@@ -515,13 +547,14 @@ window.renderShotScene = async function(payload) {
   const isNeighborSet = setIdUp.includes("NEIGHBOR");
   const isLivingSet = !isFoyerSet && !isKitchenSet && !isBalconySet && !isBathroomSet && !isSpaSet && !isNeighborSet;
 
-  // Floor: Warm Honey-Oak Planks in standee mode (clean beige tiles in Hallway / Bathroom / Spa), or classic grid in dummy mode
+  // Floor: Warm Honey-Oak Planks in living/kitchen/foyer/neighbor, matte ceramic square tiles in Spa/Bathroom/Hallway/Balcony
   if (useStandee) {
-    const floorHex = isHallwaySet ? "#dfd5c5" : (isBathroomSet || isSpaSet) ? "#eceae4" : isBalconySet ? "#b7b2a8" : "#bd8349";
-    const floorTex = makeWoodPlankTexture(floorHex, !(isBathroomSet || isSpaSet));
+    const isTiledRoom = isSpaSet || isBathroomSet || isHallwaySet || isBalconySet;
+    const floorHex = isHallwaySet ? "#dfd5c5" : isSpaSet ? "#ece7dc" : isBathroomSet ? "#e8e6df" : isBalconySet ? "#b7b2a8" : "#bd8349";
+    const floorTex = isTiledRoom ? makeCeramicTileTexture(floorHex) : makeWoodPlankTexture(floorHex, true);
     const floorMesh = new THREE.Mesh(
       new THREE.PlaneGeometry(rw, rd),
-      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.78 })
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: isTiledRoom ? 0.86 : 0.78 })
     );
     floorMesh.rotation.x = -Math.PI / 2;
     scene.add(floorMesh);
@@ -591,12 +624,12 @@ window.renderShotScene = async function(payload) {
     railBar.position.set(-0.65, 0.95, -rd / 2 + 0.10);
     scene.add(railBar);
 
-    // Canonical Terracotta Breeze-Block Lattice Divider (RIGHT in Living between TV Console and Silver Fridge)
+    // Canonical Terracotta Breeze-Block Lattice Divider (perpendicular partition on RIGHT in Living IN FRONT OF TV Console & BEHIND Silver Fridge, matching REF_SET_LIVING_V2)
     const breezeWall = new THREE.Mesh(
-      new THREE.BoxGeometry(0.12, rh, 1.15),
+      new THREE.BoxGeometry(0.66, rh, 0.16),
       new THREE.MeshStandardMaterial({ map: breezeTex, transparent: true, alphaTest: 0.2, roughness: 0.82 })
     );
-    breezeWall.position.set(0.96, rh / 2, -1.08);
+    breezeWall.position.set(1.06, rh / 2, -1.24);
     scene.add(breezeWall);
   } else if (isKitchenSet) {
     // Match REF_SET_KITCHEN.png: warm cream tile backsplash, upper/lower cream cabinets & ceiling pendant lamp
@@ -674,13 +707,42 @@ window.renderShotScene = async function(payload) {
     toilet.position.set(0.68, 0.24, -2.05);
     scene.add(toilet);
   } else if (isSpaSet) {
-    const spaMat = new THREE.MeshStandardMaterial({ color: 0xf3d8dc, roughness: 0.78 });
-    const groomTable = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.76, 0.62), spaMat);
-    groomTable.position.set(0.12, 0.38, -1.78);
-    scene.add(groomTable);
-    const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 0.32), new THREE.MeshStandardMaterial({ color: 0xe6ecec, roughness: 0.6 }));
-    shelf.position.set(-1.15, 1.12, -2.32);
+    // Canonical SET_SPA matching flow_upload_refs/REF_SET_SPA.png (Skill 02c + 02d + 03j)
+    const shelfMat = new THREE.MeshStandardMaterial({ color: 0xf0e7d8, roughness: 0.78 });
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.48, 0.34), shelfMat);
+    shelf.position.set(-1.08, 0.74, -2.26);
     scene.add(shelf);
+    const curtainMat = new THREE.MeshStandardMaterial({ color: 0x8b1e2d, roughness: 0.88 });
+    const curtain = new THREE.Mesh(new THREE.BoxGeometry(0.56, 2.28, 0.14), curtainMat);
+    curtain.position.set(-0.44, 1.14, -2.28);
+    scene.add(curtain);
+    const doorFrameMat = new THREE.MeshStandardMaterial({ color: 0x7a5130, roughness: 0.74 });
+    const backDoor = new THREE.Mesh(new THREE.BoxGeometry(0.82, 2.08, 0.08), doorFrameMat);
+    backDoor.position.set(1.16, 1.04, -2.42);
+    scene.add(backDoor);
+    const tubMat = new THREE.MeshStandardMaterial({ color: 0xc2ccd4, roughness: 0.42, metalness: 0.35 });
+    const tub = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.64, 0.52), tubMat);
+    tub.position.set(0.86, 0.32, -1.78);
+    scene.add(tub);
+    const foamTop = new THREE.Mesh(
+      new THREE.BoxGeometry(0.78, 0.08, 0.46),
+      new THREE.MeshStandardMaterial({ color: 0xf7f9fb, roughness: 0.92 })
+    );
+    foamTop.position.set(0.86, 0.66, -1.78);
+    scene.add(foamTop);
+    const rawSgPre = String(subgroupCamMode || "").toUpperCase();
+    if (rawSgPre !== "HUMAN_WAIST_UP" && rawSgPre !== "PET_FLOOR_CLOSEUP") {
+      const topMat = new THREE.MeshStandardMaterial({ color: 0xf2bec8, roughness: 0.72 });
+      const tableTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.08, 0.56), topMat);
+      tableTop.position.set(0.04, 0.70, -1.48);
+      scene.add(tableTop);
+      const legMat = new THREE.MeshStandardMaterial({ color: 0xb08253, roughness: 0.82 });
+      for (const [lx, lz] of [[-0.40, -1.24], [0.48, -1.24], [-0.40, -1.72], [0.48, -1.72]]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.68, 0.06), legMat);
+        leg.position.set(lx, 0.34, lz);
+        scene.add(leg);
+      }
+    }
   } else if (isNeighborSet) {
     // Unit 804: narrow 2m faux-gold livestream backdrop hiding cardboard noodle boxes
     const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.52, metalness: 0.22 });
@@ -692,6 +754,24 @@ window.renderShotScene = async function(payload) {
     noodleBox.position.set(1.22, 0.17, -1.92);
     scene.add(noodleBox);
   }
+
+  const hasXamInKitchen = useStandee && isKitchenSet && characters.some((c) => c.id === "char_xam_dai_ca");
+  const rawSubgroupCamMode = String(subgroupCamMode || "").toUpperCase();
+  const hasHumanInPayload = characters.some((c) =>
+    ["char_ba_tron", "char_me_vuong", "char_bo_coi", "char_cuc_bot", "char_ga_nhon"].includes(c.id)
+  );
+  const effectiveSubgroupCamMode =
+    rawSubgroupCamMode === "AUTO"
+      ? characters.length === 0 && floorPropPreset === "broken_vase_shards"
+        ? "MACRO_FLOOR_SHARDS"
+        : !hasHumanInPayload && characters.length >= 1
+        ? "PET_FLOOR_CLOSEUP"
+        : isKitchenSet && hasHumanInPayload
+        ? "TABLETOP_WAIST_UP"
+        : hasHumanInPayload
+        ? "HUMAN_WAIST_UP"
+        : ""
+      : rawSubgroupCamMode;
 
   // Room Furniture from apartment_unit_spec.json
   // Only add furniture belonging to the active room set so Foyer/Hallway/Balcony/Bath/Spa/Neighbor never leak living-room props!
@@ -712,7 +792,13 @@ window.renderShotScene = async function(payload) {
       // Permanently removed round wooden/bamboo stool from living room & kitchen per series spatial canon
       continue;
     }
-    if (useStandee && isKitchenSet && (furn.id === "sheepskin_pet_cushion" || furn.id === "sofa_beige_plush" || furn.id === "tv_cabinet_oak")) {
+    if (useStandee && isKitchenSet && (furn.id === "sheepskin_pet_cushion" || furn.id === "sofa_beige_plush" || (furn.id === "tv_cabinet_oak" && !hasXamInKitchen))) {
+      continue;
+    }
+    if (useStandee && isKitchenSet && (effectiveSubgroupCamMode === "PET_FLOOR_CLOSEUP" || effectiveSubgroupCamMode === "PET_TABLE_EDGE_PUSH" || effectiveSubgroupCamMode === "MACRO_TABLETOP_SCREW" || effectiveSubgroupCamMode === "HUMAN_WAIST_UP") && furn.id === "baby_highchair_yellow") {
+      continue;
+    }
+    if (useStandee && isKitchenSet && effectiveSubgroupCamMode === "HUMAN_WAIST_UP" && furn.id === "dining_table_oak_75cm") {
       continue;
     }
     if (useStandee && !isKitchenSet && (furn.id === "dining_table_oak_75cm" || furn.id === "baby_highchair_yellow")) {
@@ -722,21 +808,42 @@ window.renderShotScene = async function(payload) {
     if (useStandee && isKitchenSet) {
       if (furn.id === "fridge_brushed_silver") useFurn = { ...furn, pos_3d: [-0.90, 0.0, -1.95] };
       else if (furn.id === "dining_table_oak_75cm") useFurn = { ...furn, pos_3d: [0.68, 0.0, -1.62] };
-      else if (furn.id === "baby_highchair_yellow") useFurn = { ...furn, pos_3d: [0.04, 0.0, -0.96], rotation_deg_y: 32 };
+      else if (furn.id === "tv_cabinet_oak" && hasXamInKitchen) {
+        useFurn = { ...furn, size_m: [0.82, 0.54, 0.40], pos_3d: [-1.04, 0.0, -0.88], rotation_deg_y: 90 };
+      } else if (furn.id === "baby_highchair_yellow") {
+        if (effectiveSubgroupCamMode === "TABLETOP_WAIST_UP") {
+          const hasBa = characters.some((c) => c.id === "char_ba_tron");
+          const hasMe = characters.some((c) => c.id === "char_me_vuong");
+          const hcPos = hasBa && hasMe ? [0.0, 0.0, -1.24] : hasMe ? [0.06, 0.0, -1.24] : [0.04, 0.0, -1.22];
+          useFurn = { ...furn, pos_3d: hcPos, rotation_deg_y: 32 };
+        } else {
+          useFurn = { ...furn, pos_3d: [0.04, 0.0, -0.96], rotation_deg_y: 32 };
+        }
+      }
     } else if (useStandee && isLivingSet) {
       if (furn.id === "tv_cabinet_oak") {
-        // Flush along right living-room wall between balcony (-2.8m) and terracotta partition (-1.08m), matching MASTER_APT_802 & REF_SET_LIVING_V2
-        useFurn = { ...furn, size_m: [1.32, 0.54, 0.42], pos_3d: [0.62, 0.0, -1.88], rotation_deg_y: 90 };
+        // Skill 02d: Deep back-right corner strictly BETWEEN balcony glass (-2.85m) and perpendicular terracotta partition (-1.24m), matching REF_SET_LIVING_V2
+        useFurn = { ...furn, size_m: [1.18, 0.50, 0.40], pos_3d: [0.74, 0.0, -2.08], rotation_deg_y: 90 };
       } else if (furn.id === "fridge_brushed_silver") {
-        useFurn = { ...furn, pos_3d: [1.46, 0.0, -1.28] };
+        useFurn = { ...furn, pos_3d: [1.34, 0.0, -0.78] };
       } else if (furn.id === "sheepskin_pet_cushion" && cushionUnderConsole) {
         useFurn = { ...furn, pos_3d: [0.16, 0.0, -1.18] };
-      } else if (furn.id === "sheepskin_pet_cushion" && floorPropPreset === "broken_vase_shards") {
+      } else if (furn.id === "sheepskin_pet_cushion" && effectiveSubgroupCamMode === "MACRO_FLOOR_SHARDS") {
+        useFurn = { ...furn, pos_3d: [-0.22, 0.0, -0.78] };
+      } else if (furn.id === "sheepskin_pet_cushion" && floorPropPreset === "broken_vase_shards" && effectiveSubgroupCamMode !== "PET_FLOOR_CLOSEUP") {
         continue;
       }
     }
     if (useStandee) {
-      scene.add(buildRecognizableFurniture(useFurn, showCeladonVase, occluders, useFurn.id === "dining_table_oak_75cm" ? tabletopProps : null));
+      scene.add(
+        buildRecognizableFurniture(
+          useFurn,
+          showCeladonVase,
+          occluders,
+          useFurn.id === "dining_table_oak_75cm" ? tabletopProps : null,
+          effectiveSubgroupCamMode === "PET_TABLE_EDGE_PUSH"
+        )
+      );
     } else {
       const [sx, sy, sz] = useFurn.size_m;
       const [px, py, pz] = useFurn.pos_3d;
@@ -815,7 +922,7 @@ window.renderShotScene = async function(payload) {
   let camPos = new THREE.Vector3(...initCam.pos);
   let camLook = new THREE.Vector3(...initCam.lookAt);
   let fov = initCam.fov || 38;
-  if (width < height) {
+  if (width < height && !effectiveSubgroupCamMode) {
     const lensMm = initCam.lens_mm || 35;
     let minPortraitFov = lensMm <= 28 ? 64 : lensMm <= 35 ? 54 : 46;
     if (useStandee && isKitchenSet) minPortraitFov = Math.max(minPortraitFov, 54);
@@ -889,9 +996,13 @@ window.renderShotScene = async function(payload) {
     // onto the canonical oak TV console top [0.62, 0.54, -1.68] in Living Room or visible right side in Kitchen/other sets!
     if (useStandee && ch.id === "char_xam_dai_ca") {
       if (isLivingSet && (cy >= 0.30 || cx > 0.90)) {
-        cx = 0.64;
+        cx = 0.68;
+        cy = 0.50;
+        cz = -2.04;
+      } else if (isKitchenSet && (cx < -0.75 || cy >= 0.30)) {
+        cx = -0.90;
         cy = 0.54;
-        cz = -1.68;
+        cz = -0.86;
       } else if (isKitchenSet && cx > 1.10) {
         cx = 0.86;
         cy = cy >= 0.30 ? 0.75 : 0.0;
@@ -900,9 +1011,9 @@ window.renderShotScene = async function(payload) {
         cx = 0.72;
       }
     }
-    // Compact housecat-to-140cm-console scale lock: perched cats on the 0.54m oak TV console stay compact (~0.23m, <=15% console width)
-    if (useStandee && isLivingSet && cy >= 0.45 && (ch.id === "char_xam_dai_ca" || ch.id === "char_muop_cam")) {
-      totalH = Math.min(totalH, 0.23);
+    // Compact housecat-to-140cm-console scale lock: perched cats on the 0.54m oak TV console stay compact (~0.22-0.23m)
+    if (useStandee && (isLivingSet || isKitchenSet) && cy >= 0.45 && (ch.id === "char_xam_dai_ca" || (isLivingSet && ch.id === "char_muop_cam"))) {
+      totalH = Math.min(totalH, isKitchenSet ? 0.22 : 0.23);
     }
 
     let viewName = ch.facing_view || "front";
@@ -971,7 +1082,208 @@ window.renderShotScene = async function(payload) {
     : 0.0;
 
   let lockedRoomCam = false;
-  if (!camOverride && useStandee && macroPawVaseEdge) {
+  if (!camOverride && useStandee && effectiveSubgroupCamMode === "MACRO_FLOOR_SHARDS") {
+    // Tight overhead-angled macro floor zoom directly onto broken celadon shards & 500k VND banknotes
+    lockedRoomCam = true;
+    camPos.set(0.05, 0.52, -0.18);
+    camLook.set(0.05, 0.03, -0.78);
+    fov = 38;
+  } else if (!camOverride && useStandee && effectiveSubgroupCamMode === "PET_FLOOR_CLOSEUP") {
+    // Tight low floor-level direct zoom onto 1-3 pets (matching #12 pet-to-chair/table height ratio in SET_KITCHEN, or towel-shelf/crimson-curtain corner in SET_SPA!)
+    lockedRoomCam = true;
+    const petCx = isKitchenSet ? 0.76 : isSpaSet ? -0.58 : -0.14;
+    const petCz = isKitchenSet ? -0.92 : isSpaSet ? -1.18 : -0.63;
+    if (isKitchenSet || isSpaSet) {
+      const pScale = isKitchenSet ? 1.42 : 1.38;
+      for (const ce of charEntries) {
+        ce.totalH *= pScale;
+        ce.cardW *= pScale;
+      }
+    }
+    const halfSep = isKitchenSet ? 0.18 : isSpaSet ? 0.22 : 0.14;
+    if (charEntries.length === 3) {
+      charEntries[0].cx = petCx - halfSep * 1.25;
+      charEntries[0].cz = petCz - 0.08;
+      charEntries[1].cx = petCx;
+      charEntries[1].cz = petCz;
+      charEntries[2].cx = petCx + halfSep * 1.25;
+      charEntries[2].cz = petCz - 0.06;
+    } else if (charEntries.length === 2) {
+      charEntries[0].cx = petCx - halfSep;
+      charEntries[0].cz = petCz;
+      charEntries[1].cx = petCx + halfSep;
+      charEntries[1].cz = petCz;
+    } else if (charEntries.length === 1) {
+      charEntries[0].cx = petCx;
+      charEntries[0].cz = petCz;
+    }
+    if (isKitchenSet) {
+      camPos.set(petCx, 0.52, 0.36);
+      camLook.set(petCx, 0.42, petCz);
+      fov = 46;
+    } else if (isSpaSet) {
+      camPos.set(petCx, 0.46, 0.18);
+      camLook.set(petCx, 0.36, petCz);
+      fov = 46;
+    } else {
+      camPos.set(petCx, 0.38, petCz + 0.98);
+      camLook.set(petCx, 0.20, petCz);
+      fov = 46;
+    }
+  } else if (!camOverride && useStandee && isSpaSet && (effectiveSubgroupCamMode === "SPA_GROOMING_TABLE" || effectiveSubgroupCamMode === "SPA_TUB_CLOSEUP")) {
+    // Tight direct zoom on SET_SPA pastel-pink grooming table and/or stainless herbal bubble tub
+    lockedRoomCam = true;
+    const isTubFocus = effectiveSubgroupCamMode === "SPA_TUB_CLOSEUP";
+    const ceCauTub = charEntries.find((ce) => ce.ch.id === "char_cau_vang" && ce.cy > 0.15);
+    const ceMuopTbl = charEntries.find((ce) => ce.ch.id === "char_muop_cam");
+    if (ceCauTub && !hasHumanInShot) {
+      if (ceMuopTbl) {
+        ceMuopTbl.totalH *= 1.32;
+        ceMuopTbl.cardW *= 1.32;
+        ceMuopTbl.cx = 0.04;
+        ceMuopTbl.cy = 0.72;
+        ceMuopTbl.cz = -1.48;
+      }
+      ceCauTub.totalH *= 1.24;
+      ceCauTub.cardW *= 1.24;
+      ceCauTub.cx = 0.73;
+      ceCauTub.cy = 0.52;
+      ceCauTub.cz = -1.78;
+      if (isTubFocus) {
+        camPos.set(0.42, 1.02, 0.62);
+        camLook.set(0.42, 0.72, -1.62);
+        fov = 50;
+      } else {
+        camPos.set(0.36 + diagShiftX * 0.10, 1.02, 0.68);
+        camLook.set(0.38, 0.74, -1.62);
+        fov = 50;
+      }
+    } else {
+      for (const ce of charEntries) {
+        if (!["char_ba_tron", "char_me_vuong", "char_bo_coi", "char_cuc_bot", "char_ga_nhon"].includes(ce.ch.id)) {
+          ce.totalH *= 1.32;
+          ce.cardW *= 1.32;
+        }
+      }
+      if (isTubFocus) {
+        camPos.set(0.54, 1.06, -0.05);
+        camLook.set(0.46, 0.72, -1.62);
+        fov = 46;
+      } else {
+        camPos.set(0.08 + diagShiftX * 0.22, 1.06, 0.12);
+        camLook.set(0.06, 0.78, -1.48);
+        fov = 46;
+      }
+    }
+  } else if (!camOverride && useStandee && (effectiveSubgroupCamMode === "PET_TABLE_EDGE_PUSH" || effectiveSubgroupCamMode === "MACRO_TABLETOP_SCREW")) {
+    // Tight direct tabletop-edge zoom: either @MuopCam pushing braised beef bowl + @CauVang panicking, OR @XamDaiCa inspecting tabletop porridge/screw!
+    lockedRoomCam = true;
+    const ceMuop = charEntries.find((ce) => ce.ch.id === "char_muop_cam");
+    const ceCau = charEntries.find((ce) => ce.ch.id === "char_cau_vang");
+    const ceXam = charEntries.find((ce) => ce.ch.id === "char_xam_dai_ca");
+    if (ceXam && !ceMuop) {
+      ceXam.totalH *= 1.45;
+      ceXam.cardW *= 1.45;
+      ceXam.cx = 0.36;
+      ceXam.cy = 0.75;
+      ceXam.cz = -1.42;
+      if (effectiveSubgroupCamMode === "MACRO_TABLETOP_SCREW") {
+        camPos.set(0.28, 1.32, -0.78);
+        camLook.set(0.24, 0.76, -1.44);
+        fov = 40;
+      } else {
+        camPos.set(0.28, 1.12, -0.36);
+        camLook.set(0.26, 0.84, -1.44);
+        fov = 44;
+      }
+    } else {
+      if (ceMuop) {
+        ceMuop.totalH *= 1.36;
+        ceMuop.cardW *= 1.36;
+        ceMuop.cx = 0.72;
+        ceMuop.cy = 0.46;
+        ceMuop.cz = -1.14;
+      }
+      if (ceCau) {
+        ceCau.totalH *= 1.42;
+        ceCau.cardW *= 1.42;
+        ceCau.cx = 0.96;
+        ceCau.cy = 0.0;
+        ceCau.cz = -0.96;
+      }
+      camPos.set(0.68, 1.10, 0.46);
+      camLook.set(0.62, 0.62, -1.32);
+      fov = 50;
+    }
+  } else if (!camOverride && useStandee && effectiveSubgroupCamMode === "HUMAN_WAIST_UP") {
+    // Tight waist-up direct 1-2 human close-up (centered on chibi adult chest/head; ZERO floor, pets, or TV console!)
+    lockedRoomCam = true;
+    const hasGaNhon = charEntries.some((ce) => ce.ch.id === "char_ga_nhon");
+    const baseHumanX = isKitchenSet ? 0.66 : isSpaSet && hasGaNhon ? 1.02 : 0.0;
+    const baseHumanZ = isSpaSet && hasGaNhon ? -1.72 : -1.30;
+    if (charEntries.length === 2) {
+      charEntries[0].cx = baseHumanX - 0.22;
+      charEntries[0].cz = baseHumanZ;
+      charEntries[1].cx = baseHumanX + 0.22;
+      charEntries[1].cz = baseHumanZ;
+    } else if (charEntries.length === 1) {
+      charEntries[0].cx = baseHumanX;
+      charEntries[0].cz = baseHumanZ;
+    }
+    camPos.set(baseHumanX + diagShiftX * 0.22, 1.04, baseHumanZ + 1.54);
+    camLook.set(baseHumanX, 0.98, baseHumanZ);
+    fov = 42;
+  } else if (!camOverride && useStandee && effectiveSubgroupCamMode === "TABLETOP_WAIST_UP") {
+    // Tight kitchen dining-table waist-up direct zoom (cuts cleanly at 0.72m oak tabletop / highchair tray; ZERO floor or pets!)
+    lockedRoomCam = true;
+    const ceBa = charEntries.find((ce) => ce.ch.id === "char_ba_tron");
+    const ceCuc = charEntries.find((ce) => ce.ch.id === "char_cuc_bot");
+    const ceMe = charEntries.find((ce) => ce.ch.id === "char_me_vuong");
+    if (ceMe && !ceBa) {
+      if (ceCuc) {
+        ceCuc.cx = 0.06;
+        ceCuc.cy = 0.40;
+        ceCuc.cz = -1.24;
+      }
+      ceMe.cx = 0.50;
+      ceMe.cy = 0.16;
+      ceMe.cz = -1.82;
+      camPos.set(0.28, 1.24, 0.28);
+      camLook.set(0.28, 1.05, -1.55);
+      fov = 40;
+    } else if (ceBa && !ceMe) {
+      ceBa.cx = -0.40;
+      ceBa.cy = 0.12;
+      ceBa.cz = -1.48;
+      if (ceCuc) {
+        ceCuc.cx = 0.04;
+        ceCuc.cy = 0.40;
+        ceCuc.cz = -1.22;
+      }
+      camPos.set(-0.20, 1.18, 0.30);
+      camLook.set(-0.16, 1.03, -1.40);
+      fov = 40;
+    } else {
+      if (ceBa) {
+        ceBa.cx = -0.44;
+        ceBa.cy = 0.12;
+        ceBa.cz = -1.52;
+      }
+      if (ceCuc) {
+        ceCuc.cx = 0.0;
+        ceCuc.cy = 0.40;
+        ceCuc.cz = -1.24;
+      }
+      if (ceMe) {
+        ceMe.cx = 0.46;
+        ceMe.cy = 0.16;
+        ceMe.cz = -1.82;
+      }
+      camPos.set(0.02, 1.26, 0.56);
+      camLook.set(0.02, 1.07, -1.55);
+      fov = 42;
+    }
+  } else if (!camOverride && useStandee && macroPawVaseEdge) {
     // Tight macro tabletop corner edge framing ONLY the celadon vase edge on the single oak TV console
     lockedRoomCam = true;
     camPos.set(-0.08, 0.72, -1.55);
@@ -991,12 +1303,31 @@ window.renderShotScene = async function(payload) {
     camPos.set(tx, 1.95, tz + 0.16);
     camLook.set(tx, 0.42, tz);
     fov = 48;
-  } else if (!camOverride && useStandee && shotTypeUp.includes("PERCH") && isLivingSet) {
-    // Full 3-bay 140cm oak TV console framing for ALL HIGH_ANGLE_PERCH shots (1-char OR multi-char) so perched cats never inflate vs console!
+  } else if (!camOverride && useStandee && shotTypeUp.includes("PERCH") && isSpaSet) {
+    // High perch on SET_SPA back-left cream towel shelf beside rolled white towels and deep crimson velvet curtain
     lockedRoomCam = true;
-    camPos.set(-0.42, 0.88, 0.24);
-    camLook.set(0.46, 0.44, -1.68);
-    fov = 56;
+    const ceXamPerch = charEntries.find((ce) => ce.ch.id === "char_xam_dai_ca");
+    if (ceXamPerch) {
+      ceXamPerch.totalH *= 1.38;
+      ceXamPerch.cardW *= 1.38;
+      ceXamPerch.cx = -0.96;
+      ceXamPerch.cy = 0.88;
+      ceXamPerch.cz = -2.02;
+    }
+    camPos.set(-0.56, 1.24, -0.58);
+    camLook.set(-0.92, 1.04, -2.04);
+    fov = 46;
+  } else if (!camOverride && useStandee && shotTypeUp.includes("PERCH") && isLivingSet) {
+    // Full 3-bay 140cm oak TV console framing for ALL HIGH_ANGLE_PERCH shots (1-char OR multi-char) showing terracotta divider on right + smooth honey-oak planks below!
+    lockedRoomCam = true;
+    const ceXamPerch = charEntries.find((ce) => ce.ch.id === "char_xam_dai_ca");
+    if (ceXamPerch) {
+      ceXamPerch.totalH *= 1.34;
+      ceXamPerch.cardW *= 1.34;
+    }
+    camPos.set(-0.46, 0.84, 0.12);
+    camLook.set(0.62, 0.44, -1.92);
+    fov = 50;
   } else if (!camOverride && useStandee && shotTypeUp.includes("WORMS_EYE")) {
     // Pet-height low floor angle tilting gently upward (matching ep01a #03, #09)
     lockedRoomCam = true;
@@ -1014,7 +1345,11 @@ window.renderShotScene = async function(payload) {
     fov = 46;
   } else if (!camOverride && useStandee && isKitchenSet) {
     lockedRoomCam = true;
-    if (mediumTableCloseup) {
+    if (hasXamInKitchen) {
+      camPos.set(-0.14, 1.18, 2.42);
+      camLook.set(-0.04, 0.54, -1.22);
+      fov = 60;
+    } else if (mediumTableCloseup) {
       camPos.set(0.16, 1.15, 1.78);
       camLook.set(0.12, 0.64, -1.35);
       fov = 58;
@@ -1069,12 +1404,13 @@ window.renderShotScene = async function(payload) {
   camera.lookAt(camLook);
   camera.updateMatrixWorld(true);
 
-  if (autoFramePortrait && !camOverride && !mediumTableCloseup && width < height && charEntries.length > 0) {
+  if (autoFramePortrait && !camOverride && !mediumTableCloseup && !effectiveSubgroupCamMode && width < height && charEntries.length > 0) {
     if (lockedRoomCam) {
       // Skill 03h Law 2: Keep camera.fov & camera.position 100% LOCKED! Gently pull only edge-overflowing standees inward into safe stage frustum.
       for (let step = 0; step < 10; step++) {
         let moved = false;
         for (const ce of charEntries) {
+          if (ce.ch.id === "char_xam_dai_ca" && (isKitchenSet || isLivingSet)) continue;
           const hw = ce.cardW * 0.52;
           const leftNdc = new THREE.Vector3(ce.cx - hw, ce.cy + ce.totalH * 0.5, ce.cz).project(camera);
           const rightNdc = new THREE.Vector3(ce.cx + hw, ce.cy + ce.totalH * 0.5, ce.cz).project(camera);
@@ -1136,6 +1472,7 @@ window.renderShotScene = async function(payload) {
   if (
     useStandee &&
     lockedRoomCam &&
+    !effectiveSubgroupCamMode &&
     !isDiagonal3Q &&
     !mediumTableCloseup &&
     !mediumConsoleCloseup &&
@@ -1659,6 +1996,7 @@ async function main() {
             macroPawVaseEdge: Boolean(shot.macro_paw_vase_edge),
             cushionUnderConsole: Boolean(shot.cushion_under_console),
             doorCrackLight: rz.includes("door_crack"),
+            subgroupCamMode: shot.subgroup_cam_mode || (shot.subgroup_shot ? "AUTO" : ""),
           }
         );
         const startRel = `guides_3d/${shotId}_start_guide.png`;
@@ -1705,6 +2043,7 @@ async function main() {
             macroPawVaseEdge: Boolean(shot.macro_paw_vase_edge),
             cushionUnderConsole: Boolean(shot.cushion_under_console),
             doorCrackLight: rz.includes("door_crack"),
+            subgroupCamMode: shot.subgroup_cam_mode || (shot.subgroup_shot ? "AUTO" : ""),
           }
         );
         const endRel = `guides_3d/${shotId}_end_guide.png`;

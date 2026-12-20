@@ -288,6 +288,27 @@ def main() -> None:
     vi_srt, en_srt = export_bilingual_srt(sb, dist_dir)
     pack_json = build_youtube_metadata_pack(sb, measured_lufs, dist_dir)
 
+    # Skill 06b: Auto-generate Single-Source Multi-Platform Viral Packs (YouTube + Facebook Reels + TikTok)
+    # and master any rendered platform-native 9:16 variants (`-c:v copy`, `-14 LUFS`, stripped C2PA/unique hashes).
+    try:
+        from scripts.export_multiplatform_viral_pack import export_multiplatform_packs
+
+        mp_outputs = export_multiplatform_packs(
+            series_slug=series_slug,
+            episode_id=args.episode,
+            sb=sb,
+            measured_lufs=measured_lufs,
+            dist_dir=dist_dir,
+            master_videos=True,
+            fast_remux_from_master=False,
+        )
+        console.print(
+            f"[cyan]🌐 Skill 06b Multi-Platform Packs -> {mp_outputs['facebook_reels'].name}, "
+            f"{mp_outputs['tiktok'].name}, {mp_outputs['cut_plan'].name}[/cyan]"
+        )
+    except Exception as mp_exc:
+        console.print(f"[yellow]⚠ Could not export Skill 06b multi-platform packs: {mp_exc}[/yellow]")
+
     # Gate 4 Delivery Verification (04d Master QC: Laplacian sharpness >= 60, yuv420p+bt709, raw Omni RGB lock)
     from scripts.verify_perceptual_and_master_qc import check_master_deliverables
 
@@ -301,6 +322,30 @@ def main() -> None:
     for s in sb["shots"]:
         update_pipeline_gate(series_slug, args.episode, shot_id=s["shot_id"], shot_gate="PACKAGED", new_status="PACKAGED")
     update_pipeline_gate(series_slug, args.episode, episode_gate="PACKAGED")
+
+    # Auto-refresh per-episode & series-wide Flow credit usage `.txt` reports inside `dist/`
+    try:
+        from scripts.report_flow_credits import (
+            backfill_episode_ledger,
+            compute_episode_stats,
+            load_or_init_ledger,
+            refresh_series_summary,
+            save_ledger,
+            write_episode_reports,
+        )
+
+        ledger = load_or_init_ledger(series_slug, args.episode, ep_dir)
+        if not ledger.get("events") and backfill_episode_ledger(series_slug, args.episode, ep_dir, ledger, cfg):
+            save_ledger(ep_dir, ledger)
+        cr_stats = compute_episode_stats(args.episode, ep_dir, ledger)
+        write_episode_reports(series_slug, args.episode, ep_dir, cr_stats)
+        refresh_series_summary(series_slug, cfg, backfill=False)
+        console.print(
+            f"[cyan]💳 Flow Credits Report saved -> dist/flow_credits_used.txt "
+            f"({cr_stats['total_credits']} credits used)[/cyan]"
+        )
+    except Exception as cr_exc:
+        console.print(f"[yellow]⚠ Could not refresh flow_credits_used.txt: {cr_exc}[/yellow]")
 
     clean_tags = [fn for fn in ("episode_clean_9x16.mp4", "episode_clean_16x9.mp4") if (dist_dir / fn).exists()]
     console.print(

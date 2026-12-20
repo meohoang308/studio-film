@@ -84,12 +84,19 @@ export const RemotionRoot: React.FC = () => {
           fullBleedVertical: true,
           alreadyIntroducedCharIds: [],
           cleanFeed: false,
+          targetPlatform: "youtube_shorts",
+          hookBannerText: "",
         }}
         calculateMetadata={({ props }) => {
           const fps = 30;
-          const totalFrames = (props.storyboard.shots || []).reduce((acc, sh) => {
+          const allShots = props.storyboard.shots || [];
+          const startIdx = Math.max(0, props.shotStartIdx ?? 0);
+          const endIdx = Math.min(allShots.length, props.shotEndIdx ?? allShots.length);
+          const slicedShots = allShots.slice(startIdx, endIdx);
+          const totalFrames = slicedShots.reduce((acc, sh, idx) => {
             const art = sh.artifacts as Record<string, unknown>;
-            const bridgeSec = art.bridge_before_mp4 ? Number(art.bridge_duration_sec || 0) : 0;
+            const useBridge = !(idx === 0 && startIdx > 0) && Boolean(art.bridge_before_mp4);
+            const bridgeSec = useBridge ? Number(art.bridge_duration_sec || 0) : 0;
             const bridgeFrames = bridgeSec > 0.2 ? Math.max(12, Math.round(bridgeSec * fps)) : 0;
             const actualSec = art.actual_duration_sec as number | undefined;
             const base = actualSec ? Math.min(sh.duration_sec, actualSec) : sh.duration_sec;

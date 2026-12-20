@@ -51,3 +51,18 @@ Before `scripts/flow_browser_zero_token.mjs` clicks `Bắt đầu tạo` on any 
   ```powershell
   uv run python scripts/reuse_approved_video_cache.py --from-archive _archive_ep01a_v13 --to-episode ep01a_khach_que_bam_chuong_802 --shots ep01_sc01_sh02,ep01_sc02_sh06,ep01_sc02_sh07,ep01_sc02_sh09,ep01_sc02_sh13,ep01_sc03_sh16,ep01_sc03_sh18,ep01_sc04_sh20,ep01_sc04_sh21
   ```
+
+---
+
+## 4. Per-Episode Flow Credit Ledger, Live DOM Balance Probe & `.txt` Reports
+
+- **Automatic Live Credit Logging (`scripts/flow_browser_zero_token.mjs`)**:
+  - Reads exact live per-job credit cost from `.cdk-overlay-pane` (`Quá trình tạo sẽ tốn X tín dụng` / `will cost X credits`), probes live account credit balance before & after each batch via `[aria-label="Thông tin về tài khoản"]` (`24.165 tín dụng Google Flow`), appends every charged Phase 1 / Phase 2 / reroll call to `series/<slug>/episodes/<ep>/.harness/flow_credit_ledger.json`, and automatically updates `.txt` reports at the end of every run.
+  - **Escalation-Stop MP4 Preservation**: When `STREAM-GPU` exceeds `maxStreamRerolls`, preserve the final downloaded `1080p` MP4 on disk instead of unlinking it so operators can visually audit or recover without burning extra Flow credits.
+- **Persistent `.txt` Credit Reports (`scripts/report_flow_credits.py`)**:
+  - Per-episode reports: `series/<slug>/episodes/<ep>/flow_credits_used.txt` and `series/<slug>/episodes/<ep>/dist/flow_credits_used.txt` (also refreshed automatically by Stage 6B `scripts/master_and_package_yt.py`).
+  - Series-wide master table: `series/<slug>/flow_credits_summary.txt`.
+  - Manual refresh / historical backfill CLI:
+    ```powershell
+    uv run python scripts/report_flow_credits.py --series <slug> --all --backfill
+    ```

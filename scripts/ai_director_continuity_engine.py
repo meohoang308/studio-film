@@ -110,7 +110,9 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
     door_state = "CLOSED"
     has_four_char_ensemble = False
     room_states: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    five_char_count_by_block: Dict[Tuple[str, str], List[str]] = {}
     vase_broken = bool(re.match(r"^ep0[2-9]|^ep1\d", ep_id, re.I))
+    enforce_03j_subgroup = bool(ep_id) and not ep_id.lower().startswith("ep01")
 
     for idx, shot in enumerate(shots):
         sid = shot["shot_id"]
@@ -126,6 +128,28 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
 
         if len(present_codes) >= 4:
             has_four_char_ensemble = True
+
+        # Skill 03j: Allow up to <= 6 characters on full-occupancy wide shots; enforce tight zoom lock on sub-group shots (ep02a+)
+        if enforce_03j_subgroup:
+            if len(present_codes) > 6:
+                violations.append(
+                    f"[{sid}] [03j-SUBGROUP-CEILING] Shot stages {len(present_codes)} characters (> 6 hard ceiling) — split into direct-zoom Shot/Reverse-Shot!"
+                )
+            if bool(shot.get("subgroup_shot")):
+                if len(present_codes) > 4:
+                    violations.append(
+                        f"[{sid}] [03j-SUBGROUP-ZOOM-LOCK] Sub-group zoomed shot stages {len(present_codes)} characters (> 4 max)!"
+                    )
+                if not bool(shot.get("tight_framing_exempt")):
+                    violations.append(
+                        f"[{sid}] [03j-SUBGROUP-ZOOM-LOCK] Sub-group shot {sid} must set tight_framing_exempt=true paired with direct camera zoom!"
+                    )
+                sg_cm = str(shot.get("subgroup_cam_mode") or "").upper()
+                valid_sg_modes = {"", "AUTO", "HUMAN_WAIST_UP", "TABLETOP_WAIST_UP", "PET_FLOOR_CLOSEUP", "PET_TABLE_EDGE_PUSH", "MACRO_FLOOR_SHARDS", "MACRO_TABLETOP_SCREW", "SPA_GROOMING_TABLE", "SPA_TUB_CLOSEUP"}
+                if sg_cm not in valid_sg_modes:
+                    violations.append(
+                        f"[{sid}] [03j-SUBGROUP-ZOOM-LOCK] Invalid subgroup_cam_mode='{sg_cm}' on {sid}!"
+                    )
 
         # 0. Skill 02b Persistent Room Occupancy, Addressee Presence, Left-Right Anti-Swap & Prop-State Continuity
         if not is_tight:
@@ -188,6 +212,25 @@ def audit_causal_world_state(sb: Dict[str, Any]) -> Tuple[List[str], List[Dict[s
                 explicit_enters = {str(x).replace("char_", "").upper() for x in (shot.get("room_enters") or [])}
                 rstate["active"] -= explicit_exits
                 rstate["active"].update(explicit_enters)
+                # Skill 03j: Preserve 180-degree Left-to-Right axis even on Shot/Reverse-Shot sub-group cuts!
+                if bool(shot.get("subgroup_shot")) and len(present_codes) >= 2:
+                    explicit_cross_sg = bool(
+                        re.search(
+                            r"\b(crosses|walks?\s+past|switches\s+sides|swaps\s+sides|runs?\s+around|leaps?\s+across|drags?|chases?)\b",
+                            low_act,
+                        )
+                    )
+                    for i in range(len(present_codes)):
+                        for j in range(i + 1, len(present_codes)):
+                            a, b = present_codes[i], present_codes[j]
+                            pair_key = (min(a, b), max(a, b))
+                            order_sign = 1 if a == pair_key[0] else -1
+                            prev_sign = rstate["lr_pairs"].get(pair_key)
+                            if prev_sign is not None and prev_sign != order_sign and not explicit_cross_sg:
+                                violations.append(
+                                    f"[{sid}] [03h-180-AXIS-VIOLATION] Sub-group shot inverted {pair_key[0]} <-> {pair_key[1]} "
+                                    f"Left/Right order vs establishing wide in {room_anchor}!"
+                                )
 
         has_vase_prop = any("binh_gom" in str(p).lower() for p in (shot.get("active_prop_ids") or []))
         if not has_vase_prop and any(k in low_act for k in ("shattered", "vỡ tan", "broken ceramic", "broken green vase")):
@@ -479,13 +522,19 @@ def build_grid_prompt(
         act = re.sub(r"'500K'|\"500K\"", "blue paper", act)
         panel_clauses.append(f"[{p_label}]: {act}")
 
+    all_spa_grid = bool(grid_shots) and all(str(s.get("set_id") or "").upper() == "SET_SPA" for s in grid_shots)
+    grid_floor_desc = (
+        "clean matte cream square ceramic spa floor tiles (ZERO wooden floor planks)"
+        if all_spa_grid
+        else "continuous warm honey-oak floor planks"
+    )
     header = (
         f"9:16 vertical {layout} Master Storyboard Contact Sheet split into {n_panels} equal-sized vertical 9:16 panels "
         f"({rows} rows x {cols} columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines "
         f"along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). "
         f"UNIFIED 3D MATTE-CLAY & LIGHTING LOCK ACROSS ALL {n_panels} PANELS: Hand-sculpted 3D stop-motion matte plasticine and wax-clay miniature finish "
         f"(hand-sculpted chalky matte plasticine clay with subtle visible thumbprints and uneven sculpted facets, zero specular highlights, zero smooth CGI sheen, zero plush fur), "
-        f"rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, continuous warm honey-oak floor planks, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. "
+        f"rich warm 3800K/5600K apartment lighting, vibrant consistent saturation, {grid_floor_desc}, ZERO realistic human skin, ZERO real animal fur, relaxed closed mouths. "
         f"CAST SCALE LOCK: {cast_block}. "
     )
     full_prompt = header + " ".join(panel_clauses)

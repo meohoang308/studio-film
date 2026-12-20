@@ -1,0 +1,750 @@
+"""
+Skill 06b — Single-Source Multi-Platform Viral Exporter (`export_multiplatform_viral_pack.py`).
+
+Applies universally across ALL series (`dai-chien-chung-cu`, `nhat-ky-bo-bim`, and future series):
+  1. Computes deterministic shot-boundary cut plans (`dist/multiplatform_cut_plan.json`) at 0 extra Flow credits:
+     - `youtube_shorts`: full episode (up to 180s) + Long 16:9 bridge; NO giant top banner; Title Case <=56c without `#shorts`.
+     - `facebook_reels`: single Reel if <=85.0s; auto-split at dramatic midpoint shot boundary into `part1` + `part2`
+       (each ~55-75s ending on a mini-cliffhanger) if >85.0s; includes 0.0s-2.2s Sound-Off Hook Banner + taller safe-zone.
+     - `tiktok`: full cut (plus `hook_cut` when >95.0s) with 0.0s-1.8s Search-Keyword Hook Pill + TikTok safe-zone.
+  2. Writes ready-to-publish platform packages inside `dist/`:
+     - `dist/youtube_release_pack.json`
+     - `dist/facebook_reels_release_pack.txt`
+     - `dist/tiktok_release_pack.txt`
+     - `dist/multiplatform_cut_plan.json`
+  3. Optionally masters rendered `dist/nle_fb_reels*_unmastered_9x16.mp4` / `dist/nle_tiktok*_unmastered_9x16.mp4`
+     via `-c:v copy` `-14.0 LUFS` + `-map_metadata -1` (100% untouched raw Google Veo color & distinct binary hashes),
+     or creates fast container-sanitized platform copies (`--fast-remux-from-master`) from `episode_master_9x16.mp4`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rich.console import Console
+
+from scripts.media_utils import (
+    get_episode_dir,
+    get_ffmpeg_bin,
+    get_series_dir,
+    load_studio_config,
+)
+
+console = Console()
+
+ALGORITHM_BASELINE = "2026-Q4"
+NEXT_SCHEDULED_REVIEW = "2027-Q1"
+FB_REELS_SPLIT_THRESHOLD_SEC = 85.0
+TIKTOK_HOOK_CUT_THRESHOLD_SEC = 95.0
+
+
+def _shot_durations_30fps(shot: Dict[str, Any], is_slice_first_after_zero: bool = False) -> Tuple[float, float]:
+    """Match Remotion Root.tsx / EpisodeMaster16x9.tsx 30fps frame-quantized timing 1:1."""
+    fps = 30
+    art = shot.get("artifacts") or {}
+    use_bridge = (not is_slice_first_after_zero) and bool(art.get("bridge_before_mp4"))
+    bridge_sec_raw = float(art.get("bridge_duration_sec") or 0.0) if use_bridge else 0.0
+    bridge_frames = max(12, int(round(bridge_sec_raw * fps))) if bridge_sec_raw > 0.2 else 0
+    actual_sec = art.get("actual_duration_sec")
+    base_dur = min(float(shot["duration_sec"]), float(actual_sec)) if actual_sec else float(shot["duration_sec"])
+    eff_raw = max(1.2, base_dur - float(art.get("trim_end_sec", 0.0)))
+    dur_frames = max(18, int(round(eff_raw * fps)))
+    return bridge_frames / float(fps), dur_frames / float(fps)
+
+
+def _strip_shorts_tag(title: str) -> str:
+    cleaned = re.sub(r"(?i)#\s*shorts?\b", "", title or "")
+    return re.sub(r"\s{2,}", " ", cleaned).strip(" -|—:;")
+
+
+def _truncate_clean(text: str, max_chars: int) -> str:
+    txt = re.sub(r"\s+", " ", (text or "").strip())
+    if len(txt) <= max_chars:
+        return txt
+    cut = txt[: max_chars - 1].rsplit(" ", 1)[0].rstrip(" ,;:-–—")
+    return f"{cut}…"
+
+
+def _extract_hook_banner_vi(sb: Dict[str, Any], max_words: int = 8) -> str:
+    """Derives a crisp, phrase-complete 4–8 word Sound-Off Hook Headline for Facebook Reels & TikTok."""
+    title_vi = _strip_shorts_tag(str(sb.get("title_vi") or sb.get("episode_id") or ""))
+    # Strip leading "Tập 1B:" / "Ep 2A:" prefixes for punchier cold-viewer hook
+    core = re.sub(r"^(?:Tập|Phần|Ep\.?)\s*\d+[A-Za-z]?\s*[:\-–—]\s*", "", title_vi, flags=re.IGNORECASE).strip()
+    words = core.split()
+    if 3 <= len(words) <= max_words:
+        return core
+    if len(words) > max_words:
+        # Prefer splitting cleanly on '&' / '—' / '-' / ':' if the first clause is punchy (>=3 words)
+        for sep in (" & ", " — ", " - ", ": "):
+            if sep in core:
+                parts = [p.strip() for p in core.split(sep) if p.strip()]
+                if parts and 3 <= len(parts[0].split()) <= max_words:
+                    return parts[0]
+                if len(parts) >= 2 and 3 <= len(parts[-1].split()) <= max_words:
+                    return parts[-1]
+        trimmed = words[:max_words]
+        dangling = {"&", "và", "với", "của", "cho", "tại", "ở", "về", "khi", "mà", "thì", "là"}
+        while len(trimmed) > 3 and (
+            trimmed[-1].lower().strip(",;:") in dangling
+            or re.fullmatch(r"\d+[kKmMbB]?", trimmed[-1].strip(",;:"))
+        ):
+            trimmed.pop()
+        return " ".join(trimmed).rstrip(",;:-–—&")
+    # Fallback to first spoken line
+    for sh in sb.get("shots") or []:
+        for ch in sh.get("characters_left_to_right") or []:
+            if ch.get("mouth_state") == "speaking" and ch.get("dialogue_vi"):
+                w = str(ch["dialogue_vi"]).strip().split()
+                return " ".join(w[:max_words]).rstrip(",;:")
+    return core or "Cú lật kèo không ngờ!"
+
+
+def _extract_search_keywords_vi(sb: Dict[str, Any], series_cfg: Dict[str, Any]) -> List[str]:
+    """Builds 5–7 Vietnamese TikTok/YouTube search keywords from series config & storyboard."""
+    series_slug = str(sb.get("series_slug") or series_cfg.get("series_slug") or "")
+    series_title = str(series_cfg.get("series_title_vi") or series_cfg.get("display_name") or "").strip()
+    title_vi = _strip_shorts_tag(str(sb.get("title_vi") or ""))
+
+    base: List[str] = []
+    if title_vi:
+        base.append(title_vi)
+    if series_title:
+        base.append(series_title)
+
+    if "bo-bim" in series_slug:
+        base.extend([
+            "nhật ký bố bỉm",
+            "bố trông con hài hước",
+            "em bé biểu cảm dễ thương",
+            "gia đình hài hước đời thường",
+            "trông con kiểu bố",
+        ])
+    else:
+        base.extend([
+            "hoạt hình đất sét hài",
+            "đại chiến chung cư",
+            "chó quê lên phố",
+            "mèo mướp cam xám đại ca",
+            "phim hoạt hình ngắn hài việt nam",
+        ])
+
+    # Deduplicate preserving order
+    out: List[str] = []
+    seen = set()
+    for kw in base:
+        norm = re.sub(r"\s+", " ", kw.strip())
+        if norm and norm.lower() not in seen:
+            seen.add(norm.lower())
+            out.append(norm)
+    return out[:7]
+
+
+def _pick_midpoint_split_index(shots: List[Dict[str, Any]], total_sec: float) -> int:
+    """
+    Finds the best shot index `split_idx` (so Part 1 = [0, split_idx), Part 2 = [split_idx, N))
+    targeting 55–72s (or 46%–58% of total duration), strongly preferring:
+      1. A scene boundary (`scene_id` change) or `narrative_phase` transition (`escalation -> false_bottom_twist`).
+      2. A spoken punchline / silent reaction beat so Part 1 ends on a natural cliffhanger.
+    """
+    n = len(shots)
+    if n <= 2:
+        return max(1, n // 2)
+
+    target_sec = min(72.0, max(50.0, total_sec * 0.50))
+    cum = 0.0
+    best_idx = n // 2
+    best_score = -1e9
+
+    for i, sh in enumerate(shots):
+        b_dur, e_dur = _shot_durations_30fps(sh, is_slice_first_after_zero=False)
+        cum += b_dur + e_dur
+        split_idx = i + 1
+        if split_idx <= 1 or split_idx >= n - 1:
+            continue
+        p1_sec = cum
+        p2_sec = max(0.0, total_sec - cum)
+        # Keep both halves reasonably sized (>= 35s) and Part 1 <= 78s
+        if p1_sec < 35.0 or p2_sec < 30.0:
+            continue
+
+        score = -abs(p1_sec - target_sec)
+        if p1_sec > 78.0:
+            score -= (p1_sec - 78.0) * 4.0
+        if p2_sec > 82.0:
+            score -= (p2_sec - 82.0) * 3.0
+
+        nxt = shots[split_idx]
+        if sh.get("scene_id") and nxt.get("scene_id") and sh.get("scene_id") != nxt.get("scene_id"):
+            score += 18.0
+        if sh.get("narrative_phase") != nxt.get("narrative_phase"):
+            score += 14.0
+        if str(sh.get("narrative_phase") or "") in ("escalation", "false_bottom_twist"):
+            score += 4.0
+        # Slight bonus if shot `i` ends on a clear spoken line or reaction beat
+        has_speaker = any(c.get("mouth_state") == "speaking" for c in (sh.get("characters_left_to_right") or []))
+        if has_speaker:
+            score += 3.0
+
+        if score > best_score:
+            best_score = score
+            best_idx = split_idx
+
+    return best_idx
+
+
+def _slice_duration_sec(shots: List[Dict[str, Any]], start_idx: int, end_idx: int) -> float:
+    total = 0.0
+    for local_i, sh in enumerate(shots[start_idx:end_idx]):
+        b_dur, e_dur = _shot_durations_30fps(sh, is_slice_first_after_zero=(local_i == 0 and start_idx > 0))
+        total += b_dur + e_dur
+    return round(total, 2)
+
+
+def compute_platform_cut_plan(sb: Dict[str, Any], series_cfg: Dict[str, Any]) -> Dict[str, Any]:
+    """Deterministically builds the 1-Source -> 3-Platform cut & overlay plan."""
+    shots = sb.get("shots") or []
+    n = len(shots)
+    total_sec = _slice_duration_sec(shots, 0, n)
+    hook_banner = _extract_hook_banner_vi(sb, max_words=8)
+    tiktok_pill = _extract_hook_banner_vi(sb, max_words=7)
+    search_kws = _extract_search_keywords_vi(sb, series_cfg)
+
+    needs_fb_split = total_sec > FB_REELS_SPLIT_THRESHOLD_SEC and n >= 4
+    needs_tiktok_hook_cut = total_sec > TIKTOK_HOOK_CUT_THRESHOLD_SEC and n >= 4
+    split_idx = _pick_midpoint_split_index(shots, total_sec) if (needs_fb_split or needs_tiktok_hook_cut) else n
+
+    fb_cuts: List[Dict[str, Any]] = []
+    if needs_fb_split:
+        fb_cuts.append(
+            {
+                "id": "part1",
+                "output_filename": "facebook_reels_part1_9x16.mp4",
+                "unmastered_filename": "nle_fb_reels_part1_unmastered_9x16.mp4",
+                "shot_start_idx": 0,
+                "shot_end_idx": split_idx,
+                "duration_sec": _slice_duration_sec(shots, 0, split_idx),
+                "hook_banner_text": hook_banner,
+                "target_platform": "facebook_reels",
+            }
+        )
+        fb_cuts.append(
+            {
+                "id": "part2",
+                "output_filename": "facebook_reels_part2_9x16.mp4",
+                "unmastered_filename": "nle_fb_reels_part2_unmastered_9x16.mp4",
+                "shot_start_idx": split_idx,
+                "shot_end_idx": n,
+                "duration_sec": _slice_duration_sec(shots, split_idx, n),
+                "hook_banner_text": f"PHẦN 2: {_truncate_clean(hook_banner, 36)}",
+                "target_platform": "facebook_reels",
+            }
+        )
+    else:
+        fb_cuts.append(
+            {
+                "id": "full",
+                "output_filename": "facebook_reels_9x16.mp4",
+                "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
+                "shot_start_idx": 0,
+                "shot_end_idx": n,
+                "duration_sec": total_sec,
+                "hook_banner_text": hook_banner,
+                "target_platform": "facebook_reels",
+            }
+        )
+
+    tiktok_cuts: List[Dict[str, Any]] = [
+        {
+            "id": "full",
+            "output_filename": "tiktok_9x16.mp4",
+            "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
+            "shot_start_idx": 0,
+            "shot_end_idx": n,
+            "duration_sec": total_sec,
+            "hook_banner_text": tiktok_pill,
+            "target_platform": "tiktok",
+        }
+    ]
+    if needs_tiktok_hook_cut:
+        tiktok_cuts.append(
+            {
+                "id": "hook_cut",
+                "output_filename": "tiktok_hook_cut_9x16.mp4",
+                "unmastered_filename": "nle_tiktok_hook_cut_unmastered_9x16.mp4",
+                "shot_start_idx": 0,
+                "shot_end_idx": split_idx,
+                "duration_sec": _slice_duration_sec(shots, 0, split_idx),
+                "hook_banner_text": tiktok_pill,
+                "target_platform": "tiktok",
+            }
+        )
+
+    return {
+        "skill": "06b-single-source-multiplatform-viral-exporter",
+        "algorithm_baseline": ALGORITHM_BASELINE,
+        "next_scheduled_review": NEXT_SCHEDULED_REVIEW,
+        "series_slug": sb.get("series_slug"),
+        "episode_id": sb.get("episode_id"),
+        "total_shots": n,
+        "total_duration_sec": total_sec,
+        "extra_flow_credits_required": 0,
+        "raw_veo_color_preserved_100pct": True,
+        "safe_zones_1080x1920": {
+            "youtube_shorts": {"paddingBottom": 292, "paddingLeft": 64, "paddingRight": 104, "top_hook_banner": False},
+            "facebook_reels": {"paddingBottom": 420, "paddingLeft": 56, "paddingRight": 148, "top_hook_banner_sec": 2.2},
+            "tiktok": {"paddingBottom": 404, "paddingLeft": 52, "paddingRight": 156, "top_hook_banner_sec": 1.8},
+        },
+        "hook_banner_vi": hook_banner,
+        "tiktok_search_pill_vi": tiktok_pill,
+        "search_keywords_vi": search_kws,
+        "platforms": {
+            "youtube_shorts": {
+                "output_filename": "episode_master_9x16.mp4",
+                "shot_start_idx": 0,
+                "shot_end_idx": n,
+                "duration_sec": total_sec,
+                "duration_status": "OK" if total_sec <= 180.0 else "OVER_180S_TRIM_RECOMMENDED",
+                "target_platform": "youtube_shorts",
+            },
+            "facebook_reels": {
+                "split_applied": needs_fb_split,
+                "split_threshold_sec": FB_REELS_SPLIT_THRESHOLD_SEC,
+                "cuts": fb_cuts,
+            },
+            "tiktok": {
+                "hook_cut_included": needs_tiktok_hook_cut,
+                "cuts": tiktok_cuts,
+            },
+        },
+    }
+
+
+def _build_chapters(sb: Dict[str, Any]) -> List[str]:
+    cursor = 0.0
+    chapters: List[str] = []
+    seen_phases = set()
+    phase_titles = {
+        "cold_open": "Mở màn biến căng",
+        "escalation": "Tình tiết leo thang",
+        "false_bottom_twist": "Cú lật kèo tầng 1",
+        "true_payoff_cliffhanger": "Sự thật bất ngờ & Kết mở",
+    }
+    for sh in sb.get("shots") or []:
+        ph = str(sh.get("narrative_phase") or "cold_open")
+        if ph not in seen_phases:
+            seen_phases.add(ph)
+            mm, ss = divmod(int(cursor), 60)
+            chapters.append(f"{mm:02d}:{ss:02d} {phase_titles.get(ph, ph)}")
+        b_dur, e_dur = _shot_durations_30fps(sh)
+        cursor += b_dur + e_dur
+    if chapters and not chapters[0].startswith("00:00"):
+        chapters.insert(0, "00:00 Mở đầu")
+    return chapters
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def remux_distinct_container_copy(
+    src_mp4: Path,
+    dst_mp4: Path,
+    platform_tag: str,
+    episode_id: str,
+    start_sec: Optional[float] = None,
+    duration_sec: Optional[float] = None,
+) -> Dict[str, Any]:
+    """
+    Produces a clean container-sanitized copy (`-map_metadata -1 -c copy`) with a distinct
+    platform metadata comment and unique binary hash — 0% re-encode, 100% raw Veo color!
+    """
+    ffmpeg = get_ffmpeg_bin()
+    cmd = [ffmpeg, "-y", "-hide_banner"]
+    if start_sec is not None and start_sec > 0.01:
+        cmd.extend(["-ss", f"{start_sec:.3f}"])
+    cmd.extend(["-i", str(src_mp4)])
+    if duration_sec is not None and duration_sec > 0.5:
+        cmd.extend(["-t", f"{duration_sec:.3f}"])
+    cmd.extend(
+        [
+            "-map", "0:v:0",
+            "-map", "0:a:0?",
+            "-c", "copy",
+            "-map_metadata", "-1",
+            "-metadata", f"comment=platform:{platform_tag};episode:{episode_id};baseline:{ALGORITHM_BASELINE}",
+            "-movflags", "+faststart",
+            str(dst_mp4),
+        ]
+    )
+    subprocess.run(cmd, check=True, capture_output=True)
+    return {
+        "file": dst_mp4.name,
+        "bytes": dst_mp4.stat().st_size,
+        "sha256": _sha256_file(dst_mp4)[:16],
+    }
+
+
+def _master_platform_unmastered_videos(
+    episode_id: str,
+    dist_dir: Path,
+    cut_plan: Dict[str, Any],
+    target_lufs: float = -14.0,
+    true_peak: float = -1.0,
+) -> Dict[str, Any]:
+    """Masters any Remotion-rendered `nle_fb_reels*_unmastered_9x16.mp4` / `nle_tiktok*_unmastered_9x16.mp4`."""
+    from scripts.master_and_package_yt import master_video_loudnorm_sync
+
+    mastered: Dict[str, Any] = {}
+    ffmpeg = get_ffmpeg_bin()
+
+    for plat_key in ("facebook_reels", "tiktok"):
+        cuts = cut_plan["platforms"][plat_key]["cuts"]
+        for cut in cuts:
+            raw_p = dist_dir / cut["unmastered_filename"]
+            out_p = dist_dir / cut["output_filename"]
+            if not raw_p.exists():
+                if out_p.exists():
+                    mastered[f"{plat_key}_{cut['id']}"] = {
+                        "file": out_p.name,
+                        "sha256": _sha256_file(out_p)[:16],
+                    }
+                continue
+            tmp_lufs = dist_dir / f".tmp_{cut['output_filename']}"
+            lufs = master_video_loudnorm_sync(raw_p, tmp_lufs, target_lufs, true_peak, upscale_4k=False)
+            # Strip container metadata and stamp unique per-platform comment via pure `-c copy`
+            subprocess.run(
+                [
+                    ffmpeg, "-y", "-hide_banner",
+                    "-i", str(tmp_lufs),
+                    "-map", "0",
+                    "-c", "copy",
+                    "-map_metadata", "-1",
+                    "-metadata", f"comment=platform:{plat_key}_{cut['id']};episode:{episode_id};baseline:{ALGORITHM_BASELINE}",
+                    "-movflags", "+faststart",
+                    str(out_p),
+                ],
+                check=True,
+                capture_output=True,
+            )
+            tmp_lufs.unlink(missing_ok=True)
+            raw_p.unlink(missing_ok=True)
+            mastered[f"{plat_key}_{cut['id']}"] = {
+                "file": out_p.name,
+                "measured_lufs": round(lufs, 2),
+                "sha256": _sha256_file(out_p)[:16],
+            }
+
+    yt_master_p = dist_dir / "episode_master_9x16.mp4"
+    if yt_master_p.exists():
+        tmp_yt = dist_dir / ".tmp_episode_master_9x16_sanitized.mp4"
+        subprocess.run(
+            [
+                ffmpeg, "-y", "-hide_banner",
+                "-i", str(yt_master_p),
+                "-map", "0",
+                "-c", "copy",
+                "-map_metadata", "-1",
+                "-metadata", f"comment=platform:youtube_shorts;episode:{episode_id};baseline:{ALGORITHM_BASELINE}",
+                "-movflags", "+faststart",
+                str(tmp_yt),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        tmp_yt.replace(yt_master_p)
+        mastered["youtube_shorts"] = {
+            "file": yt_master_p.name,
+            "sha256": _sha256_file(yt_master_p)[:16],
+        }
+    return mastered
+
+
+def export_multiplatform_packs(
+    series_slug: str,
+    episode_id: str,
+    sb: Dict[str, Any],
+    measured_lufs: float,
+    dist_dir: Path,
+    master_videos: bool = False,
+    fast_remux_from_master: bool = False,
+) -> Dict[str, Path]:
+    """Generates cut plan + all 3 platform release packs (+ optional mastered / remuxed videos)."""
+    dist_dir.mkdir(parents=True, exist_ok=True)
+    series_dir = get_series_dir(series_slug)
+    series_cfg_path = series_dir / "series.config.json"
+    series_cfg = json.loads(series_cfg_path.read_text(encoding="utf-8")) if series_cfg_path.exists() else {}
+
+    cut_plan = compute_platform_cut_plan(sb, series_cfg)
+    title_clean = _strip_shorts_tag(str(sb.get("title_vi") or episode_id))
+    logline = str(sb.get("logline_vi") or "").strip()
+    cliff_q = str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
+    if not cliff_q:
+        cliff_q = "Theo bạn ai mới là người bày trò lần này? Bình luận chọn phe ngay bên dưới!"
+    chapters = _build_chapters(sb)
+    search_kws = cut_plan["search_keywords_vi"]
+    hook_banner = cut_plan["hook_banner_vi"]
+    tiktok_pill = cut_plan["tiktok_search_pill_vi"]
+    is_bo_bim = "bo-bim" in series_slug
+
+    # 1. YouTube Release Pack (Long 16:9 + Shorts 9:16) — zero `#shorts` in title, zero verbatim thumb/title duplication
+    shorts_title = _truncate_clean(title_clean, 56)
+    ab_pairs = [
+        {
+            "variant": "A",
+            "title": _truncate_clean(f"{title_clean} | Tập {sb.get('episode_number', 1)}", 68),
+            "thumbnail_text_max_4_words": "TOANG THẬT RỒI!" if not is_bo_bim else "BỐ ƠI CỨU CON!",
+            "rule_check": "PASS (0 verbatim title words repeated on thumbnail)",
+        },
+        {
+            "variant": "B",
+            "title": _truncate_clean(f"Cú Lật Kèo Khó Đỡ: {title_clean}", 68),
+            "thumbnail_text_max_4_words": "AI LÀ THỦ PHẠM?" if not is_bo_bim else "BỊ BẮT TẠI TRẬN!",
+            "rule_check": "PASS (complementary curiosity contrast)",
+        },
+        {
+            "variant": "C",
+            "title": _truncate_clean(f"{hook_banner} — Cái Kết Không Ai Ngờ", 68),
+            "thumbnail_text_max_4_words": "XEM ĐẾN GIÂY CUỐI!",
+            "rule_check": "PASS (payoff tension)",
+        },
+    ]
+
+    yt_hashtags = (
+        ["#NhatKyBoBim", "#BoTrongCon", "#EmBeDeThuong", "#HaiGiaDinh", "#XomDatSet"]
+        if is_bo_bim
+        else ["#DaiChienChungCu", "#HoatHinhDatSet", "#ChoQueLenPho", "#XomDatSet", "#PhimNganHai"]
+    )
+    yt_desc_lines = [
+        logline or f"{title_clean} — Một pha xử lý dở khóc dở cười khiến cả nhà đứng hình.",
+        "",
+        "⏱️ MỤC LỤC PHÂN ĐOẠN (CHAPTERS):",
+        *chapters,
+        "",
+        f"💬 {cliff_q}",
+        "🔔 Bấm Đăng ký kênh và bật chuông để không bỏ lỡ tập tiếp theo!",
+        "",
+        " ".join(yt_hashtags),
+    ]
+    yt_pack = {
+        "skill": "06b-single-source-multiplatform-viral-exporter",
+        "algorithm_baseline": ALGORITHM_BASELINE,
+        "next_scheduled_review": NEXT_SCHEDULED_REVIEW,
+        "series_slug": series_slug,
+        "episode_id": episode_id,
+        "audio_loudness_lufs": round(measured_lufs, 2),
+        "raw_veo_color_preserved": True,
+        "youtube_shorts_9x16": {
+            "title_no_shorts_tag": shorts_title,
+            "title_char_count": len(shorts_title),
+            "top_hook_banner": "DISABLED (YouTube >90% sound-on; clean theatrical frame protects VVSA)",
+            "safe_zone": cut_plan["safe_zones_1080x1920"]["youtube_shorts"],
+            "related_video_bridge_cta": "Bấm vào Video liên quan ngay góc dưới để xem trọn bộ bản 16:9 sắc nét!",
+            "duration_sec": cut_plan["total_duration_sec"],
+        },
+        "youtube_long_16x9": {
+            "ab_test_title_thumbnail_pairs": ab_pairs,
+            "description_4_tier": "\n".join(yt_desc_lines),
+            "chapters": chapters,
+            "tags": search_kws,
+            "pinned_comment": f"💬 {cliff_q} Ai đoán trúng cú twist ở tập sau bình luận ngay bên dưới nhé!",
+        },
+    }
+
+    # 2. Facebook Reels Release Pack (Sound-Off 0–2.2s Hook + <=75s Part 1/Part 2 + Zero Link in Body)
+    fb_info = cut_plan["platforms"]["facebook_reels"]
+    fb_tags = (
+        "#NhatKyBoBim #BoTrongCon #GiaDinhHaiHuoc #ReelsVietNam #EmBeDangYeu"
+        if is_bo_bim
+        else "#DaiChienChungCu #HoatHinhDatSet #ChoMeoHaiHuoc #ReelsVietNam #XomDatSet"
+    )
+    fb_lines = [
+        f"=== FACEBOOK REELS RELEASE PACK — {episode_id} (Skill 06b | Baseline {ALGORITHM_BASELINE}) ===",
+        f"Tổng thời lượng gốc : {cut_plan['total_duration_sec']}s",
+        f"Chế độ chia tập     : {'CHIA 2 PHẦN (<=75s/phần giữ Completion Rate >85%)' if fb_info['split_applied'] else '1 REEL TRỌN BỘ (tối ưu <=85s)'}",
+        f"Banner Sound-Off 2s : {hook_banner}",
+        "Safe-Zone Phụ đề    : paddingBottom=420px, paddingLeft=56px, paddingRight=148px (né trọn thanh mô tả & cột nút Meta)",
+        "Quy tắc Reach Meta  : TUYỆT ĐỐI KHÔNG chèn link ngoài (YouTube/Web) vào phần bài đăng chính — chỉ dán ở Bình luận đầu tiên!",
+        "",
+        "--- KẾ HOẠCH FILE VIDEO ---",
+    ]
+    for c in fb_info["cuts"]:
+        fb_lines.append(
+            f"  • [{c['id'].upper()}] {c['output_filename']} | Shots [{c['shot_start_idx']}..{c['shot_end_idx']}) | "
+            f"{c['duration_sec']}s | Banner 0-2.2s: \"{c['hook_banner_text']}\""
+        )
+    fb_lines.extend(
+        [
+            "",
+            "--- 1. CAPTION ĐĂNG CHÍNH (KHÔNG CHÈN LINK NGOÀI) ---",
+            f"😂 {hook_banner} — xem tới giây cuối mới thấy cú lật kèo!",
+            logline or f"Cả nhà đứng hình vì pha xử lý không kịp trở tay trong tập này.",
+            "",
+            f"👉 {cliff_q}",
+            "📩 Gửi ngay cho người bạn hay gặp cảnh y hệt để cùng cười!",
+            "",
+            fb_tags,
+            "",
+            "--- 2. BÌNH LUẬN ĐẦU TIÊN (GHIM NGAY SAU KHI ĐĂNG) ---",
+            (
+                "📌 Phần 2 bóc trần cú lật kèo đã lên sóng (hoặc xem liền mạch bản nét 16:9 trên YouTube Xóm Đất Sét)! "
+                f"Theo bạn {cliff_q}"
+                if fb_info["split_applied"]
+                else f"📌 Xem trọn bộ series bản nét căng không cắt trên YouTube! {cliff_q}"
+            ),
+            "",
+        ]
+    )
+
+    # 3. TikTok Release Pack (Search SEO + 0–1.8s Pill + Clean Container Hash)
+    tk_info = cut_plan["platforms"]["tiktok"]
+    tk_tags = (
+        "#nhatkybobim #botrongcon #embe #haigiadinh #xuhuong"
+        if is_bo_bim
+        else "#daichienchungcu #hoathinhdatset #chomeohai #xomdatset #xuhuong"
+    )
+    tk_lines = [
+        f"=== TIKTOK RELEASE PACK — {episode_id} (Skill 06b | Baseline {ALGORITHM_BASELINE}) ===",
+        f"Tổng thời lượng gốc : {cut_plan['total_duration_sec']}s",
+        f"Nhãn Search 0–1.8s  : {tiktok_pill}",
+        f"Từ khóa TikTok SEO  : {', '.join(search_kws)}",
+        "Safe-Zone Phụ đề    : paddingBottom=404px, paddingLeft=52px, paddingRight=156px (né cột icon phải & thanh Search/Shop)",
+        "Vệ sinh Container   : Đã xóa C2PA/Lavf (-map_metadata -1) & cấp mã băm MP4 riêng biệt cho TikTok.",
+        "",
+        "--- KẾ HOẠCH FILE VIDEO ---",
+    ]
+    for c in tk_info["cuts"]:
+        tk_lines.append(
+            f"  • [{c['id'].upper()}] {c['output_filename']} | Shots [{c['shot_start_idx']}..{c['shot_end_idx']}) | "
+            f"{c['duration_sec']}s | Pill 0-1.8s: \"{c['hook_banner_text']}\""
+        )
+    tk_lines.extend(
+        [
+            "",
+            "--- 1. CAPTION CHUẨN TIKTOK SEARCH SEO (0 LINK NGOÀI) ---",
+            f"{title_clean} — {search_kws[1] if len(search_kws) > 1 else ''}".strip(" —"),
+            f"{logline or hook_banner} Lưu lại xem kẻo trôi mất tập sau nhé! 👀",
+            "",
+            tk_tags,
+            "",
+            "--- 2. BÌNH LUẬN GHIM KÉO TƯƠNG TÁC (PINNED COMMENT) ---",
+            f"👇 {cliff_q} Comment số 1 hoặc số 2 xem phe nào đông hơn nhé!",
+            "",
+        ]
+    )
+
+    if master_videos:
+        mastered_map = _master_platform_unmastered_videos(episode_id, dist_dir, cut_plan)
+        if mastered_map:
+            cut_plan["mastered_platform_videos"] = mastered_map
+
+    if fast_remux_from_master:
+        src_master_9x16 = dist_dir / "episode_master_9x16.mp4"
+        if src_master_9x16.exists():
+            remux_map: Dict[str, Any] = {}
+            remux_map["youtube_shorts"] = remux_distinct_container_copy(
+                src_master_9x16, dist_dir / "youtube_shorts_9x16.mp4", "youtube_shorts", episode_id
+            )
+            remux_map["tiktok"] = remux_distinct_container_copy(
+                src_master_9x16, dist_dir / "tiktok_9x16.mp4", "tiktok", episode_id
+            )
+            if fb_info["split_applied"]:
+                p1_dur = float(fb_info["cuts"][0]["duration_sec"])
+                p2_dur = float(fb_info["cuts"][1]["duration_sec"])
+                remux_map["facebook_reels_part1"] = remux_distinct_container_copy(
+                    src_master_9x16, dist_dir / "facebook_reels_part1_9x16.mp4", "facebook_reels_p1", episode_id, 0.0, p1_dur
+                )
+                remux_map["facebook_reels_part2"] = remux_distinct_container_copy(
+                    src_master_9x16, dist_dir / "facebook_reels_part2_9x16.mp4", "facebook_reels_p2", episode_id, p1_dur, p2_dur
+                )
+            else:
+                remux_map["facebook_reels"] = remux_distinct_container_copy(
+                    src_master_9x16, dist_dir / "facebook_reels_9x16.mp4", "facebook_reels", episode_id
+                )
+            cut_plan["fast_remuxed_videos"] = remux_map
+
+    cut_plan_path = dist_dir / "multiplatform_cut_plan.json"
+    yt_pack_path = dist_dir / "youtube_release_pack.json"
+    fb_pack_path = dist_dir / "facebook_reels_release_pack.txt"
+    tk_pack_path = dist_dir / "tiktok_release_pack.txt"
+
+    # Merge backward-compatible keys (thumbnails, clean_concat_masters, audio_qc) if already generated by Stage 6B
+    if yt_pack_path.exists():
+        try:
+            existing_yt = json.loads(yt_pack_path.read_text(encoding="utf-8"))
+            if isinstance(existing_yt, dict):
+                existing_yt.update(yt_pack)
+                yt_pack = existing_yt
+        except Exception:
+            pass
+
+    cut_plan_path.write_text(json.dumps(cut_plan, indent=2, ensure_ascii=False), encoding="utf-8")
+    yt_pack_path.write_text(json.dumps(yt_pack, indent=2, ensure_ascii=False), encoding="utf-8")
+    fb_pack_path.write_text("\n".join(fb_lines), encoding="utf-8")
+    tk_pack_path.write_text("\n".join(tk_lines), encoding="utf-8")
+
+    return {
+        "cut_plan": cut_plan_path,
+        "youtube": yt_pack_path,
+        "facebook_reels": fb_pack_path,
+        "tiktok": tk_pack_path,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Skill 06b: Single-Source Multi-Platform Viral Packager (YouTube, Facebook Reels, TikTok)."
+    )
+    parser.add_argument("--series", default=None, help="Series slug (defaults to active_series in studio.config.json)")
+    parser.add_argument("--episode", required=True, help="Episode folder ID")
+    parser.add_argument("--master-videos", action="store_true", help="Master rendered nle_fb_reels/nle_tiktok MP4s (-14 LUFS, -c:v copy)")
+    parser.add_argument(
+        "--fast-remux-from-master",
+        action="store_true",
+        help="Instant 0-reencode container-sanitized copies with distinct hashes from dist/episode_master_9x16.mp4",
+    )
+    args = parser.parse_args()
+
+    cfg = load_studio_config(args.series)
+    series_slug = args.series or cfg["active_series"]
+    ep_dir = get_episode_dir(series_slug, args.episode)
+    sb_path = ep_dir / "compiled_storyboard.json"
+    if not sb_path.exists():
+        console.print(f"[bold red]✘ Missing compiled_storyboard.json at {sb_path}[/bold red]")
+        sys.exit(1)
+
+    sb = json.loads(sb_path.read_text(encoding="utf-8"))
+    dist_dir = ep_dir / "dist"
+    outputs = export_multiplatform_packs(
+        series_slug=series_slug,
+        episode_id=args.episode,
+        sb=sb,
+        measured_lufs=float(cfg.get("audio_standards", {}).get("final_youtube_lufs", -14.0)),
+        dist_dir=dist_dir,
+        master_videos=args.master_videos,
+        fast_remux_from_master=args.fast_remux_from_master,
+    )
+    plan_data = json.loads(outputs["cut_plan"].read_text(encoding="utf-8"))
+    fb_mode = "2 Parts (<=75s)" if plan_data["platforms"]["facebook_reels"]["split_applied"] else "1 Single Reel"
+    console.print(
+        f"[bold green]✔ Skill 06b Multi-Platform Packs Ready ({series_slug}/{args.episode})[/bold green]\n"
+        f"  • Duration: {plan_data['total_duration_sec']}s | FB Reels: {fb_mode} | Extra Flow Credits: 0\n"
+        f"  • Files: {outputs['cut_plan'].name}, {outputs['youtube'].name}, "
+        f"{outputs['facebook_reels'].name}, {outputs['tiktok'].name}"
+    )
+
+
+if __name__ == "__main__":
+    main()

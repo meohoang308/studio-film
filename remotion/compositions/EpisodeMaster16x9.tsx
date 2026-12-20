@@ -16,6 +16,8 @@ import {
 import type { CompiledStoryboard } from "../../schemas/ts_models";
 import { dbToLinear } from "../utils/audioEnvelope";
 
+export type TargetPlatform9x16 = "youtube_shorts" | "facebook_reels" | "tiktok";
+
 export interface EpisodeMasterProps {
   storyboard: CompiledStoryboard;
   filmGrainOpacity?: number;
@@ -23,6 +25,10 @@ export interface EpisodeMasterProps {
   fullBleedVertical?: boolean;
   alreadyIntroducedCharIds?: string[];
   cleanFeed?: boolean;
+  targetPlatform?: TargetPlatform9x16;
+  hookBannerText?: string;
+  shotStartIdx?: number;
+  shotEndIdx?: number;
 }
 
 export interface WordTiming {
@@ -202,11 +208,13 @@ export function buildCaptionChunks(
 
 /**
  * Ported 1:1 from F:\VCB\ck\doi-thuong-veo-studio\remotion-cartoon\src\components\BouncingCaptions.tsx
+ * Skill 06b: Platform-exact UI Safe-Zone margins for YouTube Shorts, Facebook Reels & TikTok.
  */
-const BouncingCaptions: React.FC<{ charId: string; chunks: CaptionChunk[] }> = ({
-  charId,
-  chunks,
-}) => {
+const BouncingCaptions: React.FC<{
+  charId: string;
+  chunks: CaptionChunk[];
+  targetPlatform?: TargetPlatform9x16;
+}> = ({ charId, chunks, targetPlatform = "youtube_shorts" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -247,15 +255,21 @@ const BouncingCaptions: React.FC<{ charId: string; chunks: CaptionChunk[] }> = (
 
   const activeWordColor = CHAR_THEMES[charId]?.wordHighlight ?? "#FACC15";
   const captionFontSize = chunk.text.length > 20 ? 54 : chunk.text.length > 15 ? 58 : 64;
+  const safeZone =
+    targetPlatform === "facebook_reels"
+      ? { paddingBottom: 420, paddingLeft: 56, paddingRight: 148 }
+      : targetPlatform === "tiktok"
+        ? { paddingBottom: 404, paddingLeft: 52, paddingRight: 156 }
+        : { paddingBottom: 292, paddingLeft: 64, paddingRight: 104 };
 
   return (
     <AbsoluteFill
       style={{
         justifyContent: "flex-end",
         alignItems: "center",
-        paddingBottom: 292,
-        paddingLeft: 64,
-        paddingRight: 104,
+        paddingBottom: safeZone.paddingBottom,
+        paddingLeft: safeZone.paddingLeft,
+        paddingRight: safeZone.paddingRight,
         pointerEvents: "none",
         zIndex: 20,
       }}
@@ -309,10 +323,11 @@ const BouncingCaptions: React.FC<{ charId: string; chunks: CaptionChunk[] }> = (
 /**
  * Ported 1:1 from F:\VCB\ck\doi-thuong-veo-studio\remotion-cartoon\src\components\CharacterIntroTag.tsx
  */
-const CharacterIntroCard9x16: React.FC<{ charId: string; totalFrames: number }> = ({
-  charId,
-  totalFrames,
-}) => {
+const CharacterIntroCard9x16: React.FC<{
+  charId: string;
+  totalFrames: number;
+  topOffsetPx?: number;
+}> = ({ charId, totalFrames, topOffsetPx = 170 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const bio = CHAR_THEMES[charId];
@@ -338,7 +353,7 @@ const CharacterIntroCard9x16: React.FC<{ charId: string; totalFrames: number }> 
     <div
       style={{
         position: "absolute",
-        top: 170,
+        top: topOffsetPx,
         left: 44,
         transform: `translateX(${slideX + exitOffset}px) rotate(-1.4deg)`,
         opacity: exit,
@@ -641,20 +656,148 @@ const MotionStillShot: React.FC<{
   );
 };
 
+/**
+ * Skill 06b: Transient Platform-Native Opening Hook Overlay (0 CSS filters on video!).
+ * - `facebook_reels`: 0.0s–2.2s high-contrast Sound-Off Hook Banner (`top: 168px`) for muted Newsfeed autoplay.
+ * - `tiktok`: 0.0s–1.8s compact TikTok Search-Keyword Hook Pill (`top: 172px`) for Search SEO indexing.
+ * - `youtube_shorts`: Never rendered (YouTube is >90% sound-on; clean theatrical frame maximizes VVSA).
+ */
+const PlatformHookOverlay9x16: React.FC<{
+  platform: "facebook_reels" | "tiktok";
+  text: string;
+  totalFrames: number;
+}> = ({ platform, text, totalFrames }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const cleanText = (text || "").trim();
+  if (!cleanText) return null;
+
+  const enter = spring({
+    fps,
+    frame,
+    config: { damping: 13, stiffness: 240, mass: 0.65 },
+  });
+  const fadeOutFrames = Math.max(8, Math.round(0.35 * fps));
+  const fadeStart = Math.max(12, totalFrames - fadeOutFrames);
+  const exitOpacity = interpolate(frame, [fadeStart, totalFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = interpolate(enter, [0, 1], [0.84, 1]);
+  const translateY = interpolate(enter, [0, 1], [-36, 0]);
+
+  if (platform === "tiktok") {
+    return (
+      <AbsoluteFill
+        style={{
+          justifyContent: "flex-start",
+          alignItems: "center",
+          paddingTop: 172,
+          paddingLeft: 56,
+          paddingRight: 132,
+          pointerEvents: "none",
+          zIndex: 24,
+        }}
+      >
+        <div
+          style={{
+            opacity: exitOpacity,
+            transform: `translateY(${translateY}px) scale(${scale})`,
+            backgroundColor: "rgba(9, 13, 22, 0.86)",
+            border: "4px solid #FACC15",
+            borderRadius: 999,
+            padding: "12px 26px",
+            boxShadow: "0 8px 0 rgba(9, 13, 22, 0.92), 0 14px 26px rgba(0, 0, 0, 0.48)",
+            fontFamily: "'Montserrat', 'Arial Black', 'Segoe UI', sans-serif",
+            textAlign: "center",
+            maxWidth: 840,
+          }}
+        >
+          <span
+            style={{
+              fontSize: 32,
+              fontWeight: 900,
+              color: "#FEF08A",
+              letterSpacing: 0.5,
+              textTransform: "uppercase",
+              lineHeight: 1.18,
+            }}
+          >
+            {cleanText}
+          </span>
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "flex-start",
+        alignItems: "center",
+        paddingTop: 168,
+        paddingLeft: 52,
+        paddingRight: 120,
+        pointerEvents: "none",
+        zIndex: 24,
+      }}
+    >
+      <div
+        style={{
+          opacity: exitOpacity,
+          transform: `translateY(${translateY}px) scale(${scale}) rotate(-0.8deg)`,
+          backgroundColor: "#FFFBEB",
+          border: "6px solid #090D16",
+          borderBottom: "12px solid #DC2626",
+          borderRadius: 22,
+          padding: "14px 28px",
+          boxShadow: "0 10px 0 #090D16, 0 16px 32px rgba(0, 0, 0, 0.45)",
+          fontFamily: "'Montserrat', 'Arial Black', 'Segoe UI', sans-serif",
+          textAlign: "center",
+          maxWidth: 860,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 38,
+            fontWeight: 900,
+            color: "#090D16",
+            letterSpacing: 0.5,
+            textTransform: "uppercase",
+            lineHeight: 1.18,
+          }}
+        >
+          {cleanText}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
   storyboard,
   burnSubtitles = false,
   fullBleedVertical = false,
   alreadyIntroducedCharIds = [],
   cleanFeed = false,
+  targetPlatform = "youtube_shorts",
+  hookBannerText = "",
+  shotStartIdx,
+  shotEndIdx,
 }) => {
   const { fps } = useVideoConfig();
 
+  const startIdx = Math.max(0, shotStartIdx ?? 0);
+  const endIdx = Math.min(storyboard.shots.length, shotEndIdx ?? storyboard.shots.length);
+  const activeShots = storyboard.shots.slice(startIdx, endIdx);
+
   // Build exact shot timeline (+ optional 03i BRIDGE AI continuous camera glides) + continuous BGM/Ambience spans!
   let cursorFrames = 0;
-  const scheduledShots = storyboard.shots.map((shot, idx) => {
+  const scheduledShots = activeShots.map((shot, idx) => {
     const art = shot.artifacts as Record<string, unknown>;
-    const bridgeRel = (art.bridge_before_mp4 as string | null | undefined) || null;
+    // Skill 06b: When slicing Part 2 (`startIdx > 0`), omit `bridge_before_mp4` on the very first shot so Part 2 starts crisp!
+    const rawBridgeRel = (art.bridge_before_mp4 as string | null | undefined) || null;
+    const bridgeRel = idx === 0 && startIdx > 0 ? null : rawBridgeRel;
     const bridgeSec = bridgeRel ? Number(art.bridge_duration_sec || 0) : 0;
     const bridgeFrames = bridgeSec > 0.2 ? Math.max(12, Math.round(bridgeSec * fps)) : 0;
     const bridgeRate = Number(art.bridge_playback_rate || 1.6);
@@ -669,6 +812,15 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
     cursorFrames += durFrames;
     return { shot, idx, bridgeRel, bridgeStartFrame, bridgeFrames, bridgeRate, startFrame, durFrames };
   });
+
+  const showPlatformHook =
+    !cleanFeed &&
+    fullBleedVertical &&
+    Boolean((hookBannerText || "").trim()) &&
+    (targetPlatform === "facebook_reels" || targetPlatform === "tiktok");
+  const hookOverlayFrames = showPlatformHook
+    ? Math.round((targetPlatform === "facebook_reels" ? 2.2 : 1.8) * fps)
+    : 0;
 
   // Collect Pre-Impact Tactical Silence windows (0.8s-1.2s dead silence right before catastrophe/punchline!)
   const tacticalSilenceWindows: Array<{ start: number; end: number }> = [];
@@ -1030,7 +1182,7 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
 
             <Sequence from={startFrame} durationInFrames={durFrames}>
               {!cleanFeed && fullBleedVertical && speaker?.dialogue_vi && chunks.length > 0 ? (
-                <BouncingCaptions charId={speaker.id} chunks={chunks} />
+                <BouncingCaptions charId={speaker.id} chunks={chunks} targetPlatform={targetPlatform} />
               ) : !cleanFeed && burnSubtitles && speaker?.dialogue_vi ? (
                 <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 64 }}>
                   <div
@@ -1055,14 +1207,31 @@ export const EpisodeMaster16x9: React.FC<EpisodeMasterProps> = ({
         );
       })}
 
-      {/* 4. Series-First-Appearance Character Intro Cards + 3D Cube @XomDatSet Watermark (omitted in cleanFeed) */}
+      {/* 4. Skill 06b Transient Hook Overlay (Facebook Reels 0-2.2s / TikTok 0-1.8s) + Series-First Bio Cards + @XomDatSet Watermark */}
+      {showPlatformHook && hookOverlayFrames > 0 && (targetPlatform === "facebook_reels" || targetPlatform === "tiktok") && (
+        <Sequence from={0} durationInFrames={hookOverlayFrames}>
+          <PlatformHookOverlay9x16
+            platform={targetPlatform}
+            text={hookBannerText}
+            totalFrames={hookOverlayFrames}
+          />
+        </Sequence>
+      )}
+
       {!cleanFeed &&
         fullBleedVertical &&
-        introOverlays.map((ov) => (
-          <Sequence key={`intro-${ov.charId}`} from={ov.fromFrame} durationInFrames={ov.durFrames}>
-            <CharacterIntroCard9x16 charId={ov.charId} totalFrames={ov.durFrames} />
-          </Sequence>
-        ))}
+        introOverlays.map((ov) => {
+          const overlapsHook = hookOverlayFrames > 0 && ov.fromFrame < hookOverlayFrames;
+          return (
+            <Sequence key={`intro-${ov.charId}`} from={ov.fromFrame} durationInFrames={ov.durFrames}>
+              <CharacterIntroCard9x16
+                charId={ov.charId}
+                totalFrames={ov.durFrames}
+                topOffsetPx={overlapsHook ? 304 : 170}
+              />
+            </Sequence>
+          );
+        })}
 
       {!cleanFeed && fullBleedVertical && <BrandWatermark9x16 activeBioWindows={introOverlays} />}
     </AbsoluteFill>

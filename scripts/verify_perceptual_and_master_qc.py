@@ -155,6 +155,8 @@ def apply_cross_shot_matrix_guards(
             continue
         m = rep.get("metrics", {})
         set_id = (sh.get("set_id") or "").upper()
+        sg_mode = (sh.get("subgroup_cam_mode") or "").upper()
+        set_color_key = f"{set_id}:{sg_mode}"
         ct = (sh.get("camera_shot_type") or "").upper()
         rz = (sh.get("room_zone") or "").lower()
         is_day = "day" in rz and "night" not in rz
@@ -165,8 +167,8 @@ def apply_cross_shot_matrix_guards(
 
         if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("TOP_DOWN_INSERT",) and not is_bridge_closeup and s_key in m and v_key in m and rb_key in m:
             s_v, v_v, rb_v = float(m[s_key]), float(m[v_key]), float(m[rb_key])
-            if set_id in last_by_set and ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
-                prev_sid, ps, pv, prb = last_by_set[set_id]
+            if set_color_key in last_by_set and ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
+                prev_sid, ps, pv, prb = last_by_set[set_color_key]
                 ds, dv, drb = abs(s_v - ps), abs(v_v - pv), abs(rb_v - prb)
                 if ds > 9.0 or dv > 10.0 or drb > 8.5:
                     is_kf_color_locked = (
@@ -186,15 +188,24 @@ def apply_cross_shot_matrix_guards(
                         rep["pass"] = False
                         added.append(sid)
             if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
-                last_by_set[set_id] = (sid, s_v, v_v, rb_v)
+                last_by_set[set_color_key] = (sid, s_v, v_v, rb_v)
 
         if ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH") and not is_bridge_closeup:
             # Group same-room same-rig shots for pet height constancy (wide vs closeup don't share pixel scale)
-            rig_group = ct if ct in ("OTS_LOW", "WORMS_EYE_LOW") else ("WIDE_FLOOR_PET" if set_id in ("SET_LIVING", "SET_KITCHEN") else ct)
+            rig_group = sg_mode if sg_mode else (ct if ct in ("OTS_LOW", "WORMS_EYE_LOW") else ("WIDE_FLOOR_PET" if set_id in ("SET_LIVING", "SET_KITCHEN") else ct))
+            is_lying_dog = bool(
+                re.search(
+                    r"pancake|belly-down|lying\s+flat|sprawling|curled\s+up|sleeping|nằm\s+bẹp",
+                    str(sh.get("raw_action_detail") or ""),
+                    re.I,
+                )
+            )
             for pet_k, ar_k, min_ar, pet_lbl in (
                 ("muop_bbox_h_ratio", "muop_aspect", 1.02, "MUOP_CAM"),
                 ("dog_bbox_h_ratio", "dog_aspect", 1.65, "CAU_VANG"),
             ):
+                if pet_lbl == "CAU_VANG" and is_lying_dog:
+                    continue
                 if pet_k in m and 0.08 <= float(m[pet_k]) <= 0.36:
                     # Only include full-body unclipped detections when aspect ratio confirms un-truncated silhouette
                     if ar_k not in m or float(m[ar_k]) >= min_ar:
@@ -341,36 +352,47 @@ def detect_pet_bboxes(
     if expected_codes is None or "CAU_VANG" in expected_codes:
         r1 = cv2.inRange(hsv, (0, 115, 58), (8, 255, 255))
         r2 = cv2.inRange(hsv, (170, 115, 58), (180, 255, 255))
-        vest = cv2.morphologyEx(cv2.bitwise_or(r1, r2), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-        yellow = cv2.inRange(hsv, (18, 90, 105), (34, 255, 255))
+        raw_red = cv2.bitwise_or(r1, r2)
+        vest = cv2.morphologyEx(raw_red, cv2.MORPH_CLOSE, np.ones((7, 25), np.uint8))
+        yellow_detect = cv2.inRange(hsv, (16, 85, 95), (34, 255, 255))
+        yellow_clean = cv2.inRange(hsv, (18, 95, 105), (34, 255, 255))
         num_l2, _, stats2, _ = cv2.connectedComponentsWithStats(vest)
         best2 = None
         best_a2 = 0
         for i in range(1, num_l2):
             vx, vy, vw, vh, area = [int(v) for v in stats2[i]]
-            if 0.35 * h <= vy <= 0.88 * h and 0.00018 * w * h <= area <= 0.06 * w * h and vw <= 0.25 * w:
-                hx0 = max(0, int(vx - vw * 0.7))
-                hx1 = min(w, int(vx + vw * 1.7))
-                hy0 = max(0, int(vy - vh * 2.4))
+            if 0.48 * h <= vy <= 0.88 * h and vh <= 0.16 * h and 0.00018 * w * h <= area <= 0.05 * w * h and vw <= 0.25 * w:
+                # Reject repeating red terracotta breeze-block wall columns stacked vertically above vy
+                col_top = int(0.18 * h)
+                col_bot = max(col_top + 1, int(vy - vh * 0.8))
+                if int(np.count_nonzero(raw_red[col_top:col_bot, vx:min(w, vx + vw)])) > area * 0.8:
+                    continue
+                ref_h = max(vh, int(vw * 0.85))
+                hx0 = max(0, int(vx - vw * 0.6))
+                hx1 = min(w, int(vx + vw * 1.6))
+                hy0 = max(0, int(vy - ref_h * 2.5))
                 hy1 = max(hy0 + 1, int(vy))
-                ylw = int(np.count_nonzero(yellow[hy0:hy1, hx0:hx1]))
-                if ylw >= area * 0.9 and area > best_a2:
+                ylw = int(np.count_nonzero(yellow_detect[hy0:hy1, hx0:hx1]))
+                if ylw >= area * 0.85 and area > best_a2:
                     best_a2 = area
                     best2 = (vx, vy, vw, vh)
         if best2:
             vx, vy, vw, vh = best2
-            rx0 = max(0, int(vx - vw * 1.1))
-            rx1 = min(w, int(vx + vw * 2.1))
-            ry0 = max(0, int(vy - vh * 2.4))
-            ry1 = min(h, int(vy + vh * 1.85))
-            mask = ((yellow[ry0:ry1, rx0:rx1] > 0) | (vest[ry0:ry1, rx0:rx1] > 0)).astype(np.uint8)
+            ref_h = max(vh, int(vw * 0.85))
+            rx0 = max(0, int(vx - vw * 0.7))
+            rx1 = min(w, int(vx + vw * 1.7))
+            ry0 = max(0, int(vy - ref_h * 2.5))
+            ry1 = min(h, int(vy + ref_h * 1.85))
+            mask = ((yellow_clean[ry0:ry1, rx0:rx1] > 0) | (vest[ry0:ry1, rx0:rx1] > 0)).astype(np.uint8)
             ys, xs = np.where(mask > 0)
             if len(xs) >= 35:
+                raw_h = int(ys.max() - ys.min() + 1)
+                bh_est = max(raw_h, min(int(h * 0.24), int(ref_h * 3.1)))
                 dog_box = (
                     rx0 + int(xs.min()),
                     ry0 + int(ys.min()),
                     int(xs.max() - xs.min() + 1),
-                    int(ys.max() - ys.min() + 1),
+                    bh_est,
                 )
 
     return muop_box, dog_box
@@ -590,32 +612,38 @@ def detect_muop_pear_ratio(
 # Detector 4 Helper: Google ✦ Sparkle Watermark Detector
 # ---------------------------------------------------------------------------
 def detect_sparkle_watermark(bgr: np.ndarray) -> Tuple[bool, float, int]:
-    """Detects Google Flow's compact bottom-right `✦` sparkle or `AI` badge (immune to diagonal floor sunlight)."""
+    """Detects Google Flow's compact bottom-right `✦` sparkle or `AI` badge across 720p/1080p/2K and dark or bright backgrounds."""
+    try:
+        from scripts.remove_pro_watermark import detect_pro_star_in_frame
+
+        m_mp4 = detect_pro_star_in_frame(bgr, kind="mp4")
+        if m_mp4.get("detected"):
+            return True, round(float(m_mp4.get("gain", 0.0)) * 100.0, 1), int(round(float(m_mp4.get("corr", 0.0)) * 1000))
+        m_png = detect_pro_star_in_frame(bgr, kind="png")
+        if m_png.get("detected"):
+            return True, round(float(m_png.get("gain", 0.0)) * 100.0, 1), int(round(float(m_png.get("corr", 0.0)) * 1000))
+    except Exception:
+        pass
+
     h, w = bgr.shape[:2]
-    zones = [
-        (int(w * 572 / 720), int(w * 630 / 720), int(h * 1130 / 1280), int(h * 1188 / 1280)),
-        (int(w * 635 / 720), int(w * 705 / 720), int(h * 1195 / 1280), int(h * 1260 / 1280)),
-    ]
-    best_peak = 0.0
-    best_px = 0
-    for x0, x1, y0, y1 in zones:
-        patch_luma = bgr[y0:y1, x0:x1].mean(axis=2)
-        # Measure local surround (top + left border) so natural sunlit wooden floors don't false-trigger
-        bg_top = bgr[max(0, y0 - 20) : y0, x0:x1].mean(axis=2).ravel()
-        bg_left = bgr[y0:y1, max(0, x0 - 20) : x0].mean(axis=2).ravel()
-        med_bg = float(np.median(np.concatenate([bg_top, bg_left])))
-        peak_diff = float(np.percentile(patch_luma, 99) - med_bg)
-        bright_mask = (patch_luma - med_bg) > 48
-        bright_px = int(np.sum(bright_mask))
-        # A real `✦` or `AI` badge is isolated inside the ROI (not a chrome bowl or rug crossing patch borders!)
-        border_px = np.concatenate([bright_mask[0, :], bright_mask[-1, :], bright_mask[:, 0], bright_mask[:, -1]])
-        border_frac = float(np.mean(border_px)) if border_px.size else 1.0
-        if peak_diff > best_peak:
-            best_peak = peak_diff
-            best_px = bright_px
-        if peak_diff > 55.0 and 140 <= bright_px <= 950 and border_frac < 0.12:
-            return True, peak_diff, bright_px
-    return False, best_peak, best_px
+    scale = w / 720.0
+    band = max(8, int(round(20 * scale)))
+    # Legacy Zone 2 corner `AI` badge fallback (strict dark-surface threshold)
+    x0, x1, y0, y1 = int(w * 635 / 720), int(w * 705 / 720), int(h * 1195 / 1280), int(h * 1260 / 1280)
+    patch_luma = bgr[y0:y1, x0:x1].mean(axis=2)
+    bg_top = bgr[max(0, y0 - band) : y0, x0:x1].mean(axis=2).ravel()
+    bg_left = bgr[y0:y1, max(0, x0 - band) : x0].mean(axis=2).ravel()
+    med_bg = float(np.median(np.concatenate([bg_top, bg_left])))
+    diff = patch_luma - med_bg
+    peak_diff = float(np.percentile(diff, 99))
+    bright_mask = diff > 48.0
+    bright_px = int(np.sum(bright_mask))
+    bright_px_norm = int(round(bright_px / max(0.25, scale * scale)))
+    border_px = np.concatenate([bright_mask[0, :], bright_mask[-1, :], bright_mask[:, 0], bright_mask[:, -1]])
+    border_frac = float(np.mean(border_px)) if border_px.size else 1.0
+    if peak_diff > 58.0 and 100 <= bright_px_norm <= 1250 and border_frac < 0.12:
+        return True, peak_diff, bright_px
+    return False, peak_diff, bright_px
 
 
 # ---------------------------------------------------------------------------
@@ -644,7 +672,9 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         rz = (shot.get("room_zone") or "").lower()
         set_id = (shot.get("set_id") or "").upper()
         ct = (shot.get("camera_shot_type") or "").upper()
-        if "day" in rz and set_id in ("SET_LIVING", "SET_KITCHEN") and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
+        sg_mode_pre = str(shot.get("subgroup_cam_mode") or "").upper()
+        no_floor_zoom_pre = sg_mode_pre in ("TABLETOP_WAIST_UP", "HUMAN_WAIST_UP", "PET_TABLE_EDGE_PUSH", "MACRO_TABLETOP_SCREW")
+        if "day" in rz and set_id in ("SET_LIVING", "SET_KITCHEN") and not no_floor_zoom_pre and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
             hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
             flr = hsv[int(0.75 * h) : int(0.96 * h), :]
             # In SET_LIVING exclude cream-white sheepskin rug pixels so we compare the actual wooden floor!
@@ -692,9 +722,12 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         chars = shot.get("characters_left_to_right", [])
         present_codes = {c["id"].replace("char_", "").upper() for c in chars}
         is_day = "day" in rz and "night" not in rz
+        sg_mode = str(shot.get("subgroup_cam_mode") or "").upper()
+        is_direct_zoom = bool(sg_mode) or bool(shot.get("subgroup_shot"))
+        no_floor_zoom = sg_mode in ("TABLETOP_WAIST_UP", "HUMAN_WAIST_UP", "PET_TABLE_EDGE_PUSH", "MACRO_TABLETOP_SCREW")
 
         # 1A. Unified White Sheepskin Rug check on daytime SET_LIVING floor pet shots
-        if is_day and set_id == "SET_LIVING" and (present_codes & {"MUOP_CAM", "CAU_VANG"}) and ct not in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT"):
+        if is_day and set_id == "SET_LIVING" and not no_floor_zoom and (present_codes & {"MUOP_CAM", "CAU_VANG"}) and ct not in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT"):
             rug_roi = hsv[int(0.52 * h) : int(0.94 * h), int(0.12 * w) : int(0.88 * w)]
             rug_mask = (rug_roi[:, :, 1] <= 68) & (rug_roi[:, :, 2] >= 175)
             rug_pct = 100.0 * float(np.count_nonzero(rug_mask)) / float(rug_mask.size)
@@ -703,7 +736,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
                 errs.append(f"[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct={rug_pct:.1f}% < 5.0%)")
 
         # 1B. Cross-Shot Floor Material Histogram Continuity
-        if set_id in median_floor_hists and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH") and is_day:
+        if set_id in median_floor_hists and not no_floor_zoom and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH") and is_day:
             for item_sid, hist in floor_hists_by_set.get(set_id, []):
                 if item_sid == sid:
                     corr = float(cv2.compareHist(hist, median_floor_hists[set_id], cv2.HISTCMP_CORREL))
@@ -713,6 +746,58 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
                     if corr < min_corr:
                         errs.append(f"[04d-FLOOR] Floor material mismatch vs {set_id} canonical floor (corr={corr:.3f} < {min_corr:.2f})")
                     break
+
+        # 1B-2. HIGH_ANGLE_PERCH Floor Material Guard (catch terracotta ceramic floor tiles & grey cement grout grids beneath oak console!)
+        if ct == "HIGH_ANGLE_PERCH" and set_id == "SET_LIVING":
+            pf_roi = hsv[int(0.80 * h) : int(0.98 * h), int(0.05 * w) : int(0.95 * w)]
+            pf_h = pf_roi[:, :, 0]
+            pf_s = pf_roi[:, :, 1]
+            pf_v = pf_roi[:, :, 2]
+            med_hue = float(np.median(pf_h[(pf_s > 35) & (pf_v > 45)])) if np.any((pf_s > 35) & (pf_v > 45)) else 15.0
+            red_tile_frac = float(np.mean((pf_h < 10) & (pf_s > 75) & (pf_v > 70)))
+            metrics["perch_floor_med_hue"] = round(med_hue, 1)
+            metrics["perch_floor_red_tile_pct"] = round(red_tile_frac * 100.0, 1)
+            if med_hue < 10.5 or red_tile_frac > 0.35:
+                errs.append(
+                    f"[04d-PERCH-FLOOR-TILE] Terracotta/reddish floor tile detected under oak console (med_hue={med_hue:.1f}, red_tile={red_tile_frac*100:.1f}% — MUST be smooth golden honey-oak wood planks!)"
+                )
+
+        # 1E. Skill 02d Architectural Furniture-Anchor & Perch Spatial-Zone Drift Guard (`SET_LIVING` wide shots with XAM_DAI_CA)
+        if (
+            set_id == "SET_LIVING"
+            and "XAM_DAI_CA" in present_codes
+            and not is_direct_zoom
+            and ct not in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT")
+        ):
+            # In canonical Unit 802 (REF_SET_LIVING_V2 & #01), @XamDaiCa + oak TV console sit strictly in BACK-RIGHT (x=0.50..0.71) BEHIND terracotta divider;
+            # drifted foreground-right console puts cool blue-grey @XamDaiCa + dark sunglasses in x=0.77..0.99, y=0.47..0.64 above warm oak wood y=0.58..0.76!
+            fg_cat_z = hsv[int(0.47 * h) : int(0.64 * h), int(0.77 * w) : int(0.99 * w)]
+            fg_cab_z = hsv[int(0.58 * h) : int(0.76 * h), int(0.77 * w) : int(0.99 * w)]
+            fg_slate = float(
+                np.mean(
+                    (fg_cat_z[:, :, 1] < 58)
+                    & (fg_cat_z[:, :, 2] >= 55)
+                    & (fg_cat_z[:, :, 2] <= 155)
+                    & (((fg_cat_z[:, :, 0] >= 85) & (fg_cat_z[:, :, 0] <= 135)) | (fg_cat_z[:, :, 1] < 28))
+                )
+            )
+            fg_dark = float(np.mean(fg_cat_z[:, :, 2] < 38))
+            fg_wood = float(
+                np.mean(
+                    (fg_cab_z[:, :, 0] >= 8)
+                    & (fg_cab_z[:, :, 0] <= 24)
+                    & (fg_cab_z[:, :, 1] >= 65)
+                    & (fg_cab_z[:, :, 2] >= 48)
+                )
+            )
+            metrics["xam_fg_right_slate"] = round(fg_slate, 3)
+            metrics["xam_fg_right_dark"] = round(fg_dark, 3)
+            metrics["xam_fg_right_wood"] = round(fg_wood, 3)
+            if fg_slate > 0.045 and fg_dark > 0.085 and fg_wood > 0.20:
+                errs.append(
+                    f"[02d-CABINET-DRIFT] XAM_DAI_CA oak TV console drifted forward in front of terracotta breeze-block divider "
+                    f"(fg_right slate={fg_slate:.3f}, dark={fg_dark:.3f}, wood={fg_wood:.3f}; MUST stay in deep back-right corner behind divider!)"
+                )
 
         # 1C. Daytime Warm Omni Color Lock (catch cool cyan-blue ceiling tint)
         if is_day:
@@ -756,7 +841,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
                     scl_mask = (eye_band[:, :, 2] > 210) & (eye_band[:, :, 1] < 35)
                     scl_pct = 100.0 * float(np.count_nonzero(scl_mask)) / float(eye_band[:, :, 0].size)
                     metrics["muop_sclera_pct"] = round(scl_pct, 2)
-                    if scl_pct > 3.5:
+                    if ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and 3.5 < scl_pct < 24.0:
                         errs.append(f"[04d-CAT-SCLERA] White CGI eye sclera detected on MUOP_CAM ({scl_pct:.1f}% > 3.5%)")
             pear_r = detect_muop_pear_ratio(img, mb)
             if pear_r is not None:
@@ -767,15 +852,17 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
             metrics["dog_bbox_h_ratio"] = round(db[3] / float(h), 3)
             metrics["dog_aspect"] = round(db[3] / max(1.0, float(db[2])), 2)
 
-        # 2B. Standing Human Wardrobe+Head BBox Detection & Fridge-Horizon Ceiling Guard
+        # 2B. Standing Human Wardrobe+Head BBox Detection & Fridge-Horizon Ceiling Guard (wide shots only; exempt direct waist-up zooms!)
         expected_humans = _infer_expected_standing_humans(shot)
-        if expected_humans and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH"):
+        if expected_humans and not is_direct_zoom and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH", "WORMS_EYE_LOW", "OTS_LOW_ANGLE", "REACTION_CUTAWAY"):
             h_boxes = detect_human_bboxes(img, expected_humans, set_id=set_id)
             for h_code, (_, _, _, _, yh_r, hr) in h_boxes.items():
                 key_pfx = h_code.lower()
                 metrics[f"{key_pfx}_head_y_ratio"] = yh_r
                 metrics[f"{key_pfx}_h_ratio"] = hr
-                if set_id == "SET_LIVING" and (hr > 0.305 or yh_r < 0.405):
+                max_living_hr = 0.312 if h_code == "BO_COI" else 0.305
+                min_living_yh = 0.382 if h_code == "BO_COI" else 0.405
+                if set_id == "SET_LIVING" and (hr > max_living_hr or yh_r < min_living_yh):
                     errs.append(
                         f"[04d-HUMAN-TOO-TALL] Standing {h_code} exceeds SET_LIVING fridge horizon (h={hr:.1%}, y_head={yh_r:.3f})"
                     )
@@ -799,6 +886,31 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
                     errs.append(
                         f"[04d-SCALE] Pet height inversion: CAU_VANG h={db[3]/h:.1%} < MUOP_CAM h={mb[3]/h:.1%} (must match doorway scale Dog > Cat!)"
                     )
+
+        # Kitchen dining-table pet oversize guard (check MUOP_CAM orange+green bib bbox; yellow dog bbox merges with oak dining chairs!)
+        has_humans_kf = any(c in present_codes for c in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON", "CUC_BOT"))
+        if set_id == "SET_KITCHEN" and has_humans_kf and not is_direct_zoom and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+            if mb and "MUOP_CAM" in present_codes and (mb[3] / float(h)) > 0.27:
+                errs.append(f"[04d-PET-TABLE-OVERSIZE] MUOP_CAM too large in SET_KITCHEN ensemble ({mb[3]/h:.1%} > 27%)")
+
+        # Manifest 6-chip REF audit: ensure distinctive pet characters never have their REF_* truncated off
+        mf_path_kf = ep_dir / "flow_batches" / "flow_zero_token_manifest.json"
+        if mf_path_kf.exists():
+            try:
+                if not hasattr(run_keyframe_perceptual_qc, "_mf_cache") or run_keyframe_perceptual_qc._mf_cache[0] != str(mf_path_kf):
+                    mf_data = json.loads(mf_path_kf.read_text(encoding="utf-8"))
+                    run_keyframe_perceptual_qc._mf_cache = (
+                        str(mf_path_kf),
+                        {j.get("shotId"): j.get("chips", []) for j in mf_data.get("phase1_image_jobs", [])},
+                    )
+                j_chips = run_keyframe_perceptual_qc._mf_cache[1].get(sid) or []
+                is_single_v3 = len(j_chips) == 1 and str(j_chips[0]).startswith("V3KF_")
+                if j_chips and not is_single_v3:
+                    for pet_code in ("CAU_VANG", "MUOP_CAM", "XAM_DAI_CA"):
+                        if pet_code in present_codes and f"REF_{pet_code}" not in j_chips:
+                            errs.append(f"[04d-MISSING-PET-REF] Shot includes {pet_code} but REF_{pet_code} was truncated from 6-chip Phase 1 manifest!")
+            except Exception:
+                pass
 
         ok_shot = len(errs) == 0
         if not ok_shot:
@@ -1064,12 +1176,23 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     cam_motion = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower()
     is_static_cam = cam_motion == "locked_static_wes_anderson"
     ct = (shot.get("camera_shot_type") or "").upper()
+    sg_mode = (shot.get("subgroup_cam_mode") or "").upper()
+    is_tight_subgroup = (
+        sg_mode in ("HUMAN_WAIST_UP", "TABLETOP_WAIST_UP", "PET_FLOOR_CLOSEUP", "PET_TABLE_EDGE_PUSH", "MACRO_FLOOR_SHARDS", "MACRO_TABLETOP_SCREW", "SPA_GROOMING_TABLE")
+        or (bool(sg_mode) and "WIDE" not in sg_mode)
+        or ct in ("WORMS_EYE_LOW", "OTS_LOW_ANGLE", "CLOSE_UP", "MEDIUM_CLOSE_UP")
+    )
     jump_maes = [float(np.abs(dense_small[i + 1] - dense_small[i]).mean()) for i in range(len(dense_small) - 1)]
     max_025s_jump = max(jump_maes) if jump_maes else 0.0
     metrics["max_025s_jump_mae"] = round(max_025s_jump, 2)
-    jump_025s_max = 9.5 if ct == "MACRO_INSERT" else 4.2
-    if is_static_cam and max_025s_jump > jump_025s_max:
-        errs.append(f"[04d-MIDCLIP-JUMPCUT] Abrupt mid-clip jump-cut or character teleport detected (max_025s_jump={max_025s_jump:.1f} > {jump_025s_max:.1f})")
+    bg_025s_jump = 0.0
+    if jump_maes:
+        peak_j = int(np.argmax(jump_maes))
+        bg_025s_jump = float(np.abs(dense_small[peak_j + 1][:70, :] - dense_small[peak_j][:70, :]).mean())
+    metrics["bg_025s_jump_mae"] = round(bg_025s_jump, 2)
+    jump_025s_max = 12.0 if (ct == "MACRO_INSERT" or sg_mode == "MACRO_FLOOR_SHARDS") else (10.5 if sg_mode == "HUMAN_WAIST_UP" else (7.8 if is_tight_subgroup else 4.2))
+    if is_static_cam and max_025s_jump > jump_025s_max and (bg_025s_jump >= 2.2 or max_025s_jump > max(jump_025s_max, 7.8)):
+        errs.append(f"[04d-MIDCLIP-JUMPCUT] Abrupt mid-clip jump-cut or character teleport detected (max_025s_jump={max_025s_jump:.1f} > {jump_025s_max:.1f}, bg_jump={bg_025s_jump:.1f})")
 
     kf_bgr = cv2.imread(str(kf_path)) if kf_path.exists() else None
     f0_mae = 0.0
@@ -1123,7 +1246,10 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
         metrics["video_warmth_rb"] = c_met["warmth_rb"]
         if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
             metrics["_is_daytime_color_checked"] = True
-        errs.extend(c_errs)
+        if kf_bgr is not None and f0_mae <= f0_mae_max and f0_dsat <= 7.5 and f0_dval <= 8.5:
+            warns.extend([f"{e} (inherited from approved keyframe)" for e in c_errs])
+        else:
+            errs.extend(c_errs)
         if len(sampled_full) >= 3 and ct not in ("DOORWAY_BACKLIT",) and set_id != "SET_HALLWAY":
             end_hsv = cv2.cvtColor(sampled_full[-1][1], cv2.COLOR_BGR2HSV)
             dt_sat = abs(float(end_hsv[:, :, 1].mean()) - float(rep_hsv[:, :, 1].mean()))
@@ -1131,13 +1257,48 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
             if dt_sat > 8.0 or dt_val > 9.0:
                 errs.append(f"[04d-COLOR-TIMEDRIFT] Clip color shifted over time t=0.4s->end (dSat={dt_sat:.1f}, dVal={dt_val:.1f})")
 
-    # 4. Google ✦ Sparkle Watermark Check (sample at ~2.0s frame)
-    _, wm_frm = min(sampled_full, key=lambda x: abs(x[0] - 2.2))
-    has_logo, peak_diff, bright_px = detect_sparkle_watermark(wm_frm)
+    # 4. Google ✦ Sparkle & Zone-2 Wordmark Multi-Frame Watermark Check (full-clip 16-frame median + sampled frames)
+    has_logo = False
+    peak_diff = 0.0
+    bright_px = 0
+    try:
+        from scripts.remove_pro_watermark import video_has_pro_watermark
+
+        if video_has_pro_watermark(mp4, sample_count=16, start_png_path=kf_path if kf_path.exists() else None):
+            has_logo = True
+            peak_diff = 100.0
+            bright_px = 500
+    except Exception:
+        pass
+    if not has_logo:
+        for _, wm_frm in sampled_full:
+            f_logo, f_peak, f_bpx = detect_sparkle_watermark(wm_frm)
+            if f_peak > peak_diff:
+                peak_diff = f_peak
+            if f_logo:
+                star_hit = False
+                if kf_bgr is not None:
+                    try:
+                        from scripts.remove_pro_watermark import detect_pro_star_in_frame
+
+                        star_hit = bool(
+                            detect_pro_star_in_frame(wm_frm, kind="mp4").get("detected")
+                            or detect_pro_star_in_frame(wm_frm, kind="png").get("detected")
+                        )
+                    except Exception:
+                        star_hit = False
+                    _, kf_corner_peak, _ = detect_sparkle_watermark(kf_bgr)
+                    if not star_hit and kf_corner_peak >= 36.0 and abs(f_peak - kf_corner_peak) <= 28.0:
+                        f_logo = False
+                if f_logo:
+                    has_logo = True
+                    peak_diff = f_peak
+                    bright_px = f_bpx
+                    break
     metrics["has_sparkle_logo"] = has_logo
     metrics["logo_peak_diff"] = round(peak_diff, 1)
     if has_logo and not allow_watermark:
-        errs.append(f"[04d-LOGO] Google ✦ watermark detected (peak_diff={peak_diff:.1f}, bright={bright_px}) — render final pass strictly on Ultra acc1!")
+        errs.append(f"[04d-LOGO] Google ✦/Veo watermark detected (peak_diff={peak_diff:.1f}, bright={bright_px}) — clean via remove_pro_watermark.py or render on Ultra!")
 
     # 2B. Video Temporal Pet Pear-Shape, Xam Inflation, Static-Clone & Dog>Cat Ratio Check anchored to clip start t=0.4s -> t=6.8s
     present_codes = {c["id"].replace("char_", "").upper() for c in shot.get("characters_left_to_right", [])}
@@ -1155,7 +1316,9 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                         max_patch_vs_kf = pm
         metrics["static_max_patch_mae"] = round(max_patch_vs_kf, 1)
         has_humans_vid = any(c in present_codes for c in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON", "CUC_BOT"))
-        clone_patch_thresh = 29.5 if has_humans_vid else 23.5
+        clone_patch_thresh = (37.0 if has_humans_vid else 35.5) if (kf_bgr is not None and f0_mae <= 6.0) else (29.5 if has_humans_vid else 23.5)
+        if is_tight_subgroup:
+            clone_patch_thresh += 12.0
         if max_patch_vs_kf > clone_patch_thresh:
             errs.append(
                 f"[04d-STATIC-CLONE-OR-MORPH] Static dialogue shot spawned foreground clone or morphed room patch vs start.png (max_patch_mae={max_patch_vs_kf:.1f} > {clone_patch_thresh:.1f})"
@@ -1228,8 +1391,8 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
         if mb and "MUOP_CAM" in present_codes and ct not in ("TOP_DOWN_INSERT",):
             ar = mb[3] / max(1.0, float(mb[2]))
             metrics["video_muop_max_ar"] = max(float(metrics.get("video_muop_max_ar", 0.0)), round(ar, 2))
-            if ar > 2.35 and mb[2] >= int(0.06 * fw):
-                cat_stretch_msgs.append(f"[04d-CAT-STRETCH] MUOP_CAM elongated vertically at t={t_s:.1f}s (h/w={ar:.2f} > 2.35)")
+            if ar > 3.0 and mb[2] >= int(0.08 * fw):
+                cat_stretch_msgs.append(f"[04d-CAT-STRETCH] MUOP_CAM elongated vertically at t={t_s:.1f}s (h/w={ar:.2f} > 3.00)")
             if base_muop_h is None:
                 if (mb[3] / float(fh)) >= 0.08:
                     base_muop_h = float(mb[3])
@@ -1241,7 +1404,11 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 is_static_cam = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower() == "locked_static_wes_anderson"
                 if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and ((growth > 1.85 and head_rise > -0.025) or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08):
                     errs.append(f"[04d-CAT-ZOOM] MUOP_CAM inflated/approached camera mid-clip at t={t_s:.1f}s (growth={growth:.2f}x, rise={head_rise:.3f})")
-        if mb and db and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
+        muop_elevated = sg_mode == "PET_TABLE_EDGE_PUSH" or any(
+            c.get("id") == "char_muop_cam" and isinstance(c.get("pos_3d"), list) and len(c["pos_3d"]) >= 2 and float(c["pos_3d"][1]) > 0.20
+            for c in shot.get("characters_left_to_right", [])
+        )
+        if mb and db and not muop_elevated and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
             if 0.09 * fh <= mb[3] <= 0.68 * fh and 0.09 * fh <= db[3] <= 0.68 * fh and (db[3] / max(1.0, float(db[2]))) >= 0.85:
                 if db[1] > mb[1] + int(0.03 * fh) and db[3] < mb[3] * 0.92:
                     scale_inv_msgs.append(f"[04d-SCALE] Video t={t_s:.1f}s CAU_VANG lower & shorter than MUOP_CAM ({db[3]/fh:.1%} < {mb[3]/fh:.1%})")

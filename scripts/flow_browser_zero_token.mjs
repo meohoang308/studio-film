@@ -832,61 +832,79 @@ async function ensureDirectStudioMode(page, browserSessionKey = "") {
       await sleep(700);
       const changed = await page
         .evaluate(() => {
-          const dlg = document.querySelector("flow-settings-dialog");
-          if (!dlg) return { opened: false, toggled: [] };
+          const containers = Array.from(document.querySelectorAll('flow-settings-dialog, .cdk-overlay-pane, [role="dialog"]'));
+          if (containers.length === 0) return { opened: false, toggled: [] };
           const toggled = [];
-          const switches = Array.from(dlg.querySelectorAll('button[role="switch"]'));
-          for (const sw of switches) {
-            const lbl = (sw.getAttribute("aria-label") || "").toLowerCase();
-            const isChecked = sw.getAttribute("aria-checked") === "true";
-            const isDisabled = sw.hasAttribute("disabled") || sw.getAttribute("aria-disabled") === "true";
-            if (!isChecked || isDisabled) continue;
-            if (
-              lbl.includes("tác nhân flow mới") ||
-              lbl.includes("new flow agent") ||
-              lbl.includes("không có âm thanh") ||
-              lbl.includes("without audio") ||
-              lbl.includes("hình mờ") ||
-              lbl.includes("watermark")
-            ) {
-              sw.click();
-              toggled.push(sw.getAttribute("aria-label") || lbl);
+          const seen = new Set();
+          for (const dlg of containers) {
+            const switches = Array.from(dlg.querySelectorAll('button[role="switch"], [role="switch"]'));
+            for (const sw of switches) {
+              if (seen.has(sw)) continue;
+              seen.add(sw);
+              const lbl = (sw.getAttribute("aria-label") || sw.innerText || "").toLowerCase();
+              const isChecked = sw.getAttribute("aria-checked") === "true";
+              const isDisabled = sw.hasAttribute("disabled") || sw.getAttribute("aria-disabled") === "true";
+              if (!isChecked || isDisabled) continue;
+              if (
+                lbl.includes("tác nhân flow mới") ||
+                lbl.includes("new flow agent") ||
+                lbl.includes("không có âm thanh") ||
+                lbl.includes("without audio") ||
+                lbl.includes("hình mờ") ||
+                lbl.includes("watermark")
+              ) {
+                sw.click();
+                toggled.push(sw.getAttribute("aria-label") || lbl);
+              }
             }
           }
           return { opened: true, toggled };
         })
         .catch(() => ({ opened: false, toggled: [] }));
-      if (changed.opened) {
-        _verifiedStudioSettingsBrowsers.add(sessionKey);
-        if (changed.toggled.length > 0) {
-          console.log(`  ⚙ Disabled Flow account switches: ${changed.toggled.join(" | ")}`);
-          await sleep(1200);
-        }
-        const closeBtn = page.locator('flow-settings-dialog button[aria-label="Đóng"], flow-settings-dialog button[aria-label="Close"]').first();
-        if ((await closeBtn.count().catch(() => 0)) > 0) {
-          await closeBtn.click({ force: true, timeout: 2500 }).catch(() => {});
-        } else {
-          await page.keyboard.press("Escape").catch(() => {});
-        }
-        await sleep(1000);
+      _verifiedStudioSettingsBrowsers.add(sessionKey);
+      if (changed.toggled.length > 0) {
+        console.log(`  ⚙ Disabled Flow account switches: ${changed.toggled.join(" | ")}`);
+        await sleep(1200);
       }
+      const closeBtn = page.locator('flow-settings-dialog button[aria-label="Đóng"], flow-settings-dialog button[aria-label="Close"]').first();
+      if ((await closeBtn.count().catch(() => 0)) > 0) {
+        await closeBtn.click({ force: true, timeout: 2500 }).catch(() => {});
+      } else {
+        await page.keyboard.press("Escape").catch(() => {});
+      }
+      await sleep(700);
     }
   }
 
-  // Re-check direct Settings trigger; fall back to legacy Flow Agent toggle button if still hidden
+  // Re-check direct Settings trigger; fall back to Flow Agent spark toggle ONLY when not already spark_off
   const hasSettingsAfter = await page
     .evaluate(() => {
       const s =
         document.querySelector('button[aria-label="Điều kiện kích hoạt cài đặt"]') ||
         document.querySelector('button[aria-label="Settings trigger"]');
-      return Boolean(s && s.getBoundingClientRect().width > 10);
+      return Boolean(s && !s.hidden && s.getBoundingClientRect().width > 10);
     })
     .catch(() => false);
   if (!hasSettingsAfter) {
-    const agentToggle = page.locator('button[aria-label="Tác nhân Flow"]:visible, button[aria-label="Flow Agent"]:visible').first();
-    if ((await agentToggle.count().catch(() => 0)) > 0) {
-      await agentToggle.click({ force: true, timeout: 3000 }).catch(() => {});
-      await sleep(700);
+    const toggledSpark = await page
+      .evaluate(() => {
+        const btns = Array.from(document.querySelectorAll("button"));
+        const sparkBtn = btns.find((b) => {
+          const r = b.getBoundingClientRect();
+          if (r.width <= 10 || b.hidden) return false;
+          const txt = (b.innerText || "").trim();
+          const aria = (b.getAttribute("aria-label") || "").trim();
+          return txt === "spark" || ((aria === "Tác nhân Flow" || aria === "Flow Agent") && txt !== "spark_off");
+        });
+        if (sparkBtn) {
+          sparkBtn.click();
+          return true;
+        }
+        return false;
+      })
+      .catch(() => false);
+    if (toggledSpark) {
+      await sleep(900);
     }
   }
 }
@@ -1292,6 +1310,19 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
         }
       }
     }
+    const uiCreditsImg = await readComposerUiCreditCost(page);
+    await dismissOverlays(page);
+
+    // Post-configuration HARD CREDIT SHIELD VERIFICATION for Phase 1 Images!
+    const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
+    console.log(`  🎨 Phase 1 Settings verified: ${verifiedLabel}${uiCreditsImg !== null ? ` (${uiCreditsImg} cr)` : ""}`);
+    if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
+      throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
+    }
+    if (!verifiedLabel.includes(wantAspectToken) && !verifiedLabel.includes(aspectRatio)) {
+      throw new Error(`[CREDIT SHIELD ABORT] Flow aspect ratio mismatch! Wanted '${aspectRatio}' (${wantAspectToken}), got '${verifiedLabel}'`);
+    }
+    return { uiCredits: uiCreditsImg, genRes: "2K", verifiedLabel };
   } else {
     const vidRadio = page.locator('.cdk-overlay-pane [role="radio"]:has-text("Video")').first();
     if ((await vidRadio.count()) > 0) {
@@ -1444,11 +1475,12 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
       }
     }
 
+    const uiCreditsVid = await readComposerUiCreditCost(page);
     await dismissOverlays(page);
 
     // Post-configuration HARD CREDIT SHIELD VERIFICATION before clicking Generate!
     const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
-    console.log(`  🎬 Phase 2 Settings verified: ${verifiedLabel}`);
+    console.log(`  🎬 Phase 2 Settings verified: ${verifiedLabel}${uiCreditsVid !== null ? ` (${uiCreditsVid} cr)` : ""}`);
     if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
       throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
     }
@@ -1479,20 +1511,166 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
         throw new Error(`[CREDIT SHIELD ABORT] Settings remained on 360p ('${verifiedLabel}') instead of requested 720p!`);
       }
     }
-    return;
+    return { uiCredits: uiCreditsVid, genRes: targetGenRes, verifiedLabel };
   }
+}
 
-  await dismissOverlays(page);
+function cleanProImageWatermarkIfNeeded(pngPath, isProAccount = false) {
+  if (!isProAccount) return;
+  try {
+    const res = spawnSync(
+      "uv",
+      ["run", "python", path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"), "--image", pngPath, "--quiet"],
+      { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 30000 }
+    );
+    if (res.status === 0 && res.stdout) {
+      const lastLine = String(res.stdout).trim().split(/\r?\n/).pop() || "";
+      if (lastLine.includes('"cleaned": true')) {
+        console.log(`    ✨ [04f Pro-Logo-Remover-PNG v2] Auto-cleaned newly generated Pro image ${path.basename(pngPath)}`);
+      }
+    }
+  } catch {}
+}
 
-  // Post-configuration HARD CREDIT SHIELD VERIFICATION for Phase 1 Images!
-  const verifiedLabel = ((await settingsBtn.innerText().catch(() => "")) || "").toLowerCase().replace(/\s+/g, " ");
-  console.log(`  🎨 Phase 1 Settings verified: ${verifiedLabel}`);
-  if (optCfg.enforce_x1_output_count !== false && /\bx[2-9]\b/i.test(verifiedLabel)) {
-    throw new Error(`[CREDIT SHIELD ABORT] Settings still show multi-output '${verifiedLabel}' instead of x1!`);
+function readComposerUiCreditCostSyncStub() {}
+async function readComposerUiCreditCost(page) {
+  try {
+    return await page.evaluate(() => {
+      const panes = Array.from(document.querySelectorAll(".cdk-overlay-pane"));
+      for (const pane of panes) {
+        const txt = (pane.innerText || "").replace(/\s+/g, " ").trim();
+        const m =
+          txt.match(/Quá trình tạo sẽ tốn\s+(\d+)\s+tín dụng/i) ||
+          txt.match(/(?:Generation\s+)?(?:will\s+cost|costs?|uses?)\s+(\d+)\s+credits?/i);
+        if (m) return parseInt(m[1], 10);
+        if (/Miễn phí|0\s+tín dụng|0\s+credits?/i.test(txt)) return 0;
+      }
+      return null;
+    });
+  } catch {
+    return null;
   }
-  if (!verifiedLabel.includes(wantAspectToken) && !verifiedLabel.includes(aspectRatio)) {
-    throw new Error(`[CREDIT SHIELD ABORT] Flow aspect ratio mismatch! Wanted '${aspectRatio}' (${wantAspectToken}), got '${verifiedLabel}'`);
+}
+
+async function probeFlowAccountCredits(page) {
+  try {
+    await dismissOverlays(page);
+    const info = await page.evaluate(async () => {
+      const btn = document.querySelector(
+        '[aria-label="Thông tin về tài khoản"], [aria-label*="Account info" i], .header-user-button'
+      );
+      if (!btn) return null;
+      btn.click();
+      await new Promise((r) => setTimeout(r, 750));
+      const overlays = Array.from(document.querySelectorAll('.cdk-overlay-pane, [role="menu"], [role="dialog"]'))
+        .map((e) => (e.innerText || "").trim())
+        .filter(Boolean);
+      for (const closeBtn of document.querySelectorAll(".cdk-overlay-pane button")) {
+        if ((closeBtn.innerText || "").trim() === "close") closeBtn.click();
+      }
+      const joined = overlays.join("\n");
+      const balMatch = joined.match(
+        /(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(?:tín dụng\s+Google\s+Flow|Google\s+Flow\s+credits?)/i
+      );
+      const balance = balMatch ? parseInt(balMatch[1].replace(/[.,\s]/g, ""), 10) : null;
+      const tierMatch = joined.match(/\b(ULTRA|PRO)\b/);
+      const resetMatch = joined.match(/(?:Đặt lại[^\n]+|Resets[^\n]+)/i);
+      const emailMatch = joined.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+      return {
+        balance,
+        tier: tierMatch ? tierMatch[1].toUpperCase() : null,
+        resetInfo: resetMatch ? resetMatch[0].trim() : "",
+        email: emailMatch ? emailMatch[0].trim() : null,
+      };
+    });
+    await page.keyboard.press("Escape").catch(() => {});
+    return info;
+  } catch {
+    return null;
   }
+}
+
+function loadFlowCreditLedger(epDir, seriesSlug, episodeId) {
+  const lp = path.join(epDir, ".harness", "flow_credit_ledger.json");
+  if (fs.existsSync(lp)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(lp, "utf8"));
+      parsed.series_slug = parsed.series_slug || seriesSlug;
+      parsed.episode_id = parsed.episode_id || episodeId;
+      parsed.accounts = parsed.accounts || {};
+      parsed.sessions = parsed.sessions || [];
+      parsed.events = parsed.events || [];
+      return parsed;
+    } catch {}
+  }
+  return {
+    series_slug: seriesSlug,
+    episode_id: episodeId,
+    updated_at: new Date().toISOString(),
+    accounts: {},
+    sessions: [],
+    events: [],
+  };
+}
+
+function saveFlowCreditLedger(epDir, ledger) {
+  const lp = path.join(epDir, ".harness", "flow_credit_ledger.json");
+  fs.mkdirSync(path.dirname(lp), { recursive: true });
+  ledger.updated_at = new Date().toISOString();
+  fs.writeFileSync(lp, JSON.stringify(ledger, null, 2), "utf8");
+}
+
+function appendFlowCreditEvent(epDir, seriesSlug, episodeId, evt) {
+  try {
+    const ledger = loadFlowCreditLedger(epDir, seriesSlug, episodeId);
+    ledger.events.push({
+      event_id: `ev_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      timestamp: new Date().toISOString(),
+      ...evt,
+    });
+    if (evt.account_id) {
+      const cur = ledger.accounts[evt.account_id] || {};
+      ledger.accounts[evt.account_id] = {
+        email: evt.email || cur.email || evt.account_id,
+        tier: evt.tier || cur.tier || "ULTRA",
+        last_seen_balance: cur.last_seen_balance ?? null,
+        reset_info: cur.reset_info || "",
+        updated_at: new Date().toISOString(),
+      };
+    }
+    saveFlowCreditLedger(epDir, ledger);
+  } catch (e) {
+    console.warn(`  ⚠ Could not append Flow credit event: ${e?.message || e}`);
+  }
+}
+
+function recordFlowAccountSession(epDir, seriesSlug, episodeId, phase, acctId, email, beforeInfo, afterInfo) {
+  try {
+    const ledger = loadFlowCreditLedger(epDir, seriesSlug, episodeId);
+    const balBefore = beforeInfo?.balance ?? null;
+    const balAfter = afterInfo?.balance ?? balBefore;
+    const cur = ledger.accounts[acctId] || {};
+    ledger.accounts[acctId] = {
+      email: afterInfo?.email || beforeInfo?.email || email || cur.email || acctId,
+      tier: afterInfo?.tier || beforeInfo?.tier || cur.tier || "ULTRA",
+      last_seen_balance: balAfter ?? cur.last_seen_balance ?? null,
+      reset_info: afterInfo?.resetInfo || beforeInfo?.resetInfo || cur.reset_info || "",
+      updated_at: new Date().toISOString(),
+    };
+    if (balBefore !== null && balAfter !== null) {
+      ledger.sessions.push({
+        session_id: `sess_${Date.now()}_${acctId}`,
+        timestamp: new Date().toISOString(),
+        phase,
+        account_id: acctId,
+        email: ledger.accounts[acctId].email,
+        balance_before: balBefore,
+        balance_after: balAfter,
+        dom_balance_delta: Math.max(0, balBefore - balAfter),
+      });
+    }
+    saveFlowCreditLedger(epDir, ledger);
+  } catch {}
 }
 
 async function openAssetPicker(page, slotMode = false) {
@@ -2551,6 +2729,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
       // Fast path: if direct `/asb/=s0` is already 2K (>=1400px wide or >=2400px tall) OR 2K isn't required, save immediately!
       if (!needs2K || (dims && (dims.width >= 1400 || dims.height >= 2400))) {
         fs.writeFileSync(destFile, asbBuf);
+        cleanProImageWatermarkIfNeeded(destFile, Boolean(jobMeta?._isProAccount));
         const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
         const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
         curMap[path.basename(destFile)] = newAsbSrc;
@@ -2647,6 +2826,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           savedOk = await waitForDownloadedImageFallback(searchDirs, dlStartMs, destFile);
         }
         if (savedOk) {
+          cleanProImageWatermarkIfNeeded(destFile, Boolean(jobMeta?._isProAccount));
           const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
           const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
           curMap[path.basename(destFile)] = newAsbSrc;
@@ -2662,6 +2842,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
     if (asbBuf && asbBuf.length > 200_000) {
       console.warn(`    ⚠ UI 2K download unavailable for ${path.basename(destFile)} — falling back cleanly to fetched /asb/=s0 image.`);
       fs.writeFileSync(destFile, asbBuf);
+      cleanProImageWatermarkIfNeeded(destFile, Boolean(jobMeta?._isProAccount));
       const mapPath = path.join(path.dirname(destFile), "flow_image_asb_map.json");
       const curMap = fs.existsSync(mapPath) ? JSON.parse(fs.readFileSync(mapPath, "utf8")) : {};
       curMap[path.basename(destFile)] = newAsbSrc;
@@ -2765,32 +2946,39 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         try { fs.unlinkSync(destFile); } catch {}
         throw new Error(badReason);
       }
-      // Conditional Pro Logo/Watermark Remover: runs ONLY when Google Flow Pro `✦` logo is detected (0-byte no-op on Ultra!)
-      try {
-        const rendersRootWm = path.join(path.dirname(destFile), "..", "renders");
-        const kfWmPath = jobMeta?.bridgeStartKeyframe
-          ? path.join(rendersRootWm, jobMeta.bridgeStartKeyframe)
-          : path.join(rendersRootWm, `${String(jobMeta?.shotId || "").replace(/_bridge$/, "")}_start.png`);
-        const wmArgs = [
-          "run",
-          "python",
-          path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"),
-          "--video",
-          destFile,
-          ...(kfWmPath && fs.existsSync(kfWmPath) ? ["--start-png", kfWmPath] : []),
-          "--quiet",
-        ];
-        const wmRes = spawnSync("uv", wmArgs, { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 });
-        if (wmRes.status === 0 && wmRes.stdout) {
-          const lastLine = String(wmRes.stdout).trim().split(/\r?\n/).pop() || "";
-          const wmJson = JSON.parse(lastLine);
-          if (wmJson && wmJson.cleaned) {
-            console.log(
-              `    ✨ [Pro-Logo-Remover] Auto-cleaned Pro ✦ logo on ${path.basename(destFile)} (${wmJson.frames_modified}/${wmJson.total_frames} frames, remaining=${wmJson.remaining_watermark})`
-            );
+      // Skill 04f: Creation-Time Pro Video Watermark Auto-Remover v2.2 (runs ONLY on newly created videos from Pro accounts; 0-subprocess skip on Ultra!)
+      if (Boolean(jobMeta?._isProAccount)) {
+        try {
+          const rendersRootWm = path.join(path.dirname(destFile), "..", "renders");
+          const kfWmPath = jobMeta?.bridgeStartKeyframe
+            ? path.join(rendersRootWm, jobMeta.bridgeStartKeyframe)
+            : path.join(rendersRootWm, `${String(jobMeta?.shotId || "").replace(/_bridge$/, "")}_start.png`);
+          const endKfWmPath = jobMeta?.bridgeEndKeyframe
+            ? path.join(rendersRootWm, jobMeta.bridgeEndKeyframe)
+            : "";
+          const wmArgs = [
+            "run",
+            "python",
+            path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"),
+            "--video",
+            destFile,
+            ...(kfWmPath && fs.existsSync(kfWmPath) ? ["--start-png", kfWmPath] : []),
+            ...(endKfWmPath && fs.existsSync(endKfWmPath) ? ["--end-png", endKfWmPath] : []),
+            "--quiet",
+          ];
+          const wmRes = spawnSync("uv", wmArgs, { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 });
+          if (wmRes.status === 0 && wmRes.stdout) {
+            const lastLine = String(wmRes.stdout).trim().split(/\r?\n/).pop() || "";
+            const wmJson = JSON.parse(lastLine);
+            if (wmJson && wmJson.cleaned) {
+              const zTag = Array.isArray(wmJson.zones) && wmJson.zones.length > 0 ? wmJson.zones.join("+") : "star";
+              console.log(
+                `    ✨ [04f Pro-Logo-Remover v2] Auto-cleaned newly created Pro video ${path.basename(destFile)} [${zTag}] (${wmJson.frames_modified}/${wmJson.total_frames} frames, remaining=${wmJson.remaining_watermark})`
+              );
+            }
           }
-        }
-      } catch {}
+        } catch {}
+      }
       await dismissOverlays(page);
       return;
     } catch (err) {
@@ -2865,13 +3053,18 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     }
     await checkAntiBotOrRateLimit(page);
     const useFramesMode = phase === "videos" && (Boolean(job.useFramesMode) || (job.chips || []).length === 1);
-    const isDialogueShot = phase === "videos" && job.videoRenderTier === "OMNI_FLASH_DIALOGUE";
+    const isDialogueShot = phase === "videos" && (job.videoRenderTier === "OMNI_FLASH_DIALOGUE" || job.preferredModel === "omni-flash");
     const shotGenRes = phase === "videos" ? resolveJobGenRes(job, optCfg) : optCfg.video_generation_resolution;
     const shotOptCfg =
       phase === "videos" && shotGenRes !== optCfg.video_generation_resolution
         ? { ...optCfg, video_generation_resolution: shotGenRes }
         : optCfg;
-    await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, shotOptCfg, isDialogueShot);
+    const settingsMeta = await configureFlowSettings(page, phase, aspectRatio, job.durationBucketSec || 6, useFramesMode, shotOptCfg, isDialogueShot);
+    if (settingsMeta) {
+      job._lastUiCredits = settingsMeta.uiCredits;
+      job._lastGenRes = settingsMeta.genRes || shotGenRes;
+      job._lastModelLabel = settingsMeta.verifiedLabel || "";
+    }
 
     let effectiveChips = job.chips || [];
     if (Array.isArray(rawChips) && uploadedRegistry && seriesDir && epDir) {
@@ -3695,6 +3888,12 @@ async function main() {
           } catch {}
           readySlots.push({
             id: wid,
+            accountId: spec.id,
+            expectedEmail: spec.expected_email || spec.label || spec.id,
+            tier: String(spec.tier || "ULTRA").toUpperCase(),
+            hasVideoWatermark: Boolean(spec.has_video_watermark),
+            isProWatermarkAccount:
+              String(spec.tier || "ULTRA").toUpperCase() === "PRO" || Boolean(spec.has_video_watermark),
             browser,
             browserKey: endpoint,
             sharedBrowser: true,
@@ -3795,6 +3994,12 @@ async function main() {
       console.log(`🔌 [${spec.id}] Ready on ${endpoint} -> ${targetProjUrl} (0 LLM tokens)`);
       connectedWorkers.push({
         id: spec.id,
+        accountId: spec.id,
+        expectedEmail: spec.expected_email || spec.label || spec.id,
+        tier: String(spec.tier || "ULTRA").toUpperCase(),
+        hasVideoWatermark: Boolean(spec.has_video_watermark),
+        isProWatermarkAccount:
+          String(spec.tier || "ULTRA").toUpperCase() === "PRO" || Boolean(spec.has_video_watermark),
         browser,
         browserKey: null,
         sharedBrowser: false,
@@ -3824,6 +4029,30 @@ async function main() {
 
   console.log(`🚀 Starting ${cli.phase} work-stealing pool across ${connectedWorkers.length} independent Flow account(s) for ${pendingJobs.length} shot(s)...`);
 
+  // Probe live Google Flow account credit balances once per unique account BEFORE starting batch
+  const accountCreditSnapshots = new Map();
+  for (const w of connectedWorkers) {
+    const aid = w.accountId || w.id;
+    if (accountCreditSnapshots.has(aid)) continue;
+    const beforeInfo = await withBrowserUiLock(w.browserKey, () => probeFlowAccountCredits(w.page));
+    const liveTierUp = String(beforeInfo?.tier || w.tier || "ULTRA").toUpperCase();
+    const isProAcct =
+      liveTierUp === "PRO" || String(w.tier || "").toUpperCase() === "PRO" || Boolean(w.hasVideoWatermark);
+    for (const cw of connectedWorkers) {
+      if ((cw.accountId || cw.id) === aid) {
+        cw.liveTier = liveTierUp;
+        cw.isProWatermarkAccount = isProAcct;
+      }
+    }
+    accountCreditSnapshots.set(aid, { worker: w, email: w.expectedEmail || aid, before: beforeInfo, after: null });
+    if (beforeInfo?.balance !== null && beforeInfo?.balance !== undefined) {
+      const wmNote = isProAcct ? " · 04f Auto-Clean NEW Videos=ON" : "";
+      console.log(
+        `  💳 [${aid}] Live Flow balance BEFORE run: ${beforeInfo.balance.toLocaleString("vi-VN")} credits (${liveTierUp}${beforeInfo.resetInfo ? ` · ${beforeInfo.resetInfo}` : ""}${wmNote})`
+      );
+    }
+  }
+
   const staggerMs = Math.max(4000, Number(studioCfg.low_token_browser_rules?.download_stagger_ms || 4500));
   let completedCount = 0;
   let fatalStopErr = null;
@@ -3834,7 +4063,9 @@ async function main() {
   const streamRerollCounts = new Map();
 
   if (cli.phase === "videos" && cli.streamPostproc) {
-    const allowStreamWm = isProDraftMode || workerSpecs.some((s) => Boolean(s?.has_video_watermark));
+    // Skill 04f: Newly generated Pro videos are auto-cleaned at download time before streaming QC,
+    // so only explicit Pro-Draft mode permits watermarks during QC.
+    const allowStreamWm = isProDraftMode;
     const sc = new StreamingPostprocSidecar({
       seriesSlug,
       episodeId: cli.episode,
@@ -4008,12 +4239,12 @@ async function main() {
             return;
           }
           if (res.should_reroll) {
-            try {
-              if (fs.existsSync(destFile)) fs.unlinkSync(destFile);
-            } catch {}
             const nReroll = (streamRerollCounts.get(job.shotId) || 0) + 1;
             const errTxt = (res.errors || []).join("; ").slice(0, 180);
             if (nReroll <= cli.maxStreamRerolls) {
+              try {
+                if (fs.existsSync(destFile)) fs.unlinkSync(destFile);
+              } catch {}
               streamRerollCounts.set(job.shotId, nReroll);
               streamAutoRerollCount++;
               completedCount = Math.max(0, completedCount - 1);
@@ -4027,7 +4258,7 @@ async function main() {
               );
             } else {
               console.error(
-                `  ✘ [STREAM-GPU FAILED_QC] [${job.shotId}] Failed local QC/ASR after ${nReroll} attempt(s) (${errTxt}) — escalation stop!`
+                `  ✘ [STREAM-GPU FAILED_QC] [${job.shotId}] Failed local QC/ASR after ${nReroll} attempt(s) (${errTxt}) — escalation stop (preserving latest MP4 on disk for inspection)!`
               );
             }
           }
@@ -4060,6 +4291,8 @@ async function main() {
         for (let attempt = 1; attempt <= 2; attempt++) {
           try {
             const runJob = prepareJobForVideoMode(job, cli.phase, cli.videoMode);
+            runJob._isProAccount = Boolean(worker.isProWatermarkAccount);
+            runJob._workerTier = worker.liveTier || worker.tier || "ULTRA";
             const uiLock = (fn) => withBrowserUiLock(worker.browserKey, fn);
             await executeShotOnPage(worker.page, runJob, cli.phase, destFile, aspectRatio, optCfg, worker.dlDir, {
               uiLock,
@@ -4079,6 +4312,36 @@ async function main() {
               );
               if (sliceOut) console.log(`    ${sliceOut}`);
             }
+            const runGenRes = cli.phase === "videos" ? (runJob._lastGenRes || resolveJobGenRes(job, optCfg)) : "2K";
+            const runDur = cli.phase === "videos" ? Number(job.durationBucketSec || 6) : 0;
+            const uiCr = typeof runJob._lastUiCredits === "number" ? runJob._lastUiCredits : null;
+            const formulaCr =
+              cli.phase === "videos"
+                ? runDur * (runGenRes === "720p" ? 3 : 1)
+                : Number(optCfg.image_2k_credit_cost || 0);
+            const chargedCr = uiCr !== null ? uiCr : formulaCr;
+            const priorRerolls = streamRerollCounts.get(job.shotId) || 0;
+            appendFlowCreditEvent(epDir, seriesSlug, cli.episode, {
+              phase: cli.phase,
+              shot_id: job.shotId,
+              account_id: worker.accountId || worker.id,
+              email: worker.expectedEmail || worker.id,
+              tier: worker.liveTier || worker.tier || "ULTRA",
+              model:
+                cli.phase === "images"
+                  ? String(optCfg.keyframe_model || "Nano Banana Pro")
+                  : job.videoRenderTier === "OMNI_FLASH_DIALOGUE"
+                    ? "Omni 1.2 Flash"
+                    : "Veo 3.1 - Fast",
+              gen_res: runGenRes,
+              dl_res: cli.phase === "images" ? "2K" : String(dlOrder[0] || "1080p"),
+              duration_sec: runDur,
+              credits_used: chargedCr,
+              credit_source: uiCr !== null ? "dom_ui" : "formula",
+              is_reroll: priorRerolls > 0 || Boolean(cli.force),
+              attempt: priorRerolls + attempt,
+              note: `worker=${worker.id}`,
+            });
             shotOk = true;
             completedCount++;
             if (cli.phase === "videos") {
@@ -4128,6 +4391,30 @@ async function main() {
       );
     }
   }
+  // Probe live Google Flow account credit balances AFTER run & refresh per-episode + series .txt reports!
+  try {
+    for (const [aid, snap] of accountCreditSnapshots.entries()) {
+      const afterInfo = await withBrowserUiLock(snap.worker.browserKey, () => probeFlowAccountCredits(snap.worker.page));
+      snap.after = afterInfo;
+      recordFlowAccountSession(epDir, seriesSlug, cli.episode, cli.phase, aid, snap.email, snap.before, afterInfo);
+      if (snap.before?.balance != null && afterInfo?.balance != null) {
+        const spent = Math.max(0, snap.before.balance - afterInfo.balance);
+        console.log(
+          `  💳 [${aid}] Live Flow balance AFTER run: ${afterInfo.balance.toLocaleString("vi-VN")} credits (DOM delta: -${spent} credits)`
+        );
+      }
+    }
+    const repRes = spawnSync(
+      "uv",
+      ["run", "python", "scripts/report_flow_credits.py", "--series", seriesSlug, "--episode", cli.episode],
+      { cwd: WORKSPACE_ROOT, encoding: "utf8" }
+    );
+    const repOut = `${repRes.stdout || ""}`.trim();
+    if (repOut) console.log(`📊 ${repOut}`);
+  } catch (e) {
+    console.warn(`  ⚠ Could not update Flow credit .txt report: ${e?.message || e}`);
+  }
+
   for (const br of new Set(connectedWorkers.map((w) => w.browser))) {
     await br.close().catch(() => {});
   }

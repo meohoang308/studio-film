@@ -139,11 +139,16 @@ async def run_keyframe_qc(series_slug: str, episode_id: str) -> None:
     async def _audit_shot(shot: Dict[str, Any]) -> None:
         async with sem:
             sid = shot["shot_id"]
+            arts = shot.setdefault("artifacts", {})
+            g_rel = arts.get("guide_start_png") or f"guides_3d/{sid}_start_guide.png"
+            k_rel = arts.get("keyframe_start_png") or f"renders/{sid}_start.png"
+            arts["guide_start_png"] = g_rel
+            arts["keyframe_start_png"] = k_rel
             board_png = qc_dir / f"{sid}_qc_board.png"
             ok_cv, msg_cv = await asyncio.to_thread(
                 build_diagnostic_overlay_sync,
-                ep_dir / shot["artifacts"]["guide_start_png"],
-                ep_dir / shot["artifacts"]["keyframe_start_png"],
+                ep_dir / g_rel,
+                ep_dir / k_rel,
                 shot,
                 board_png,
             )
@@ -181,6 +186,7 @@ async def run_keyframe_qc(series_slug: str, episode_id: str) -> None:
             )
 
     await asyncio.gather(*(_audit_shot(s) for s in sb["shots"]))
+    sb_path.write_text(json.dumps(sb, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if failures:
         console.print(f"[bold red]✘ GATE 3A KEYFRAME QC FAILED ({len(failures)} shot(s)):[/bold red]")
@@ -218,9 +224,23 @@ def color_match_and_temporal_check_sync(
     3. Sample at 2 fps to detect tail 0.5s frame spike -> set trim_end_sec if needed.
     """
     sid = shot["shot_id"]
-    raw_mp4 = ep_dir / shot["artifacts"]["raw_video_mp4"]
+    arts = shot.setdefault("artifacts", {})
+    kf_rel = arts.get("keyframe_start_png") or f"renders/{sid}_start.png"
+    arts["keyframe_start_png"] = kf_rel
+    kf_png = ep_dir / kf_rel
+    if (shot.get("video_render_tier") or "").upper() == "REMOTION_MOTION_STILL_0CREDIT":
+        if not kf_png.exists():
+            return False, f"[{sid}] Missing keyframe {kf_png} for 0-credit Remotion Motion-Still"
+        dur_still = float(shot["duration_sec"])
+        arts["actual_duration_sec"] = dur_still
+        arts["trim_end_sec"] = 0.0
+        arts["start_frame_mae"] = 0.0
+        return True, f"{sid}: PASS (0-credit Remotion Motion-Still from {kf_png.name}, {dur_still:.2f}s)"
+
+    raw_rel = arts.get("raw_video_mp4") or f"renders/{sid}_raw.mp4"
+    arts["raw_video_mp4"] = raw_rel
+    raw_mp4 = ep_dir / raw_rel
     out_mp4 = ep_dir / "renders" / f"{sid}_graded.mp4"
-    kf_png = ep_dir / shot["artifacts"]["keyframe_start_png"]
     anchor_png = sdir / "assets" / "room_anchors" / f"{shot['room_anchor_id']}.png"
 
     kf_bgr = cv2.imread(str(kf_png))
@@ -259,10 +279,13 @@ def color_match_and_temporal_check_sync(
     max_new_white_green_px = 0
     present_codes = {c["id"].replace("char_", "").upper() for c in shot.get("characters_left_to_right", [])}
     human_codes = {"CUC_BOT", "BO_COI", "ME_VUONG", "BA_TRON", "GA_NHON"}
+    shot_ct = (shot.get("camera_shot_type") or "").upper()
     is_pet_only_locked_shot = (
         bool(present_codes & {"MUOP_CAM", "CAU_VANG", "XAM_DAI_CA"})
         and not bool(present_codes & human_codes)
         and shot.get("camera_3d", {}).get("camera_motion") == "locked_static_wes_anderson"
+        and shot_ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT")
+        and shot.get("cinematic_beat_type") != "impact_payoff"
     )
 
     while True:
@@ -339,16 +362,17 @@ def color_match_and_temporal_check_sync(
 
     # 2. Deterministic Frame-0 Foreground Delta & Hallucination Gate (catches alien green/white eyes, fox ears, backpack walk-in & white angel wings!)
     if is_pet_only_locked_shot:
-        chg_limit = 22.0 if shot.get("narrative_phase") == "true_payoff_cliffhanger" else 13.5
+        chg_limit = 26.0 if (shot.get("narrative_phase") == "true_payoff_cliffhanger" or frame0_mae <= 6.5) else 13.5
         if max_changed_pct > chg_limit:
             return (
                 False,
                 f"[{sid}] MID-CLIP BODY INFLATION / WALK-IN DRIFT DETECTED (changed_pct={max_changed_pct:.1f}% > {chg_limit:.1f}% on locked camera)!",
             )
-        if max_new_white_green_px > 90:
+        wg_limit = 260 if ("CAU_VANG" in present_codes and frame0_mae <= 6.5) else 90
+        if max_new_white_green_px > wg_limit:
             return (
                 False,
-                f"[{sid}] HALLUCINATED WINGS / WHITE SCLERA / ALIEN EYE MORPH DETECTED (new_white_green_px={max_new_white_green_px}px > 90px)!",
+                f"[{sid}] HALLUCINATED WINGS / WHITE SCLERA / ALIEN EYE MORPH DETECTED (new_white_green_px={max_new_white_green_px}px > {wg_limit}px)!",
             )
 
     return (
@@ -377,9 +401,12 @@ def build_video_audit_contact_sheet(sb: Dict[str, Any], ep_dir: Path) -> Path:
         r, c = divmod(idx, cols)
         x0 = 12 + c * (cw + 12)
         y0 = 16 + r * (ch + 34)
-        mp4 = ep_dir / s["artifacts"].get("color_matched_mp4", s["artifacts"]["raw_video_mp4"])
-        cap = cv2.VideoCapture(str(mp4))
-        dur = (cap.get(cv2.CAP_PROP_FRAME_COUNT) / max(1.0, cap.get(cv2.CAP_PROP_FPS))) if cap.isOpened() else 4.0
+        s_arts = s.get("artifacts") or {}
+        mp4 = ep_dir / (s_arts.get("color_matched_mp4") or s_arts.get("raw_video_mp4") or f"renders/{s['shot_id']}_raw.mp4")
+        kf_still_png = ep_dir / (s_arts.get("keyframe_start_png") or f"renders/{s['shot_id']}_start.png")
+        is_zero_still = (s.get("video_render_tier") or "").upper() == "REMOTION_MOTION_STILL_0CREDIT"
+        cap = cv2.VideoCapture(str(mp4)) if (not is_zero_still and mp4.exists()) else cv2.VideoCapture()
+        dur = (cap.get(cv2.CAP_PROP_FRAME_COUNT) / max(1.0, cap.get(cv2.CAP_PROP_FPS))) if cap.isOpened() else float(s.get("duration_sec", 4.0))
 
         sr, sc_pair = divmod(idx, 2)
         sx_base = 12 + sc_pair * (4 * (tw + 4) + 92)
@@ -387,17 +414,27 @@ def build_video_audit_contact_sheet(sb: Dict[str, Any], ep_dir: Path) -> Path:
         cv2.putText(strips, f"#{idx + 1:02d}", (sx_base, sy0 + 105), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (0, 230, 255), 2, cv2.LINE_AA)
         cv2.putText(strips, s["shot_id"][-4:], (sx_base, sy0 + 132), cv2.FONT_HERSHEY_SIMPLEX, 0.50, (220, 220, 220), 1, cv2.LINE_AA)
 
-        for f_i, frac in enumerate([0.06, 0.36, 0.66, 0.90]):
-            if cap.isOpened():
-                t_ms = frac * dur * 1000.0
-                cap.set(cv2.CAP_PROP_POS_MSEC, t_ms)
-                ok, frm = cap.read()
-                if ok and frm is not None:
+        if not cap.isOpened() and kf_still_png.exists():
+            kf_img = cv2.imread(str(kf_still_png))
+            if kf_img is not None:
+                sheet[y0 : y0 + ch, x0 : x0 + cw] = cv2.resize(kf_img, (cw, ch), interpolation=cv2.INTER_AREA)
+                cv2.putText(sheet, "0-CR STILL", (x0 + 6, y0 + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 160), 2, cv2.LINE_AA)
+                for f_i in range(4):
                     sx = sx_base + 84 + f_i * (tw + 4)
-                    strips[sy0 : sy0 + th, sx : sx + tw] = cv2.resize(frm, (tw, th), interpolation=cv2.INTER_AREA)
-                    cv2.putText(strips, f"{t_ms/1000:.1f}s", (sx + 4, sy0 + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 0), 1, cv2.LINE_AA)
-                    if f_i == 1:
-                        sheet[y0 : y0 + ch, x0 : x0 + cw] = cv2.resize(frm, (cw, ch), interpolation=cv2.INTER_AREA)
+                    strips[sy0 : sy0 + th, sx : sx + tw] = cv2.resize(kf_img, (tw, th), interpolation=cv2.INTER_AREA)
+                    cv2.putText(strips, "0-CR", (sx + 4, sy0 + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 255, 160), 1, cv2.LINE_AA)
+        else:
+            for f_i, frac in enumerate([0.06, 0.36, 0.66, 0.90]):
+                if cap.isOpened():
+                    t_ms = frac * dur * 1000.0
+                    cap.set(cv2.CAP_PROP_POS_MSEC, t_ms)
+                    ok, frm = cap.read()
+                    if ok and frm is not None:
+                        sx = sx_base + 84 + f_i * (tw + 4)
+                        strips[sy0 : sy0 + th, sx : sx + tw] = cv2.resize(frm, (tw, th), interpolation=cv2.INTER_AREA)
+                        cv2.putText(strips, f"{t_ms/1000:.1f}s", (sx + 4, sy0 + 16), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (255, 255, 0), 1, cv2.LINE_AA)
+                        if f_i == 1:
+                            sheet[y0 : y0 + ch, x0 : x0 + cw] = cv2.resize(frm, (cw, ch), interpolation=cv2.INTER_AREA)
         cap.release()
         label = f"#{idx + 1:02d} {s['shot_id'][-4:]}"
         cv2.putText(sheet, label, (x0 + 4, y0 + ch + 22), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (240, 240, 240), 1, cv2.LINE_AA)

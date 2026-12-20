@@ -233,6 +233,8 @@ def select_cinematic_bridge_transitions(
                 cur_char_ids = {c["id"] for c in cur_s.get("characters_left_to_right", [])}
                 if prev_char_ids and not prev_char_ids.issubset(cur_char_ids):
                     continue
+                if bool(prev_s.get("subgroup_cam_mode") or prev_s.get("subgroup_shot")) != bool(cur_s.get("subgroup_cam_mode") or cur_s.get("subgroup_shot")):
+                    continue
             candidates.append(
                 (
                     prio,
@@ -336,6 +338,7 @@ def export_macros(
     sb_mutated = False
     # Skill 03h Law 4: Automatic Room-Master Occupied Plate Chaining per (scene_key, room_anchor_id)
     room_master_by_block: Dict[Tuple[str, str], Tuple[str, int]] = {}
+    shot_by_id: Dict[str, Dict[str, Any]] = {s["shot_id"]: s for s in sb["shots"]}
     tight_cam_set = {"MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH", "WORMS_EYE_LOW"}
     # Skill 03i: Selective Cross-Shot BRIDGE AI (Veo 3.1 First & Last Frame) glides
     bridge_map = select_cinematic_bridge_transitions(sb["shots"], bridge_cfg, opt_cfg=opt_cfg)
@@ -408,7 +411,15 @@ def export_macros(
             str(shot.get("scene_id") or ("NIGHT" if "night" in (shot.get("room_zone") or "").lower() else "DAY")),
             shot["room_anchor_id"].upper(),
         )
-        is_room_wide = shot_type_up_pre not in tight_cam_set and not bool(shot.get("tight_framing_exempt"))
+        is_subgroup_shot = bool(shot.get("subgroup_shot"))
+        is_room_wide = (
+            (
+                shot_type_up_pre not in tight_cam_set
+                or (len(shot["characters_left_to_right"]) >= 3 and shot_type_up_pre not in ("HIGH_ANGLE_PERCH", "TOP_DOWN_INSERT"))
+            )
+            and not bool(shot.get("tight_framing_exempt"))
+            and not is_subgroup_shot
+        )
         cur_cast_len = len(shot["characters_left_to_right"])
         existing_master = room_master_by_block.get(scene_block_key)
 
@@ -422,6 +433,34 @@ def export_macros(
                 if cur_cast_len > existing_master[1] and cur_cast_len >= 3:
                     room_master_by_block[scene_block_key] = (sid, cur_cast_len)
 
+        # Smart 6-chip priority: NEVER drop newly entering characters or distinctive pets (REF_CAU_VANG/REF_MUOP_CAM/REF_XAM_DAI_CA)!
+        master_char_ids = (
+            {c["id"] for c in shot_by_id.get(auto_master_sid, {}).get("characters_left_to_right", [])}
+            if (auto_master_sid and auto_master_sid != sid)
+            else set()
+        )
+        pet_char_ids = {"char_cau_vang", "char_muop_cam", "char_xam_dai_ca"}
+        prioritized_chars = sorted(
+            enumerate(shot["characters_left_to_right"]),
+            key=lambda pair: (
+                0 if (master_char_ids and pair[1]["id"] not in master_char_ids) else 1,
+                0 if (speaker and pair[1]["id"] == speaker["id"]) else 1,
+                0 if pair[1]["id"] in pet_char_ids else 1,
+                pair[0],
+            ),
+        )
+        prioritized_char_chips = [
+            f"REF_{c['id'].replace('char_', '').upper()}" for _, c in prioritized_chars
+        ]
+        pet_first_char_chips = [
+            f"REF_{c['id'].replace('char_', '').upper()}"
+            for _, c in sorted(
+                enumerate(shot["characters_left_to_right"]),
+                key=lambda pair: (0 if pair[1]["id"] in pet_char_ids else 1, pair[0]),
+            )
+        ]
+
+        base_plate_chip = str(shot.get("base_plate_chip") or "").strip()
         if anchor_chips:
             p1_chips = list(anchor_chips)[:6]
             p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
@@ -429,17 +468,33 @@ def export_macros(
             # 1-Chip Master Ensemble Anchor: preserves 100% identical 3D sculpted faces & room lighting across multi-character shots!
             p1_chips = [f"V3KF_{anchor_kf_sid}"]
             p1_prompt = shot.get("anchor_edit_prompt") or shot["prompts"]["nano_banana_start_prompt"]
-        elif auto_master_sid and auto_master_sid != sid:
-            # Skill 03h Law 4: Chain Room-Master Occupied Plate (`KF_<master_sid>`) alongside canonical character/set REFs (<= 6 chips)
-            master_chip = f"KF_{auto_master_sid}"
-            merged_chips = [room_chip, master_chip] + [c for c in (char_only_chips + prop_chips) if c not in (room_chip, master_chip)]
-            p1_chips = merged_chips[:6]
+        elif base_plate_chip:
+            # Base-Plate Multi-Cast Anchor (for 5-6 character full-occupancy wide shots): pairs GUIDE + verified room plate + 4 prioritized REFs (all 3 pets first!)
+            p1_chips = [base_plate_chip] + [
+                c for c in (pet_first_char_chips + prop_chips) if c != base_plate_chip
+            ]
             p1_prompt = (
                 shot["prompts"]["nano_banana_start_prompt"]
-                + f" ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @{master_chip}."
+                + f" BASE-PLATE FULL-CAST CONTINUITY LOCK: preserve the exact Unit 802 room architecture, lighting warmth, furniture scale, and existing character models from @{base_plate_chip} while staging ALL listed characters in their exact @{('GUIDE_' + sid)} 3D Standee positions."
+            )
+        elif auto_master_sid and auto_master_sid != sid:
+            # Skill 03h Law 4: Chain Room-Master Occupied Plate (`KF_<master_sid>`) alongside prioritized character/prop REFs (slice AFTER GUIDE/room_chip dedup!)
+            master_chip = f"KF_{auto_master_sid}"
+            p1_chips = [room_chip, master_chip] + [
+                c for c in (prioritized_char_chips + prop_chips) if c not in (room_chip, master_chip)
+            ]
+            xam_anchor_02d = (
+                f" STRICT FURNITURE-ANCHOR LOCK [02d]: keep the single low oak TV console and @XamDaiCa in the EXACT SAME deep back-right corner position as @{master_chip} "
+                f"(strictly BEHIND the red terracotta breeze-block column between the balcony glass door and the terracotta divider — NEVER move the TV console forward in front of the terracotta column!)."
+                if ((shot.get("set_id") or "").upper() == "SET_LIVING" and any(c["id"] == "char_xam_dai_ca" for c in shot["characters_left_to_right"]))
+                else ""
+            )
+            p1_prompt = (
+                shot["prompts"]["nano_banana_start_prompt"]
+                + f" ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @{master_chip}.{xam_anchor_02d}"
             )
         else:
-            p1_chips = char_chips[:6]
+            p1_chips = [room_chip] + [c for c in (prioritized_char_chips + prop_chips) if c != room_chip]
             p1_prompt = shot["prompts"]["nano_banana_start_prompt"]
 
         has_3d_start = use_3d_layout_guide and (ep_dir / "guides_3d" / f"{sid}_start_guide.png").exists()
@@ -451,6 +506,24 @@ def export_macros(
         is_post_vase_break_ep = bool(re.match(r"^ep0[2-9]|^ep1\d", episode_id, re.I))
         has_cau_vang = any(c["id"] == "char_cau_vang" for c in shot["characters_left_to_right"])
         expects_lying_dog = bool(re.search(r"pancake|belly-down|sprawling|lying\s+flat|sleeping|curled\s+up|asleep|nằm\s+bẹp", f"{raw_act_low} {p1_prompt}", re.I))
+        set_id_up_cur = (shot.get("set_id") or "").upper()
+        expects_tub_dog = (
+            set_id_up_cur == "SET_SPA"
+            and has_cau_vang
+            and (
+                any(c["id"] == "char_cau_vang" and float((c.get("pos_3d") or [0, 0, 0])[1]) > 0.15 for c in shot["characters_left_to_right"])
+                or bool(re.search(r"bubble\s*bath|foam\s*tub|stainless\s*(?:herbal\s*)?(?:bubble\s*)?tub|bồn\s*tắm", f"{raw_act_low} {p1_prompt}", re.I))
+            )
+        )
+
+        sg_mode_up = str(shot.get("subgroup_cam_mode") or "").upper()
+        if not sg_mode_up and is_subgroup_shot:
+            if has_pets and not has_humans:
+                sg_mode_up = "PET_FLOOR_CLOSEUP"
+            elif (shot.get("set_id") or "").upper() == "SET_KITCHEN" and has_humans:
+                sg_mode_up = "TABLETOP_WAIST_UP"
+            elif has_humans:
+                sg_mode_up = "HUMAN_WAIST_UP"
 
         if has_humans and not has_pets:
             p1_prompt = re.sub(r"while tiny bipedal clay pets[^.]*\.", ".", p1_prompt, flags=re.I)
@@ -458,18 +531,34 @@ def export_macros(
             p1_prompt = re.sub(r"CANONICAL PET SCALE LOCK[^.]*\.", "", p1_prompt, flags=re.I)
             p1_prompt = re.sub(r"UNIFIED LIVING-ROOM RUG LOCK[^.]*\.", "", p1_prompt, flags=re.I)
             p1_prompt += " STRICT CAST LOCK: ONLY the listed human character(s) appear — strictly ZERO cats, ZERO dogs, ZERO pets anywhere on the floor or in the frame!"
-        elif not has_humans:
+        elif has_pets and not has_humans:
             p1_prompt = re.sub(r"staging compact chair-fit humans[^,]*while\s*", "", p1_prompt, flags=re.I)
             if shot_type_up in ("HIGH_ANGLE_PERCH", "MACRO_INSERT"):
                 p1_prompt = re.sub(r"AUTO SCALE-CAGE \[CHAIR-FIT[^.]*\.", "", p1_prompt, flags=re.I)
             p1_prompt += " STRICT CAST LOCK: ONLY the listed clay pet character(s) appear — strictly ZERO humans in frame!"
+        elif not has_humans and not has_pets:
+            p1_prompt += " STRICT PROP-ONLY MACRO LOCK: strictly ZERO characters, ZERO humans, ZERO cats, ZERO dogs anywhere in frame!"
 
-        if has_cau_vang and not expects_lying_dog:
+        if has_cau_vang and expects_tub_dog:
             p1_prompt = (
-                "STRICT BIPEDAL PUPPY POSTURE LOCK: @CauVang MUST stand upright anthropomorphically on TWO short hind legs "
-                "like a standing teddy-bear doll matching @REF_CAU_VANG (both front arms hanging/gesturing freely at his sides, "
-                "belly button visible below short red knitted vest — STRICTLY NEVER standing or sitting on four legs like a real quadruped dog!). "
+                "STRICT SPA BUBBLE-TUB PUPPY LOCK: @CauVang sits CHEST-DEEP INSIDE the brushed stainless-steel herbal bubble bath tub on the RIGHT "
+                "(legs and lower belly 100% hidden/submerged beneath the opaque white clay foam bubbles and solid stainless metal tub rim — "
+                "ONLY his square cube-shaped yellow head matching @REF_CAU_VANG, ONE floppy ear + ONE tall pointed upright ear, thick black eyebrows, "
+                "single white lower snaggletooth, red knitted vest chest, beige neck pouch, and paws rise above the foam bubbles; "
+                "STRICTLY NEVER standing on the floor, NEVER floating in front of the tub, NEVER standing on top of the pink grooming table, "
+                "and his head stays compact and clearly LOWER than @MuopCam standing on the elevated pink table!). "
             ) + p1_prompt
+        elif has_cau_vang and not expects_lying_dog:
+            p1_prompt = (
+                "STRICT BIPEDAL PUPPY POSTURE & MODEL LOCK: @CauVang MUST stand upright anthropomorphically on TWO short hind legs "
+                "like a standing teddy-bear doll strictly matching @REF_CAU_VANG's square cube-shaped yellow head, ONE floppy ear + "
+                "ONE tall pointed upright ear, thick black eyebrows, single white lower snaggletooth, red knitted vest, and small beige "
+                "neck charm pouch hanging straight on chest (both front arms hanging/gesturing freely at his sides — STRICTLY NEVER on "
+                "four legs, NO round plush head, NO two symmetrical floppy ears, and NO crossbody shoulder bag!). "
+            ) + p1_prompt
+            if "leash" in raw_act_low or "tether" in raw_act_low:
+                p1_prompt = re.sub(r",?\s*and\s+STRICTLY\s+NO\s+leash\s+or\s+cord!?", "", p1_prompt, flags=re.I)
+                p1_prompt = re.sub(r",?\s*STRICTLY\s+NO\s+leash\s+or\s+cord!?", "", p1_prompt, flags=re.I)
 
         if is_post_vase_break_ep and not has_vase_prop:
             p1_prompt = re.sub(r"beside the compact short-necked celadon vase,?", "on the completely empty oak TV cabinet top,", p1_prompt, flags=re.I)
@@ -492,30 +581,65 @@ def export_macros(
         elif has_3d_start:
             guide_chip = f"GUIDE_{sid}"
             if shot_type_up == "HIGH_ANGLE_PERCH":
-                # Sole spatial anchor for TV shelf perch shots: exclude wide REF_SET_* to avoid conflicting room/duplicate cabinet!
+                is_living_perch = (shot.get("set_id") or "").upper() == "SET_LIVING"
+                is_spa_perch = (shot.get("set_id") or "").upper() == "SET_SPA"
                 base_chips = [c for c in p1_chips if not c.startswith("REF_SET_") and c != guide_chip]
-                p1_chips = ([guide_chip] + base_chips)[:6]
-                p1_prompt = re.sub(
-                    r"CINEMATIC ELEVATED HIGH-ANGLE PERCH[^.]*\.",
-                    (
-                        f"LOW KNEE-HIGH OAK TV CONSOLE SHOT: camera at low eye-level matching @{guide_chip} "
-                        f"showing the LOW knee-high oak TV cabinet with its short tapered wooden legs resting directly "
-                        f"on the honey-oak floor planks visible at the bottom of the frame (strictly a LOW knee-high TV console — "
-                        f"NEVER a tall counter, NEVER waist-high, NEVER a wooden railing!), with boxy blue-grey @XamDaiCa sitting "
-                        f"on the empty oak TV cabinet top beside the terracotta breeze-block column."
-                    ),
-                    p1_prompt,
-                    flags=re.I,
-                )
-                p1_prompt = re.sub(r"\bhigh atop\b", "sitting cleanly on top of", p1_prompt, flags=re.I)
-                p1_prompt = re.sub(r"looking diagonally downward across", "looking cleanly across", p1_prompt, flags=re.I)
-                perch_prefix = (
-                    f"SINGLE-CABINET SHELF LOCK: strictly ONLY ONE LOW knee-high oak TV cabinet (with visible short wooden legs on floor) "
-                    f"matching @{guide_chip} (NEVER make the cabinet tall/waist-high and NEVER draw a second TV cabinet!). "
-                )
+                if is_living_perch:
+                    p1_chips = ([guide_chip, "REF_SET_LIVING_V2"] + base_chips)[:6]
+                elif is_spa_perch:
+                    p1_chips = ([guide_chip, "REF_SET_SPA"] + base_chips)[:6]
+                else:
+                    p1_chips = ([guide_chip] + base_chips)[:6]
+                if is_spa_perch:
+                    p1_prompt = re.sub(
+                        r"CINEMATIC ELEVATED HIGH-ANGLE PERCH[^.]*\.",
+                        (
+                            f"BOUTIQUE PET SPA TOWEL-SHELF PERCH CLOSE-UP: camera framed directly onto the open cream wooden spa towel shelf of @REF_SET_SPA "
+                            f"with boxy blue-grey @XamDaiCa (clearly displaying his TWO SHORT CHUBBY BLUE-GREY CLAY ARMS AND 3-TOED PAWS matching @REF_XAM_DAI_CA, wearing round black sunglasses on his forehead) "
+                            f"sitting squarely INSIDE/ON the open cream wooden shelf cubby right beside neatly rolled fluffy white clay spa towels, pastel shampoo bottles, pastel-pink & cream ceramic tiles, and the deep crimson velvet VIP curtain."
+                        ),
+                        p1_prompt,
+                        flags=re.I,
+                    )
+                    perch_prefix = (
+                        "SPA TOWEL-SHELF PERCH LOCK [02d]: strictly match @REF_SET_SPA's open cream wooden towel shelf stacked with rolled white clay spa towels, "
+                        "pastel-pink & cream ceramic-tiled walls, and deep crimson velvet VIP curtain — @XamDaiCa sits squarely ON the cream wooden towel shelf (NOT on the floor! "
+                        "STRICTLY ZERO oak TV console, ZERO honey-oak hardwood floor planks, ZERO living-room sofa, ZERO terracotta breeze-block wall!). "
+                    )
+                else:
+                    p1_prompt = re.sub(
+                        r"CINEMATIC ELEVATED HIGH-ANGLE PERCH[^.]*\.",
+                        (
+                            f"LOW KNEE-HIGH OAK TV CONSOLE SHOT: camera at low eye-level matching @{guide_chip} "
+                            f"showing the LOW knee-high 3-bay open-center-shelf oak TV cabinet with its short tapered wooden legs resting directly "
+                            f"on the honey-oak floor planks visible at the bottom of the frame (strictly a LOW knee-high TV console — "
+                            f"NEVER a tall counter, NEVER waist-high, NEVER a wooden railing!), with boxy blue-grey @XamDaiCa (clearly showing his TWO SHORT CHUBBY BLUE-GREY CLAY ARMS AND 3-TOED PAWS on his chest matching Episode 1B!) sitting "
+                            f"on the empty oak TV cabinet top beside the terracotta breeze-block column."
+                        ),
+                        p1_prompt,
+                        flags=re.I,
+                    )
+                    p1_prompt = re.sub(r"\bhigh atop\b", "sitting cleanly on top of", p1_prompt, flags=re.I)
+                    p1_prompt = re.sub(r"looking diagonally downward across", "looking cleanly across", p1_prompt, flags=re.I)
+                    perch_living_ref = (
+                        "LIVING-ROOM TV CONSOLE PERCH LOCK [02d]: strictly match @REF_SET_LIVING_V2's 3-bay open-center-shelf 4-legged warm-oak TV console "
+                        "flush between the balcony glass door (left) and red terracotta breeze-block partition (right) with open smooth honey-oak floor planks below "
+                        "(STRICTLY NO wooden chair armrest or chair back jutting across the bottom foreground!), and ensure @XamDaiCa (~50%-55% of console height) "
+                        "clearly displays his TWO SHORT CHUBBY BLUE-GREY CLAY ARMS AND 3-TOED PAWS on his boxy chest matching Episode 1B! "
+                        if is_living_perch
+                        else ""
+                    )
+                    perch_prefix = (
+                        perch_living_ref
+                        + f"SINGLE-CABINET SHELF LOCK: strictly ONLY ONE LOW knee-high oak TV cabinet (with visible short wooden legs on floor) "
+                        f"matching @{guide_chip} (NEVER make the cabinet tall/waist-high and NEVER draw a second TV cabinet!). "
+                        f"STRICT UNIT 802 HONEY-OAK HARDWOOD FLOOR LOCK: the floor visible beneath the low oak TV cabinet's short tapered wooden legs "
+                        f"MUST be continuous smooth elongated warm golden honey-oak hardwood floor planks with natural longitudinal woodgrain matching Unit 802 "
+                        f"(STRICTLY ZERO square ceramic tiles, ZERO red terracotta floor tiles, ZERO cement grout grid, ZERO brick/stone pavers, and ZERO dark blocky grooves!). "
+                    )
             else:
                 base_chips = [c for c in p1_chips if c != guide_chip]
-                if len(base_chips) >= 6 and any(c.startswith("KF_") or c.startswith("V3KF_") for c in base_chips):
+                if len(base_chips) + 1 > 6 and any(c.startswith("KF_") or c.startswith("V3KF_") for c in base_chips):
                     base_chips = [c for c in base_chips if not c.startswith("REF_SET_")]
                 p1_chips = ([guide_chip] + base_chips)[:6]
                 perch_prefix = ""
@@ -535,16 +659,143 @@ def export_macros(
                 kf_anchor_in_chips = next((c for c in p1_chips if re.match(r"^(?:V\d+)?KF_", c)), None)
                 kitchen_ref_tag = f"@{kf_anchor_in_chips}" if kf_anchor_in_chips else "@REF_SET_KITCHEN"
                 is_med_close = shot_type_up == "MACRO_INSERT" or bool(shot.get("medium_table_closeup"))
-                framing_clause = (
-                    f"FOLLOW @{guide_chip}'s closer medium-table framing and shallow miniature depth-of-field while strictly keeping the warm golden lighting, honey-oak table props, and cast fidelity of {kitchen_ref_tag}! "
-                    if is_med_close
-                    else f"strictly match the warm golden indoor layout of {kitchen_ref_tag} (terracotta breeze-block column and brushed-silver refrigerator strictly on the LEFT, oak dining table and solid cream upper kitchen cabinets + tiled backsplash on the CENTER-RIGHT, warm ceiling pendant light, strictly NO bright window behind characters, NO extra window cut into the kitchen wall, NO stray wooden cabinet in the bottom-right foreground, and NO mirrored fridge on the right!). "
-                )
+                has_cuc_bot = any(c["id"] == "char_cuc_bot" for c in shot["characters_left_to_right"])
+                if sg_mode_up == "TABLETOP_WAIST_UP":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT TABLETOP WAIST-UP ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in waist-up camera framing cropped strictly from the warm honey-oak dining tabletop / highchair tray upward "
+                        f"(ZERO floor planks visible below the tabletop, ZERO floor pets, ZERO left living-room TV console!), preserving the warm golden morning lighting, cream kitchen cabinets, and tiled backsplash of {kitchen_ref_tag}. "
+                        f"SINGLE DINING TABLE LOCK [02d]: the zoomed foreground honey-oak tabletop at the bottom edge of the frame is the ONLY dining table in the kitchen (STRICTLY NO second empty wooden dining table behind the characters!). "
+                    )
+                elif sg_mode_up == "HUMAN_WAIST_UP":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT KITCHEN WAIST-UP TWO-SHOT ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in waist-up portrait framing cropped cleanly from human waist/hip upward "
+                        f"against the sunlit cream upper kitchen cabinets, tiled backsplash, and warm pendant lighting of {kitchen_ref_tag} "
+                        f"(STRICTLY ZERO floor planks, ZERO pets, ZERO baby highchair, and ZERO second table visible in frame!). "
+                    )
+                elif sg_mode_up == "MACRO_TABLETOP_SCREW":
+                    kitchen_prefix = (
+                        f"TIGHT MACRO TABLETOP EVIDENCE CLOSE-UP LOCK: strictly follow @{guide_chip}'s tight overhead-angled tabletop macro framing on the warm honey-oak wood grain / white baby porridge smear "
+                        f"revealing the tiny gleaming gold-plated skull-shaped screw right beside boxy blue-grey @XamDaiCa's short chubby 3-toed blue-grey clay paw "
+                        f"(STRICTLY ZERO distant humans, ZERO wide room walls, ZERO second table in frame!). "
+                    )
+                elif sg_mode_up == "PET_TABLE_EDGE_PUSH":
+                    has_xam_only = any(c["id"] == "char_xam_dai_ca" for c in shot["characters_left_to_right"]) and not any(c["id"] == "char_muop_cam" for c in shot["characters_left_to_right"])
+                    if has_xam_only:
+                        kitchen_prefix = (
+                            f"TIGHT DIRECT TABLETOP INSPECTION ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in tabletop close-up showing ONLY boxy blue-grey clay cat @XamDaiCa "
+                            f"(with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA!) standing right beside the white ceramic baby porridge bowl extending one short chubby grey clay paw "
+                            f"to push white porridge aside exposing a tiny gleaming gold-plated skull-shaped screw on the warm honey-oak tabletop "
+                            f"(STRICTLY ZERO humans, ZERO yellow baby highchair, and ZERO second table in frame!). "
+                        )
+                    else:
+                        kitchen_prefix = (
+                            f"TIGHT DIRECT TABLETOP-EDGE ACTION ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in right-tabletop close-up showing ONLY @MuopCam standing upright on the 45cm wooden dining chair seat "
+                            f"leaning both short orange clay paws forward across the 75cm warm honey-oak dining tabletop to physically push the small dark ceramic bowl of dark-brown braised beef out from behind the cream ceramic teapot toward the white baby porridge bowl, "
+                            f"while upright @CauVang stands on the honey-oak floor planks right beside the wooden dining chair looking up at @MuopCam and waving his paws in panic "
+                            f"(STRICTLY ZERO humans, ZERO yellow baby highchair, and ZERO second table in frame!). "
+                        )
+                elif sg_mode_up == "PET_FLOOR_CLOSEUP":
+                    pet_handles_k = " and ".join(c.get("handle_pascal", "") for c in shot["characters_left_to_right"]) or "@MuopCam and @CauVang"
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT FLOOR-LEVEL PET ZOOM LOCK: strictly follow @{guide_chip}'s floor close-up zoomed directly onto ONLY {pet_handles_k} (~48%-58% vertical frame height) "
+                        f"standing upright on continuous smooth warm golden honey-oak hardwood floor planks beside the wooden dining chair and oak dining table leg — "
+                        f"PROPORTIONAL PET-TO-CHAIR & TABLE HEIGHT LOCK (MATCHING WIDE KITCHEN): compact cats reach right up to the wooden dining chair seat height (~60% of table height) "
+                        f"and upright @CauVang's tall pointed ear rises clearly ABOVE the chair seat reaching ~80% up right near the underside apron of the oak dining table "
+                        f"(STRICTLY NEVER shrink the pets tiny below the chair legs, NEVER draw a giant towering table or giant chair, and STRICTLY ZERO humans, ZERO yellow baby highchair, and ZERO refrigerator in frame!). "
+                    )
+                else:
+                    framing_clause = (
+                        f"FOLLOW @{guide_chip}'s closer medium-table framing and shallow miniature depth-of-field while strictly keeping the warm golden lighting, honey-oak table props, and cast fidelity of {kitchen_ref_tag}! "
+                        if is_med_close
+                        else f"strictly match the warm golden indoor layout of {kitchen_ref_tag} (terracotta breeze-block column and brushed-silver refrigerator strictly on the LEFT, oak dining table and solid cream upper kitchen cabinets + tiled backsplash on the CENTER-RIGHT, warm ceiling pendant light, strictly NO bright window behind characters, NO extra window cut into the kitchen wall, NO stray wooden cabinet in the bottom-right foreground, and NO mirrored fridge on the right!). "
+                    )
+                    highchair_clause = (
+                        "Make sure the pastel-yellow baby highchair is a distinct 4-legged splayed chair with open honey-oak floor planks "
+                        "clearly visible between its four slender legs — strictly NEVER fuse it into a solid yellow panel attached to the dining table. "
+                        if has_cuc_bot
+                        else ""
+                    )
+                    kitchen_prefix = (
+                        "KITCHEN ORIENTATION & LIGHTING LOCK: "
+                        + framing_clause
+                        + highchair_clause
+                    )
+            elif (shot.get("set_id") or "").upper() == "SET_SPA":
+                kf_anchor_in_chips = next((c for c in p1_chips if re.match(r"^(?:V\d+)?KF_", c)), None)
+                spa_ref_tag = f"@{kf_anchor_in_chips}" if kf_anchor_in_chips else "@REF_SET_SPA"
+                pet_handles_spa = ", ".join(c.get("handle_pascal", "") for c in shot["characters_left_to_right"])
+                if sg_mode_up == "SPA_TUB_CLOSEUP":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT BOUTIQUE PET SPA BUBBLE-TUB & GROOMING-TABLE ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in framing on the pastel-pink & honey-oak grooming table and brushed stainless-steel herbal bubble bath tub "
+                        f"(filled with soft matte-white clay foam bubbles and green herbal leaves) against the pastel-pink and cream ceramic-tiled walls of {spa_ref_tag} "
+                        f"(STRICTLY match {spa_ref_tag}'s warm pastel clay diorama style — ZERO living-room sofa, ZERO kitchen fridge!). "
+                    )
+                elif sg_mode_up == "SPA_GROOMING_TABLE":
+                    if expects_tub_dog:
+                        kitchen_prefix = (
+                            f"TIGHT DIRECT BOUTIQUE PET SPA GROOMING-TABLE & BUBBLE-TUB ZOOM LOCK: strictly follow @{guide_chip}'s framing showing BOTH "
+                            f"the elevated pastel-pink & honey-oak grooming table (LEFT, with @MuopCam standing on top) AND the lower brushed stainless-steel "
+                            f"herbal bubble bath tub (RIGHT, with @CauVang sitting CHEST-DEEP INSIDE beneath opaque white clay foam bubbles, head compact and visibly LOWER than @MuopCam!) "
+                            f"against the pastel-pink & cream ceramic-tiled walls and clean matte cream square ceramic spa floor tiles (STRICTLY ZERO wooden floor planks!) "
+                            f"of {spa_ref_tag} (STRICTLY match {spa_ref_tag}'s warm pastel clay diorama palette — ZERO living-room sofa, ZERO kitchen fridge!). "
+                        )
+                    else:
+                        kitchen_prefix = (
+                            f"TIGHT DIRECT BOUTIQUE PET SPA GROOMING-TABLE ZOOM LOCK: strictly follow @{guide_chip}'s close-up framing centered on the pastel-pink & honey-oak pet grooming table against the pastel-pink and cream ceramic-tiled walls of {spa_ref_tag} "
+                            f"(STRICTLY match {spa_ref_tag}'s warm pastel clay diorama palette — ZERO living-room sofa, ZERO kitchen fridge!). "
+                        )
+                elif sg_mode_up == "PET_FLOOR_CLOSEUP":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT BOUTIQUE PET SPA FLOOR-LEVEL ZOOM LOCK: strictly follow @{guide_chip}'s low floor close-up zoomed directly onto ONLY {pet_handles_spa} (~48%-58% vertical frame height) "
+                        f"standing upright on the clean matte cream tiled floor right beside the open cream spa towel shelf stacked with fluffy rolled white clay towels and the parted deep crimson velvet VIP storage curtain of {spa_ref_tag} "
+                        f"(STRICTLY ZERO living-room sofa, ZERO sheepskin rug, ZERO kitchen cabinets, ZERO unreferenced humans!). "
+                    )
+                elif sg_mode_up == "HUMAN_WAIST_UP":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT BOUTIQUE PET SPA WAIST-UP PORTRAIT ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in waist-up portrait framing inside {spa_ref_tag} "
+                        f"against the pastel-pink & cream ceramic tiled walls and warm-oak back service doorway (cropped cleanly from waist upward — STRICTLY ZERO floor pets, ZERO living-room sofa, ZERO kitchen fridge!). "
+                    )
+                elif shot_type_up == "HIGH_ANGLE_PERCH":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT BOUTIQUE PET SPA SHELF-PERCH ZOOM LOCK: strictly follow @{guide_chip}'s high perch close-up on boxy blue-grey @XamDaiCa "
+                        f"(with TWO distinct short chubby blue-grey 3-toed clay arms/paws matching @REF_XAM_DAI_CA!) sitting calmly on the open cream spa towel shelf beside stacked rolled fluffy white towels and the deep crimson velvet curtain of {spa_ref_tag} "
+                        f"(STRICTLY ZERO living-room TV console or sofa!). "
+                    )
+                else:
+                    kitchen_prefix = (
+                        f"BOUTIQUE PET SPA ORIENTATION & ARCHITECTURE LOCK [02d]: strictly match the exact room layout, pastel-pink & cream ceramic-tiled walls, matte cream tiled floor, 3200K glowing round pendant lamp, "
+                        f"back-left cream towel shelf stacked with fluffy rolled white towels, parted deep crimson velvet VIP storage curtain, center-front pastel-pink & honey-oak grooming table, center-right stainless-steel herbal bubble bath tub, and back-right slightly ajar warm-oak service doorway of {spa_ref_tag} "
+                        f"(STRICTLY ZERO living-room sofa, ZERO kitchen fridge, ZERO terracotta breeze-block partition!). "
+                    )
+            elif sg_mode_up == "HUMAN_WAIST_UP":
                 kitchen_prefix = (
-                    "KITCHEN ORIENTATION & LIGHTING LOCK: "
-                    + framing_clause
-                    + "Make sure the pastel-yellow baby highchair (whenever present) is a distinct 4-legged splayed chair with open honey-oak floor planks "
-                    "clearly visible between its four slender legs — strictly NEVER fuse it into a solid yellow panel attached to the dining table. "
+                    f"TIGHT DIRECT WAIST-UP TWO-SHOT ZOOM LOCK: strictly follow @{guide_chip}'s zoomed-in waist-up portrait framing "
+                    f"cropping strictly at human waist/hip level (STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible below the frame!). "
+                )
+            elif sg_mode_up == "PET_FLOOR_CLOSEUP":
+                set_up_cur = (shot.get("set_id") or "").upper()
+                pet_handles_cur = " and ".join(c.get("handle_pascal", "") for c in shot["characters_left_to_right"]) or "@MuopCam and @CauVang"
+                if set_up_cur == "SET_HALLWAY":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT HALLWAY FLOOR-LEVEL PET ZOOM LOCK: strictly follow @{guide_chip}'s low floor close-up zoomed directly onto ONLY {pet_handles_cur} (~48%-56% vertical frame height) "
+                        f"on the clean matte beige square ceramic apartment corridor floor tiles right outside warm-oak Door 802 of @REF_SET_HALLWAY_802 "
+                        f"(STRICTLY ZERO living-room sofa, ZERO fluffy sheepskin rug, ZERO oak TV console, ZERO kitchen cabinets!). "
+                    )
+                elif set_up_cur == "SET_FOYER":
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT FOYER FLOOR-LEVEL PET ZOOM LOCK: strictly follow @{guide_chip}'s low floor close-up zoomed directly onto ONLY {pet_handles_cur} (~48%-56% vertical frame height) "
+                        f"on warm honey-oak entrance foyer floor planks beside the white louvered shoe cabinet and front entrance door of @REF_SET_FOYER_ENTRANCE "
+                        f"(STRICTLY ZERO living-room sofa, ZERO fluffy sheepskin rug, ZERO oak TV console!). "
+                    )
+                else:
+                    kitchen_prefix = (
+                        f"TIGHT DIRECT FLOOR-LEVEL PET ZOOM LOCK: strictly follow @{guide_chip}'s low floor close-up zoomed directly onto ONLY {pet_handles_cur} (~48%-55% vertical frame height) "
+                        f"on the fluffy cream sheepskin rug and warm honey-oak hardwood planks (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). "
+                    )
+            elif sg_mode_up == "MACRO_FLOOR_SHARDS":
+                kitchen_prefix = (
+                    f"TIGHT DIRECT MACRO FLOOR INSERT LOCK: strictly follow @{guide_chip}'s downward macro close-up zoomed directly onto the jagged broken pale-green celadon ceramic vase shards and scattered green-blue 500,000 VND banknotes "
+                    f"on the fluffy cream sheepskin rug edge and smooth warm honey-oak hardwood planks (STRICTLY tight macro close-up — ZERO wide living-room walls, ZERO ceiling, ZERO full sofa, ZERO intact vase!). "
                 )
 
             tabletop_lock = (shot.get("tabletop_continuity_lock") or "").strip()
@@ -564,6 +815,9 @@ def export_macros(
                 f"and exact character height ratios shown in @{guide_chip}; re-render cleanly as a real physical stop-motion "
                 f"real hand-sculpted Aardman-style matte plasticine clay puppets with visible thumbprints and uneven matte clay facets on a physical miniature tabletop diorama set, solid matte-black bead eyes on pets; {char_handles}) with grounded contact shadows. "
             ) + p1_prompt
+
+        if not has_3d_start:
+            p1_chips = p1_chips[:6]
 
         p1_jobs.append(
             {
@@ -626,10 +880,10 @@ def export_macros(
             if shot.get("anchor_chips"):
                 end_p1_chips = ([end_guide_chip, kf_name] + [c for c in shot["anchor_chips"] if not re.match(r"^(?:V\d+)?KF_", c)])[:6]
             else:
-                end_p1_chips = ([end_guide_chip, kf_name] + char_only_chips)[:6]
+                end_p1_chips = ([end_guide_chip, kf_name] + pet_first_char_chips)[:6]
             end_prompt = (
-                f"3D BRIDGE END-FRAME SCALE-LOCK: match the exact room lighting, clay style, and texture of @{kf_name}, "
-                f"re-framing character/camera positions strictly to match the 3D blueprint @{end_guide_chip}. "
+                f"3D BRIDGE END-FRAME SCALE-LOCK: match the exact room lighting, upper cabinets, tiled backsplash, fridge, honey-oak floor, clay style, and texture of @{kf_name}, "
+                f"re-framing character/camera positions strictly to match the 3D blueprint @{end_guide_chip} (all humans keep feet firmly on the floor or sit naturally in chairs — strictly NO standing on chair seats and NO blank missing cabinets!). "
                 + (shot["prompts"].get("nano_banana_end_prompt") or shot["prompts"]["nano_banana_start_prompt"])
             )
             p1_jobs.append(

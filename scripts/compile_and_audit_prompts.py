@@ -324,18 +324,23 @@ def sanitize_video_motion_text(text: str, present_codes: List[str]) -> str:
 
 
 def strip_offscreen_animal_mentions(text: str, present_codes: List[str]) -> str:
-    """Prevents Nano Banana Pro from spawning an unreferenced extra cat/puppy when off-screen pets are mentioned."""
+    """Prevents Nano Banana Pro from spawning any unreferenced off-camera character (pets OR humans) in sub-group shots."""
     out = text
     present = set(present_codes)
-    if "CAU_VANG" not in present:
-        out = re.sub(r"@CauVang\b", "the listener off-camera", out)
-    if "MUOP_CAM" not in present:
-        out = re.sub(r"@MuopCam\b", "the listener off-camera", out)
-    if "XAM_DAI_CA" not in present:
-        out = re.sub(r"@XamDaiCa\b", "the listener off-camera", out)
-    if "ME_VUONG" not in present:
-        out = re.sub(r"@MeVuong's\b", "a", out)
-        out = re.sub(r"@MeVuong\b", "someone off-camera", out)
+    offscreen_map = {
+        "CAU_VANG": ("@CauVang", "the listener off-camera"),
+        "MUOP_CAM": ("@MuopCam", "the listener off-camera"),
+        "XAM_DAI_CA": ("@XamDaiCa", "the listener off-camera"),
+        "ME_VUONG": ("@MeVuong", "someone off-camera"),
+        "BA_TRON": ("@BaTron", "someone off-camera"),
+        "BO_COI": ("@BoCoi", "someone off-camera"),
+        "CUC_BOT": ("@CucBot", "someone off-camera"),
+        "GA_NHON": ("@GaNhon", "someone off-camera"),
+    }
+    for code, (handle, rep) in offscreen_map.items():
+        if code not in present:
+            out = re.sub(rf"{re.escape(handle)}'s\b", "an off-camera", out)
+            out = re.sub(rf"{re.escape(handle)}\b", rep, out)
     return out
 
 
@@ -345,11 +350,71 @@ def build_scale_cage(
     action_text: str,
     lens_mm: int,
     is_post_vase_break: bool = False,
+    subgroup_cam_mode: str = "",
 ) -> str:
     has_pet = any(c in PET_CODES for c in present_codes)
     has_human = any(c in HUMAN_CODES for c in present_codes)
     low = action_text.lower()
     is_elevated = any(k in low for k in ("elevated", "tv cabinet", "cabinet shelf", "atop the"))
+    sg_mode = (subgroup_cam_mode or "").upper()
+
+    if sg_mode == "MACRO_FLOOR_SHARDS":
+        return (
+            "AUTO SCALE-CAGE [TIGHT OVERHEAD-ANGLED MACRO FLOOR INSERT — ZERO WIDE ROOM]: "
+            "tight 85mm macro close-up zoomed directly down onto jagged pale-green broken celadon ceramic vase shards "
+            "and scattered green-blue 500,000 VND polymer banknotes resting on the fluffy cream sheepskin rug edge "
+            "and smooth warm honey-oak hardwood floor planks (STRICTLY tight macro close-up — ZERO wide room walls, "
+            "ZERO ceiling, ZERO full sofa view, ZERO intact vase, ZERO characters!)."
+        )
+    if sg_mode == "MACRO_TABLETOP_SCREW":
+        return (
+            "AUTO SCALE-CAGE [TIGHT TABLETOP MACRO EVIDENCE CLOSE-UP — ZERO DISTANT HUMANS]: "
+            "tight 85mm macro tabletop close-up zoomed directly onto the honey-oak dining tabletop / highchair tray surface showing ONLY boxy blue-grey clay cat @XamDaiCa (with TWO distinct short chubby blue-grey 3-toed clay arms/paws) "
+            "pushing white baby porridge aside with his short chubby grey clay paw to reveal the tiny gleaming gold-plated skull-shaped screw resting on the wood/tray surface (STRICTLY ZERO distant standing humans, ZERO wide room walls, ZERO second table!)."
+        )
+    if sg_mode == "PET_TABLE_EDGE_PUSH":
+        if "XAM_DAI_CA" in present_codes and "MUOP_CAM" not in present_codes:
+            return (
+                "AUTO SCALE-CAGE [DIRECT TABLETOP INSPECTION CLOSE-UP — ZERO HUMANS & ZERO HIGHCHAIR]: "
+                "tight 85mm direct tabletop close-up zoomed onto the warm honey-oak dining tabletop showing ONLY boxy blue-grey clay cat @XamDaiCa (with TWO distinct short chubby blue-grey 3-toed clay arms/paws) "
+                "standing right beside the white baby porridge bowl extending one short chubby blue-grey 3-toed clay arm/paw to push white porridge aside revealing a tiny gleaming gold-plated skull-shaped screw "
+                "(STRICTLY ZERO humans, ZERO second table in frame!)."
+            )
+        return (
+            "AUTO SCALE-CAGE [DIRECT TABLETOP-EDGE ACTION ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: "
+            "tight 85mm direct close-up zoomed onto the right half of the 75cm warm honey-oak dining tabletop showing ONLY @MuopCam "
+            "(standing upright on the 45cm wooden dining chair seat at the right edge of the table so his green-bibbed chest, head, and arms rise naturally above the oak tabletop!) "
+            "stretching both short orange clay paws forward across the tabletop to physically push the small dark ceramic bowl of dark-brown braised beef out from behind the cream ceramic teapot right toward the white ceramic baby porridge bowl, "
+            "while upright square-headed @CauVang stands full-body on the smooth honey-oak floor planks right beside the wooden dining chair looking up at @MuopCam and waving both front paws frantically in wide-eyed panic "
+            "(STRICTLY ZERO humans, ZERO yellow baby highchair, ZERO second table in frame!)."
+        )
+    if sg_mode == "PET_FLOOR_CLOSEUP":
+        floor_bg = (
+            "smooth continuous warm golden honey-oak hardwood floor planks right beside the wooden dining chair and oak dining table leg — "
+            "PROPORTIONAL PET-TO-CHAIR & TABLE HEIGHT LOCK (MATCHING WIDE KITCHEN #12): @MuopCam's head and horizontal ears reach right up to the 45cm wooden dining chair seat level (~60% of the 75cm dining table height), "
+            "and upright @CauVang's tall pointed ear rises clearly ABOVE the wooden dining chair seat reaching ~80% up right near the underside apron of the 75cm oak dining table "
+            "(STRICTLY NEVER shrink the pets tiny below the chair legs and NEVER draw a giant towering bar-table or giant chair; ZERO humans, ZERO yellow baby highchair, and ZERO silver refrigerator in frame!)"
+            if set_id == "SET_KITCHEN"
+            else "the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa "
+            "(STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!)"
+        )
+        return (
+            f"AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: "
+            f"tight 85mm low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on {floor_bg}."
+        )
+    if sg_mode == "HUMAN_WAIST_UP":
+        return (
+            "AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: "
+            "tight 85mm portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward "
+            "(bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!)."
+        )
+    if sg_mode == "TABLETOP_WAIST_UP":
+        return (
+            "AUTO SCALE-CAGE [DIRECT TABLETOP WAIST-UP ZOOM — ZERO FLOOR BELOW TABLE]: "
+            "tight 85mm portrait medium close-up camera zoomed directly onto the warm honey-oak dining tabletop surface and the upper bodies (waist-up) of ONLY the listed characters at the table "
+            "(bottom edge of 9:16 frame cuts strictly at the oak dining tabletop / baby highchair tray — STRICTLY ZERO floor planks, ZERO table lower legs, ZERO floor pets, and ZERO left living-room TV console visible in frame!). "
+            "SINGLE DINING TABLE LOCK [02d]: the foreground warm honey-oak dining tabletop at the bottom edge of the frame IS the ONLY dining table in the kitchen — strictly ZERO second empty wooden dining table behind the characters (only the cream kitchen cabinets, tiled backsplash, stove/sink, and silver fridge appear behind them!)."
+        )
 
     if set_id == "SET_FOYER":
         if has_pet and not has_human:
@@ -388,7 +453,7 @@ def build_scale_cage(
     if set_id in ("SET_BALCONY", "SET_SPA", "SET_NEIGHBOR", "SET_BATHROOM"):
         set_notes = {
             "SET_BALCONY": "8th-floor sunlit/moonlit apartment balcony with vertical steel railings, potted green plants, and terracotta breeze-block divider (compact bipedal pets well below railing mid-bar; yellow clay puppy ~20% taller than compact plump pear orange cat)",
-            "SET_SPA": "bright pastel boutique pet spa salon with clean matte pastel grooming tables, cream tiled walls, and glass display shelves (Chair-fit human proportions; yellow clay puppy visibly taller than compact plump pear orange cat)",
+            "SET_SPA": "bright pastel boutique pet spa salon with clean matte cream square ceramic floor tiles (STRICTLY ZERO wooden floor planks!), pastel-pink & oak grooming table, brushed stainless-steel herbal bubble bath tub, and open cream wooden towel shelf (Chair-fit human proportions; compact miniature clay pets)",
             "SET_NEIGHBOR": "narrow theatrical Unit 804 room featuring a cramped 2-meter faux-gold livestream backdrop wall hiding cluttered instant-noodle boxes and plain concrete walls behind (bipedal pets low on floor, zero realistic human faces)",
             "SET_BATHROOM": "compact clean cream-tiled modern apartment bathroom with white ceramic sink, mirror, and white toilet bowl (compact bipedal pets standing low on tiled floor below sink rim, chibi clay kid compact and stylized)",
         }
@@ -440,7 +505,26 @@ def build_scale_cage(
     return " ".join(clauses)
 
 
-def expand_action_with_char_labels(action_text: str, present_codes: List[str], set_id: str) -> str:
+CHAR_CAU_VANG_TUB_LABEL = (
+    "the compact bipedal golden-yellow rural clay puppy puppet sitting CHEST-DEEP INSIDE the brushed stainless-steel herbal bubble bath tub "
+    "(lower torso and legs 100% hidden and submerged beneath opaque matte-white clay foam bubbles and the solid metal tub rim — "
+    "ONLY his broad rectangular square-jawed yellow clay head, cute COMPACT SHORT STUBBY SNOUT, single white lower snaggletooth, "
+    "thick black clay eyebrows, floppy left ear and upright pointed right ear, red knitted wool vest shoulders/chest, beige cloth charm pouch around neck, "
+    "and short front paws rise above the white foam bubbles; hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment; "
+    "STRICTLY NEVER standing on the floor, NEVER floating in front of the tub, and NEVER standing on top of the pink grooming table)"
+)
+
+CHAR_CAU_VANG_TUB_VIDEO_LABEL = (
+    "golden-yellow matte plasticine clay puppy sitting chest-deep inside stainless bubble bath tub, square head, short snout, snaggletooth, red vest"
+)
+
+
+def expand_action_with_char_labels(
+    action_text: str,
+    present_codes: List[str],
+    set_id: str,
+    is_cau_in_tub: bool = False,
+) -> str:
     cleaned = strip_offscreen_animal_mentions(action_text, present_codes)
     has_human = any(c in HUMAN_CODES for c in present_codes)
     low = cleaned.lower()
@@ -452,7 +536,10 @@ def expand_action_with_char_labels(action_text: str, present_codes: List[str], s
     )
     for handle, code in HANDLE_TO_CODE.items():
         if code in present_codes:
-            label = CHAR_TABLE_OCCLUDED_LABELS.get(code, CHAR_CLEAN_LABELS[code]) if table_occluded else CHAR_CLEAN_LABELS[code]
+            if code == "CAU_VANG" and is_cau_in_tub:
+                label = CHAR_CAU_VANG_TUB_LABEL
+            else:
+                label = CHAR_TABLE_OCCLUDED_LABELS.get(code, CHAR_CLEAN_LABELS[code]) if table_occluded else CHAR_CLEAN_LABELS[code]
             cleaned = re.sub(rf"{re.escape(handle)}'s\b", f"({label})'s", cleaned)
             cleaned = re.sub(rf"{re.escape(handle)}\b", label, cleaned)
     return cleaned
@@ -472,20 +559,48 @@ def compile_shot_prompts(
     set_id = shot.get("set_id") or ("SET_HALLWAY" if "hallway" in shot.get("room_zone", "") else shot["room_anchor_id"])
     present_codes = [c["id"].replace("char_", "").upper() for c in chars]
 
+    subgroup_cam_mode = str(shot.get("subgroup_cam_mode") or "").upper()
+    if not subgroup_cam_mode and bool(shot.get("subgroup_shot")):
+        if not any(c in HUMAN_CODES for c in present_codes) and len(present_codes) >= 1:
+            subgroup_cam_mode = "PET_FLOOR_CLOSEUP"
+        elif set_id == "SET_KITCHEN" and any(c in HUMAN_CODES for c in present_codes):
+            subgroup_cam_mode = "TABLETOP_WAIST_UP"
+        elif any(c in HUMAN_CODES for c in present_codes):
+            subgroup_cam_mode = "HUMAN_WAIST_UP"
+
     lens_desc = (
-        "35mm wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp"
-        if lens_mm == 35
-        else "50mm miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference"
+        "85mm tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing"
+        if subgroup_cam_mode
+        else (
+            "35mm wide miniature prime lens, f/4 natural depth of field keeping room architecture and furniture proportions crisp"
+            if lens_mm == 35
+            else "50mm miniature prime lens, f/2.8 tactile depth of field keeping nearby furniture legs as clear scale reference"
+        )
     )
 
     raw_action = shot.get("raw_action_detail") or ""
+    is_cau_in_tub = (
+        set_id == "SET_SPA"
+        and "CAU_VANG" in present_codes
+        and (
+            any(c["id"] == "char_cau_vang" and float((c.get("pos_3d") or [0, 0, 0])[1]) > 0.15 for c in chars)
+            or bool(re.search(r"bubble\s*bath|foam\s*tub|stainless\s*(?:herbal\s*)?(?:bubble\s*)?tub|bồn\s*tắm", raw_action, re.I))
+        )
+    )
     has_vase_prop = any("binh_gom" in str(p).lower() for p in shot.get("active_prop_ids", []))
     if is_post_vase_break_override is not None:
         is_post_vase_break = bool(is_post_vase_break_override) and not has_vase_prop
     else:
         is_post_vase_break = bool(re.match(r"^ep0[2-9]|^ep1\d", shot_id, re.I)) and not has_vase_prop
-    expanded_action = expand_action_with_char_labels(raw_action, present_codes, set_id)
-    scale_cage = build_scale_cage(present_codes, set_id, raw_action, lens_mm, is_post_vase_break=is_post_vase_break)
+    expanded_action = expand_action_with_char_labels(raw_action, present_codes, set_id, is_cau_in_tub=is_cau_in_tub)
+    scale_cage = build_scale_cage(
+        present_codes,
+        set_id,
+        raw_action,
+        lens_mm,
+        is_post_vase_break=is_post_vase_break,
+        subgroup_cam_mode=subgroup_cam_mode,
+    )
 
     ingredients_start: List[str] = [f"assets/room_anchors/{shot['room_anchor_id']}.png"]
     ingredients_end = list(ingredients_start)
@@ -496,8 +611,12 @@ def compile_shot_prompts(
         pos_labels = ["on the left", "on the right"]
     elif len(chars) == 3:
         pos_labels = ["on the left", "in the center", "on the right"]
-    else:
+    elif len(chars) == 4:
         pos_labels = ["on the left", "in the center-left", "in the center-right", "on the right"]
+    elif len(chars) == 5:
+        pos_labels = ["far left", "left", "center", "right", "far right"]
+    else:
+        pos_labels = ["far-left console", "left", "center-left", "center-right", "front-right", "far-right"]
     guide_clauses = []
     speaker_veo_clauses = []
     silent_veo_clauses = []
@@ -607,7 +726,9 @@ def compile_shot_prompts(
             ingredients_end.append(f"assets/characters/sheets/{code}.png")
 
         clay_video_label = CLAY_VIDEO_CHAR_LABELS.get(code, "hand-sculpted chalky matte plasticine and wax-clay miniature character")
-        if code == "CAU_VANG" and expects_lying_dog:
+        if code == "CAU_VANG" and is_cau_in_tub:
+            clay_video_label = CHAR_CAU_VANG_TUB_VIDEO_LABEL
+        elif code == "CAU_VANG" and expects_lying_dog:
             clay_video_label = clay_video_label.replace(
                 "STANDING UPRIGHT ON TWO SHORT HIND LEGS",
                 "LYING COMPLETELY FLATTENED BELLY-DOWN PANCAKE-STYLE ON THE FLOOR",
@@ -616,7 +737,7 @@ def compile_shot_prompts(
 
         short_bg = {
             "MUOP_CAM": "orange striped clay cat", "XAM_DAI_CA": "boxy grey clay cat",
-            "CAU_VANG": "bipedal yellow clay puppy", "CUC_BOT": "tiny yellow-onesie clay baby",
+            "CAU_VANG": ("yellow clay puppy in bubble tub" if is_cau_in_tub else "bipedal yellow clay puppy"), "CUC_BOT": "tiny yellow-onesie clay baby",
             "BO_COI": "tall clay dad in glasses", "ME_VUONG": "A-line clay mom in pink apron",
             "BA_TRON": "plump clay grandma in lavender shirt", "GA_NHON": "spiky-haired clay neighbor",
         }.get(code, "clay puppet")
@@ -687,7 +808,14 @@ def compile_shot_prompts(
     )
     shot_type_key = (shot.get("camera_shot_type") or "").upper()
     shot_type_clause = f" {CAMERA_SHOT_TYPE_DIRECTIVES[shot_type_key]}" if shot_type_key in CAMERA_SHOT_TYPE_DIRECTIVES else ""
-    if is_post_vase_break and shot_type_key == "HIGH_ANGLE_PERCH":
+    if set_id == "SET_SPA" and shot_type_key == "OTS_LOW":
+        shot_type_clause = (
+            " TWO-LEVEL SPA GROOMING-TABLE & BUBBLE-TUB CONVERSATIONAL FRAME (miniature scale-safe angle): "
+            "camera placed at a clean 3/4 diagonal medium angle showing the elevated pastel-pink grooming table on the LEFT "
+            "and the lower brushed stainless-steel herbal bubble bath tub on the RIGHT against pastel-pink & cream ceramic spa tiles "
+            "(strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve crisp compact miniature clay puppet proportions!)."
+        )
+    elif is_post_vase_break and shot_type_key == "HIGH_ANGLE_PERCH":
         shot_type_clause = shot_type_clause.replace(
             "beside the compact short-necked celadon vase",
             "with its oak shelf top completely empty (NO vase)",
@@ -701,18 +829,44 @@ def compile_shot_prompts(
         f"plus {light['rim_light']}. Foreground repoussoir: {light['foreground_repoussoir']}."
     )
 
+    if set_id == "SET_SPA":
+        def _sanitize_spa_floor(txt: str) -> str:
+            for pat in (
+                r"medium-rich sunlit honey-oak planks",
+                r"medium-rich honey-oak floor planks",
+                r"honey-oak wooden floor planks",
+                r"honey-oak floor planks",
+                r"floor-plank grain",
+            ):
+                txt = re.sub(pat, "matte cream ceramic square spa floor tiles", txt, flags=re.IGNORECASE)
+            return txt
+        shot_type_clause = _sanitize_spa_floor(shot_type_clause)
+        color_script_clause = _sanitize_spa_floor(color_script_clause)
+        lighting_clause = _sanitize_spa_floor(lighting_clause)
+
     if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
-        scale_cage += (
-            " CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller "
-            "than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!)."
-        )
+        if is_cau_in_tub:
+            scale_cage += (
+                " SPA TABLE-VS-TUB VERTICAL SCALE LOCK: plump orange cat @MuopCam stands elevated on top of the pastel-pink grooming table on the LEFT "
+                "while golden puppy @CauVang sits CHEST-DEEP INSIDE the lower brushed stainless-steel herbal bubble bath tub on the RIGHT "
+                "(legs & lower belly 100% submerged behind the opaque metal tub rim and white clay foam bubbles); "
+                "because @MuopCam stands up on the higher grooming table closer to camera while @CauVang sits down inside the deeper lower tub, "
+                "@CauVang's head MUST stay compact and visibly LOWER than @MuopCam's head "
+                "(strictly matching @REF_MUOP_CAM vs @REF_CAU_VANG ~1:1 puppet head scale — NEVER giant, NEVER towering over @MuopCam, "
+                "NEVER floating in front of the tub, NEVER standing on the floor or grooming table!)."
+            )
+        else:
+            scale_cage += (
+                " CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller "
+                "than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!)."
+            )
     has_tier3_bg = any(c.get("ensemble_tier") == 3 for c in chars)
     tv_vase_note = (
         "TV cabinet stays strictly flush against the right wall with its top surface 100% EMPTY and ZERO vase"
         if is_post_vase_break
         else "TV cabinet stays strictly flush against the right wall with the celadon vase"
     )
-    if set_id == "SET_LIVING" and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and (not "XAM_DAI_CA" in present_codes or has_tier3_bg):
+    if set_id == "SET_LIVING" and not subgroup_cam_mode and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and (not "XAM_DAI_CA" in present_codes or has_tier3_bg):
         scale_cage += (
             " UNIFIED LIVING-ROOM RUG LOCK: floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug "
             f"beside the round wooden stool on continuous warm honey-oak planks ({tv_vase_note})."
@@ -720,19 +874,33 @@ def compile_shot_prompts(
 
     has_human_present = any(c in HUMAN_CODES for c in present_codes)
 
-    eyeline_nb_sentence = (
-        f" CONVERSATIONAL 3/4 EYELINE LOCK: {'; '.join(eyeline_p1_clauses)} (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens)."
-        if eyeline_p1_clauses
-        else ""
-    )
+    if (subgroup_cam_mode or "").upper() == "PET_TABLE_EDGE_PUSH":
+        if "XAM_DAI_CA" in present_codes and "MUOP_CAM" not in present_codes:
+            eyeline_nb_sentence = (
+                " ACTION EYELINE LOCK: boxy blue-grey clay cat @XamDaiCa looks sharply down at the tiny gleaming gold-plated skull-shaped screw he is exposing in the white porridge with his chubby grey clay paw."
+            )
+        else:
+            eyeline_nb_sentence = (
+                " ACTION EYELINE LOCK: the orange clay cat standing on the wooden chair seat faces screen-left looking straight at the small dark ceramic braised beef bowl he is pushing across the tabletop, "
+                "while the upright yellow clay puppy on the floor on the right looks up screen-left at the orange cat in wide-eyed panic."
+            )
+    elif (subgroup_cam_mode or "").upper() == "MACRO_TABLETOP_SCREW":
+        eyeline_nb_sentence = ""
+    else:
+        eyeline_nb_sentence = (
+            f" CONVERSATIONAL 3/4 EYELINE LOCK: {'; '.join(eyeline_p1_clauses)} (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens)."
+            if eyeline_p1_clauses
+            else ""
+        )
 
     # Skill 03i: 3-Layer Miniature Diorama Depth & Foreground Repoussoir
     depth_3layer_clause = ""
     if shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
         if set_id == "SET_LIVING":
             depth_3layer_clause = (
-                " 3-LAYER DIORAMA DEPTH: subtle softly-defocused extreme corner edge of a warm-oak chair/leaf in the outer 10% foreground margin "
-                "framing the razor-sharp mid-room clay cast on honey-oak planks, receding deep to the balcony glass and breeze-block partition in the background "
+                " 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground "
+                "(STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) "
+                "framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background "
                 "(strictly NO giant blurred character shoulders)."
             )
         elif set_id == "SET_KITCHEN":
@@ -741,8 +909,9 @@ def compile_shot_prompts(
                 "framing the razor-sharp mid-room clay cast around the oak dining table, receding deep to the tiled kitchen backsplash and warm pendant depth."
             )
         else:
+            depth_floor_lbl = "matte cream ceramic square spa floor tiles" if set_id == "SET_SPA" else "foreground floor-plank grain"
             depth_3layer_clause = (
-                " 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from foreground floor-plank grain "
+                f" 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from {depth_floor_lbl} "
                 "through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff."
             )
 
@@ -751,24 +920,64 @@ def compile_shot_prompts(
         if is_post_vase_break
         else "beside the short-necked pale-green celadon vase"
     )
-    shelf_cat_lock = (
-        f" TV CONSOLE SHELF LOCK: boxy blue-grey clay cat @XamDaiCa MUST sit perched HIGH UP ON TOP OF the low oak TV console cabinet against the right wall {shelf_vase_suffix} (STRICTLY on top of the TV cabinet, NEVER sitting down on the wooden floor planks!)."
-        if ("XAM_DAI_CA" in present_codes and set_id == "SET_LIVING" and len(chars) >= 2 and shot_type_key != "HIGH_ANGLE_PERCH")
-        else ""
-    )
+    shelf_cat_lock = ""
+    if "XAM_DAI_CA" in present_codes and set_id == "SET_LIVING" and len(chars) >= 2 and shot_type_key != "HIGH_ANGLE_PERCH":
+        shelf_cat_lock = (
+            f" TV CONSOLE ARCHITECTURAL SANDWICH LOCK [02d]: there is STRICTLY ONLY ONE low warm-oak TV console cabinet in the entire room — "
+            f"positioned DEEP IN THE BACK-RIGHT CORNER flush against the right wall STRICTLY BETWEEN the black-framed glass balcony door (behind/left) "
+            f"and the perpendicular red terracotta breeze-block divider (in front/right), matching @REF_SET_LIVING_V2; "
+            f"boxy blue-grey clay cat @XamDaiCa MUST sit perched compactly ON TOP OF that deep back-right oak TV console BEHIND the terracotta breeze-block divider {shelf_vase_suffix} "
+            f"(STRICTLY NEVER slide the oak TV console or @XamDaiCa forward in front of the terracotta breeze-block divider into the right foreground, NEVER put him on the floor, and STRICTLY ZERO second cabinet!)."
+        )
+    elif "XAM_DAI_CA" in present_codes and set_id == "SET_KITCHEN" and len(chars) >= 5:
+        shelf_cat_lock = (
+            " LEFT CONSOLE PERCH LOCK: boxy blue-grey clay cat @XamDaiCa sits perched cleanly ON TOP OF the low warm-oak TV console cabinet on the far left right beside the red terracotta breeze-block divider (STRICTLY perched on that left oak console top, NEVER down on the kitchen floor and NEVER on the dining table!)."
+        )
     seated_grandma_lock = (
         " SEATED GRANDMA FULL-LENGTH GROUNDED LEGS LOCK: @BaTron sits comfortably on the left wooden dining chair behind the oak dining table with natural full-length adult seated lower legs in long black trousers extending all the way down beneath the table so BOTH flat brown sandals rest firmly flat on the honey-oak floor planks (strictly NO short stubby toddler legs dangling mid-air above the floor!)."
-        if ("BA_TRON" in present_codes and set_id == "SET_KITCHEN" and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"))
+        if ("BA_TRON" in present_codes and set_id == "SET_KITCHEN" and subgroup_cam_mode != "TABLETOP_WAIST_UP" and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"))
         else ""
     )
 
+    subgroup_isolation_lock = ""
+    if bool(shot.get("subgroup_shot")):
+        present_handles = ", ".join(c["handle_pascal"] for c in chars)
+        absent_clauses: List[str] = []
+        if not any(c in PET_CODES for c in present_codes):
+            absent_clauses.append("ZERO cats and ZERO dogs on the floor")
+        else:
+            if "MUOP_CAM" not in present_codes:
+                absent_clauses.append("NO orange cat")
+            if "CAU_VANG" not in present_codes:
+                absent_clauses.append("NO yellow puppy")
+            if "XAM_DAI_CA" not in present_codes:
+                absent_clauses.append("NO grey cat")
+        if not any(c in HUMAN_CODES for c in present_codes):
+            absent_clauses.append("ZERO humans and ZERO baby highchair")
+        else:
+            if "BA_TRON" not in present_codes:
+                absent_clauses.append("NO grandmother")
+            if "CUC_BOT" not in present_codes:
+                absent_clauses.append("NO baby and NO yellow baby highchair")
+            if "ME_VUONG" not in present_codes:
+                absent_clauses.append("NO young mom")
+            if "BO_COI" not in present_codes:
+                absent_clauses.append("NO dad in glasses")
+            if "GA_NHON" not in present_codes:
+                absent_clauses.append("NO spiky-haired neighbor")
+        absent_str = "; ".join(absent_clauses)
+        subgroup_isolation_lock = (
+            f" STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY {present_handles} appear in this closer conversational camera angle "
+            f"(strictly {absent_str} anywhere in frame!)."
+        )
+
     def _compose_nb_prompt(action_text: str) -> str:
-        exp_act = expand_action_with_char_labels(action_text, present_codes, set_id)
+        exp_act = expand_action_with_char_labels(action_text, present_codes, set_id, is_cau_in_tub=is_cau_in_tub)
         raw_p = (
-            f"{style_header} {lens_desc}.{shot_type_clause} {exp_act}{shelf_cat_lock}{seated_grandma_lock}{prop_sentence}{eyeline_nb_sentence}{depth_3layer_clause} "
+            f"{style_header} {lens_desc}.{shot_type_clause} {exp_act}{shelf_cat_lock}{seated_grandma_lock}{subgroup_isolation_lock}{prop_sentence}{eyeline_nb_sentence}{depth_3layer_clause} "
             f"{scale_cage}{color_script_clause} {lighting_clause} All characters in this resting start frame have relaxed closed mouths."
         )
-        if has_human_present and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+        if has_human_present and not subgroup_cam_mode and not bool(shot.get("subgroup_shot")) and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
             raw_p = re.sub(
                 r"\b(close-up|medium-wide|medium-full|upper body from waist up)\b",
                 "full-room interior view",
@@ -797,7 +1006,12 @@ def compile_shot_prompts(
     )
     pet_video_scale_lock = ""
     if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
-        if expects_lying_dog:
+        if is_cau_in_tub:
+            pet_video_scale_lock = (
+                "PET SCALE LOCK: orange cat stays compact on pink grooming table at exact Frame-0 size; "
+                "yellow puppy stays submerged chest-deep inside stainless bubble bath tub with head compact and lower than cat at exact Frame-0 size and spot. "
+            )
+        elif expects_lying_dog:
             _raw_act_low_v = (raw_action or "").lower()
             _has_bills_v = any(k in _raw_act_low_v for k in ("banknote", "500k", "bills"))
             _dog_lie_desc = (
@@ -861,7 +1075,11 @@ def compile_shot_prompts(
     color_lock_clause = (
         "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. "
         if is_night_shot
-        else "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. "
+        else (
+            "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm pastel spa daylight and matte cream ceramic tile tone. "
+            if set_id == "SET_SPA"
+            else "FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. "
+        )
     )
     veo_parts = []
     if speaker_veo_clauses:
@@ -927,7 +1145,7 @@ def compile_shot_prompts(
 
     # Ported from doi-thuong-veo-studio validate_flow_package.py & audit_v2_gate.py:
     has_human_in_shot = any(c in HUMAN_CODES for c in present_codes)
-    if has_human_in_shot and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
+    if has_human_in_shot and not bool(shot.get("subgroup_cam_mode")) and not bool(shot.get("subgroup_shot")) and shot_type_key not in ("MACRO_INSERT", "TOP_DOWN_INSERT"):
         if re.search(r"\b(close-up|medium-wide|medium-full|upper body from waist up)\b", start_prompt, flags=re.IGNORECASE):
             violations.append(f"[{shot_id}] Human shot contains close/medium/waist-up framing keyword that bloats human scale!")
     if "MUOP_CAM" in present_codes:

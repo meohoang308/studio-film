@@ -439,6 +439,11 @@ def main() -> None:
     parser.add_argument("--from-draft", action="store_true", help="Read *_raw.mp4 and write *_trimmed.mp4 in renders_draft/")
     parser.add_argument("--allow-unverified-video", action="store_true", help="Bypass Gate 3 .harness/VIDEO_QC_PASS.flag check")
     parser.add_argument("--force-reextract", action="store_true", help="Ignore .stream_postproc_cache.json and re-extract/re-trim from _raw.mp4")
+    parser.add_argument(
+        "--clean-pro-watermarks",
+        action="store_true",
+        help="Opt-in only: run remove_pro_watermark.py on episode raw MP4s (off by default per Skill 04f; newly created Pro videos are cleaned at creation time)",
+    )
     args = parser.parse_args()
 
     cfg = load_studio_config(args.series)
@@ -484,7 +489,7 @@ def main() -> None:
         src_mp4 = vid_dir / f"{sid}_raw.mp4"
         if not src_mp4.exists():
             src_mp4 = vid_dir / f"{sid}_graded.mp4"
-        if src_mp4.exists():
+        if args.clean_pro_watermarks and src_mp4.exists():
             kf_clean_p = ep_dir / "renders" / f"{sid}_start.png"
             ensure_watermark_cleaned(src_mp4, start_png_path=kf_clean_p if kf_clean_p.exists() else None, quiet=False)
         trimmed_mp4 = vid_dir / f"{sid}_trimmed.mp4"
@@ -605,7 +610,8 @@ def main() -> None:
         # Skill 03i: Attach optional Cross-Shot BRIDGE AI (`<sid>_bridge_raw.mp4`) untouched bitstream copy + full-trajectory playbackRate
         bridge_src = vid_dir / f"{sid}_bridge_raw.mp4"
         if bridge_src.exists():
-            ensure_watermark_cleaned(bridge_src, start_png_path=None, quiet=False)
+            if args.clean_pro_watermarks:
+                ensure_watermark_cleaned(bridge_src, start_png_path=None, quiet=False)
             bridge_out = vid_dir / f"{sid}_bridge_trimmed.mp4"
             bt = shot.get("bridge_transition") or {}
             target_b_dur = float(bt.get("duration_sec") or 2.1)

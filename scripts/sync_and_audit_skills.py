@@ -194,6 +194,21 @@ def _check_episode_parity(ep_dir: Path) -> Dict[str, Any]:
     has_renders = renders_dir.exists() and any(renders_dir.glob("*_start.png"))
     is_released_archive = ("PACKAGED" in gates) and (ep_dir / ".harness" / "VIDEO_QC_PASS.flag").exists()
 
+    # 4. Skill 03j Full-Occupancy Wide (<= 6 chars) & True Direct-Zoom Sub-Group Hygiene (ep02a+, skipping released ep01a/ep01b archives)
+    if not is_released_archive and not ep_dir.name.lower().startswith("ep01"):
+        over6_sids: List[str] = []
+        bad_sg_sids: List[str] = []
+        for s in shots:
+            n_ch = len(s.get("characters_left_to_right") or [])
+            if n_ch > 6:
+                over6_sids.append(s["shot_id"])
+            if bool(s.get("subgroup_shot")) and (n_ch > 4 or not bool(s.get("tight_framing_exempt"))):
+                bad_sg_sids.append(s["shot_id"])
+        if over6_sids:
+            issues.append(f"[03j] >6 chars in shots {over6_sids}")
+        if bad_sg_sids:
+            issues.append(f"[03j] Invalid subgroup_shot framing metadata in {bad_sg_sids}")
+
     return {
         "ok": len(issues) == 0,
         "issues": issues,
@@ -252,27 +267,33 @@ def sync_episode_to_latest_skills(
                 man_path.write_text(json.dumps(man, indent=2, ensure_ascii=False), encoding="utf-8")
                 refreshed = True
         else:
-            if pre["missing_guides"] > 0:
-                _run_cmd(
-                    [
-                        "node",
-                        "scripts/render_3d_layout.mjs",
-                        "--series",
-                        series_slug,
-                        "--episode",
-                        episode_id,
-                        "--mode",
-                        "standee",
-                        "--preview-sheet",
-                    ]
-                )
-            _run_cmd([py, "scripts/audit_story_gate.py", "--series", series_slug, "--episode", episode_id])
-            if not pre["has_renders"]:
-                # Unrendered upcoming episode: recompile all latest prompt skills automatically!
-                _run_cmd([py, "scripts/compile_and_audit_prompts.py", "--series", series_slug, "--episode", episode_id])
-            _run_cmd([py, "scripts/ai_director_continuity_engine.py", "--series", series_slug, "--episode", episode_id])
-            _run_cmd([py, "scripts/export_flow_dom_macros.py", "--series", series_slug, "--episode", episode_id])
-            refreshed = True
+            series_meta = load_studio_config(series_slug).get("series_meta") or {}
+            custom_compiler = str(series_meta.get("custom_compiler_script") or "").strip()
+            if custom_compiler:
+                _run_cmd([py, custom_compiler, "--series", series_slug, "--episode", episode_id])
+                refreshed = True
+            else:
+                if pre["missing_guides"] > 0:
+                    _run_cmd(
+                        [
+                            "node",
+                            "scripts/render_3d_layout.mjs",
+                            "--series",
+                            series_slug,
+                            "--episode",
+                            episode_id,
+                            "--mode",
+                            "standee",
+                            "--preview-sheet",
+                        ]
+                    )
+                _run_cmd([py, "scripts/audit_story_gate.py", "--series", series_slug, "--episode", episode_id])
+                if not pre["has_renders"]:
+                    # Unrendered upcoming episode: recompile all latest prompt skills automatically!
+                    _run_cmd([py, "scripts/compile_and_audit_prompts.py", "--series", series_slug, "--episode", episode_id])
+                _run_cmd([py, "scripts/ai_director_continuity_engine.py", "--series", series_slug, "--episode", episode_id])
+                _run_cmd([py, "scripts/export_flow_dom_macros.py", "--series", series_slug, "--episode", episode_id])
+                refreshed = True
 
     post = _check_episode_parity(ep_dir)
     sha_matched = post["manifest_skills_sha"] == live_sha

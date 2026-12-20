@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
@@ -31,6 +32,8 @@ function parseArgs() {
     allowUnverifiedVideo: false,
     skipClean: false,
     dryIntroCheck: false,
+    multiplatform: false,
+    onlyMultiplatform: false,
   };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--series") out.series = args[++i];
@@ -42,6 +45,8 @@ function parseArgs() {
     if (args[i] === "--allow-unverified-video") out.allowUnverifiedVideo = true;
     if (args[i] === "--skip-clean") out.skipClean = true;
     if (args[i] === "--dry-intro-check") out.dryIntroCheck = true;
+    if (args[i] === "--multiplatform") out.multiplatform = true;
+    if (args[i] === "--only-multiplatform") out.onlyMultiplatform = true;
   }
   if (!out.episode) {
     console.error("Usage: node scripts/render_episode_nle.mjs [--series <slug>] --episode <ep_id>");
@@ -253,6 +258,13 @@ async function main() {
     };
   };
 
+  const sbPath = path.join(epDir, "compiled_storyboard.json");
+  const sbMtime = fs.statSync(sbPath).mtimeMs;
+  const isUpToDate = (filePath, minBytes) =>
+    fs.existsSync(filePath) &&
+    fs.statSync(filePath).size > minBytes &&
+    fs.statSync(filePath).mtimeMs >= sbMtime;
+
   const masterProps = {
     storyboard,
     filmGrainOpacity: studioCfg.video_standards?.film_grain_opacity ?? 0.03,
@@ -266,18 +278,11 @@ async function main() {
     const outName = cli.fromDraft ? "nle_prodraft_unmastered_9x16.mp4" : "nle_unmastered_9x16.mp4";
     const outPath = path.join(distDir, outName);
     const mastered9x16Path = path.join(distDir, "episode_master_9x16.mp4");
-    const sbMtime = fs.statSync(path.join(epDir, "compiled_storyboard.json")).mtimeMs;
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
     }
-    if (
-      cli.resume &&
-      !cli.fromDraft &&
-      fs.existsSync(mastered9x16Path) &&
-      fs.statSync(mastered9x16Path).size > 5_000_000 &&
-      fs.statSync(mastered9x16Path).mtimeMs >= sbMtime
-    ) {
+    if (cli.resume && !cli.fromDraft && isUpToDate(mastered9x16Path, 5_000_000)) {
       console.log(`  ⏭ Skipping EpisodeMaster9x16 (--resume: approved episode_master_9x16.mp4 is already up to date).`);
       return mastered9x16Path;
     }
@@ -306,9 +311,14 @@ async function main() {
 
   async function renderMainEpisode() {
     const outPath = path.join(distDir, "nle_unmastered_16x9.mp4");
+    const mastered16x9Path = path.join(distDir, "episode_master_16x9.mp4");
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
+    }
+    if (cli.resume && !cli.fromDraft && isUpToDate(mastered16x9Path, 5_000_000)) {
+      console.log(`  ⏭ Skipping EpisodeMaster16x9 (--resume: episode_master_16x9.mp4 is already up to date).`);
+      return mastered16x9Path;
     }
     const safeThreads = Math.min(6, perVideoThreads);
     console.log(`▶ Rendering EpisodeMaster16x9 (${safeThreads} threads)...`);
@@ -334,13 +344,22 @@ async function main() {
   }
 
   async function renderShortsTeaser() {
+    const outPath = path.join(distDir, "shorts_teaser_9x16_raw.mp4");
+    const masteredShortsPath = path.join(distDir, "shorts_teaser_9x16.mp4");
+    if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 1_000_000) {
+      console.log(`  ⏭ Skipping ShortsTeaser9x16 (--resume: ${path.basename(outPath)} already exists).`);
+      return outPath;
+    }
+    if (cli.resume && !cli.fromDraft && isUpToDate(masteredShortsPath, 1_000_000)) {
+      console.log(`  ⏭ Skipping ShortsTeaser9x16 (--resume: shorts_teaser_9x16.mp4 is already up to date).`);
+      return masteredShortsPath;
+    }
     console.log(`▶ Rendering ShortsTeaser9x16 (${perVideoThreads} threads)...`);
     const comp = await selectComposition({
       serveUrl: bundleLocation,
       id: "ShortsTeaser9x16",
       inputProps: { storyboard },
     });
-    const outPath = path.join(distDir, "shorts_teaser_9x16_raw.mp4");
     await renderMedia({
       composition: comp,
       serveUrl: bundleLocation,
@@ -363,14 +382,19 @@ async function main() {
     const paths = [];
     await Promise.all(
       Array.from({ length: count }, async (_, i) => {
+        const vId = variants[i]?.variant_id || `variant_${i + 1}`;
+        const outPng = path.join(distDir, `thumb_${vId}.png`);
+        if (cli.resume && !cli.fromDraft && isUpToDate(outPng, 100_000)) {
+          console.log(`  ⏭ Skipping thumb_${vId}.png (--resume: already up to date).`);
+          paths.push(outPng);
+          return;
+        }
         const inputProps = { storyboard, variantIndex: i };
         const comp = await selectComposition({
           serveUrl: bundleLocation,
           id: "ThumbnailCard",
           inputProps,
         });
-        const vId = variants[i]?.variant_id || `variant_${i + 1}`;
-        const outPng = path.join(distDir, `thumb_${vId}.png`);
         await renderStill({
           composition: comp,
           serveUrl: bundleLocation,
@@ -385,9 +409,14 @@ async function main() {
 
   async function renderCleanVerticalEpisode() {
     const outPath = path.join(distDir, "nle_clean_unmastered_9x16.mp4");
+    const masteredClean9Path = path.join(distDir, "episode_clean_9x16.mp4");
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping Clean EpisodeMaster9x16 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
+    }
+    if (cli.resume && !cli.fromDraft && isUpToDate(masteredClean9Path, 5_000_000)) {
+      console.log(`  ⏭ Skipping Clean EpisodeMaster9x16 (--resume: episode_clean_9x16.mp4 is already up to date).`);
+      return masteredClean9Path;
     }
     console.log(`▶ Rendering Clean Concat EpisodeMaster9x16 (${perVideoThreads} threads, cleanFeed=true)...`);
     const vProps = { ...masterProps, fullBleedVertical: true, cleanFeed: true };
@@ -414,9 +443,14 @@ async function main() {
 
   async function renderCleanMainEpisode() {
     const outPath = path.join(distDir, "nle_clean_unmastered_16x9.mp4");
+    const masteredClean16Path = path.join(distDir, "episode_clean_16x9.mp4");
     if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 5_000_000) {
       console.log(`  ⏭ Skipping Clean EpisodeMaster16x9 (--resume: ${path.basename(outPath)} already exists).`);
       return outPath;
+    }
+    if (cli.resume && !cli.fromDraft && isUpToDate(masteredClean16Path, 5_000_000)) {
+      console.log(`  ⏭ Skipping Clean EpisodeMaster16x9 (--resume: episode_clean_16x9.mp4 is already up to date).`);
+      return masteredClean16Path;
     }
     const safeThreads = Math.min(6, perVideoThreads);
     console.log(`▶ Rendering Clean Concat EpisodeMaster16x9 (${safeThreads} threads, cleanFeed=true)...`);
@@ -442,17 +476,91 @@ async function main() {
     return outPath;
   }
 
-  await renderVerticalEpisode();
-  if (!cli.fromDraft && !cli.skipClean) {
-    await renderCleanVerticalEpisode();
-  }
-  if (!cli.only9x16) {
-    await renderMainEpisode();
-    if (!cli.fromDraft && !cli.skipClean) {
-      await renderCleanMainEpisode();
+  async function renderMultiPlatformVariants() {
+    const cutPlanPath = path.join(distDir, "multiplatform_cut_plan.json");
+    if (!fs.existsSync(cutPlanPath)) {
+      const pyRes = spawnSync(
+        "uv",
+        ["run", "python", "scripts/export_multiplatform_viral_pack.py", "--series", seriesSlug, "--episode", cli.episode],
+        { cwd: WORKSPACE_ROOT, encoding: "utf-8" }
+      );
+      if (pyRes.status !== 0) {
+        console.warn(`⚠ Could not auto-generate multiplatform_cut_plan.json: ${pyRes.stderr || pyRes.stdout}`);
+        return [];
+      }
     }
-    await renderShortsTeaser();
-    await renderThumbnails();
+    if (!fs.existsSync(cutPlanPath)) return [];
+    const cutPlan = JSON.parse(fs.readFileSync(cutPlanPath, "utf-8"));
+    const rendered = [];
+    for (const platKey of ["facebook_reels", "tiktok"]) {
+      const cuts = cutPlan?.platforms?.[platKey]?.cuts || [];
+      for (const cut of cuts) {
+        const outPath = path.join(distDir, cut.unmastered_filename);
+        const finalPath = path.join(distDir, cut.output_filename);
+        if (cli.resume && isUpToDate(finalPath, 2_000_000)) {
+          console.log(`  ⏭ Skipping ${cut.output_filename} (--resume: already up to date).`);
+          continue;
+        }
+        if (cli.resume && fs.existsSync(outPath) && fs.statSync(outPath).size > 2_000_000) {
+          console.log(`  ⏭ Skipping ${cut.unmastered_filename} (--resume: unmastered file already exists).`);
+          rendered.push(outPath);
+          continue;
+        }
+        const label = `${platKey}_${cut.id}`;
+        console.log(
+          `▶ [Skill 06b] Rendering ${label} (shots [${cut.shot_start_idx}..${cut.shot_end_idx}), ${cut.duration_sec}s, ${perVideoThreads} threads)...`
+        );
+        const platProps = {
+          ...masterProps,
+          fullBleedVertical: true,
+          cleanFeed: false,
+          targetPlatform: cut.target_platform,
+          hookBannerText: cut.hook_banner_text || "",
+          shotStartIdx: cut.shot_start_idx,
+          shotEndIdx: cut.shot_end_idx,
+        };
+        const comp = await selectComposition({
+          serveUrl: bundleLocation,
+          id: "EpisodeMaster9x16",
+          inputProps: platProps,
+        });
+        await renderMedia({
+          composition: comp,
+          serveUrl: bundleLocation,
+          codec: "h264",
+          colorSpace: "bt709",
+          pixelFormat: "yuv420p",
+          jpegQuality: 98,
+          crf: 18,
+          outputLocation: outPath,
+          inputProps: platProps,
+          concurrency: perVideoThreads,
+          onProgress: makeProgressLogger(label),
+        });
+        rendered.push(outPath);
+      }
+    }
+    return rendered;
+  }
+
+  if (cli.onlyMultiplatform) {
+    await renderMultiPlatformVariants();
+  } else {
+    await renderVerticalEpisode();
+    if (!cli.fromDraft && !cli.skipClean) {
+      await renderCleanVerticalEpisode();
+    }
+    if (!cli.only9x16) {
+      await renderMainEpisode();
+      if (!cli.fromDraft && !cli.skipClean) {
+        await renderCleanMainEpisode();
+      }
+      await renderShortsTeaser();
+      await renderThumbnails();
+      if (cli.multiplatform) {
+        await renderMultiPlatformVariants();
+      }
+    }
   }
 
   // Clean temporary staging folder
