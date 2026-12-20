@@ -1,0 +1,65 @@
+================================================================================================
+BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep01a_khach_que_bam_chuong_802
+================================================================================================
+Series        : dai-chien-chung-cu
+Tên tập       : Tập 1A: Khách Quê Bấm Chuông Nhà 802
+Cập nhật lúc  : 2026-12-19T08:22:07+07:00
+Tổng số shot  : 27 shot (24 video Flow + 3 Motion-Still 0 tín dụng)
+
+1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
+------------------------------------------------------------------------------------------------
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 433 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :  21 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :  26 lượt tạo  —    433 tín dụng
+    • Phase 2 (Reroll / Tạo lại)   :   0 lượt tạo  —      0 tín dụng
+
+2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
+------------------------------------------------------------------------------------------------
+  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 648 tín dụng
+  • Tiết kiệm từ 3 shot Motion-Still (0 credit)  : 72 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 215 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 215 tín dụng
+  • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
+
+3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
+------------------------------------------------------------------------------------------------
+  Account ID     Email                        Gói     Ảnh  Vid  RR    Đã dùng     Số dư Flow
+  --------------------------------------------------------------------------------------------
+  historical_pool historical_flow_account      ULTRA    21   26   0        433        chưa đo
+
+4. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
+------------------------------------------------------------------------------------------------
+  STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
+  --------------------------------------------------------------------------------------------
+    1  ep01_sc01_sh02       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+    2  ep01_sc01_sh03       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+    3  ep01_sc01_sh04       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+    4  ep01_sc01_sh05       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+    5  ep01_sc02_sh06       VEO FAST SILENT      360p->1080p    4s         1         4  historical_pool
+    6  ep01_sc02_sh07       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+    7  ep01_sc02_sh07b      0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  historical_pool
+    8  ep01_sc02_sh09       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+    9  ep01_sc02_sh10       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+   10  ep01_sc02_sh12b      OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+   11  ep01_sc03_sh14       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   12  ep01_sc03_sh15       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   13  ep01_sc03_sh16       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   14  ep01_sc03_sh17       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   15  ep01_sc03_sh17b      0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  historical_pool
+   16  ep01_sc03_sh18       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  historical_pool
+   17  ep01_sc03_sh19       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  historical_pool
+   18  ep01_sc04_sh20       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   19  ep01_sc04_sh21       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   20  ep01_sc04_sh21b      0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  historical_pool
+   21  ep01_sc04_sh22       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   22  ep01_sc04_sh23       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   23  ep01_sc04_sh24       VEO FAST SILENT      720p->1080p    4s         1        12  historical_pool
+   24  ep01_sc04_sh25       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   25  ep01_sc04_sh26       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   26  ep01_sc04_sh26b      VEO FAST SILENT      360p->1080p    4s         1         4  historical_pool
+   27  ep01_sc04_sh27       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  historical_pool
+   28  GRID_01              PHASE1 2x2 GRID      2K (Img)        —   0 (Img)         0  historical_pool
+   29  GRID_02              PHASE1 2x2 GRID      2K (Img)        —   0 (Img)         0  historical_pool
+   30  ep01_sc02_sh12b_bridge VEO BRIDGE FIRST LA  360p->1080p    4s         1         4  historical_pool
+   31  ep01_sc04_sh20_bridge VEO BRIDGE FIRST LA  360p->1080p    4s         1         4  historical_pool
+================================================================================================

@@ -1380,5 +1380,313 @@
       }
     },
     "updated_at": 1797559589.3596416
+  },
+  "ep02_sc05_sh22": {
+    "shot_id": "ep02_sc05_sh22",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "5ca089a163a068c3",
+    "trimmed_mp4_sha1": "77034261966cf2cc",
+    "vocal_mp3_sha1": "d64054b06682412f",
+    "trim_start": 1.42,
+    "spoken_dur": 5.895,
+    "keep_vid_dur": 6.135,
+    "word_timings": [
+      {
+        "word": "Xong",
+        "start_sec": 0.085,
+        "end_sec": 0.392
+      },
+      {
+        "word": "đời",
+        "start_sec": 0.362,
+        "end_sec": 0.539
+      },
+      {
+        "word": "mày",
+        "start_sec": 0.509,
+        "end_sec": 0.784
+      },
+      {
+        "word": "rồi",
+        "start_sec": 0.754,
+        "end_sec": 1.029
+      },
+      {
+        "word": "Mướp.",
+        "start_sec": 0.999,
+        "end_sec": 1.185
+      },
+      {
+        "word": "Mười",
+        "start_sec": 1.935,
+        "end_sec": 2.169
+      },
+      {
+        "word": "lăm",
+        "start_sec": 2.139,
+        "end_sec": 2.479
+      },
+      {
+        "word": "củ",
+        "start_sec": 2.449,
+        "end_sec": 2.675
+      },
+      {
+        "word": "quỹ",
+        "start_sec": 2.755,
+        "end_sec": 3.003
+      },
+      {
+        "word": "đen",
+        "start_sec": 2.973,
+        "end_sec": 3.195
+      },
+      {
+        "word": "Bố",
+        "start_sec": 3.165,
+        "end_sec": 3.435
+      },
+      {
+        "word": "Còi",
+        "start_sec": 3.405,
+        "end_sec": 3.565
+      },
+      {
+        "word": "nhịn",
+        "start_sec": 3.535,
+        "end_sec": 3.868
+      },
+      {
+        "word": "ăn",
+        "start_sec": 3.838,
+        "end_sec": 4.137
+      },
+      {
+        "word": "sáng",
+        "start_sec": 4.107,
+        "end_sec": 4.418
+      },
+      {
+        "word": "hai",
+        "start_sec": 4.388,
+        "end_sec": 4.621
+      },
+      {
+        "word": "năm",
+        "start_sec": 4.591,
+        "end_sec": 4.869
+      },
+      {
+        "word": "giấu",
+        "start_sec": 4.839,
+        "end_sec": 5.058
+      },
+      {
+        "word": "vợ",
+        "start_sec": 5.028,
+        "end_sec": 5.193
+      },
+      {
+        "word": "đấy.",
+        "start_sec": 5.163,
+        "end_sec": 5.395
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Xong đời mai rồi mướp, 15 củ quỹ đen bố còi nhịt ăn sáng 2 năm dấu vỡ đấy.",
+      "word_overlap": 0.65,
+      "len_ratio": 0.95,
+      "expected_words": 20,
+      "asr_words": 19,
+      "speech_start_sec": 0.11,
+      "speech_end_sec": 5.42,
+      "asr_pass": false,
+      "asr_warnings": [
+        "low_word_overlap:0.65<0.72"
+      ]
+    },
+    "metrics": {
+      "video_path": "ep02_sc05_sh22_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.0,
+      "internal_drift_mae": 2.0,
+      "max_025s_jump_mae": 1.93,
+      "f0_mae": 4.18,
+      "f0_dsat": 1.5,
+      "f0_dval": 2.7,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.0,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 31.7,
+      "static_max_patch_mae": 10.3,
+      "xam_height_growth": 1.0,
+      "xam_area_growth": 1.0,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 2.76,
+        "silence_ratio": 0.345,
+        "active_speech_sec": 5.24
+      }
+    },
+    "updated_at": 1797641776.0147913
+  },
+  "ep02_sc04_sh17": {
+    "shot_id": "ep02_sc04_sh17",
+    "is_spoken": true,
+    "qc_pass": true,
+    "rvc_locked": true,
+    "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+    "raw_mp4_sha1": "6163d25eb768bee3",
+    "trimmed_mp4_sha1": "b175c645d2125930",
+    "vocal_mp3_sha1": "a4a5c9fdce21361d",
+    "trim_start": 0.8,
+    "spoken_dur": 5.38,
+    "keep_vid_dur": 5.62,
+    "word_timings": [
+      {
+        "word": "Đứng",
+        "start_sec": 0.105,
+        "end_sec": 0.32
+      },
+      {
+        "word": "lại",
+        "start_sec": 0.29,
+        "end_sec": 0.513
+      },
+      {
+        "word": "ngay",
+        "start_sec": 0.483,
+        "end_sec": 0.714
+      },
+      {
+        "word": "Mướp.",
+        "start_sec": 0.684,
+        "end_sec": 0.825
+      },
+      {
+        "word": "Hai",
+        "start_sec": 1.475,
+        "end_sec": 1.71
+      },
+      {
+        "word": "giờ",
+        "start_sec": 1.68,
+        "end_sec": 1.854
+      },
+      {
+        "word": "sáng",
+        "start_sec": 1.824,
+        "end_sec": 2.13
+      },
+      {
+        "word": "mày",
+        "start_sec": 2.1,
+        "end_sec": 2.392
+      },
+      {
+        "word": "thở",
+        "start_sec": 2.362,
+        "end_sec": 2.605
+      },
+      {
+        "word": "phì",
+        "start_sec": 2.705,
+        "end_sec": 3.018
+      },
+      {
+        "word": "phò",
+        "start_sec": 2.988,
+        "end_sec": 3.156
+      },
+      {
+        "word": "leo",
+        "start_sec": 3.126,
+        "end_sec": 3.338
+      },
+      {
+        "word": "lên",
+        "start_sec": 3.308,
+        "end_sec": 3.529
+      },
+      {
+        "word": "kệ",
+        "start_sec": 3.499,
+        "end_sec": 3.768
+      },
+      {
+        "word": "tivi",
+        "start_sec": 3.738,
+        "end_sec": 4.101
+      },
+      {
+        "word": "định",
+        "start_sec": 4.071,
+        "end_sec": 4.285
+      },
+      {
+        "word": "phá",
+        "start_sec": 4.385,
+        "end_sec": 4.475
+      },
+      {
+        "word": "gì",
+        "start_sec": 4.605,
+        "end_sec": 4.932
+      },
+      {
+        "word": "đấy?",
+        "start_sec": 4.902,
+        "end_sec": 5.185
+      }
+    ],
+    "asr": {
+      "asr_engine": "faster-whisper-small",
+      "asr_text": "Đứng lại ngay mướp. 2 giờ sáng mày thở phì phò lao lên kệ TV định phá gì đấy?",
+      "word_overlap": 0.84,
+      "len_ratio": 1.0,
+      "expected_words": 19,
+      "asr_words": 19,
+      "speech_start_sec": 0.13,
+      "speech_end_sec": 5.23,
+      "asr_pass": true,
+      "asr_warnings": []
+    },
+    "metrics": {
+      "video_path": "ep02_sc04_sh17_raw.mp4",
+      "video_width": 1080,
+      "video_height": 1920,
+      "duration_sec": 8.0,
+      "max_adjacent_mae": 2.59,
+      "internal_drift_mae": 2.59,
+      "max_025s_jump_mae": 2.13,
+      "f0_mae": 4.36,
+      "f0_dsat": 1.3,
+      "f0_dval": 2.7,
+      "freeze_durations_sec": [],
+      "max_freeze_sec": 0.0,
+      "speech_motion_mae": 2.59,
+      "has_sparkle_logo": false,
+      "logo_peak_diff": 31.4,
+      "static_max_patch_mae": 13.3,
+      "xam_height_growth": 1.0,
+      "xam_area_growth": 1.0,
+      "muop_bbox_h_ratio": 0.115,
+      "video_muop_max_ar": 4.07,
+      "muop_height_growth": 1.32,
+      "silence_probe": {
+        "duration_sec": 8.0,
+        "silence_sec": 3.5,
+        "silence_ratio": 0.437,
+        "active_speech_sec": 4.5
+      }
+    },
+    "updated_at": 1797642018.1564934
   }
 }

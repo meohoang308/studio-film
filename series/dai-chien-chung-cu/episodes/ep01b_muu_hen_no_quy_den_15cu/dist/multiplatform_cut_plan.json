@@ -1,0 +1,128 @@
+{
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "next_scheduled_review": "2027-Q1",
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep01b_muu_hen_no_quy_den_15cu",
+  "total_shots": 29,
+  "total_duration_sec": 132.07,
+  "extra_flow_credits_required": 0,
+  "raw_veo_color_preserved_100pct": true,
+  "safe_zones_1080x1920": {
+    "youtube_shorts": {
+      "paddingBottom": 292,
+      "paddingLeft": 64,
+      "paddingRight": 104,
+      "top_hook_banner": false
+    },
+    "facebook_reels": {
+      "paddingBottom": 420,
+      "paddingLeft": 56,
+      "paddingRight": 148,
+      "top_hook_banner_sec": 2.2
+    },
+    "tiktok": {
+      "paddingBottom": 404,
+      "paddingLeft": 52,
+      "paddingRight": 156,
+      "top_hook_banner_sec": 1.8
+    }
+  },
+  "hook_banner_vi": "Mưu Hèn Kế Bẩn",
+  "tiktok_search_pill_vi": "Mưu Hèn Kế Bẩn",
+  "search_keywords_vi": [
+    "Tập 1B: Mưu Hèn Kế Bẩn & Hũ Quỹ Đen 15 Củ",
+    "hoạt hình đất sét hài",
+    "đại chiến chung cư",
+    "chó quê lên phố",
+    "mèo mướp cam xám đại ca",
+    "phim hoạt hình ngắn hài việt nam"
+  ],
+  "platforms": {
+    "youtube_shorts": {
+      "output_filename": "episode_master_9x16.mp4",
+      "shot_start_idx": 0,
+      "shot_end_idx": 29,
+      "duration_sec": 132.07,
+      "duration_status": "OK",
+      "target_platform": "youtube_shorts"
+    },
+    "facebook_reels": {
+      "split_applied": true,
+      "split_threshold_sec": 85.0,
+      "cuts": [
+        {
+          "id": "part1",
+          "output_filename": "facebook_reels_part1_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_part1_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 13,
+          "duration_sec": 56.83,
+          "hook_banner_text": "Mưu Hèn Kế Bẩn",
+          "target_platform": "facebook_reels"
+        },
+        {
+          "id": "part2",
+          "output_filename": "facebook_reels_part2_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_part2_unmastered_9x16.mp4",
+          "shot_start_idx": 13,
+          "shot_end_idx": 29,
+          "duration_sec": 75.23,
+          "hook_banner_text": "PHẦN 2: Mưu Hèn Kế Bẩn",
+          "target_platform": "facebook_reels"
+        }
+      ]
+    },
+    "tiktok": {
+      "hook_cut_included": true,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "tiktok_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 29,
+          "duration_sec": 132.07,
+          "hook_banner_text": "Mưu Hèn Kế Bẩn",
+          "target_platform": "tiktok"
+        },
+        {
+          "id": "hook_cut",
+          "output_filename": "tiktok_hook_cut_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_hook_cut_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 13,
+          "duration_sec": 56.83,
+          "hook_banner_text": "Mưu Hèn Kế Bẩn",
+          "target_platform": "tiktok"
+        }
+      ]
+    }
+  },
+  "mastered_platform_videos": {
+    "facebook_reels_part1": {
+      "file": "facebook_reels_part1_9x16.mp4",
+      "measured_lufs": -14.0,
+      "sha256": "34f53fea2427220c"
+    },
+    "facebook_reels_part2": {
+      "file": "facebook_reels_part2_9x16.mp4",
+      "measured_lufs": -13.8,
+      "sha256": "0f029369b0fbea23"
+    },
+    "tiktok_full": {
+      "file": "tiktok_9x16.mp4",
+      "measured_lufs": -14.1,
+      "sha256": "188010194291dfdd"
+    },
+    "tiktok_hook_cut": {
+      "file": "tiktok_hook_cut_9x16.mp4",
+      "measured_lufs": -14.0,
+      "sha256": "f0ae52fffe5a0404"
+    },
+    "youtube_shorts": {
+      "file": "episode_master_9x16.mp4",
+      "sha256": "a392881c87e24181"
+    }
+  }
+}

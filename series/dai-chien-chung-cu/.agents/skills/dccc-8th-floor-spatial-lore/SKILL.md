@@ -24,8 +24,11 @@ Tuyệt đối KHÔNG bao giờ dùng nhầm tấm `SET_LIVING` (nhìn ra ban c�
    - **Cửa thang máy inox (`Elevator Lobby`) nằm ở TÍT XA CUỐI HÀNH LANG PHÍA HẬU CẢNH (`6–8m` phía xa, có đi ngang qua mảng tường/cửa căn `804` ở giữa)** — **TUYỆT ĐỐI KHÔNG đặt cửa thang máy sát ngay cạnh cửa `802`**!
    - **Cửa gỗ căn hộ `802` + bảng số `'802'` + nút chuông trắng** nằm ở **tường bên trái tiền cảnh/trung cảnh**, cách xa sảnh thang máy một đoạn hành lang dài để ở cảnh `#06` Bà Nội & Cậu Vàng bước từ thang máy đi bộ một quãng hành lang dài rồi sang cảnh `#07` mới tới đứng bấm chuông trước cửa `802` (lúc này nhìn lại phía sau thì cửa thang máy nằm tít xa cuối hành lang!).
 
-## 2. Sàn Gỗ Sồi Liền Mạch (`SET_LIVING` <-> `SET_KITCHEN` <-> `SET_FOYER_ENTRANCE`)
+## 2. Sàn Gỗ Sồi Liền Mạch (`SET_LIVING` <-> `SET_KITCHEN` <-> `SET_FOYER_ENTRANCE`) & Sàn Gạch Men Kem `SET_SPA`
 - Toàn bộ không gian bên trong căn hộ 802 lát **100% ván sàn gỗ sồi màu mật ong ấm (`warm honey-oak wooden floor planks`)** — **CẤM TUYỆT ĐỐI** vẽ gạch men vuông trong nhà!
+- **Ngoại lệ `SET_SPA` (Tiệm Pet Spa Tầng Trệt — `REF_SET_SPA.png`)**:
+  - Sàn lát **gạch men vuông màu kem lì (`matte cream ceramic square spa floor tiles`)** — **TUYỆT ĐỐI CẤM** rò rỉ `honey-oak wooden floor planks` vào prompt ảnh/video hay texture 3D guide của `SET_SPA`!
+  - **Luật Chênh Lệch Cao Độ Bàn Tỉa vs. Bồn Tắm (`SPA TABLE-VS-TUB VERTICAL SCALE LOCK`)**: Khi `Mướp Cam` đứng trên mặt **bàn tỉa hồng cao hơn (`y = 0.72m`, bên trái)** và `Cậu Vàng` ngồi **ngập ngang ngực bên TRONG bồn tắm thảo mộc inox thấp hơn (`y = 0.52m`, bên phải, chân & bụng dưới bị che khuất 100% sau thành bồn inox + lớp bọt trắng đục)**, đầu `Cậu Vàng` bắt buộc **nhỏ gọn và nằm THẤP HƠN rõ rệt so với đầu `Mướp Cam`** — cấm kéo `Cậu Vàng` ra đứng trên sàn, bay lơ lửng trước bồn, hoặc đứng cao vượt mặt `Mướp Cam`!
 
 ## 3. Khóa Trần Tỷ Lệ Bất Biến Giữa Thú Cưng – Ghế Đẩu `42cm` – Sofa `60cm` (`TRIPLE-TIER STOOL-HORIZON LAW`)
 Để tránh lỗi lúc mèo/chó thấp hơn ghế đẩu (`#14`), lúc lại cao vọt hơn ghế đẩu (`#15`) hoặc ghế đẩu phình to hơn sofa:

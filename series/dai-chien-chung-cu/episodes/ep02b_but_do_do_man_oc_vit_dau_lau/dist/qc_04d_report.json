@@ -1,0 +1,41 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep02b_but_do_do_man_oc_vit_dau_lau",
+  "mode": "master",
+  "timestamp": "2026-12-19T12:46:41.585963+00:00",
+  "master_qc": {
+    "pass": true,
+    "masters": {
+      "episode_master_9x16.mp4": {
+        "size_mb": 78.8,
+        "resolution": "1080x1920",
+        "duration_sec": 111.53,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 408.4,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.8,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 5727 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+        "freeze_segments_ge_2_8s": [],
+        "raw_omni_rgb_delta": {
+          "R": 3.02,
+          "G": 0.42,
+          "B": 2.34
+        }
+      },
+      "episode_master_16x9.mp4": {
+        "size_mb": 42.81,
+        "resolution": "1920x1080",
+        "duration_sec": 111.53,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 886.1,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.8,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 3020 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+      }
+    },
+    "errors": []
+  },
+  "failed_shots": []
+}

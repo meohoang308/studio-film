@@ -1,0 +1,68 @@
+================================================================================================
+BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep02b_but_do_do_man_oc_vit_dau_lau
+================================================================================================
+Series        : dai-chien-chung-cu
+Tên tập       : Tập 2B: Bút Đo Độ Mặn Phản Chủ & Ốc Vít Đầu Lâu
+Cập nhật lúc  : 2026-12-19T10:19:08.749Z
+Tổng số shot  : 24 shot (16 video Flow + 8 Motion-Still 0 tín dụng)
+
+1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
+------------------------------------------------------------------------------------------------
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 387 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :  25 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :  18 lượt tạo  —    369 tín dụng
+    • Phase 2 (Reroll / Tạo lại)   :   1 lượt tạo  —     18 tín dụng
+
+2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
+------------------------------------------------------------------------------------------------
+  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 576 tín dụng
+  • Tiết kiệm từ 8 shot Motion-Still (0 credit)  : 192 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 207 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 189 tín dụng
+  • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
+
+3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
+------------------------------------------------------------------------------------------------
+  Account ID     Email                        Gói     Ảnh  Vid  RR    Đã dùng     Số dư Flow
+  --------------------------------------------------------------------------------------------
+  acc_735        saodoingoi735@gmail.com      ULTRA    25   18   1        387      23.168 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 23:28 vào 17 thg 1
+
+4. LỊCH SỬ PHIÊN CHẠY ĐO TRỰC TIẾP TỪ DOM FLOW
+------------------------------------------------------------------------------------------------
+  [2026-12-19T08:22:56.729Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.663 -> Sau=23.663 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T09:29:12.094Z] acc_735 (saodoingoi735@gmail.com) | phase=videos | Trước=23.555 -> Sau=23.186 | Thực trừ DOM=369 tín dụng
+  [2026-12-19T10:15:28.280Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.186 -> Sau=23.186 | Thực trừ DOM=0 tín dụng
+  [2026-12-19T10:19:08.749Z] acc_735 (saodoingoi735@gmail.com) | phase=videos | Trước=23.186 -> Sau=23.168 | Thực trừ DOM=18 tín dụng
+
+5. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
+------------------------------------------------------------------------------------------------
+  STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
+  --------------------------------------------------------------------------------------------
+    1  ep02_sc02_sh26       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+    2  ep02_sc02_sh26_rx1   0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+    3  ep02_sc02_sh27       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735
+    4  ep02_sc02_sh28       OMNI FLASH DIALOGUE  720p->1080p    6s     1+1rr        36  acc_735
+    5  ep02_sc02_sh29       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+    6  ep02_sc02_sh30       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+    7  ep02_sc02_sh31       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+    8  ep02_sc02_sh32       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+    9  ep02_sc02_sh33       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735
+   10  ep02_sc03_sh34       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   11  ep02_sc03_sh35       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+   12  ep02_sc03_sh36       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+   13  ep02_sc03_sh37       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+   14  ep02_sc03_sh38       OMNI FLASH DIALOGUE  720p->1080p    6s         1        18  acc_735
+   15  ep02_sc03_sh39       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   16  ep02_sc04_sh40       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   17  ep02_sc04_sh41       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+   18  ep02_sc04_sh42       OMNI FLASH DIALOGUE  720p->1080p    6s         1        18  acc_735
+   19  ep02_sc04_sh43       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735
+   20  ep02_sc04_sh44       OMNI FLASH DIALOGUE  720p->1080p    7s         1        21  acc_735
+   21  ep02_sc04_sh45       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   22  ep02_sc04_sh46       OMNI FLASH DIALOGUE  720p->1080p    5s         1        15  acc_735
+   23  ep02_sc04_sh47       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735
+   24  ep02_sc04_sh48       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   25  ep02_sc02_sh33_bridge VEO BRIDGE FIRST LA  720p->1080p    4s         1        12  acc_735
+   26  ep02_sc04_sh47_bridge VEO BRIDGE FIRST LA  720p->1080p    4s         1        12  acc_735
+================================================================================================

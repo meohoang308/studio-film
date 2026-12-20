@@ -8,9 +8,10 @@
       "MUOP_CAM",
       "ME_VUONG",
       "CAU_VANG",
-      "BO_COI"
+      "BO_COI",
+      "XAM_DAI_CA"
     ],
-    "ensemble_size": 4,
+    "ensemble_size": 5,
     "grid_group_id": null
   },
   {
@@ -19,12 +20,10 @@
     "set_id": "SET_LIVING",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "MUOP_CAM",
       "ME_VUONG",
-      "CAU_VANG",
       "BO_COI"
     ],
-    "ensemble_size": 4,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -34,11 +33,9 @@
     "door_state": "CLOSED",
     "characters_in_frame": [
       "MUOP_CAM",
-      "ME_VUONG",
-      "CAU_VANG",
-      "BO_COI"
+      "CAU_VANG"
     ],
-    "ensemble_size": 4,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -47,12 +44,10 @@
     "set_id": "SET_LIVING",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "MUOP_CAM",
       "ME_VUONG",
-      "CAU_VANG",
       "BO_COI"
     ],
-    "ensemble_size": 4,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -63,9 +58,10 @@
     "characters_in_frame": [
       "MUOP_CAM",
       "CAU_VANG",
-      "BO_COI"
+      "BO_COI",
+      "XAM_DAI_CA"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 4,
     "grid_group_id": null
   },
   {
@@ -76,9 +72,10 @@
     "characters_in_frame": [
       "MUOP_CAM",
       "CAU_VANG",
-      "BO_COI"
+      "BO_COI",
+      "XAM_DAI_CA"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 4,
     "grid_group_id": null
   },
   {
@@ -88,10 +85,9 @@
     "door_state": "CLOSED",
     "characters_in_frame": [
       "MUOP_CAM",
-      "CAU_VANG",
-      "BO_COI"
+      "CAU_VANG"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -101,10 +97,9 @@
     "door_state": "CLOSED",
     "characters_in_frame": [
       "MUOP_CAM",
-      "CAU_VANG",
-      "BO_COI"
+      "CAU_VANG"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -135,9 +130,10 @@
     "characters_in_frame": [
       "MUOP_CAM",
       "CAU_VANG",
-      "BO_COI"
+      "BO_COI",
+      "XAM_DAI_CA"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 4,
     "grid_group_id": null
   },
   {
@@ -146,11 +142,14 @@
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
+      "XAM_DAI_CA",
       "BA_TRON",
       "CUC_BOT",
-      "ME_VUONG"
+      "ME_VUONG",
+      "MUOP_CAM",
+      "CAU_VANG"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 6,
     "grid_group_id": null
   },
   {
@@ -159,11 +158,10 @@
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
       "CUC_BOT",
       "ME_VUONG"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -173,10 +171,9 @@
     "door_state": "CLOSED",
     "characters_in_frame": [
       "BA_TRON",
-      "CUC_BOT",
-      "ME_VUONG"
+      "CUC_BOT"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -222,11 +219,10 @@
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
       "CUC_BOT",
       "ME_VUONG"
     ],
-    "ensemble_size": 3,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -235,13 +231,10 @@
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
-      "CUC_BOT",
-      "ME_VUONG",
       "MUOP_CAM",
       "CAU_VANG"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
@@ -250,73 +243,74 @@
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
+      "XAM_DAI_CA",
       "BA_TRON",
       "CUC_BOT",
       "ME_VUONG",
       "MUOP_CAM",
       "CAU_VANG"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 6,
     "grid_group_id": null
   },
   {
     "shot_index": 21,
-    "shot_id": "ep02_sc02_sh22",
+    "shot_id": "ep02_sc02_sh21",
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
-      "CUC_BOT",
-      "ME_VUONG",
       "MUOP_CAM",
       "CAU_VANG"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
     "shot_index": 22,
-    "shot_id": "ep02_sc02_sh23",
+    "shot_id": "ep02_sc02_sh22",
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
       "CUC_BOT",
-      "ME_VUONG",
-      "MUOP_CAM",
-      "CAU_VANG"
+      "ME_VUONG"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
     "shot_index": 23,
+    "shot_id": "ep02_sc02_sh23",
+    "set_id": "SET_KITCHEN",
+    "door_state": "CLOSED",
+    "characters_in_frame": [
+      "CUC_BOT",
+      "ME_VUONG"
+    ],
+    "ensemble_size": 2,
+    "grid_group_id": null
+  },
+  {
+    "shot_index": 24,
     "shot_id": "ep02_sc02_sh24",
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
       "BA_TRON",
-      "CUC_BOT",
-      "ME_VUONG",
-      "MUOP_CAM",
-      "CAU_VANG"
+      "CUC_BOT"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 2,
     "grid_group_id": null
   },
   {
-    "shot_index": 24,
+    "shot_index": 25,
     "shot_id": "ep02_sc02_sh25",
     "set_id": "SET_KITCHEN",
     "door_state": "CLOSED",
     "characters_in_frame": [
-      "BA_TRON",
-      "CUC_BOT",
-      "ME_VUONG",
       "MUOP_CAM",
       "CAU_VANG"
     ],
-    "ensemble_size": 5,
+    "ensemble_size": 2,
     "grid_group_id": null
   }
 ]

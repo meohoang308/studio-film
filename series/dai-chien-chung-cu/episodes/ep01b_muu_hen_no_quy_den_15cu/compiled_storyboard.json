@@ -110,7 +110,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.85,
@@ -299,14 +299,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -314,83 +314,83 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc01_sh01_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 7.045,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Ối",
               "start_sec": 0.085,
-              "end_sec": 0.307
+              "end_sec": 0.303
             },
             {
               "word": "mẹ",
-              "start_sec": 0.277,
-              "end_sec": 0.566
+              "start_sec": 0.273,
+              "end_sec": 0.559
             },
             {
               "word": "ơi",
-              "start_sec": 0.536,
-              "end_sec": 0.782
+              "start_sec": 0.529,
+              "end_sec": 0.78
             },
             {
               "word": "gián",
-              "start_sec": 0.752,
+              "start_sec": 0.75,
               "end_sec": 1.045
             },
             {
               "word": "chung",
               "start_sec": 1.385,
-              "end_sec": 1.733
+              "end_sec": 1.735
             },
             {
               "word": "cư",
-              "start_sec": 1.703,
-              "end_sec": 2.01
+              "start_sec": 1.705,
+              "end_sec": 2.016
             },
             {
               "word": "biết",
-              "start_sec": 1.98,
-              "end_sec": 2.333
+              "start_sec": 1.986,
+              "end_sec": 2.339
             },
             {
               "word": "bay",
-              "start_sec": 2.303,
-              "end_sec": 2.585
+              "start_sec": 2.309,
+              "end_sec": 2.586
             },
             {
               "word": "thật!",
-              "start_sec": 2.555,
+              "start_sec": 2.556,
               "end_sec": 2.805
             },
             {
               "word": "Cứu",
-              "start_sec": 3.685,
-              "end_sec": 4.095
+              "start_sec": 3.695,
+              "end_sec": 4.098
             },
             {
               "word": "thái",
-              "start_sec": 4.065,
-              "end_sec": 4.542
+              "start_sec": 4.068,
+              "end_sec": 4.543
             },
             {
               "word": "tử",
-              "start_sec": 4.512,
-              "end_sec": 4.999
+              "start_sec": 4.513,
+              "end_sec": 5.002
             },
             {
               "word": "với",
-              "start_sec": 4.969,
-              "end_sec": 5.306
+              "start_sec": 4.972,
+              "end_sec": 5.311
             },
             {
               "word": "con",
-              "start_sec": 5.276,
-              "end_sec": 5.605
+              "start_sec": 5.281,
+              "end_sec": 5.602
             },
             {
               "word": "Sen",
-              "start_sec": 5.575,
+              "start_sec": 5.572,
               "end_sec": 5.945
             },
             {
@@ -413,9 +413,16 @@
         "color_matched_mp4": "renders/ep02_sc01_sh01_trimmed.mp4",
         "trim_start_sec": 0.47,
         "actual_duration_sec": 7.285,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh01_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh01_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh01_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc01_sh01_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 3.69,
+        "mid_frame_mae": 9.13,
+        "late_frame_mae": 9.7,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -451,7 +458,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.15,
@@ -637,14 +644,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -666,9 +673,16 @@
         "keyframe_start_png": "renders/ep02_sc01_sh01b_start.png",
         "color_matched_mp4": "renders/ep02_sc01_sh01b_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh01b_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh01b_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh01b_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc01_sh01b_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 3.66,
+        "mid_frame_mae": 6.58,
+        "late_frame_mae": 6.94,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -712,7 +726,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -900,14 +914,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -915,84 +929,84 @@
           "character_id": "char_me_vuong",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc01_sh02_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 4.79,
+          "start_sec": 0.0,
+          "duration_sec": 4.28,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Trời",
               "start_sec": 0.095,
-              "end_sec": 0.351
+              "end_sec": 0.347
             },
             {
               "word": "ơi",
-              "start_sec": 0.321,
-              "end_sec": 0.585
+              "start_sec": 0.317,
+              "end_sec": 0.58
             },
             {
               "word": "Mướp!",
-              "start_sec": 0.555,
-              "end_sec": 0.835
+              "start_sec": 0.55,
+              "end_sec": 0.785
             },
             {
               "word": "Thấy",
-              "start_sec": 1.605,
-              "end_sec": 1.883
+              "start_sec": 1.305,
+              "end_sec": 1.567
             },
             {
               "word": "gián",
-              "start_sec": 1.853,
-              "end_sec": 2.129
+              "start_sec": 1.537,
+              "end_sec": 1.805
             },
             {
               "word": "bay",
-              "start_sec": 2.099,
-              "end_sec": 2.273
+              "start_sec": 1.775,
+              "end_sec": 1.966
             },
             {
               "word": "là",
-              "start_sec": 2.243,
-              "end_sec": 2.44
+              "start_sec": 1.936,
+              "end_sec": 2.215
             },
             {
               "word": "rúc",
-              "start_sec": 2.41,
-              "end_sec": 2.705
+              "start_sec": 2.305,
+              "end_sec": 2.565
             },
             {
               "word": "gầm",
-              "start_sec": 2.805,
-              "end_sec": 3.074
+              "start_sec": 2.535,
+              "end_sec": 2.785
             },
             {
               "word": "bàn",
-              "start_sec": 3.044,
-              "end_sec": 3.305
+              "start_sec": 2.985,
+              "end_sec": 3.172
             },
             {
               "word": "ôm",
-              "start_sec": 3.485,
-              "end_sec": 3.692
+              "start_sec": 3.142,
+              "end_sec": 3.393
             },
             {
               "word": "cứng",
-              "start_sec": 3.662,
-              "end_sec": 3.951
+              "start_sec": 3.363,
+              "end_sec": 3.581
             },
             {
               "word": "chân",
-              "start_sec": 3.921,
-              "end_sec": 4.227
+              "start_sec": 3.551,
+              "end_sec": 3.782
             },
             {
               "word": "tao",
-              "start_sec": 4.197,
-              "end_sec": 4.369
+              "start_sec": 3.752,
+              "end_sec": 3.946
             },
             {
               "word": "hả?!",
-              "start_sec": 4.339,
-              "end_sec": 4.615
+              "start_sec": 3.916,
+              "end_sec": 4.115
             }
           ]
         },
@@ -1001,11 +1015,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc01_sh02_start.png",
         "color_matched_mp4": "renders/ep02_sc01_sh02_trimmed.mp4",
-        "trim_start_sec": 0.51,
-        "actual_duration_sec": 5.03,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.62,
+        "actual_duration_sec": 4.52,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh02_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh02_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh02_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc01_sh02_raw.mp4",
+        "raw_duration_sec": 7.0,
+        "start_frame_mae": 3.65,
+        "mid_frame_mae": 10.5,
+        "late_frame_mae": 9.83,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_WARM_MORNING_BAO",
@@ -1048,7 +1069,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1236,14 +1257,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -1260,9 +1281,10 @@
         "keyframe_start_png": "renders/ep02_sc01_sh03_start.png",
         "color_matched_mp4": null,
         "actual_duration_sec": 2.4,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh03_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh03_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh03_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -1305,7 +1327,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.15,
@@ -1493,14 +1515,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -1517,9 +1539,16 @@
         "keyframe_start_png": "renders/ep02_sc01_sh04_start.png",
         "color_matched_mp4": "renders/ep02_sc01_sh04_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh04_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh04_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh04_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc01_sh04_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 3.84,
+        "mid_frame_mae": 5.81,
+        "late_frame_mae": 6.34,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -1573,7 +1602,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1614,14 +1643,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.22,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -1637,10 +1666,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc01_sh04b_start.png",
         "color_matched_mp4": null,
-        "actual_duration_sec": 2,
-        "trim_end_sec": 0,
+        "actual_duration_sec": 2.0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh04b_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh04b_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh04b_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "motion_still_preset": "snap_zoom_punch",
       "motion_still_duration_sec": 2,
@@ -1664,7 +1694,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.15,
@@ -1854,14 +1884,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.18,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -1869,33 +1899,33 @@
           "character_id": "char_cau_vang",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc01_sh05_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 6.68,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Báo",
               "start_sec": 0.085,
-              "end_sec": 0.387
+              "end_sec": 0.388
             },
             {
               "word": "cáo",
-              "start_sec": 0.357,
-              "end_sec": 0.611
+              "start_sec": 0.358,
+              "end_sec": 0.604
             },
             {
               "word": "hai",
-              "start_sec": 0.581,
-              "end_sec": 0.855
+              "start_sec": 0.574,
+              "end_sec": 0.857
             },
             {
               "word": "bà",
-              "start_sec": 0.825,
-              "end_sec": 1.116
+              "start_sec": 0.827,
+              "end_sec": 1.121
             },
             {
               "word": "chủ,",
-              "start_sec": 1.086,
+              "start_sec": 1.091,
               "end_sec": 1.315
             },
             {
@@ -1906,71 +1936,71 @@
             {
               "word": "mượn",
               "start_sec": 1.975,
-              "end_sec": 2.313
+              "end_sec": 2.312
             },
             {
               "word": "tạm",
-              "start_sec": 2.283,
-              "end_sec": 2.65
+              "start_sec": 2.282,
+              "end_sec": 2.651
             },
             {
               "word": "dép",
-              "start_sec": 2.62,
-              "end_sec": 2.82
+              "start_sec": 2.621,
+              "end_sec": 2.823
             },
             {
               "word": "tổ",
-              "start_sec": 2.79,
-              "end_sec": 3.025
+              "start_sec": 2.793,
+              "end_sec": 3.035
             },
             {
               "word": "ong",
               "start_sec": 3.295,
-              "end_sec": 3.585
+              "end_sec": 3.581
             },
             {
               "word": "chốt",
-              "start_sec": 3.555,
-              "end_sec": 3.836
+              "start_sec": 3.551,
+              "end_sec": 3.835
             },
             {
               "word": "gọn",
-              "start_sec": 3.806,
-              "end_sec": 4.153
+              "start_sec": 3.805,
+              "end_sec": 4.154
             },
             {
               "word": "quân",
-              "start_sec": 4.123,
+              "start_sec": 4.124,
               "end_sec": 4.355
             },
             {
               "word": "địch",
               "start_sec": 4.445,
-              "end_sec": 4.747
+              "end_sec": 4.746
             },
             {
               "word": "ở",
-              "start_sec": 4.717,
+              "start_sec": 4.716,
               "end_sec": 4.975
             },
             {
               "word": "góc",
               "start_sec": 5.525,
-              "end_sec": 5.825
+              "end_sec": 5.818
             },
             {
               "word": "tủ",
-              "start_sec": 5.795,
-              "end_sec": 6.051
+              "start_sec": 5.788,
+              "end_sec": 6.048
             },
             {
               "word": "rồi",
-              "start_sec": 6.021,
-              "end_sec": 6.262
+              "start_sec": 6.018,
+              "end_sec": 6.261
             },
             {
               "word": "ạ!",
-              "start_sec": 6.232,
+              "start_sec": 6.231,
               "end_sec": 6.485
             }
           ]
@@ -1982,9 +2012,16 @@
         "color_matched_mp4": "renders/ep02_sc01_sh05_trimmed.mp4",
         "trim_start_sec": 1.14,
         "actual_duration_sec": 6.86,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc01_sh05_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc01_sh05_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc01_sh05_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc01_sh05_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 3.88,
+        "mid_frame_mae": 8.35,
+        "late_frame_mae": 7.59,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2028,7 +2065,7 @@
       "room_zone": "set_kitchen_day",
       "room_anchor_id": "SET_KITCHEN",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2216,14 +2253,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -2231,58 +2268,58 @@
           "character_id": "char_me_vuong",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc02_sh06_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 6.09,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Duyệt",
               "start_sec": 0.095,
-              "end_sec": 0.435
+              "end_sec": 0.438
             },
             {
               "word": "luôn",
-              "start_sec": 0.405,
-              "end_sec": 0.692
+              "start_sec": 0.408,
+              "end_sec": 0.693
             },
             {
               "word": "mẹ",
-              "start_sec": 0.662,
-              "end_sec": 0.891
+              "start_sec": 0.663,
+              "end_sec": 0.897
             },
             {
               "word": "ơi!",
-              "start_sec": 0.861,
-              "end_sec": 1.095
+              "start_sec": 0.867,
+              "end_sec": 1.105
             },
             {
               "word": "Tối",
               "start_sec": 1.505,
-              "end_sec": 1.718
+              "end_sec": 1.72
             },
             {
               "word": "nay",
-              "start_sec": 1.688,
-              "end_sec": 1.915
+              "start_sec": 1.69,
+              "end_sec": 1.917
             },
             {
               "word": "Vàng",
-              "start_sec": 1.885,
+              "start_sec": 1.887,
               "end_sec": 2.193
             },
             {
               "word": "nằm",
               "start_sec": 2.163,
-              "end_sec": 2.461
+              "end_sec": 2.463
             },
             {
               "word": "đệm",
-              "start_sec": 2.431,
-              "end_sec": 2.707
+              "start_sec": 2.433,
+              "end_sec": 2.704
             },
             {
               "word": "lông",
-              "start_sec": 2.677,
+              "start_sec": 2.674,
               "end_sec": 2.935
             },
             {
@@ -2293,31 +2330,31 @@
             {
               "word": "còn",
               "start_sec": 3.755,
-              "end_sec": 3.99
+              "end_sec": 3.993
             },
             {
               "word": "Mướp",
-              "start_sec": 3.96,
+              "start_sec": 3.963,
               "end_sec": 4.165
             },
             {
               "word": "ra",
               "start_sec": 4.275,
-              "end_sec": 4.506
+              "end_sec": 4.509
             },
             {
               "word": "thảm",
-              "start_sec": 4.476,
-              "end_sec": 4.822
+              "start_sec": 4.479,
+              "end_sec": 4.823
             },
             {
               "word": "gai",
-              "start_sec": 4.792,
-              "end_sec": 4.987
+              "start_sec": 4.793,
+              "end_sec": 4.994
             },
             {
               "word": "nhịn",
-              "start_sec": 4.957,
+              "start_sec": 4.964,
               "end_sec": 5.235
             },
             {
@@ -2339,9 +2376,16 @@
         "color_matched_mp4": "renders/ep02_sc02_sh06_trimmed.mp4",
         "trim_start_sec": 0.89,
         "actual_duration_sec": 6.33,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc02_sh06_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc02_sh06_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc02_sh06_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc02_sh06_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 3.83,
+        "mid_frame_mae": 9.83,
+        "late_frame_mae": 9.89,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2381,7 +2425,7 @@
       "room_zone": "set_living_day",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.95,
@@ -2462,14 +2506,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -2477,7 +2521,7 @@
           "character_id": "char_xam_dai_ca",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc02_sh07_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 5.53,
           "target_lufs": -14.5,
           "word_timings": [
@@ -2489,66 +2533,66 @@
             {
               "word": "mừng",
               "start_sec": 0.372,
-              "end_sec": 0.703
+              "end_sec": 0.708
             },
             {
               "word": "thợ",
-              "start_sec": 0.673,
-              "end_sec": 0.944
+              "start_sec": 0.678,
+              "end_sec": 0.95
             },
             {
               "word": "săn",
-              "start_sec": 0.914,
-              "end_sec": 1.195
+              "start_sec": 0.92,
+              "end_sec": 1.203
             },
             {
               "word": "châu",
-              "start_sec": 1.165,
-              "end_sec": 1.334
+              "start_sec": 1.173,
+              "end_sec": 1.336
             },
             {
               "word": "Âu.",
-              "start_sec": 1.304,
+              "start_sec": 1.306,
               "end_sec": 1.485
             },
             {
               "word": "Pha",
               "start_sec": 2.425,
-              "end_sec": 2.606
+              "end_sec": 2.605
             },
             {
               "word": "rúc",
-              "start_sec": 2.576,
+              "start_sec": 2.575,
               "end_sec": 2.835
             },
             {
               "word": "gầm",
               "start_sec": 3.035,
-              "end_sec": 3.355
+              "end_sec": 3.35
             },
             {
               "word": "bàn",
-              "start_sec": 3.325,
-              "end_sec": 3.585
+              "start_sec": 3.32,
+              "end_sec": 3.575
             },
             {
               "word": "ôm",
               "start_sec": 3.765,
-              "end_sec": 3.988
+              "end_sec": 3.983
             },
             {
               "word": "chân",
-              "start_sec": 3.958,
-              "end_sec": 4.312
+              "start_sec": 3.953,
+              "end_sec": 4.305
             },
             {
               "word": "mẹ",
-              "start_sec": 4.282,
-              "end_sec": 4.465
+              "start_sec": 4.275,
+              "end_sec": 4.466
             },
             {
               "word": "mười",
-              "start_sec": 4.435,
+              "start_sec": 4.436,
               "end_sec": 4.747
             },
             {
@@ -2558,7 +2602,7 @@
             },
             {
               "word": "tròn.",
-              "start_sec": 5.075,
+              "start_sec": 5.085,
               "end_sec": 5.285
             }
           ]
@@ -2570,9 +2614,16 @@
         "color_matched_mp4": "renders/ep02_sc02_sh07_trimmed.mp4",
         "trim_start_sec": 1.49,
         "actual_duration_sec": 5.77,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc02_sh07_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc02_sh07_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc02_sh07_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc02_sh07_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 3.43,
+        "mid_frame_mae": 4.6,
+        "late_frame_mae": 4.83,
+        "max_changed_pct": 0.84,
+        "new_white_green_px": 1
       },
       "camera_shot_type": "HIGH_ANGLE_PERCH",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2608,7 +2659,7 @@
       "room_zone": "set_living_day",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2726,14 +2777,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -2741,34 +2792,34 @@
           "character_id": "char_bo_coi",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc03_sh08_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 5.605,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "May",
               "start_sec": 0.065,
-              "end_sec": 0.381
+              "end_sec": 0.459
             },
             {
               "word": "quá",
-              "start_sec": 0.351,
-              "end_sec": 0.606
+              "start_sec": 0.429,
+              "end_sec": 0.705
             },
             {
               "word": "bình",
-              "start_sec": 0.576,
-              "end_sec": 0.945
+              "start_sec": 0.785,
+              "end_sec": 1.08
             },
             {
               "word": "vẫn",
-              "start_sec": 0.915,
-              "end_sec": 1.257
+              "start_sec": 1.05,
+              "end_sec": 1.295
             },
             {
               "word": "nguyên...",
-              "start_sec": 1.227,
-              "end_sec": 1.485
+              "start_sec": 1.265,
+              "end_sec": 1.495
             },
             {
               "word": "Góp",
@@ -2778,21 +2829,21 @@
             {
               "word": "thêm",
               "start_sec": 2.745,
-              "end_sec": 3
+              "end_sec": 3.002
             },
             {
               "word": "năm",
-              "start_sec": 2.97,
-              "end_sec": 3.275
+              "start_sec": 2.972,
+              "end_sec": 3.279
             },
             {
               "word": "củ",
-              "start_sec": 3.245,
-              "end_sec": 3.491
+              "start_sec": 3.249,
+              "end_sec": 3.493
             },
             {
               "word": "nữa",
-              "start_sec": 3.461,
+              "start_sec": 3.463,
               "end_sec": 3.665
             },
             {
@@ -2803,16 +2854,16 @@
             {
               "word": "đủ",
               "start_sec": 4.044,
-              "end_sec": 4.353
+              "end_sec": 4.346
             },
             {
               "word": "ghế",
-              "start_sec": 4.323,
-              "end_sec": 4.65
+              "start_sec": 4.316,
+              "end_sec": 4.652
             },
             {
               "word": "mát-xa",
-              "start_sec": 4.62,
+              "start_sec": 4.622,
               "end_sec": 4.901
             },
             {
@@ -2829,9 +2880,16 @@
         "color_matched_mp4": "renders/ep02_sc03_sh08_trimmed.mp4",
         "trim_start_sec": 1.53,
         "actual_duration_sec": 5.845,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh08_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh08_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh08_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh08_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 3.68,
+        "mid_frame_mae": 5.89,
+        "late_frame_mae": 5.81,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_SPARRING_CONTRAST",
@@ -2881,7 +2939,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2922,14 +2980,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -2946,9 +3004,10 @@
         "keyframe_start_png": "renders/ep02_sc03_sh08b_start.png",
         "color_matched_mp4": null,
         "actual_duration_sec": 2.3,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh08b_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh08b_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh08b_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "motion_still_preset": "ken_burns_push_in",
       "motion_still_duration_sec": 2.3,
@@ -2972,7 +3031,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3161,14 +3220,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -3185,9 +3244,16 @@
         "keyframe_start_png": "renders/ep02_sc03_sh09_start.png",
         "color_matched_mp4": "renders/ep02_sc03_sh09_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh09_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh09_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh09_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh09_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 4.03,
+        "mid_frame_mae": 7.02,
+        "late_frame_mae": 7.33,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -3223,7 +3289,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.15,
@@ -3379,14 +3445,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.18,
         "music_bed": {
           "track_id": "bgm_playful",
           "file": "bgm_playful.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -3394,84 +3460,84 @@
           "character_id": "char_cau_vang",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc03_sh10_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 5.03,
+          "start_sec": 0.0,
+          "duration_sec": 6.289,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Đệm",
-              "start_sec": 0.095,
-              "end_sec": 0.42
+              "start_sec": 0.065,
+              "end_sec": 0.335
             },
             {
               "word": "trên",
-              "start_sec": 0.39,
-              "end_sec": 0.71
+              "start_sec": 0.305,
+              "end_sec": 0.665
             },
             {
               "word": "phố",
-              "start_sec": 0.68,
-              "end_sec": 0.964
+              "start_sec": 1.285,
+              "end_sec": 1.488
             },
             {
               "word": "êm",
-              "start_sec": 0.934,
-              "end_sec": 1.205
+              "start_sec": 1.458,
+              "end_sec": 1.725
             },
             {
               "word": "hệt",
-              "start_sec": 1.305,
-              "end_sec": 1.634
+              "start_sec": 1.805,
+              "end_sec": 2.175
             },
             {
               "word": "đống",
-              "start_sec": 1.604,
-              "end_sec": 1.905
+              "start_sec": 2.285,
+              "end_sec": 2.725
             },
             {
               "word": "rơm",
-              "start_sec": 1.985,
-              "end_sec": 2.183
+              "start_sec": 2.855,
+              "end_sec": 3.215
             },
             {
               "word": "nếp",
-              "start_sec": 2.153,
-              "end_sec": 2.446
+              "start_sec": 3.185,
+              "end_sec": 3.535
             },
             {
               "word": "mới",
-              "start_sec": 2.416,
-              "end_sec": 2.695
+              "start_sec": 3.965,
+              "end_sec": 4.178
             },
             {
               "word": "phơi",
-              "start_sec": 2.945,
-              "end_sec": 3.218
+              "start_sec": 4.148,
+              "end_sec": 4.478
             },
             {
               "word": "nắng",
-              "start_sec": 3.188,
-              "end_sec": 3.46
+              "start_sec": 4.448,
+              "end_sec": 4.732
             },
             {
               "word": "ở",
-              "start_sec": 3.43,
-              "end_sec": 3.63
+              "start_sec": 4.702,
+              "end_sec": 5.109
             },
             {
               "word": "sân",
-              "start_sec": 3.6,
-              "end_sec": 3.825
+              "start_sec": 5.079,
+              "end_sec": 5.305
             },
             {
               "word": "quê",
-              "start_sec": 4.325,
-              "end_sec": 4.529
+              "start_sec": 5.275,
+              "end_sec": 5.595
             },
             {
               "word": "mình...",
-              "start_sec": 4.499,
-              "end_sec": 4.825
+              "start_sec": 5.925,
+              "end_sec": 6.125
             }
           ]
         },
@@ -3480,11 +3546,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc03_sh10_start.png",
         "color_matched_mp4": "renders/ep02_sc03_sh10_trimmed.mp4",
-        "trim_start_sec": 1.79,
-        "actual_duration_sec": 5.229,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.73,
+        "actual_duration_sec": 6.289,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh10_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh10_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh10_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh10_raw.mp4",
+        "raw_duration_sec": 7.0,
+        "start_frame_mae": 3.14,
+        "mid_frame_mae": 7.16,
+        "late_frame_mae": 6.85,
+        "max_changed_pct": 2.91,
+        "new_white_green_px": 1
       },
       "camera_shot_type": "WORMS_EYE_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -3532,7 +3605,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3685,14 +3758,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -3702,10 +3775,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc03_sh12_start.png",
         "actual_duration_sec": 2.4,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "color_matched_mp4": null,
         "guide_start_png": "guides_3d/ep02_sc03_sh12_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh12_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh12_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -3750,7 +3824,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.85,
@@ -3905,14 +3979,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.18,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -3920,109 +3994,109 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc03_sh13_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 6.8,
+          "start_sec": 0.0,
+          "duration_sec": 7.01,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Đệm",
               "start_sec": 0.075,
-              "end_sec": 0.305
+              "end_sec": 0.428
             },
             {
               "word": "êm",
-              "start_sec": 0.385,
-              "end_sec": 0.581
+              "start_sec": 0.398,
+              "end_sec": 0.59
             },
             {
               "word": "mất,",
-              "start_sec": 0.551,
-              "end_sec": 0.805
+              "start_sec": 0.56,
+              "end_sec": 0.845
             },
             {
               "word": "súp",
-              "start_sec": 1.255,
-              "end_sec": 1.375
+              "start_sec": 1.295,
+              "end_sec": 1.415
             },
             {
               "word": "cá",
-              "start_sec": 1.465,
-              "end_sec": 1.713
+              "start_sec": 1.495,
+              "end_sec": 1.747
             },
             {
               "word": "hồi",
-              "start_sec": 1.683,
-              "end_sec": 1.855
+              "start_sec": 1.717,
+              "end_sec": 1.89
             },
             {
               "word": "cũng",
-              "start_sec": 1.825,
-              "end_sec": 2.196
+              "start_sec": 1.86,
+              "end_sec": 2.231
             },
             {
               "word": "bay...",
-              "start_sec": 2.166,
-              "end_sec": 2.455
+              "start_sec": 2.201,
+              "end_sec": 2.465
             },
             {
               "word": "Không",
-              "start_sec": 2.785,
-              "end_sec": 2.935
+              "start_sec": 2.955,
+              "end_sec": 3.235
             },
             {
               "word": "nghĩ",
-              "start_sec": 3.485,
-              "end_sec": 3.751
+              "start_sec": 3.205,
+              "end_sec": 3.511
             },
             {
               "word": "kế",
-              "start_sec": 3.721,
-              "end_sec": 3.9
+              "start_sec": 3.481,
+              "end_sec": 3.752
             },
             {
               "word": "tiễn",
-              "start_sec": 3.87,
-              "end_sec": 4.268
+              "start_sec": 3.722,
+              "end_sec": 4.009
             },
             {
               "word": "nó",
-              "start_sec": 4.238,
-              "end_sec": 4.441
+              "start_sec": 3.979,
+              "end_sec": 4.263
             },
             {
               "word": "về",
-              "start_sec": 4.411,
-              "end_sec": 4.631
+              "start_sec": 4.233,
+              "end_sec": 4.445
             },
             {
               "word": "quê",
-              "start_sec": 4.601,
-              "end_sec": 4.882
+              "start_sec": 4.855,
+              "end_sec": 5.068
             },
             {
               "word": "thì",
-              "start_sec": 4.852,
-              "end_sec": 5.075
+              "start_sec": 5.038,
+              "end_sec": 5.29
             },
             {
               "word": "đời",
-              "start_sec": 5.405,
-              "end_sec": 5.637
+              "start_sec": 5.26,
+              "end_sec": 5.546
             },
             {
               "word": "thái",
-              "start_sec": 5.607,
-              "end_sec": 5.932
+              "start_sec": 5.516,
+              "end_sec": 5.705
             },
             {
               "word": "tử",
-              "start_sec": 5.902,
-              "end_sec": 6.195
+              "start_sec": 5.785,
+              "end_sec": 6.095
             },
             {
               "word": "tàn!",
-              "start_sec": 6.285,
-              "end_sec": 6.515
+              "start_sec": 6.605,
+              "end_sec": 6.865
             }
           ]
         },
@@ -4037,11 +4111,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc03_sh13_start.png",
         "color_matched_mp4": "renders/ep02_sc03_sh13_trimmed.mp4",
-        "trim_start_sec": 0.9,
-        "actual_duration_sec": 7.04,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.93,
+        "actual_duration_sec": 7.07,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh13_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh13_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh13_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh13_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.18,
+        "mid_frame_mae": 6.52,
+        "late_frame_mae": 7.16,
+        "max_changed_pct": 2.18,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -4083,7 +4164,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.85,
@@ -4236,14 +4317,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -4254,9 +4335,16 @@
         "keyframe_start_png": "renders/ep02_sc03_sh14_start.png",
         "color_matched_mp4": "renders/ep02_sc03_sh14_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh14_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh14_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh14_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh14_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 3.86,
+        "mid_frame_mae": 4.47,
+        "late_frame_mae": 5.04,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -4295,7 +4383,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.85,
@@ -4448,14 +4536,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -4466,9 +4554,10 @@
         "keyframe_start_png": "renders/ep02_sc03_sh15_start.png",
         "color_matched_mp4": null,
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh15_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh15_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh15_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "camera_shot_type": "REACTION_CUTAWAY",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -4512,7 +4601,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.85,
@@ -4667,14 +4756,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.18,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -4682,89 +4771,89 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc03_sh16_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 6.67,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Mẹ",
               "start_sec": 0.095,
-              "end_sec": 0.34
+              "end_sec": 0.331
             },
             {
               "word": "Vuông",
-              "start_sec": 0.31,
-              "end_sec": 0.556
+              "start_sec": 0.301,
+              "end_sec": 0.551
             },
             {
               "word": "cưng",
-              "start_sec": 0.526,
-              "end_sec": 0.811
+              "start_sec": 0.521,
+              "end_sec": 0.807
             },
             {
               "word": "nhất",
-              "start_sec": 0.781,
+              "start_sec": 0.777,
               "end_sec": 0.995
             },
             {
               "word": "cái",
               "start_sec": 1.075,
-              "end_sec": 1.274
+              "end_sec": 1.271
             },
             {
               "word": "bình",
-              "start_sec": 1.244,
-              "end_sec": 1.501
+              "start_sec": 1.241,
+              "end_sec": 1.5
             },
             {
               "word": "cổ",
-              "start_sec": 1.471,
-              "end_sec": 1.714
+              "start_sec": 1.47,
+              "end_sec": 1.711
             },
             {
               "word": "trên",
-              "start_sec": 1.684,
-              "end_sec": 1.942
+              "start_sec": 1.681,
+              "end_sec": 1.94
             },
             {
               "word": "kệ...",
-              "start_sec": 1.912,
+              "start_sec": 1.91,
               "end_sec": 2.125
             },
             {
               "word": "Nó",
               "start_sec": 2.965,
-              "end_sec": 3.214
+              "end_sec": 3.211
             },
             {
               "word": "mà",
-              "start_sec": 3.184,
-              "end_sec": 3.485
+              "start_sec": 3.181,
+              "end_sec": 3.478
             },
             {
               "word": "vỡ",
-              "start_sec": 3.455,
-              "end_sec": 3.683
+              "start_sec": 3.448,
+              "end_sec": 3.69
             },
             {
               "word": "ngay",
-              "start_sec": 3.653,
-              "end_sec": 3.995
+              "start_sec": 3.66,
+              "end_sec": 4.004
             },
             {
               "word": "cạnh",
-              "start_sec": 3.965,
-              "end_sec": 4.375
+              "start_sec": 3.974,
+              "end_sec": 4.38
             },
             {
               "word": "mõm",
-              "start_sec": 4.345,
-              "end_sec": 4.654
+              "start_sec": 4.35,
+              "end_sec": 4.661
             },
             {
               "word": "thằng",
-              "start_sec": 4.624,
-              "end_sec": 5.045
+              "start_sec": 4.631,
+              "end_sec": 5.055
             },
             {
               "word": "Vàng",
@@ -4795,9 +4884,16 @@
         "color_matched_mp4": "renders/ep02_sc03_sh16_trimmed.mp4",
         "trim_start_sec": 1.33,
         "actual_duration_sec": 6.67,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh16_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh16_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh16_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh16_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.12,
+        "mid_frame_mae": 7.3,
+        "late_frame_mae": 6.77,
+        "max_changed_pct": 2.06,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -4836,7 +4932,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4989,14 +5085,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_sneaky",
           "file": "bgm_sneaky.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -5023,9 +5119,16 @@
         "keyframe_start_png": "renders/ep02_sc03_sh11_start.png",
         "color_matched_mp4": "renders/ep02_sc03_sh11_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc03_sh11_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc03_sh11_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc03_sh11_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc03_sh11_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 3.95,
+        "mid_frame_mae": 6.49,
+        "late_frame_mae": 5.31,
+        "max_changed_pct": 6.08,
+        "new_white_green_px": 1
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -5062,7 +5165,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.32,
@@ -5216,14 +5319,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -5231,104 +5334,104 @@
           "character_id": "char_xam_dai_ca",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc04_sh17_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 6.24,
+          "start_sec": 0.0,
+          "duration_sec": 5.38,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Đứng",
-              "start_sec": 0.095,
-              "end_sec": 0.331
+              "start_sec": 0.105,
+              "end_sec": 0.32
             },
             {
               "word": "lại",
-              "start_sec": 0.301,
-              "end_sec": 0.534
+              "start_sec": 0.29,
+              "end_sec": 0.513
             },
             {
               "word": "ngay",
-              "start_sec": 0.504,
-              "end_sec": 0.782
+              "start_sec": 0.483,
+              "end_sec": 0.714
             },
             {
               "word": "Mướp.",
-              "start_sec": 0.752,
-              "end_sec": 0.925
+              "start_sec": 0.684,
+              "end_sec": 0.825
             },
             {
               "word": "Hai",
-              "start_sec": 2.065,
-              "end_sec": 2.317
+              "start_sec": 1.475,
+              "end_sec": 1.71
             },
             {
               "word": "giờ",
-              "start_sec": 2.287,
-              "end_sec": 2.495
+              "start_sec": 1.68,
+              "end_sec": 1.854
             },
             {
               "word": "sáng",
-              "start_sec": 2.575,
-              "end_sec": 2.835
+              "start_sec": 1.824,
+              "end_sec": 2.13
             },
             {
               "word": "mày",
-              "start_sec": 2.945,
-              "end_sec": 3.125
+              "start_sec": 2.1,
+              "end_sec": 2.392
             },
             {
               "word": "thở",
-              "start_sec": 3.215,
-              "end_sec": 3.415
+              "start_sec": 2.362,
+              "end_sec": 2.605
             },
             {
               "word": "phì",
-              "start_sec": 3.535,
-              "end_sec": 3.785
+              "start_sec": 2.705,
+              "end_sec": 3.018
             },
             {
               "word": "phò",
-              "start_sec": 3.865,
-              "end_sec": 4.038
+              "start_sec": 2.988,
+              "end_sec": 3.156
             },
             {
               "word": "leo",
-              "start_sec": 4.008,
-              "end_sec": 4.243
+              "start_sec": 3.126,
+              "end_sec": 3.338
             },
             {
               "word": "lên",
-              "start_sec": 4.213,
-              "end_sec": 4.441
+              "start_sec": 3.308,
+              "end_sec": 3.529
             },
             {
               "word": "kệ",
-              "start_sec": 4.411,
-              "end_sec": 4.609
+              "start_sec": 3.499,
+              "end_sec": 3.768
             },
             {
               "word": "tivi",
-              "start_sec": 4.579,
-              "end_sec": 4.94
+              "start_sec": 3.738,
+              "end_sec": 4.101
             },
             {
               "word": "định",
-              "start_sec": 4.91,
-              "end_sec": 5.159
+              "start_sec": 4.071,
+              "end_sec": 4.285
             },
             {
               "word": "phá",
-              "start_sec": 5.129,
-              "end_sec": 5.375
+              "start_sec": 4.385,
+              "end_sec": 4.475
             },
             {
               "word": "gì",
-              "start_sec": 5.505,
-              "end_sec": 5.834
+              "start_sec": 4.605,
+              "end_sec": 4.932
             },
             {
               "word": "đấy?",
-              "start_sec": 5.804,
-              "end_sec": 6.075
+              "start_sec": 4.902,
+              "end_sec": 5.185
             }
           ]
         },
@@ -5337,11 +5440,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc04_sh17_start.png",
         "color_matched_mp4": "renders/ep02_sc04_sh17_trimmed.mp4",
-        "trim_start_sec": 1.18,
-        "actual_duration_sec": 6.48,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.8,
+        "actual_duration_sec": 5.62,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc04_sh17_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc04_sh17_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc04_sh17_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc04_sh17_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.49,
+        "mid_frame_mae": 6.4,
+        "late_frame_mae": 5.69,
+        "max_changed_pct": 1.09,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -5386,7 +5496,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.32,
@@ -5541,14 +5651,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -5556,109 +5666,109 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc04_sh18_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 5.93,
+          "start_sec": 0.0,
+          "duration_sec": 6.61,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Anh",
-              "start_sec": 0.085,
-              "end_sec": 0.4
+              "start_sec": 0.095,
+              "end_sec": 0.407
             },
             {
               "word": "Xám",
-              "start_sec": 0.37,
-              "end_sec": 0.6
+              "start_sec": 0.377,
+              "end_sec": 0.62
             },
             {
               "word": "làm",
-              "start_sec": 0.57,
-              "end_sec": 0.816
+              "start_sec": 0.59,
+              "end_sec": 0.855
             },
             {
               "word": "ngơ",
-              "start_sec": 0.786,
-              "end_sec": 0.951
+              "start_sec": 0.825,
+              "end_sec": 1.021
             },
             {
               "word": "năm",
-              "start_sec": 0.921,
-              "end_sec": 1.167
+              "start_sec": 0.991,
+              "end_sec": 1.296
             },
             {
               "word": "phút",
-              "start_sec": 1.137,
-              "end_sec": 1.47
+              "start_sec": 1.266,
+              "end_sec": 1.505
             },
             {
               "word": "đi!",
-              "start_sec": 1.44,
-              "end_sec": 1.665
+              "start_sec": 1.475,
+              "end_sec": 1.705
             },
             {
               "word": "Mai",
-              "start_sec": 2.425,
-              "end_sec": 2.627
+              "start_sec": 2.775,
+              "end_sec": 2.972
             },
             {
               "word": "nó",
-              "start_sec": 2.597,
-              "end_sec": 2.834
+              "start_sec": 2.942,
+              "end_sec": 3.156
             },
             {
               "word": "về",
-              "start_sec": 2.804,
-              "end_sec": 3.025
+              "start_sec": 3.126,
+              "end_sec": 3.375
             },
             {
               "word": "quê,",
-              "start_sec": 3.105,
-              "end_sec": 3.435
+              "start_sec": 3.455,
+              "end_sec": 3.795
             },
             {
               "word": "em",
-              "start_sec": 3.825,
-              "end_sec": 4.114
+              "start_sec": 4.115,
+              "end_sec": 4.513
             },
             {
               "word": "chia",
-              "start_sec": 4.084,
-              "end_sec": 4.294
+              "start_sec": 4.483,
+              "end_sec": 4.73
             },
             {
               "word": "đôi",
-              "start_sec": 4.264,
-              "end_sec": 4.432
+              "start_sec": 4.7,
+              "end_sec": 4.905
             },
             {
               "word": "gói",
-              "start_sec": 4.402,
-              "end_sec": 4.615
+              "start_sec": 4.875,
+              "end_sec": 5.165
             },
             {
               "word": "súp",
-              "start_sec": 4.585,
-              "end_sec": 4.875
+              "start_sec": 5.255,
+              "end_sec": 5.365
             },
             {
               "word": "cá",
-              "start_sec": 4.955,
-              "end_sec": 5.187
+              "start_sec": 5.475,
+              "end_sec": 5.74
             },
             {
               "word": "hồi",
-              "start_sec": 5.157,
-              "end_sec": 5.313
+              "start_sec": 5.71,
+              "end_sec": 5.896
             },
             {
               "word": "cho",
-              "start_sec": 5.283,
-              "end_sec": 5.535
+              "start_sec": 5.866,
+              "end_sec": 6.159
             },
             {
               "word": "anh!",
-              "start_sec": 5.505,
-              "end_sec": 5.735
+              "start_sec": 6.129,
+              "end_sec": 6.395
             }
           ]
         },
@@ -5667,11 +5777,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc04_sh18_start.png",
         "color_matched_mp4": "renders/ep02_sc04_sh18_trimmed.mp4",
-        "trim_start_sec": 1.41,
-        "actual_duration_sec": 6.09,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.81,
+        "actual_duration_sec": 6.77,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc04_sh18_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc04_sh18_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc04_sh18_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc04_sh18_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.6,
+        "mid_frame_mae": 6.75,
+        "late_frame_mae": 6.77,
+        "max_changed_pct": 1.42,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -5716,7 +5833,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.95,
@@ -5869,14 +5986,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -5884,103 +6001,103 @@
           "character_id": "char_xam_dai_ca",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc04_sh19_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 7.16,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Tao",
               "start_sec": 0.095,
-              "end_sec": 0.309
+              "end_sec": 0.312
             },
             {
               "word": "không",
-              "start_sec": 0.279,
-              "end_sec": 0.619
+              "start_sec": 0.282,
+              "end_sec": 0.62
             },
             {
               "word": "ăn",
-              "start_sec": 0.589,
-              "end_sec": 0.849
+              "start_sec": 0.59,
+              "end_sec": 0.848
             },
             {
               "word": "hối",
-              "start_sec": 0.819,
-              "end_sec": 1.009
+              "start_sec": 0.818,
+              "end_sec": 1.008
             },
             {
               "word": "lộ.",
-              "start_sec": 0.979,
+              "start_sec": 0.978,
               "end_sec": 1.155
             },
             {
               "word": "Mà",
               "start_sec": 2.095,
-              "end_sec": 2.322
+              "end_sec": 2.325
             },
             {
               "word": "cái",
-              "start_sec": 2.292,
-              "end_sec": 2.64
+              "start_sec": 2.295,
+              "end_sec": 2.643
             },
             {
               "word": "bình",
-              "start_sec": 2.61,
-              "end_sec": 2.927
+              "start_sec": 2.613,
+              "end_sec": 2.932
             },
             {
               "word": "rạn",
-              "start_sec": 2.897,
-              "end_sec": 3.157
+              "start_sec": 2.902,
+              "end_sec": 3.159
             },
             {
               "word": "đấy",
-              "start_sec": 3.127,
-              "end_sec": 3.355
+              "start_sec": 3.129,
+              "end_sec": 3.365
             },
             {
               "word": "không",
               "start_sec": 3.465,
-              "end_sec": 3.785
+              "end_sec": 3.79
             },
             {
               "word": "rỗng",
-              "start_sec": 3.755,
-              "end_sec": 4.029
+              "start_sec": 3.76,
+              "end_sec": 4.028
             },
             {
               "word": "đâu,",
-              "start_sec": 3.999,
+              "start_sec": 3.998,
               "end_sec": 4.225
             },
             {
               "word": "tuần",
               "start_sec": 4.665,
-              "end_sec": 4.976
+              "end_sec": 4.979
             },
             {
               "word": "nào",
-              "start_sec": 4.946,
-              "end_sec": 5.241
+              "start_sec": 4.949,
+              "end_sec": 5.244
             },
             {
               "word": "Bố",
-              "start_sec": 5.211,
-              "end_sec": 5.494
+              "start_sec": 5.214,
+              "end_sec": 5.497
             },
             {
               "word": "Còi",
-              "start_sec": 5.464,
-              "end_sec": 5.705
+              "start_sec": 5.467,
+              "end_sec": 5.714
             },
             {
               "word": "cũng",
-              "start_sec": 5.675,
-              "end_sec": 6.088
+              "start_sec": 5.684,
+              "end_sec": 6.087
             },
             {
               "word": "lén",
-              "start_sec": 6.058,
+              "start_sec": 6.057,
               "end_sec": 6.395
             },
             {
@@ -5997,9 +6114,16 @@
         "color_matched_mp4": "renders/ep02_sc04_sh19_trimmed.mp4",
         "trim_start_sec": 0.62,
         "actual_duration_sec": 7.38,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc04_sh19_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc04_sh19_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc04_sh19_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc04_sh19_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.39,
+        "mid_frame_mae": 5.44,
+        "late_frame_mae": 5.23,
+        "max_changed_pct": 0.44,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -6041,7 +6165,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           -0.32,
@@ -6194,14 +6318,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
+        "room_ambience_gain_db": -33.0,
         "pre_impact_silence_sec": 1.2,
-        "j_cut_lead_sec": 0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -6209,104 +6333,104 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc04_sh20_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 6.11,
+          "start_sec": 0.0,
+          "duration_sec": 6.55,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Nhét",
-              "start_sec": 0.185,
-              "end_sec": 0.375
+              "start_sec": 0.095,
+              "end_sec": 0.275
             },
             {
               "word": "giấy",
-              "start_sec": 0.475,
-              "end_sec": 0.708
+              "start_sec": 0.355,
+              "end_sec": 0.546
             },
             {
               "word": "lót",
-              "start_sec": 0.678,
-              "end_sec": 0.954
+              "start_sec": 0.516,
+              "end_sec": 0.758
             },
             {
               "word": "đáy",
-              "start_sec": 0.924,
-              "end_sec": 1.164
+              "start_sec": 0.728,
+              "end_sec": 0.931
             },
             {
               "word": "chứ",
-              "start_sec": 1.134,
-              "end_sec": 1.462
+              "start_sec": 0.901,
+              "end_sec": 1.2
             },
             {
               "word": "gì!",
-              "start_sec": 1.432,
-              "end_sec": 1.655
+              "start_sec": 1.17,
+              "end_sec": 1.365
             },
             {
               "word": "Tạm",
-              "start_sec": 2.515,
-              "end_sec": 2.718
+              "start_sec": 1.705,
+              "end_sec": 1.973
             },
             {
               "word": "biệt",
-              "start_sec": 2.688,
-              "end_sec": 2.885
+              "start_sec": 1.943,
+              "end_sec": 2.278
             },
             {
               "word": "củ",
-              "start_sec": 2.975,
-              "end_sec": 3.226
+              "start_sec": 2.248,
+              "end_sec": 2.533
             },
             {
               "word": "lạc",
-              "start_sec": 3.196,
-              "end_sec": 3.493
+              "start_sec": 2.503,
+              "end_sec": 2.722
             },
             {
               "word": "áo",
-              "start_sec": 3.463,
-              "end_sec": 3.673
+              "start_sec": 2.692,
+              "end_sec": 2.865
             },
             {
               "word": "len",
-              "start_sec": 3.643,
-              "end_sec": 3.914
+              "start_sec": 2.835,
+              "end_sec": 3.085
             },
             {
               "word": "nhé,",
-              "start_sec": 3.884,
-              "end_sec": 4.115
+              "start_sec": 3.055,
+              "end_sec": 3.275
             },
             {
               "word": "mai",
-              "start_sec": 4.495,
-              "end_sec": 4.664
+              "start_sec": 3.635,
+              "end_sec": 3.878
             },
             {
               "word": "lên",
-              "start_sec": 4.634,
-              "end_sec": 4.824
+              "start_sec": 3.848,
+              "end_sec": 4.176
             },
             {
               "word": "xe",
-              "start_sec": 4.794,
-              "end_sec": 5.059
+              "start_sec": 4.146,
+              "end_sec": 4.445
             },
             {
               "word": "khách",
-              "start_sec": 5.029,
-              "end_sec": 5.285
+              "start_sec": 4.545,
+              "end_sec": 4.916
             },
             {
               "word": "về",
-              "start_sec": 5.385,
-              "end_sec": 5.705
+              "start_sec": 4.886,
+              "end_sec": 5.185
             },
             {
               "word": "quê!",
-              "start_sec": 5.675,
-              "end_sec": 5.945
+              "start_sec": 5.865,
+              "end_sec": 6.325
             }
           ]
         },
@@ -6321,11 +6445,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc04_sh20_start.png",
         "color_matched_mp4": "renders/ep02_sc04_sh20_trimmed.mp4",
-        "trim_start_sec": 1.15,
-        "actual_duration_sec": 6.35,
-        "trim_end_sec": 0,
+        "trim_start_sec": 0.91,
+        "actual_duration_sec": 6.79,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc04_sh20_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc04_sh20_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc04_sh20_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc04_sh20_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.54,
+        "mid_frame_mae": 8.01,
+        "late_frame_mae": 7.19,
+        "max_changed_pct": 2.55,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "OTS_LOW",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -6384,7 +6515,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.08,
@@ -6423,14 +6554,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.22,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -6447,9 +6578,16 @@
         "keyframe_start_png": "renders/ep02_sc04_sh20b_start.png",
         "color_matched_mp4": "renders/ep02_sc04_sh20b_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc04_sh20b_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc04_sh20b_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc04_sh20b_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc04_sh20b_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 4.21,
+        "mid_frame_mae": 14.03,
+        "late_frame_mae": 16.15,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "anchor_chips": [
         "KF_ep02_sc04_sh19",
@@ -6478,7 +6616,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -6628,14 +6766,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -6652,9 +6790,16 @@
         "keyframe_start_png": "renders/ep02_sc05_sh21_start.png",
         "color_matched_mp4": "renders/ep02_sc05_sh21_trimmed.mp4",
         "actual_duration_sec": 2.5,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc05_sh21_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc05_sh21_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc05_sh21_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc05_sh21_raw.mp4",
+        "raw_duration_sec": 4.0,
+        "start_frame_mae": 3.93,
+        "mid_frame_mae": 4.44,
+        "late_frame_mae": 4.57,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "TWO_TIER_ENSEMBLE",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -6707,7 +6852,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -6746,14 +6891,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.22,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -6770,9 +6915,10 @@
         "keyframe_start_png": "renders/ep02_sc05_sh21b_start.png",
         "color_matched_mp4": null,
         "actual_duration_sec": 2.6,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc05_sh21b_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc05_sh21b_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc05_sh21b_end_guide.png",
+        "start_frame_mae": 0.0
       },
       "motion_still_preset": "top_down_slow_drift",
       "motion_still_duration_sec": 2.6,
@@ -6799,7 +6945,7 @@
       "room_zone": "set_living_night",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.95,
@@ -6878,14 +7024,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -6893,109 +7039,109 @@
           "character_id": "char_xam_dai_ca",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc05_sh22_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 6.37,
+          "start_sec": 0.0,
+          "duration_sec": 5.895,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Xong",
               "start_sec": 0.085,
-              "end_sec": 0.366
+              "end_sec": 0.392
             },
             {
               "word": "đời",
-              "start_sec": 0.336,
-              "end_sec": 0.514
+              "start_sec": 0.362,
+              "end_sec": 0.539
             },
             {
               "word": "mày",
-              "start_sec": 0.484,
-              "end_sec": 0.742
+              "start_sec": 0.509,
+              "end_sec": 0.784
             },
             {
               "word": "rồi",
-              "start_sec": 0.712,
-              "end_sec": 0.996
+              "start_sec": 0.754,
+              "end_sec": 1.029
             },
             {
               "word": "Mướp.",
-              "start_sec": 0.966,
-              "end_sec": 1.135
+              "start_sec": 0.999,
+              "end_sec": 1.185
             },
             {
               "word": "Mười",
-              "start_sec": 2.045,
-              "end_sec": 2.305
+              "start_sec": 1.935,
+              "end_sec": 2.169
             },
             {
               "word": "lăm",
-              "start_sec": 2.275,
-              "end_sec": 2.585
+              "start_sec": 2.139,
+              "end_sec": 2.479
             },
             {
               "word": "củ",
-              "start_sec": 2.695,
-              "end_sec": 2.945
+              "start_sec": 2.449,
+              "end_sec": 2.675
             },
             {
               "word": "quỹ",
-              "start_sec": 3.035,
-              "end_sec": 3.319
+              "start_sec": 2.755,
+              "end_sec": 3.003
             },
             {
               "word": "đen",
-              "start_sec": 3.289,
-              "end_sec": 3.525
+              "start_sec": 2.973,
+              "end_sec": 3.195
             },
             {
               "word": "Bố",
-              "start_sec": 3.775,
-              "end_sec": 4.009
+              "start_sec": 3.165,
+              "end_sec": 3.435
             },
             {
               "word": "Còi",
-              "start_sec": 3.979,
-              "end_sec": 4.148
+              "start_sec": 3.405,
+              "end_sec": 3.565
             },
             {
               "word": "nhịn",
-              "start_sec": 4.118,
-              "end_sec": 4.38
+              "start_sec": 3.535,
+              "end_sec": 3.868
             },
             {
               "word": "ăn",
-              "start_sec": 4.35,
-              "end_sec": 4.655
+              "start_sec": 3.838,
+              "end_sec": 4.137
             },
             {
               "word": "sáng",
-              "start_sec": 4.735,
-              "end_sec": 5.024
+              "start_sec": 4.107,
+              "end_sec": 4.418
             },
             {
               "word": "hai",
-              "start_sec": 4.994,
-              "end_sec": 5.294
+              "start_sec": 4.388,
+              "end_sec": 4.621
             },
             {
               "word": "năm",
-              "start_sec": 5.264,
-              "end_sec": 5.604
+              "start_sec": 4.591,
+              "end_sec": 4.869
             },
             {
               "word": "giấu",
-              "start_sec": 5.574,
-              "end_sec": 5.819
+              "start_sec": 4.839,
+              "end_sec": 5.058
             },
             {
               "word": "vợ",
-              "start_sec": 5.789,
-              "end_sec": 5.955
+              "start_sec": 5.028,
+              "end_sec": 5.193
             },
             {
               "word": "đấy.",
-              "start_sec": 5.925,
-              "end_sec": 6.175
+              "start_sec": 5.163,
+              "end_sec": 5.395
             }
           ]
         },
@@ -7004,11 +7150,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc05_sh22_start.png",
         "color_matched_mp4": "renders/ep02_sc05_sh22_trimmed.mp4",
-        "trim_start_sec": 1.21,
-        "actual_duration_sec": 6.61,
-        "trim_end_sec": 0,
+        "trim_start_sec": 1.42,
+        "actual_duration_sec": 6.135,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc05_sh22_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc05_sh22_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc05_sh22_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc05_sh22_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.18,
+        "mid_frame_mae": 5.58,
+        "late_frame_mae": 5.13,
+        "max_changed_pct": 0.61,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "HIGH_ANGLE_PERCH",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -7051,7 +7204,7 @@
       "room_zone": "set_living_night_door_crack",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0.15,
@@ -7203,14 +7356,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
+        "room_ambience_gain_db": -33.0,
         "pre_impact_silence_sec": 1.2,
-        "j_cut_lead_sec": 0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -7218,7 +7371,7 @@
           "character_id": "char_cau_vang",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc05_sh23_vocal.mp3",
-          "start_sec": 0,
+          "start_sec": 0.0,
           "duration_sec": 5.82,
           "target_lufs": -14.5,
           "word_timings": [
@@ -7230,96 +7383,96 @@
             {
               "word": "Sao",
               "start_sec": 1.015,
-              "end_sec": 1.245
+              "end_sec": 1.21
             },
             {
               "word": "người",
-              "start_sec": 1.215,
-              "end_sec": 1.474
+              "start_sec": 1.18,
+              "end_sec": 1.348
             },
             {
               "word": "thành",
-              "start_sec": 1.444,
-              "end_sec": 1.761
+              "start_sec": 1.318,
+              "end_sec": 1.693
             },
             {
               "word": "phố",
-              "start_sec": 1.731,
-              "end_sec": 1.979
+              "start_sec": 1.663,
+              "end_sec": 1.811
             },
             {
               "word": "không",
-              "start_sec": 1.949,
-              "end_sec": 2.255
+              "start_sec": 1.781,
+              "end_sec": 2.018
             },
             {
               "word": "cất",
-              "start_sec": 2.345,
-              "end_sec": 2.531
+              "start_sec": 1.988,
+              "end_sec": 2.255
             },
             {
               "word": "tiền",
-              "start_sec": 2.501,
-              "end_sec": 2.812
+              "start_sec": 2.345,
+              "end_sec": 2.627
             },
             {
               "word": "vào",
-              "start_sec": 2.782,
-              "end_sec": 2.954
+              "start_sec": 2.597,
+              "end_sec": 2.902
             },
             {
               "word": "tủ",
-              "start_sec": 2.924,
+              "start_sec": 2.872,
               "end_sec": 3.105
             },
             {
               "word": "mà",
-              "start_sec": 3.575,
-              "end_sec": 3.801
+              "start_sec": 3.565,
+              "end_sec": 3.772
             },
             {
               "word": "đem",
-              "start_sec": 3.771,
-              "end_sec": 4.018
+              "start_sec": 3.742,
+              "end_sec": 3.917
             },
             {
               "word": "trồng",
-              "start_sec": 3.988,
-              "end_sec": 4.221
+              "start_sec": 3.887,
+              "end_sec": 4.131
             },
             {
               "word": "cả",
-              "start_sec": 4.191,
-              "end_sec": 4.503
+              "start_sec": 4.101,
+              "end_sec": 4.328
             },
             {
               "word": "xấp",
-              "start_sec": 4.473,
-              "end_sec": 4.764
+              "start_sec": 4.298,
+              "end_sec": 4.555
             },
             {
               "word": "trong",
-              "start_sec": 4.734,
-              "end_sec": 4.936
+              "start_sec": 4.635,
+              "end_sec": 4.881
             },
             {
               "word": "lọ",
-              "start_sec": 4.906,
-              "end_sec": 5.137
+              "start_sec": 4.851,
+              "end_sec": 5.103
             },
             {
               "word": "hoa",
-              "start_sec": 5.107,
-              "end_sec": 5.275
+              "start_sec": 5.073,
+              "end_sec": 5.241
             },
             {
               "word": "thế",
-              "start_sec": 5.245,
-              "end_sec": 5.522
+              "start_sec": 5.211,
+              "end_sec": 5.508
             },
             {
               "word": "bác?!",
-              "start_sec": 5.492,
+              "start_sec": 5.478,
               "end_sec": 5.675
             }
           ]
@@ -7337,9 +7490,16 @@
         "color_matched_mp4": "renders/ep02_sc05_sh23_trimmed.mp4",
         "trim_start_sec": 0.32,
         "actual_duration_sec": 6.06,
-        "trim_end_sec": 0,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc05_sh23_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc05_sh23_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc05_sh23_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc05_sh23_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.08,
+        "mid_frame_mae": 6.16,
+        "late_frame_mae": 5.77,
+        "max_changed_pct": 1.19,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "DOORWAY_BACKLIT",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",
@@ -7381,7 +7541,7 @@
       "room_zone": "set_living_night_door_crack",
       "room_anchor_id": "SET_LIVING",
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -7533,14 +7693,14 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -33,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
         "music_bed": {
           "track_id": "bgm_tension",
           "file": "bgm_tension.wav",
           "base_gain_db": -19.5,
-          "speech_duck_db": -23,
+          "speech_duck_db": -23.0,
           "hard_stop_at_sec": null,
           "resume_at_sec": null
         },
@@ -7548,94 +7708,94 @@
           "character_id": "char_muop_cam",
           "provider_used": "doi-thuong-flow-native-rvc40k-locked",
           "file": "audio_tts/ep02_sc05_sh24_vocal.mp3",
-          "start_sec": 0,
-          "duration_sec": 4.61,
+          "start_sec": 0.0,
+          "duration_sec": 4.83,
           "target_lufs": -14.5,
           "word_timings": [
             {
               "word": "Cửa",
-              "start_sec": 0.095,
-              "end_sec": 0.388
+              "start_sec": 0.085,
+              "end_sec": 0.364
             },
             {
               "word": "phòng",
-              "start_sec": 0.358,
-              "end_sec": 0.657
+              "start_sec": 0.334,
+              "end_sec": 0.612
             },
             {
               "word": "ngủ",
-              "start_sec": 0.627,
-              "end_sec": 0.926
+              "start_sec": 0.582,
+              "end_sec": 0.848
             },
             {
               "word": "mở",
-              "start_sec": 0.896,
-              "end_sec": 1.164
+              "start_sec": 0.818,
+              "end_sec": 1.084
             },
             {
               "word": "rồi...",
-              "start_sec": 1.134,
-              "end_sec": 1.385
+              "start_sec": 1.054,
+              "end_sec": 1.295
             },
             {
               "word": "Quả",
-              "start_sec": 1.815,
-              "end_sec": 2.035
+              "start_sec": 2.105,
+              "end_sec": 2.318
             },
             {
               "word": "này",
-              "start_sec": 2.005,
-              "end_sec": 2.25
+              "start_sec": 2.288,
+              "end_sec": 2.52
             },
             {
               "word": "anh",
-              "start_sec": 2.22,
-              "end_sec": 2.457
+              "start_sec": 2.49,
+              "end_sec": 2.725
             },
             {
               "word": "em",
-              "start_sec": 2.427,
-              "end_sec": 2.688
+              "start_sec": 2.695,
+              "end_sec": 2.929
             },
             {
               "word": "mình",
-              "start_sec": 2.658,
-              "end_sec": 2.948
+              "start_sec": 2.899,
+              "end_sec": 3.173
             },
             {
               "word": "vào",
-              "start_sec": 2.918,
-              "end_sec": 3.174
+              "start_sec": 3.143,
+              "end_sec": 3.371
             },
             {
               "word": "nồi",
-              "start_sec": 3.144,
-              "end_sec": 3.441
+              "start_sec": 3.341,
+              "end_sec": 3.689
             },
             {
               "word": "giả",
-              "start_sec": 3.411,
-              "end_sec": 3.682
+              "start_sec": 3.659,
+              "end_sec": 3.933
             },
             {
               "word": "cầy",
-              "start_sec": 3.652,
-              "end_sec": 3.921
+              "start_sec": 3.903,
+              "end_sec": 4.156
             },
             {
               "word": "hết",
-              "start_sec": 3.891,
-              "end_sec": 4.109
+              "start_sec": 4.126,
+              "end_sec": 4.349
             },
             {
               "word": "Vàng",
-              "start_sec": 4.079,
-              "end_sec": 4.258
+              "start_sec": 4.319,
+              "end_sec": 4.503
             },
             {
               "word": "ơi!",
-              "start_sec": 4.228,
-              "end_sec": 4.435
+              "start_sec": 4.473,
+              "end_sec": 4.665
             }
           ]
         },
@@ -7650,11 +7810,18 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep02_sc05_sh24_start.png",
         "color_matched_mp4": "renders/ep02_sc05_sh24_trimmed.mp4",
-        "trim_start_sec": 1.25,
-        "actual_duration_sec": 5.01,
-        "trim_end_sec": 0,
+        "trim_start_sec": 1.47,
+        "actual_duration_sec": 5.23,
+        "trim_end_sec": 0.0,
         "guide_start_png": "guides_3d/ep02_sc05_sh24_start_guide.png",
-        "guide_end_png": "guides_3d/ep02_sc05_sh24_end_guide.png"
+        "guide_end_png": "guides_3d/ep02_sc05_sh24_end_guide.png",
+        "raw_video_mp4": "renders/ep02_sc05_sh24_raw.mp4",
+        "raw_duration_sec": 8.0,
+        "start_frame_mae": 4.36,
+        "mid_frame_mae": 12.0,
+        "late_frame_mae": 11.42,
+        "max_changed_pct": 10.19,
+        "new_white_green_px": 0
       },
       "camera_shot_type": "DOORWAY_BACKLIT",
       "color_script_lighting": "ACT_MIDNIGHT_GOBO",

@@ -2,37 +2,37 @@
   "series_slug": "dai-chien-chung-cu",
   "episode_id": "ep02a_an_nhan_gam_ghe_cuu_quy_den",
   "mode": "master",
-  "timestamp": "2026-12-15T10:01:09.493362+00:00",
+  "timestamp": "2026-12-19T12:32:20.984644+00:00",
   "master_qc": {
     "pass": true,
     "masters": {
       "episode_master_9x16.mp4": {
-        "size_mb": 64.31,
+        "size_mb": 94.3,
         "resolution": "1080x1920",
-        "duration_sec": 107.07,
+        "duration_sec": 123.5,
         "yuv420p_clean": true,
         "bt709": true,
-        "laplacian_sharpness_mean": 413.2,
-        "integrated_lufs": -14.2,
-        "true_peak_dbtp": -2.2,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 4838 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+        "laplacian_sharpness_mean": 393.4,
+        "integrated_lufs": -14.3,
+        "true_peak_dbtp": -1.4,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 6205 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
         "freeze_segments_ge_2_8s": [],
         "raw_omni_rgb_delta": {
-          "R": 1.07,
-          "G": 0.0,
-          "B": 1.14
+          "R": 1.21,
+          "G": 0.12,
+          "B": 1.35
         }
       },
       "episode_master_16x9.mp4": {
-        "size_mb": 34.73,
+        "size_mb": 49.73,
         "resolution": "1920x1080",
-        "duration_sec": 107.07,
+        "duration_sec": 123.5,
         "yuv420p_clean": true,
         "bt709": true,
-        "laplacian_sharpness_mean": 832.6,
-        "integrated_lufs": -14.2,
-        "true_peak_dbtp": -2.2,
-        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2521 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+        "laplacian_sharpness_mean": 866.2,
+        "integrated_lufs": -14.3,
+        "true_peak_dbtp": -1.4,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 3178 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
       }
     },
     "errors": []

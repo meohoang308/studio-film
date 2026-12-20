@@ -1,360 +1,41 @@
 {
   "series_slug": "dai-chien-chung-cu",
   "episode_id": "ep01b_muu_hen_no_quy_den_15cu",
-  "mode": "vocal",
-  "timestamp": "2026-12-18T02:18:56.517568+00:00",
-  "vocal_qc": {
-    "passed": 16,
-    "total": 16,
-    "failed_shots": [],
-    "shots": [
-      {
-        "shot_id": "ep02_sc01_sh01",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc01_sh01_vocal.mp3",
-          "f0_hz": 195.1,
-          "cos_ref": 0.907,
-          "cos_ep_med": 0.984,
-          "f0_ratio": 1.2,
-          "silence_ratio": 0.183,
-          "active_speech_sec": 5.7,
-          "asr_engine": null,
-          "asr_text": "Ôi mẹ ơi! Gián chung cư biết bay thật. Kiếu thái từ lũ với con xe nơi!",
-          "word_overlap": 0.73
+  "mode": "master",
+  "timestamp": "2026-12-19T02:05:52.151740+00:00",
+  "master_qc": {
+    "pass": true,
+    "masters": {
+      "episode_master_9x16.mp4": {
+        "size_mb": 119.03,
+        "resolution": "1080x1920",
+        "duration_sec": 132.07,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 902.4,
+        "integrated_lufs": -14.1,
+        "true_peak_dbtp": -2.3,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 7362 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+        "freeze_segments_ge_2_8s": [],
+        "raw_omni_rgb_delta": {
+          "R": 3.07,
+          "G": 0.36,
+          "B": 2.52
         }
       },
-      {
-        "shot_id": "ep02_sc01_sh02",
-        "speaker": "ME_VUONG",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "ME_VUONG",
-          "source": "ep02_sc01_sh02_vocal.mp3",
-          "f0_hz": 210.5,
-          "cos_ref": 0.961,
-          "cos_ep_med": 0.998,
-          "f0_ratio": 1.0,
-          "silence_ratio": 0.162,
-          "active_speech_sec": 3.94,
-          "asr_engine": null,
-          "asr_text": "Trời ơi, mớp cam. Sợ rán nhảy lên cao tung quả đầu củ tỏi của tao hả?",
-          "word_overlap": 0.82
-        }
-      },
-      {
-        "shot_id": "ep02_sc01_sh05",
-        "speaker": "CAU_VANG",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "CAU_VANG",
-          "source": "ep02_sc01_sh05_vocal.mp3",
-          "f0_hz": 175.8,
-          "cos_ref": 0.971,
-          "cos_ep_med": 0.992,
-          "f0_ratio": 0.98,
-          "silence_ratio": 0.133,
-          "active_speech_sec": 5.76,
-          "vocal_snr_db": 10.67,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Báo cáo hai bà chủ, chóng mượn tạm rép tổ ông chốt gọn quân địch ở góc tổ rồi ạ.",
-          "word_overlap": 0.8,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc02_sh06",
-        "speaker": "ME_VUONG",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "ME_VUONG",
-          "source": "ep02_sc02_sh06_vocal.mp3",
-          "f0_hz": 210.5,
-          "cos_ref": 0.951,
-          "cos_ep_med": 0.998,
-          "f0_ratio": 1.0,
-          "silence_ratio": 0.13,
-          "active_speech_sec": 5.22,
-          "asr_engine": null,
-          "asr_text": "Duyệt luôn mẹ ơi! Tối nay vàng nằm đệm lông cư, còn mướp ra thảm gai nhịn xúc thưởng.",
-          "word_overlap": 0.89
-        }
-      },
-      {
-        "shot_id": "ep02_sc02_sh07",
-        "speaker": "XAM_DAI_CA",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "XAM_DAI_CA",
-          "source": "ep02_sc02_sh07_vocal.mp3",
-          "f0_hz": 150.9,
-          "cos_ref": 0.985,
-          "cos_ep_med": 0.997,
-          "f0_ratio": 0.98,
-          "silence_ratio": 0.156,
-          "active_speech_sec": 4.59,
-          "vocal_snr_db": 10.69,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Chúc mừng Thợ San Châu Âu, pha giúp gầm bản ôm chân mẹ 10 điểm tròn.",
-          "word_overlap": 0.75,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc03_sh08",
-        "speaker": "BO_COI",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "BO_COI",
-          "source": "ep02_sc03_sh08_vocal.mp3",
-          "f0_hz": 207.8,
-          "cos_ref": 0.924,
-          "silence_ratio": 0.241,
-          "active_speech_sec": 4.24,
-          "vocal_snr_db": 10.69,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Mày quá, bình vẫn nguyên. Góp thêm 5 củ nữa là đủ ghế mắt xa rồi.",
-          "word_overlap": 0.81,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc03_sh10",
-        "speaker": "CAU_VANG",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "CAU_VANG",
-          "source": "ep02_sc03_sh10_vocal.mp3",
-          "f0_hz": 179.8,
-          "cos_ref": 0.987,
-          "cos_ep_med": 0.992,
-          "f0_ratio": 1.0,
-          "silence_ratio": 0.089,
-          "active_speech_sec": 4.52,
-          "vocal_snr_db": 10.68,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Đệm trên phố em hệt đúng rơm nếp mới phơi nắng ở sân quê mình.",
-          "word_overlap": 0.87,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc03_sh13",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc03_sh13_vocal.mp3",
-          "f0_hz": 158.4,
-          "cos_ref": 0.948,
-          "cos_ep_med": 0.968,
-          "f0_ratio": 0.98,
-          "silence_ratio": 0.107,
-          "active_speech_sec": 6.07,
-          "vocal_snr_db": 10.68,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Đệm em mất, suốt cá hồi cũng bay. Không nghĩ kế tiện nó về quê thì đời thái tử tàn.",
-          "word_overlap": 0.85,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc03_sh16",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc03_sh16_vocal.mp3",
-          "f0_hz": 156.9,
-          "cos_ref": 0.942,
-          "cos_ep_med": 0.995,
-          "f0_ratio": 0.97,
-          "silence_ratio": 0.119,
-          "active_speech_sec": 5.85,
-          "vocal_snr_db": 10.67,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Mẹ vuông cưng nhất cái bình cổ trên kệ. Nó mà vỡ ngay cạnh món thằng vàng thì xong phim.",
-          "word_overlap": 0.95,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc04_sh17",
-        "speaker": "XAM_DAI_CA",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "XAM_DAI_CA",
-          "source": "ep02_sc04_sh17_vocal.mp3",
-          "f0_hz": 148.1,
-          "cos_ref": 0.983,
-          "cos_ep_med": 0.989,
-          "f0_ratio": 0.96,
-          "silence_ratio": 0.18,
-          "active_speech_sec": 5.05,
-          "vocal_snr_db": 10.69,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Đứng lại ngay mướp. Hai giờ sáng, mày thở phi phò, leo lên kệ TV, định phá gì đấy?",
-          "word_overlap": 0.89,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc04_sh18",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc04_sh18_vocal.mp3",
-          "f0_hz": 170.2,
-          "cos_ref": 0.923,
-          "cos_ep_med": 0.996,
-          "f0_ratio": 1.05,
-          "silence_ratio": 0.194,
-          "active_speech_sec": 4.77,
-          "vocal_snr_db": 10.67,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Anh xám làm ngờ 5 phút đi. Mai nó về quê, em chia đôi gói suốt cá hội cho anh.",
-          "word_overlap": 0.79,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc04_sh19",
-        "speaker": "XAM_DAI_CA",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "XAM_DAI_CA",
-          "source": "ep02_sc04_sh19_vocal.mp3",
-          "f0_hz": 158.4,
-          "cos_ref": 0.976,
-          "cos_ep_med": 0.998,
-          "f0_ratio": 1.02,
-          "silence_ratio": 0.19,
-          "active_speech_sec": 5.78,
-          "vocal_snr_db": 10.68,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Tao không ăn hối lộ, mà cái bình dạng đấy không rõng đâu, tuần nào bố còi cũng lén nhét.",
-          "word_overlap": 0.89,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc04_sh20",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc04_sh20_vocal.mp3",
-          "f0_hz": 164.9,
-          "cos_ref": 0.931,
-          "cos_ep_med": 0.975,
-          "f0_ratio": 1.02,
-          "silence_ratio": 0.064,
-          "active_speech_sec": 5.67,
-          "vocal_snr_db": 10.61,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Nhét giấy lót lái chứ gì? Tạm biệt củ lạc áo len nhé! Mai lên xe khách về quê.",
-          "word_overlap": 0.95,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc05_sh22",
-        "speaker": "XAM_DAI_CA",
-        "pass": true,
-        "errors": [],
-        "warnings": [
-          "[04d-VOICE-ASR-WARN] Word overlap below target (overlap=0.70 < 0.72, got='Xong đời mai rồi mướp. Mười lăm cổ quỷ đen bố còi ')"
-        ],
-        "metrics": {
-          "speaker": "XAM_DAI_CA",
-          "source": "ep02_sc05_sh22_vocal.mp3",
-          "f0_hz": 158.4,
-          "cos_ref": 0.978,
-          "cos_ep_med": 0.998,
-          "f0_ratio": 1.02,
-          "silence_ratio": 0.142,
-          "active_speech_sec": 5.46,
-          "vocal_snr_db": 10.68,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Xong đời mai rồi mướp. Mười lăm cổ quỷ đen bố còi nhịt ăn sáng hai năm dấu vỡ đấy.",
-          "word_overlap": 0.7,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc05_sh23",
-        "speaker": "CAU_VANG",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "CAU_VANG",
-          "source": "ep02_sc05_sh23_vocal.mp3",
-          "f0_hz": 181.8,
-          "cos_ref": 0.974,
-          "cos_ep_med": 0.989,
-          "f0_ratio": 1.01,
-          "silence_ratio": 0.163,
-          "active_speech_sec": 4.85,
-          "vocal_snr_db": 10.67,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Hả? Xong người thành phố không cấp tiền vào tủ, mà đem chồng cả sắp trong lọ hoa thế bác?",
-          "word_overlap": 0.8,
-          "len_ratio": 1.0
-        }
-      },
-      {
-        "shot_id": "ep02_sc05_sh24",
-        "speaker": "MUOP_CAM",
-        "pass": true,
-        "errors": [],
-        "warnings": [],
-        "metrics": {
-          "speaker": "MUOP_CAM",
-          "source": "ep02_sc05_sh24_vocal.mp3",
-          "f0_hz": 160.0,
-          "cos_ref": 0.901,
-          "cos_ep_med": 0.981,
-          "f0_ratio": 0.98,
-          "silence_ratio": 0.093,
-          "active_speech_sec": 4.13,
-          "vocal_snr_db": 10.32,
-          "asr_engine": "faster-whisper-small",
-          "asr_text": "Cựa phong mù mở rồi. Quả này anh em mình vào nồi giả cầy hết vàng ơi.",
-          "word_overlap": 0.82,
-          "len_ratio": 1.0
-        }
+      "episode_master_16x9.mp4": {
+        "size_mb": 61.09,
+        "resolution": "1920x1080",
+        "duration_sec": 132.07,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 2215.5,
+        "integrated_lufs": -14.1,
+        "true_peak_dbtp": -2.3,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 3682 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
       }
-    ]
+    },
+    "errors": []
   },
   "failed_shots": []
 }
