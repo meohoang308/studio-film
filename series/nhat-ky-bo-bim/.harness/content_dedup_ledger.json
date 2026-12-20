@@ -1,0 +1,408 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "rules": {
+    "archetype_cooldown_episodes": 3,
+    "hero_prop_cooldown_episodes": 5,
+    "payoff_gesture_cooldown_episodes": 4,
+    "max_dialogue_caption_jaccard": 0.28,
+    "max_consecutive_same_room_lighting": 2
+  },
+  "episodes": [
+    {
+      "episode_id": "ep01_dong_pham_phan_boi_2h_sang",
+      "title_vi": "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
+      "viral_archetype": "accomplice_betrayal",
+      "hero_prop_tag": "instant_noodle_rice_cracker",
+      "payoff_gesture_tag": "drop_cracker_point_finger_snitch",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:night",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh"
+      ],
+      "dialogue_lines": [
+        "Suỵt... ăn đi, cấm mách mẹ.",
+        "Ơ... con đòi ăn mà em!"
+      ],
+      "social_caption_vi": "Giao con cho bố trông đêm và cái kết bị bán đứng trong 1 nốt nhạc 😭"
+    },
+    {
+      "episode_id": "ep02_ba_cu_non_bat_qua_tang_bo",
+      "title_vi": "Bà Cụ Non 4 Tuổi Bắt Quả Tang Bố Ăn Ké Và Cái Gật Đầu Của Bé Đậu",
+      "viral_archetype": "sister_mini_mom_lecture",
+      "hero_prop_tag": "baby_yogurt_cup_highchair_spoon",
+      "payoff_gesture_tag": "baby_double_nod_slides_yogurt_to_sister",
+      "room_lighting_key": "SET_KITCHEN_HIGHCHAIR:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Bố lại ăn ké của em à?",
+        "Bố thử xem lạnh quá không thôi!"
+      ],
+      "social_caption_vi": "Bố lén ăn ké sữa chua của em và màn phối hợp bắt bài cực gắt của hai chị em 😂🍼"
+    },
+    {
+      "episode_id": "ep03_nuoc_mat_ca_sau_tat_trong_1_giay",
+      "title_vi": "Nước Mắt Cá Sấu Tắt Phụt Trong 0.2 Giây",
+      "viral_archetype": "fake_cry_instant_switch",
+      "hero_prop_tag": "tv_remote_crib_rail",
+      "payoff_gesture_tag": "fake_cry_instant_two_teeth_grin_grab",
+      "room_lighting_key": "SET_BEDROOM_CRIB:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh"
+      ],
+      "dialogue_lines": [
+        "Nín đi, gấu bông đây mà!",
+        "Thôi bố chịu thua ông tướng."
+      ],
+      "social_caption_vi": "Đang mếu máo ăn vạ mà thấy đúng vật báu cái tắt phụt trong 0.2 giây 😂"
+    },
+    {
+      "episode_id": "ep04_tieu_chuan_kep_cua_ba_noi",
+      "title_vi": "Tiêu Chuẩn Kép Của Bà Khi Cháu Cưng Làm Đổ",
+      "viral_archetype": "grandma_double_standard",
+      "hero_prop_tag": "plastic_snack_bowl_puffs",
+      "payoff_gesture_tag": "baby_flips_bowl_grandma_claps_dad_frozen",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_ba_mai",
+        "char_be_dau",
+        "char_bo_minh"
+      ],
+      "dialogue_lines": [
+        "Lớn tướng rồi còn đánh rơi!",
+        "Úi giời, cháu bà khỏe tay thế!"
+      ],
+      "social_caption_vi": "Bố làm rơi một viên bị mắng, cháu cưng đổ nguyên bát lại được vỗ tay 🤣"
+    },
+    {
+      "episode_id": "ep05_goi_bo_khong_thua_nghe_tieng_boc_banh",
+      "title_vi": "Gọi Bố Mười Lần Điếc Đặc, Nghe Tiếng Túi Bánh Quay Đầu Tia Chớp",
+      "viral_archetype": "selective_keyword_hearing",
+      "hero_prop_tag": "crinkly_snack_pouch_wrapper",
+      "payoff_gesture_tag": "ignore_dad_180_laser_snap_to_snack_bag",
+      "room_lighting_key": "SET_KITCHEN_HIGHCHAIR:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Đậu ơi, gọi tiếng bố xem nào!",
+        "Ai ăn bánh dâu thì quay lại."
+      ],
+      "social_caption_vi": "Gọi bố mười câu điếc đặc mà nghe tiếng sột soạt túi bánh quay đầu tia chớp 😭"
+    },
+    {
+      "episode_id": "ep06_cun_mochi_cam_chiu_lam_goi_om",
+      "title_vi": "Phận Làm Boss Từ Ngày Nhà Có Em Bé 9 Tháng",
+      "viral_archetype": "pet_babysitter_sacrifice",
+      "hero_prop_tag": "plush_squeaky_bone_toy",
+      "payoff_gesture_tag": "baby_rests_cheek_on_pomeranian_dog_sighs",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_cun_mochi",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Mochi toang rồi, khách quý tới kìa!",
+        "Nằm im chịu trận luôn mới thương!"
+      ],
+      "social_caption_vi": "Từ ngày có em bé chín tháng là cún cưng kiêm luôn chức gối bông chịu trận 🐶"
+    },
+    {
+      "episode_id": "ep07_hai_bo_con_ngu_gat_dong_bo_100",
+      "title_vi": "Gen Di Truyền Không Trượt Phát Nào Khi Hai Bố Con Cùng Sập Nguồn",
+      "viral_archetype": "copycat_dad_nap_sync",
+      "hero_prop_tag": "open_picture_storybook",
+      "payoff_gesture_tag": "synchronized_mirror_pose_roll_over",
+      "room_lighting_key": "SET_BEDROOM_CRIB:night",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Bảo vào đọc truyện ru con ngủ...",
+        "Sao giống nhau từng milimet thế hả?"
+      ],
+      "social_caption_vi": "Nhờ chồng vào ru con ngủ rồi mở cửa thấy bản sao y đúc từng milimet 🌙"
+    },
+    {
+      "episode_id": "ep08_tiem_lam_dep_bat_dac_di_cua_chi_kem",
+      "title_vi": "Khi Giao Bố Đẹp Trai Cho Hai Chị Em Mở Tiệm Làm Tóc",
+      "viral_archetype": "dad_makeup_salon_victim",
+      "hero_prop_tag": "pastel_flower_hairclips_comb",
+      "payoff_gesture_tag": "baby_sticks_extra_clip_on_dad_nose_giggles",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Khách ngồi im để thợ kẹp nốt!",
+        "Em xem thợ phụ dán gì kìa!"
+      ],
+      "social_caption_vi": "Giao bố đẹp trai cho hai chị em mở salon tóc tại gia hết đường cứu 🎀"
+    },
+    {
+      "episode_id": "ep09_lan_dau_nem_cam_chua_rung_minh",
+      "title_vi": "Biểu Cảm Rùng Mình Kinh Điển Khi Lần Đầu Nếm Miếng Quýt Chua",
+      "viral_archetype": "taste_test_shudder_repeat",
+      "hero_prop_tag": "fresh_tangerine_orange_wedge",
+      "payoff_gesture_tag": "full_body_sour_squint_then_demand_more",
+      "room_lighting_key": "SET_KITCHEN_HIGHCHAIR:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Thử tí quýt ngọt xem sao nhé!",
+        "Chua thế thôi cất đi cho con."
+      ],
+      "social_caption_vi": "Nếm miếng quýt chua rùng cả mình nhưng cất đi lại nhào tới đòi thêm 🍊"
+    },
+    {
+      "episode_id": "ep10_phi_vu_trom_banh_cua_hai_chi_em",
+      "title_vi": "Phi Vụ Đột Kích Hộp Bánh Khi Bố Ngủ Quên Trên Sofa",
+      "viral_archetype": "sister_secret_ally_heist",
+      "hero_prop_tag": "tin_cookie_jar_lid",
+      "payoff_gesture_tag": "sister_blames_baby_baby_shakes_head_no",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:night",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Suỵt, Đậu canh chừng giúp chị nhé!",
+        "Con mở nắp hộ em thôi ạ!"
+      ],
+      "social_caption_vi": "Đợi bố ngủ gật hai chị em rủ nhau khui hộp bánh rồi đổ hết tại em 🍪"
+    },
+    {
+      "episode_id": "ep11_meo_trong_con_luoi_bieng_bi_boc_me",
+      "title_vi": "Mẹo Trông Con Rảnh Tay Của Bố Sập Tiệm Sau Ba Giây",
+      "viral_archetype": "lazy_dad_hack_backfire",
+      "hero_prop_tag": "striped_hand_sock_decoy",
+      "payoff_gesture_tag": "baby_pulls_off_sock_glares_at_lazy_dad",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_cun_mochi"
+      ],
+      "dialogue_lines": [
+        "Trông kiểu này nhàn tênh luôn ấy!",
+        "Ú òa, rối tất nhảy múa đây!"
+      ],
+      "social_caption_vi": "Phát minh mẹo đeo rối tất trông con rảnh tay bị bóc mẽ sau ba giây 🧦"
+    },
+    {
+      "episode_id": "ep12_thu_thach_gia_vo_di_vang_cua_me",
+      "title_vi": "Thử Thách Giả Vờ Đi Vắng Và Nụ Cười Tan Chảy Khi Thấy Mẹ Ló Đầu",
+      "viral_archetype": "mom_fake_leave_test",
+      "hero_prop_tag": "woven_tote_handbag_doorway",
+      "payoff_gesture_tag": "pouty_lip_to_instant_sunshine_arm_reach_for_mom",
+      "room_lighting_key": "SET_BEDROOM_CRIB:day",
+      "cast_ids": [
+        "char_ba_mai",
+        "char_be_dau",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Ở nhà ngoan với bà, mẹ đi nhé!",
+        "Mẹ Linh nấp ngay sau cửa kìa!"
+      ],
+      "social_caption_vi": "Mẹ giả vờ xách túi đi vắng thử lòng và nụ cười tan chảy khi mẹ ló đầu ❤️"
+    },
+    {
+      "episode_id": "ep13_bo_ngao_2h_sang_ru_nham_goi",
+      "title_vi": "Bố Buồn Ngủ Ôm Nhầm Gối Ru Ngủ Còn Con Ngồi Trong Cũi Nhìn",
+      "viral_archetype": "midnight_autopilot_pillow_rock",
+      "hero_prop_tag": "folded_cream_throw_pillow_swaddle",
+      "payoff_gesture_tag": "baby_waves_from_crib_dad_drops_pillow_laughing",
+      "room_lighting_key": "SET_BEDROOM_CRIB:night",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Ngủ ngoan nào, bố thương.",
+        "Anh ru cái gối đấy à?"
+      ],
+      "social_caption_vi": "Bố buồn ngủ ríu mắt ôm gối vỗ về còn con ngồi trong cũi xem kịch 😂🌙"
+    },
+    {
+      "episode_id": "ep14_thu_thach_guong_soi_ban_than",
+      "title_vi": "Lần Đầu Soi Gương Bé Đậu Chia Bánh Cho 'Bạn Hàng Xóm'",
+      "viral_archetype": "mirror_twin_discovery",
+      "hero_prop_tag": "wooden_framed_floor_play_mirror",
+      "payoff_gesture_tag": "baby_offers_cracker_to_mirror_peeks_behind_with_dog",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_cun_mochi",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Đậu nhìn xem bạn nào kìa!",
+        "Bạn ấy cười giống Đậu chưa!"
+      ],
+      "social_caption_vi": "Lần đầu soi gương tưởng gặp bạn mới, Bé Đậu nhiệt tình đút bánh luôn 🪞🍪"
+    },
+    {
+      "episode_id": "ep15_camera_bat_qua_tang_bo_an_vung_banh_gao",
+      "title_vi": "Camera Phòng Bếp Bắt Quả Tang Bố Ăn Vụng Bánh Ăn Dặm Của Con",
+      "viral_archetype": "caught_on_babycam_snack_tax",
+      "hero_prop_tag": "tall_yellow_baby_puff_canister",
+      "payoff_gesture_tag": "baby_slaps_highchair_tray_dad_pours_puffs_sheepishly",
+      "room_lighting_key": "SET_KITCHEN_HIGHCHAIR:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Bánh ăn dặm giòn phết Đậu nhỉ!",
+        "Hộp bánh của con sắp hết rồi!"
+      ],
+      "social_caption_vi": "Đứng cạnh ghế ăn dặm chén sạch hộp bánh gạo của con và cái kết bị đòi nợ 🍿"
+    },
+    {
+      "episode_id": "ep16_ai_dan_hinh_len_mat_bo",
+      "title_vi": "Bố Tỉnh Dậy Với Đầy Hình Dán Ngôi Sao Và Màn Đổ Tội Cho Cún Mochi",
+      "viral_archetype": "who_drew_on_face",
+      "hero_prop_tag": "colorful_star_sticker_sheet",
+      "payoff_gesture_tag": "sister_and_baby_both_point_at_innocent_pomeranian",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem",
+        "char_cun_mochi"
+      ],
+      "dialogue_lines": [
+        "Ai dán đầy mặt bố đây?",
+        "Anh Mochi dán đấy bố ạ!"
+      ],
+      "social_caption_vi": "Bố ngủ quên tỉnh dậy mặt đầy hình dán ngôi sao, hai chị em đồng thanh chỉ cún Mochi ⭐🐶"
+    },
+    {
+      "episode_id": "ep17_ba_noi_len_dui_banh_cho_hai_chau",
+      "title_vi": "Bà Nội Lén Dúi Bánh Bông Lan Buổi Tối Và Pha Chỉ Điểm Của Cháu Cưng",
+      "viral_archetype": "grandma_secret_treat_ally",
+      "hero_prop_tag": "small_plate_sponge_cake_fork",
+      "payoff_gesture_tag": "grandma_hides_cake_plate_baby_claps_pointing_behind_cushion",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:night",
+      "cast_ids": [
+        "char_ba_mai",
+        "char_be_dau",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Ăn nhanh kẻo mẹ Linh thấy!",
+        "Bà cháu ngồi chơi ngoan lắm!"
+      ],
+      "social_caption_vi": "Bà Nội vừa giấu vội đĩa bánh sau lưng thì cháu cưng vui vẻ chỉ thẳng chỗ cất 🍰👵"
+    },
+    {
+      "episode_id": "ep18_bo_mac_ao_nguoc_cho_con_bi_chi_kem_chan_chinh",
+      "title_vi": "Bố Cài Khuy Áo Lệch Cho Em Bị Bà Cụ Non 4 Tuổi Chỉnh Đốn",
+      "viral_archetype": "sister_mini_mom_lecture",
+      "hero_prop_tag": "pastel_knit_baby_cardigan_buttons",
+      "payoff_gesture_tag": "sister_rebuttons_cardigan_neatly_baby_claps_proudly",
+      "room_lighting_key": "SET_BEDROOM_CRIB:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Bố cài khuy lệch hết rồi!",
+        "Mốt thời trang mới đấy chị Kem!"
+      ],
+      "social_caption_vi": "Giao bố mặc áo cho em và cái kết bị bà cụ non 4 tuổi chỉnh đốn ngay tại trận 🧥👧"
+    },
+    {
+      "episode_id": "ep19_thu_thach_chon_bo_hay_me",
+      "title_vi": "Thử Thách Chọn Bố Hay Mẹ Và Cú Quay Xe Thẳng Tới Chùm Chìa Khóa",
+      "viral_archetype": "pick_dad_or_mom_plot_twist",
+      "hero_prop_tag": "shiny_household_keychain_bundle",
+      "payoff_gesture_tag": "baby_bypasses_both_parents_grabs_shiny_keys_triumphantly",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Đậu lại đây ôm bố nào!",
+        "Đậu về đội mẹ nhé con!"
+      ],
+      "social_caption_vi": "Thử thách chọn bố hay mẹ và cú quay xe đi thẳng tới 'chân ái' của Bé Đậu 🔑😂"
+    },
+    {
+      "episode_id": "ep20_thuc_don_an_dam_bo_nau_vs_me_nau",
+      "title_vi": "Phản Ứng Trái Ngược Khi Nếm Cháo Bố Nấu Và Cháo Mẹ Nấu",
+      "viral_archetype": "taste_test_shudder_repeat",
+      "hero_prop_tag": "ceramic_blue_and_pink_porridge_bowls",
+      "payoff_gesture_tag": "baby_steers_dad_spoon_away_claps_for_mom_spoon_dad_tastes_surprised",
+      "room_lighting_key": "SET_KITCHEN_HIGHCHAIR:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_me_linh"
+      ],
+      "dialogue_lines": [
+        "Cháo bí đỏ bố hầm chuẩn vị!",
+        "Thử muỗng cháo mẹ nấu xem!"
+      ],
+      "social_caption_vi": "Màn chấm điểm ẩm thực không nể nang của giám khảo 9 tháng tuổi 🥣😂"
+    },
+    {
+      "episode_id": "ep21_cun_mochi_giam_sat_bo_gap_do",
+      "title_vi": "Bố Tự Hào Gấp Quần Áo Gọn Gàng Và Đội Phá Đảo 9 Tháng Tuổi",
+      "viral_archetype": "pet_inspector_quality_control",
+      "hero_prop_tag": "neatly_folded_pastel_baby_onesie_stack",
+      "payoff_gesture_tag": "baby_scatters_folded_onesies_pomeranian_gives_solemn_inspector_look",
+      "room_lighting_key": "SET_BEDROOM_CRIB:day",
+      "cast_ids": [
+        "char_be_dau",
+        "char_bo_minh",
+        "char_cun_mochi"
+      ],
+      "dialogue_lines": [
+        "Gấp gọn gàng chưa hai sếp!",
+        "Mười điểm bố đảm đang luôn!"
+      ],
+      "social_caption_vi": "Gấp quần áo 20 phút cho con và tốc độ tháo dỡ trong đúng 3 giây của Bé Đậu 👕🐶"
+    },
+    {
+      "episode_id": "ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep",
+      "title_vi": "Bố Trùm Chăn Chơi Ú Òa Đầy Tâm Huyết Nhưng Bị Cả Nhà Bơ Đẹp",
+      "viral_archetype": "peekaboo_dad_ignored_by_whole_family",
+      "hero_prop_tag": "soft_beige_knit_throw_blanket",
+      "payoff_gesture_tag": "dad_pops_out_blanket_grandma_sister_baby_busy_laughing_together",
+      "room_lighting_key": "SET_LIVING_PLAYMAT:day",
+      "cast_ids": [
+        "char_ba_mai",
+        "char_be_dau",
+        "char_bo_minh",
+        "char_chi_kem"
+      ],
+      "dialogue_lines": [
+        "Ú òa, bố Minh biến mất rồi!",
+        "Kệ bố trùm chăn đi các cháu!"
+      ],
+      "social_caption_vi": "Bố trùm chăn chơi ú òa đầy tâm huyết, mở chăn ra thấy cả nhà bơ đẹp 😂🧣"
+    }
+  ]
+}

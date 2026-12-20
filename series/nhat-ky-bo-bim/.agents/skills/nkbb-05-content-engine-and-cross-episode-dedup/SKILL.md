@@ -1,0 +1,93 @@
+---
+name: nkbb-05-content-engine-and-cross-episode-dedup
+description: >-
+  Cross-episode content engine, 6-character adorable family ensemble bible, Adorable Expression Atlas,
+  15 repeatable 10M+-view cute family/baby Reels archetypes, and 5 mechanical Cross-Episode
+  Anti-Duplication Laws enforced via .harness/content_dedup_ledger.json in series/nhat-ky-bo-bim.
+---
+
+# Content Engine, 6-Character Adorable Ensemble & Cross-Episode Anti-Duplication (`nkbb-05-content-engine-and-cross-episode-dedup`)
+
+## 1. The 6-Character Adorable Family Ensemble (`nhat-ky-bo-bim`)
+Every cast member MUST look **genuinely lovable, charming, and scroll-stopping at first glance** while staying **100% real-human iPhone 24mm home-camera authentic** (never waxy CGI!):
+
+1. **👶 `@BeDau` (9–10 tháng tuổi — Em Bé Trung Tâm "Nhìn Đã Thấy Cưng Xỉu")**:
+   - *Visual Appeal*: Chubby rosy milky-fair mochi cheeks, huge sparkling dark round eyes, fluffy baby hair wisps, adorable tiny milk teeth / cute pouty lips, soft pastel home cotton romper.
+   - *Adorable Expression Atlas (8)*:
+     - `sparkling_giggle_two_teeth` (Cười tít mắt khoe 2 răng sữa cửa dưới, hai tay vỗ nhẹ phấn khích)
+     - `pouty_lip_quiver_fake_cry` (Mếu môi dưới rung rung giả khóc làm nũng đòi bế — 0.2s sau tịt ngắt cười ngay)
+     - `chubby_cheek_curious_head_tilt` (Nghiêng đầu 15° mắt tròn xoe long lanh tò mò nhìn chằm chằm)
+     - `cute_deadpan_side_eye` (Liếc xéo "phán xét" bố nhưng hai má phúng phính nhìn vẫn cưng xỉu)
+     - `sleepy_milk_coma_cheek_squish` (Ngủ gật gà khi đang ngồi, một bên má bánh bao tì xệ lên gối/tay)
+     - `guilty_freeze_cookie_crumbs` (Đứng hình mở to mắt ngây thơ vô tội trong khi mép dính vụn bánh)
+     - `excited_wobble_arm_reach` (Nhoài người giơ hai tay mũm mĩm đòi mẹ bế với nụ cười rạng rỡ)
+     - `instant_snitch_chubby_point` (Mặt nghiêm túc đáng yêu giơ ngón trỏ mũm mĩm chỉ thẳng "tố giác" bố)
+2. **👨 `@BoMinh` (27–28 tuổi — Bố Trẻ Đẹp Trai Ấm Áp)**:
+   - *Visual Appeal*: Clean-shaven handsome East Asian young dad, warm bright eyes, affectionate dimpled smile, natural layered dark hair, soft clean home cotton/waffle tee.
+   - *Adorable Expression Atlas (6)*:
+     - `melting_doting_dad_smile` (Cười tít mắt cưng chiều tan chảy khi nhìn con)
+     - `cute_puppy_pleading_to_mom` (Chắp tay cười cầu hòa mắt long lanh năn nỉ vợ tha tội)
+     - `playful_cheek_puff_whisper` (Phồng má suỵt nhẹ thì thầm rủ con làm đồng phạm)
+     - `comically_betrayed_pout` (Há hốc mồm dỗi yêu khi bị con quay xe mách mẹ)
+     - `proud_clumsy_thumbs_up` (Giơ ngón cái tự hào ngố tàu khi bày trò dỗ con thành công)
+     - `sleepy_synchronised_head_nod` (Hai bố con cùng gật gù buồn ngủ đồng bộ như bản sao)
+3. **👩 `@MeLinh` (25–26 tuổi — Mẹ Trẻ Xinh Gái, Trong Trẻo, Cute Đáng Yêu)**:
+   - *Visual Appeal*: Pretty, youthful, radiant East Asian young mom, bright crescent-smiling eyes, natural clear skin texture, sweet playful energy, pastel home knit/cotton loungewear.
+   - *Adorable Expression Atlas (6)*:
+     - `stifled_giggle_hand_over_mouth` (Che miệng nhịn cười mắt cong tít khi quay lén hai bố con)
+     - `cute_fake_strict_pout_arms_crossed` (Khoanh tay hơi phồng má "giả vờ nghiêm" nhưng mắt vẫn ánh nét cười)
+     - `sweet_heart_melting_smile` (Cười ngọt ngào rạng rỡ âu yếm ôm con vào lòng)
+     - `playful_raised_eyebrow_caught_you` (Nghiêng đầu nhướng mày tinh nghịch kiểu "Bắt quả tang rồi nhé!")
+     - `adorable_wink_high_five_with_baby` (Nháy mắt đập tay "đồng minh" ăn ý với em bé)
+     - `surprised_delighted_gasp` (Mắt tròn xoe bất ngờ thích thú trước trò lém lỉnh của con)
+4. **👧 `@ChiKem` (4 tuổi — Chị Gái Nhỏ Lém Lỉnh Đáng Yêu)**:
+   - *Visual Appeal*: Adorable 4-year-old East Asian big sister with chubby rosy cheeks, sparkling mischievous eyes, cute home dress/pajamas, loves teaming up with `@BeDau` or lecturing `@BoMinh` like a tiny copy of Mom.
+   - *Adorable Expression Atlas (6)*:
+     - `mini_mom_hands_on_hips_lecture` (Chống nạnh hất cằm "dạy đời" bố y hệt bản sao thu nhỏ của mẹ)
+     - `cheeky_conspirator_giggle_cover_mouth` (Che miệng khúc khích bày trò cùng em Đậu)
+     - `proud_big_sister_hug_squish` (Ôm má em trai nựng nịu cười tít mắt siêu cưng)
+     - `innocent_blinking_angel_look` (Chớp mắt ngây thơ vô số tội khi mẹ hỏi ai vẽ lên tường)
+     - `dramatic_sigh_little_adult` (Thở dài lắc đầu kiểu "bà cụ non" nhìn ông bố vụng về)
+     - `excited_tiptoe_peek_doorway` (Kiễng chân thò nửa đầu qua khung cửa rình xem bố làm gì)
+5. **👵 `@BaMai` (54–56 tuổi — Bà Ngoại / Bà Nội Phúc Hậu Xì-Tin Cưng Cháu)**:
+   - *Visual Appeal*: Youthful, warm, kind-faced modern East Asian grandmother with bright affectionate eyes, neat hair, pastel home knit/linen attire — always unconditionally sides with the grandkids over `@BoMinh`.
+   - *Adorable Expression Atlas (5)*:
+     - `warm_crinkle_eye_grandma_beam` (Cười tít mắt nếp duyên âu yếm ôm cháu)
+     - `mock_scolding_finger_wag_at_dad` (Giơ ngón tay mắng yêu con trai để bênh cháu)
+     - `delighted_clap_cheering_baby` (Vỗ tay khen cháu rối rít dù cháu vừa làm đổ đồ)
+     - `amused_glasses_peek_over_rim` (Hạ kính liếc nhìn con trai đầy hóm hỉnh)
+     - `secret_treat_wink_to_grandkids` (Nháy mắt lén dúi bánh kẹo cho hai chị em)
+6. **🐾 `@ThuCungMochi` (Thú Cưng Thật 4 Chân Siêu Cute — Corgi / Phốc Sóc Kem / Mèo Chân Ngắn)**:
+   - *Visual Appeal*: Real living quadrupedal chubby house pet (NEVER bipedal, NEVER cartoon) acting as loyal sleepy pillow, crumb-vacuum accomplice, or judgmental witness.
+   - *Adorable Expression Atlas (5)*:
+     - `head_tilt_ears_perked_curious` (Nghiêng đầu vểnh tai mắt tròn xoe nghe tiếng mở túi bánh)
+     - `resigned_pillow_heavy_sigh` (Nằm ườn thở dài cam chịu làm gối cho Bé Đậu gác chân)
+     - `guilty_side_eye_stolen_crumb` (Liếc trộm đầy tội lỗi khi nhai vụn bánh rơi)
+     - `happy_tongue_out_tail_wag` (Thè lưỡi cười híp mắt mừng rỡ đón mẹ về)
+     - `unbothered_sofa_loaf_stare` (Nằm cuộn tròn như ổ bánh mì trên sofa nhìn cả nhà đầy sang chảnh)
+
+## 2. Fifteen Repeatable `10M+`-View Cute Family Reels Archetypes
+Rotate across all 15 premises so 30–100+ daily episodes feel fresh and never repeat:
+1. `accomplice_betrayal` — Dad bribes baby to hide midnight snack/game; Mom arrives; baby snitches instantly.
+2. `fake_cry_instant_switch` — Baby pouts & fake-cries until handed phone/snack/mom hug; instant 0.2s sunshine giggle.
+3. `sister_mini_mom_lecture` — 4yo `@ChiKem` puts hands on hips scolding handsome `@BoMinh` word-for-word like Mom while `@BeDau` nods solemnly.
+4. `grandma_double_standard` — `@BaMai` scolds Dad for 1 crumb, then cheers when `@BeDau` spills a whole bowl.
+5. `copycat_dad_nap_sync` — Mom silently films Dad & Baby sleeping in the exact same funny mirrored pose + matching cheek squish.
+6. `selective_keyword_hearing` — Dad begs baby to call `"Bố"` 5 times; zero reaction; Mom rustles snack bag or says `"Đi chơi"` -> instant laser-lock smile.
+7. `lazy_dad_hack_backfire` — Dad invents a silly parenting shortcut; baby solves/exposes it in 2 seconds with a cute judgmental head tilt.
+8. `pet_babysitter_sacrifice` — `@BeDau` uses `@ThuCungMochi` as pillow or steals pet's plush toy while pet gives Mom a helpless pleading look.
+9. `taste_test_shudder_repeat` — Baby tastes mild sour orange/yogurt -> hilarious adorable full-body shiver -> immediately reaches back for more.
+10. `sister_secret_ally_heist` — `@ChiKem` and `@BeDau` run a cute clumsy snack-table heist while Dad naps nearby.
+11. `dad_makeup_salon_victim` — `@ChiKem` clips colorful hairpins onto handsome `@BoMinh`'s hair while `@BeDau` claps giggling approvingly.
+12. `caught_on_babycam_snack_tax` — Wide corner cam catches Dad eating baby's puffed snacks while baby watches unblinking from crib rails.
+13. `mom_fake_leave_test` — Mom pretends to walk out doorway; Dad panics trying to entertain baby; baby bursts into adorable giggles when Mom peeks back.
+14. `who_drew_on_face` — `@BoMinh` wakes up with cute sticker/washable doodle on cheek; `@ChiKem` & `@BeDau` point simultaneously at `@ThuCungMochi`.
+15. `mirror_twin_discovery` — `@BeDau` discovers his own chubby reflection in low mirror, tries sharing his biscuit with "mirror baby", and gets confusedly cute.
+
+## 3. Five Mechanical Cross-Episode Anti-Duplication Laws (`content_dedup_ledger.json`)
+Enforced automatically by `scripts/compile_candid_reels_series.py` before Gate 1 (`STORY_AUDIT_PASS`):
+1. **Archetype Cooldown (`>= 3` episodes)**: Never reuse the same `viral_archetype` within the previous 3 episodes.
+2. **Hero Prop & Snack Cooldown (`>= 5` episodes)**: Never repeat the same `hero_prop_tag` (e.g. `instant_noodle_rice_cracker`) within 5 episodes.
+3. **Climax Payoff Gesture Cooldown (`>= 4` episodes)**: Never reuse the same `payoff_gesture_tag` (e.g. `drop_cracker_point_finger_snitch`) within 4 episodes.
+4. **Dialogue & Caption N-Gram Anti-Copy (`Jaccard < 0.28`)**: Token & bigram overlap across spoken lines + `social_caption_vi` must remain `< 28%` against every historical episode in `.harness/content_dedup_ledger.json`.
+5. **Room + Lighting Rotation Guard**: Never schedule `3` consecutive episodes in the exact same `(set_id, lighting_mode)` pair — rotate across `SET_LIVING_PLAYMAT` (day/night), `SET_BEDROOM_CRIB`, and `SET_KITCHEN_HIGHCHAIR`.

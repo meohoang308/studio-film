@@ -1,0 +1,191 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "unit_name": "CAN_HO_GIA_DINH_MINH_LINH",
+  "visual_style_mode": "candid_live_action_smartphone",
+  "units": "meters",
+  "ceiling_height_cm": 275,
+  "flooring_material": "continuous warm natural-oak wood-laminate flooring",
+  "wall_finish": "matte warm off-white painted drywall",
+  "scale_horizon_ladder_cm": {
+    "char_cun_mochi": 26,
+    "sofa_seat": 43,
+    "char_be_dau_seated": 44,
+    "walnut_tv_console": 48,
+    "bedroom_nightstand": 50,
+    "queen_bed_mattress": 52,
+    "highchair_seat": 54,
+    "sofa_armrest": 60,
+    "char_be_dau_standing": 71,
+    "highchair_tray": 72,
+    "dining_table": 75,
+    "sofa_backrest": 82,
+    "kitchen_counter": 86,
+    "baby_crib_rail": 88,
+    "char_chi_kem": 102,
+    "char_ba_mai": 156,
+    "char_me_linh": 162,
+    "char_bo_minh": 176,
+    "refrigerator_top": 178,
+    "door_frame": 210
+  },
+  "rooms": {
+    "SET_LIVING_PLAYMAT": {
+      "ref_chip": "REF_SET_LIVING_PLAYMAT",
+      "night_ref_chip": "REF_SET_LIVING_NIGHT",
+      "dimensions_m": [4.6, 5.2, 2.75],
+      "lighting_profile": "Bright soft natural apartment window daylight streaming from back-left balcony sheer curtain with realistic everyday indoor shadow falloff and slight natural highlight roll-off on curtain edge (uncorrected Rec.709 iPhone daylight).",
+      "architectural_sandwich_lock": "Back-left: sheer off-white curtained balcony glass door; Left-center back: light-beige fabric L-sofa (seat 43cm, armrest 60cm, back 82cm) with crumpled white muslin burp cloth on left armrest; Center floor: interlocking cream-and-grey EVA foam baby playmat (1.8m x 2.0m); Right wall: low walnut-veneer TV console (height 48cm) strictly sandwiched between back-right wall corner and front-right dining walkway, matte dark off-state wall TV above.",
+      "scale_horizon_note": "Pomeranian @ThuCungMochi (26cm) stays strictly shorter than 43cm sofa seat; seated 9-month @BeDau (44cm) reaches approx sofa seat height and stays below 48cm TV console; adults (156-176cm) stand clearly below 210cm balcony door header.",
+      "landmarks_metric": [
+        {"label": "Balcony Curtain (220cm)", "x_norm": 0.04, "width_norm": 0.24, "height_cm": 220, "color_hex": "#94A3B8"},
+        {"label": "Beige L-Sofa (seat 43 / back 82cm)", "x_norm": 0.08, "width_norm": 0.56, "height_cm": 82, "seat_cm": 43, "color_hex": "#D6C5B3"},
+        {"label": "EVA Foam Playmat (floor)", "x_norm": 0.14, "width_norm": 0.72, "height_cm": 6, "color_hex": "#CBD5E1"},
+        {"label": "Walnut TV Console (48cm)", "x_norm": 0.72, "width_norm": 0.25, "height_cm": 48, "color_hex": "#92400E"}
+      ],
+      "fixed_furniture": [
+        "light-beige fabric L-sofa along left-center back wall (seat 43cm, back 82cm) with indented cushions and crumpled white cotton muslin baby burp cloth draped casually over left armrest",
+        "interlocking cream-and-light-grey EVA foam baby playmat covering center warm-oak laminate floor",
+        "low walnut-veneer TV console along right wall (height 48cm) with diaper pack, TV remote, and coiled white USB-C charging cord, dark off-state wall TV mounted above",
+        "sliding aluminum-frame balcony glass door in back-left with slightly gathered off-white sheer curtain"
+      ],
+      "mandatory_lived_in_clutter": [
+        "half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge",
+        "toppled clear plastic baby sippy cup with straw half-full of water",
+        "crumpled white cotton muslin burp cloth on left sofa armrest",
+        "two scattered pastel plastic stacking rings and a silicone teether on the mat",
+        "coiled white USB-C charging cable resting on the walnut TV console"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal focus",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.2
+        },
+        "HOME_BABYCAM_WIDE_CORNER": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "wide 24mm shelf-mounted home camera deep focus across room",
+          "height_m": 1.85,
+          "horizon_tilt_deg": 0.0
+        }
+      }
+    },
+    "SET_LIVING_NIGHT": {
+      "ref_chip": "REF_SET_LIVING_NIGHT",
+      "dimensions_m": [4.6, 5.2, 2.75],
+      "lighting_profile": "Uncorrected mixed nighttime indoor apartment lighting: dark balcony glass behind sheer curtains, dim warm 3000K corner floor lamp on left-back mixing unevenly with 4500K cool-white hallway/kitchen LED spill from right-front, natural ISO 640 smartphone shadow grain.",
+      "architectural_sandwich_lock": "IDENTICAL furniture & playmat layout to SET_LIVING_PLAYMAT: back-left sheer curtained dark balcony glass; left-center back light-beige L-sofa (seat 43cm, back 82cm) with muslin burp cloth on left armrest; center floor cream-and-grey EVA foam playmat; right wall low walnut TV console (48cm) sandwiched between back-right corner and front-right dining walkway.",
+      "scale_horizon_note": "Identical metric scale cage to SET_LIVING_PLAYMAT: @ThuCungMochi 26cm < 43cm sofa seat ≈ @BeDau seated 44cm < 48cm walnut TV console.",
+      "landmarks_metric": [
+        {"label": "Dark Balcony Curtain (220cm)", "x_norm": 0.04, "width_norm": 0.24, "height_cm": 220, "color_hex": "#64748B"},
+        {"label": "Beige L-Sofa (seat 43 / back 82cm)", "x_norm": 0.08, "width_norm": 0.56, "height_cm": 82, "seat_cm": 43, "color_hex": "#C4B5A5"},
+        {"label": "EVA Foam Playmat (floor)", "x_norm": 0.14, "width_norm": 0.72, "height_cm": 6, "color_hex": "#94A3B8"},
+        {"label": "Walnut TV Console (48cm)", "x_norm": 0.72, "width_norm": 0.25, "height_cm": 48, "color_hex": "#78350F"}
+      ],
+      "fixed_furniture": [
+        "light-beige fabric L-sofa along left-center back wall (seat 43cm, back 82cm) with crumpled white muslin baby burp cloth on left armrest",
+        "interlocking cream-and-light-grey EVA foam baby playmat covering center warm-oak laminate floor",
+        "low walnut-veneer TV console along right wall (height 48cm) with diaper pack, TV remote, and coiled white USB-C charging cord",
+        "dark nighttime balcony glass door in back-left behind sheer off-white curtain and warm 3000K corner floor lamp"
+      ],
+      "mandatory_lived_in_clutter": [
+        "half-open pastel-blue baby wet-wipes pack sitting near front-left EVA playmat edge",
+        "toppled clear plastic baby sippy cup with straw half-full of water",
+        "crumpled white cotton muslin burp cloth on left sofa armrest",
+        "two scattered pastel plastic stacking rings on the EVA mat",
+        "coiled white USB-C charging cable on the walnut TV console"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal focus",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.2
+        },
+        "HOME_BABYCAM_WIDE_CORNER": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "wide 24mm shelf-mounted home camera deep focus across room",
+          "height_m": 1.85,
+          "horizon_tilt_deg": 0.0
+        }
+      }
+    },
+    "SET_KITCHEN_HIGHCHAIR": {
+      "ref_chip": "REF_SET_KITCHEN_HIGHCHAIR",
+      "dimensions_m": [3.4, 4.0, 2.75],
+      "lighting_profile": "Flat overhead 4500K kitchen ceiling LED bar mixed with soft side daylight from open living room, casting honest everyday downward light with subtle specular reflection on the plastic highchair tray.",
+      "architectural_sandwich_lock": "Left background: white double-door refrigerator (178cm) beside matte-white kitchen lower cabinets (countertop 86cm) with light-grey tile backsplash, electric kettle, and white baby-bottle sterilizer; Center-right foreground: warm natural-oak dining table (height 75cm) with 3 oak chairs (back 82cm) and white-and-beechwood splayed 4-legged baby feeding highchair (tray 72cm) anchored strictly at left-front head of dining table.",
+      "scale_horizon_note": "White fridge (178cm) towers just above @BoMinh (176cm); @ChiKem (102cm) head clears 75cm dining table by ~27cm; highchair tray (72cm) sits just below 75cm dining tabletop.",
+      "landmarks_metric": [
+        {"label": "White Refrigerator (178cm)", "x_norm": 0.04, "width_norm": 0.22, "height_cm": 178, "color_hex": "#E2E8F0"},
+        {"label": "Kitchen Counter (86cm)", "x_norm": 0.26, "width_norm": 0.44, "height_cm": 86, "color_hex": "#94A3B8"},
+        {"label": "Baby Highchair (tray 72cm)", "x_norm": 0.30, "width_norm": 0.20, "height_cm": 88, "seat_cm": 54, "color_hex": "#FDE68A"},
+        {"label": "Oak Dining Table (75cm)", "x_norm": 0.50, "width_norm": 0.44, "height_cm": 75, "color_hex": "#B45309"}
+      ],
+      "fixed_furniture": [
+        "white double-door refrigerator (178cm) on far left wall beside matte-white kitchen counter (86cm)",
+        "light-grey tiled backsplash with stainless electric kettle and white baby-bottle sterilizer & drying rack on counter",
+        "warm natural-oak family dining table (height 75cm) in center-right with tissue box, condiment caddy, and 3 matching oak chairs (seat 45cm, back 82cm)",
+        "white-and-beechwood splayed 4-legged baby feeding highchair (tray height 72cm) placed at left-front head of dining table"
+      ],
+      "mandatory_lived_in_clutter": [
+        "pastel silicone catch-pocket baby bib hanging over the highchair backrest",
+        "soft plastic baby spoon and stray puffed-rice crumbs on the highchair tray",
+        "baby bottle drying rack and stainless electric kettle on matte-white kitchen counter behind",
+        "everyday tissue box and small condiment caddy on dining table"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal focus",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.1
+        },
+        "HOME_BABYCAM_WIDE_CORNER": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "wide 24mm elevated dining corner camera deep focus",
+          "height_m": 1.85,
+          "horizon_tilt_deg": 0.0
+        }
+      }
+    },
+    "SET_BEDROOM_CRIB": {
+      "ref_chip": "REF_SET_BEDROOM_CRIB",
+      "dimensions_m": [3.6, 4.2, 2.75],
+      "lighting_profile": "Soft natural curtained bedroom daylight OR dim warm 2800K plug-in nightstand nightlight mixing with subtle cool shadow grain (ISO 640-800 indoor smartphone capture).",
+      "architectural_sandwich_lock": "Left wall beside bed: compact oak bedside nightstand (50cm) with warm-water thermos, formula tin, and 2800K nightlight; Center-left: low modern wooden queen bed (mattress 52cm, cream upholstered headboard 98cm) with rumpled light-grey cotton duvet; Right of bed: natural beechwood slatted baby crib (rail top 88cm) strictly sandwiched flush between queen bed right edge and curtained bedroom window on far right.",
+      "scale_horizon_note": "Nightstand (50cm) matches queen mattress height (52cm); slatted baby crib rail (88cm) rises clearly above mattress while remaining strictly below standing parents (162-176cm).",
+      "landmarks_metric": [
+        {"label": "Oak Nightstand (50cm)", "x_norm": 0.05, "width_norm": 0.18, "height_cm": 50, "color_hex": "#B45309"},
+        {"label": "Queen Bed (mat 52 / head 98cm)", "x_norm": 0.23, "width_norm": 0.44, "height_cm": 98, "seat_cm": 52, "color_hex": "#CBD5E1"},
+        {"label": "Wood Baby Crib (rail 88cm)", "x_norm": 0.67, "width_norm": 0.24, "height_cm": 88, "seat_cm": 42, "color_hex": "#F59E0B"},
+        {"label": "Bedroom Window Curtain", "x_norm": 0.90, "width_norm": 0.08, "height_cm": 215, "color_hex": "#94A3B8"}
+      ],
+      "fixed_furniture": [
+        "compact oak bedside nightstand (50cm) on left crowded with insulated thermos flask, baby formula tin, wet-wipes packet, and 2800K plug-in nightlight",
+        "low wooden queen bed in center-left (mattress 52cm, cream headboard 98cm) with rumpled light-grey cotton duvet and mismatched pillows",
+        "natural beechwood slatted baby crib (rail top 88cm) pressed flush along the right edge of the queen bed with breathable mesh liner and small plush bear",
+        "bedroom window on far right with light-beige blackout and sheer curtains"
+      ],
+      "mandatory_lived_in_clutter": [
+        "naturally rumpled light-grey duvet folds and slightly skewed pillowcases",
+        "baby formula tin and stainless warm-water thermos flask on left nightstand",
+        "folded cotton diaper stack and open pastel wet-wipes packet near baby crib rail"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal focus",
+          "height_m": 1.32,
+          "horizon_tilt_deg": 1.2
+        },
+        "HOME_BABYCAM_WIDE_CORNER": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "wide 24mm elevated crib-monitor corner angle",
+          "height_m": 1.9,
+          "horizon_tilt_deg": 0.0
+        }
+      }
+    }
+  }
+}

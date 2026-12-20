@@ -1,0 +1,25 @@
+# Series Rules — Nhật Ký Bố Bỉm (`nhat-ky-bo-bim`)
+
+These rules apply specifically to `series/nhat-ky-bo-bim/` (a sibling live-action candid smartphone Reels series alongside `series/dai-chien-chung-cu/`) and inherit ONLY non-claymation studio invariants from root `AGENTS.md`.
+
+## 1. Visual Style Override (STRICT ANTI-CLAY & ANTI-AI SHEEN)
+- **Visual Style Mode**: `candid_live_action_smartphone` (Raw unedited iPhone 15 / consumer smartphone `24mm f/1.8` home-camera video at natural real-time `24fps`).
+- **Explicitly DISABLED Shared Claymation Skills for This Series**:
+  - Do **NOT** apply clay/stop-motion surface or 12fps stutter rules from `.agents/skills/02c-clay-reference-surface-lock`, `03-clay-cinematic-director`, `03d-disney-acting-and-color-script` (clay/12fps clauses), or `03g-stopmotion-prompt-compressor` (12fps plasticine rules).
+  - Never run `scripts/compile_and_audit_prompts.py` or `scripts/export_flow_dom_macros.py` on `nhat-ky-bo-bim`. Always compile through `scripts/compile_candid_reels_series.py` (automatically dispatched by Gate 0 `scripts/sync_and_audit_skills.py` via `custom_compiler_script`).
+- **Inherited Universal Shared Skills (18 Skills from `.agents/skills/`)**:
+  - `01a-series-twist-writer`, `01c-cinematic-scene-expander`, `01d-script-beat-dedup-and-spoiler-gate`, `02b-camera-rig-and-persistent-world-ledger`, `03b-physical-staging-ensemble-director`, `03c-visual-comedy-cinematography`, `03h-cinematic-axis-eyeline-and-match-cut`, `03j-shot-reverse-shot-subgroup-staging`, `04b-google-flow-low-token-browser`, `04c-omni-credit-optimizer`, `04d-perceptual-continuity-and-master-qc`, `04e-frame0-pixel-lock-video-engine`, `04f-pro-video-watermark-auto-remover`, `05b-disney-8layer-sound-and-polish`, `05c-local-rvc-seedvc-timbre-and-accent-lock`, `06-remotion-nle-packager`, `06b-single-source-multiplatform-viral-exporter`, `07-kaizen-bug-to-skill`.
+
+## 2. Mandatory Series-Dedicated Skills (`series/nhat-ky-bo-bim/.agents/skills/`)
+Always load all 6 dedicated skills before writing, prompting, compiling, or auditing any episode of `nhat-ky-bo-bim`:
+1. `nkbb-01-viral-reels-baby-comedy-hook` — `15s–24s` high-retention Reels/Shorts curve (`0.0s–1.5s` mid-chaos hook → accomplice escalation → instant baby betrayal / side-eye payoff + `0.5s` hard-cut freeze) & anti-AI `<= 6`-word micro-dialogue humanizer.
+2. `nkbb-02-iphone-isp-anti-ai-photorealism` — Paradoxical token ban-list (bans `photorealistic`, `8K`, `cozy`, `minimalist`, `cinematic lighting`, `bokeh`, `studio`), `24mm f/1.8` deep small-sensor smartphone DoF, CMOS `ISO 640` shadow grain, uncorrected mixed household white balance, authentic skin/hair imperfections, and mandatory lived-in baby-home micro-clutter.
+3. `nkbb-03-handheld-camerawork-and-unscripted-baby-acting` — Bans dead-frozen `0.0px` tripod cinemagraphs & continuous symmetric baby grins; enforces `MOM_HANDHELD_PHONE_POV` organic micro-sway / `HOME_BABYCAM_WIDE_CORNER`, `3/4` off-axis `in-medias-res` staging, and 3-Beat unscripted baby physics (`Object Fixation → 0.5s Frozen Blink & Deadpan Turn → Single Micro-Payoff`).
+4. `nkbb-04-live-action-cast-and-room-continuity` — Locks official 6-character `REF_*` identity (`Bé A, Bố A, Mẹ A, Chị A, Bà B, Pet B`), infant age (`9 months`, `71cm`), 4-layer pure Hanoi Northern Vietnamese voice lock (`VOICE_*.mp4`), raw phone-mic indoor acoustics (`0` BGM during Flow video generation), and Pro-image / Ultra-1080p-video credit discipline.
+5. `nkbb-05-content-engine-and-cross-episode-dedup` — 6-character adorable family ensemble (`@BeDau`, `@BoMinh`, `@MeLinh`, `@ChiKem`, `@BaMai`, `@ThuCungMochi`), full Adorable Expression Atlas, 15 viral cute archetypes, and 5 mechanical Cross-Episode Anti-Duplication Laws enforced via `.harness/content_dedup_ledger.json`.
+6. `nkbb-06-apartment-spatial-lore-and-layout-lock` — Canonical 4-zone apartment architecture (`REF_SET_LIVING_PLAYMAT`, `REF_SET_LIVING_NIGHT`, `REF_SET_KITCHEN_HIGHCHAIR`, `REF_SET_BEDROOM_CRIB`), Architectural Sandwich Furniture Locking, strict Metric Scale-Horizon Cage (`26cm` Pomeranian < `43cm` sofa seat < `48cm` TV console ... < `176cm` dad < `178cm` fridge), and `180°` Left-to-Right camera layout continuity.
+
+## 3. Canonical Cast & World Lock
+- Never alter canonical heights or appearance anchors in `assets/characters/character_roster.json` (`@BeDau` `71cm`/seated `44cm`, `@BoMinh` `176cm`, `@MeLinh` `162cm`, `@ChiKem` `102cm`, `@BaMai` `156cm`, `@ThuCungMochi` `26cm` real quadrupedal cream Pomeranian) or `assets/world_3d/apartment_unit_spec.json` without running `uv run python scripts/studio_ctl.py lock-world --series nhat-ky-bo-bim`.
+- Always preserve 100% untouched raw Google Veo / Omni video color in post (`0` CSS filters, `-c:v copy` during `-14 LUFS` mastering) and run `scripts/report_flow_credits.py --series nhat-ky-bo-bim` after every batch.
+- Crystallize series-specific bugs strictly with `--scope series --series nhat-ky-bo-bim` so `dai-chien-chung-cu` remains 100% unaffected.
