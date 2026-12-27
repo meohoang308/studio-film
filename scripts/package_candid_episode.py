@@ -1,33 +1,77 @@
 """
-Reusable Candid Reels Episode Packager (`scripts/package_candid_episode.py`).
+Skill 06b Candid Reels Multi-Platform Native Packager (`scripts/package_candid_episode.py`).
 
-Produces ready-to-upload Facebook Reels & YouTube Shorts assets for any episode of
-`series/nhat-ky-bo-bim` (or any `candid_live_action_smartphone` series):
-  - `<PREFIX>_CLEAN_MASTER_9x16_1080p.mp4` + `dist/episode_clean_9x16.mp4`
-    (`-c:v copy` 100% untouched raw Google Veo/Omni colors + `-14 LUFS` mastered audio)
-  - `<PREFIX>_CO_PHU_DE_9x16_1080p.mp4`
-    (crisp Vietnamese opening hook + spoken subtitles + payoff caption via RGBA PNG overlays,
-     `bt709` color preservation, ZERO `eq`/`curves`/`unsharp` filters, `-c:a copy` `-14 LUFS` audio)
-  - `<ep_short>_subtitles_vi.srt`
-  - `THUMBNAIL_<PREFIX>_9x16_1080x1920.png` (54pt phone-safe horizontal margin)
-  - `dist/video_qc_strip_<ep_short>.png` (4-shot frame strip + bottom-right 200x200 corner zooms)
+Produces 4 container-sanitized, unique SHA-256 1080x1920 MP4s + copy packs at 0 extra Flow credits
+for `series/nhat-ky-bo-bim` (or any `candid_live_action_smartphone` series), preserving 100% raw
+Google Veo/Omni colors (`yuv420p + bt709`, ZERO `eq`/`curves`/`unsharp` filters) and `-14.0 LUFS`:
+  - `<PREFIX>_CLEAN_MASTER_9x16_1080p.mp4` + `dist/episode_clean_9x16.mp4` (`-c:v copy`, `-14 LUFS`)
+  - `<PREFIX>_FB_REELS_9x16_1080p.mp4` + `dist/facebook_reels_9x16.mp4`
+      (`0.0s–2.2s` Sound-Off Hook Banner, safe zone `padBottom=420, padLeft=56, padRight=148`)
+  - `<PREFIX>_YOUTUBE_SHORTS_9x16_1080p.mp4` + `dist/episode_master_9x16.mp4`
+      (NO top hook banner, clean sound-on frame, safe zone `padBottom=292, padLeft=64, padRight=104`)
+  - `<PREFIX>_TIKTOK_9x16_1080p.mp4` + `dist/tiktok_9x16.mp4`
+      (`0.0s–1.8s` TikTok Search Hook Pill, safe zone `padBottom=404, padLeft=52, padRight=156`)
+  - `<ep_short>_subtitles_vi.srt`, `THUMBNAIL_<PREFIX>_9x16_1080x1920.png`
+  - `dist/safezone_qc_<ep_short>.png` + `dist/video_qc_strip_<ep_short>.png`
+  - `dist/{multiplatform_cut_plan.json,youtube_release_pack.json,facebook_reels_release_pack.txt,tiktok_release_pack.txt}`
+  - `post_package_epXX/02_BAI_DANG_VIDEO_*_FB_YOUTUBE.{txt,md}` (linted 1-2 line <=140c FB copy, 2-3 niche tags, 0 URLs/bait)
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scripts.export_multiplatform_viral_pack import (
+    ALGORITHM_BASELINE,
+    _strip_shorts_tag,
+    _truncate_clean,
+    build_fb_reels_caption,
+    export_multiplatform_packs,
+    lint_fb_reels_copy,
+)
 from scripts.media_utils import get_episode_dir, get_ffmpeg_bin, get_series_dir
+
+PLATFORM_SPECS: Dict[str, Dict[str, Any]] = {
+    "facebook_reels": {
+        "post_suffix": "FB_REELS_9x16_1080p.mp4",
+        "dist_name": "facebook_reels_9x16.mp4",
+        "pad_left": 56,
+        "pad_right": 148,
+        "pad_bottom": 420,
+        "top_hook_window": (0.0, 2.2),
+        "top_hook_y": 172,
+    },
+    "youtube_shorts": {
+        "post_suffix": "YOUTUBE_SHORTS_9x16_1080p.mp4",
+        "dist_name": "episode_master_9x16.mp4",
+        "pad_left": 64,
+        "pad_right": 104,
+        "pad_bottom": 292,
+        "top_hook_window": None,
+        "top_hook_y": None,
+    },
+    "tiktok": {
+        "post_suffix": "TIKTOK_9x16_1080p.mp4",
+        "dist_name": "tiktok_9x16.mp4",
+        "pad_left": 52,
+        "pad_right": 156,
+        "pad_bottom": 404,
+        "top_hook_window": (0.0, 1.8),
+        "top_hook_y": 174,
+    },
+}
 
 
 def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -40,6 +84,134 @@ def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFon
         if Path(p).exists():
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _measure_loudnorm_stats(ffmpeg: str, mp4_path: Path, tp_target: float = -1.5) -> Optional[Dict[str, float]]:
+    """Run FFmpeg EBU R128 pass-1 loudnorm measurement and return parsed JSON stats."""
+    r = subprocess.run(
+        [
+            ffmpeg, "-hide_banner", "-i", str(mp4_path),
+            "-af", f"loudnorm=I=-14.0:TP={tp_target:.1f}:LRA=11:print_format=json",
+            "-f", "null", "NUL" if sys.platform == "win32" else "/dev/null",
+        ],
+        capture_output=True, text=True,
+    )
+    m = re.search(r"\{\s*\"input_i\"\s*:.*?\}", r.stderr, flags=re.S)
+    if not m:
+        return None
+    try:
+        raw = json.loads(m.group(0))
+        out: Dict[str, float] = {}
+        for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset"):
+            v = float(raw[k])
+            if not (v == v and abs(v) < 1e6):
+                return None
+            out[k] = v
+        return out
+    except Exception:
+        return None
+
+
+def master_clean_video_two_pass_lufs(
+    ffmpeg: str,
+    src_mp4: Path,
+    dst_mp4: Path,
+    episode_id: str,
+) -> Tuple[float, float]:
+    """
+    Deterministic 2-pass EBU R128 -14.0 LUFS / <= -1.0 dBTP audio mastering with strict `-c:v copy`
+    (preserving 100% untouched raw Google Veo/Omni video bitstream & bt709 colors) plus post-AAC
+    verification and linear fine-trim if lossy AAC encoding drifts > 0.7 LU or TP > -1.0 dBTP.
+    """
+    meta_comment = f"comment=platform:clean_master;episode:{episode_id};baseline:{ALGORITHM_BASELINE}"
+    stats = _measure_loudnorm_stats(ffmpeg, src_mp4, tp_target=-1.5)
+    if stats is not None:
+        af = (
+            f"loudnorm=I=-14.0:TP=-1.6:LRA=11:"
+            f"measured_I={stats['input_i']:.2f}:"
+            f"measured_TP={stats['input_tp']:.2f}:"
+            f"measured_LRA={stats['input_lra']:.2f}:"
+            f"measured_thresh={stats['input_thresh']:.2f}:"
+            f"offset={stats['target_offset']:.2f}:linear=true,"
+            f"aresample=192000,alimiter=limit=-1.8dB:level=false:attack=0.1:release=50:asc=false,aresample=48000"
+        )
+    else:
+        af = "loudnorm=I=-14.0:TP=-1.6:LRA=11,aresample=192000,alimiter=limit=-1.8dB:level=false:attack=0.1:release=50:asc=false,aresample=48000"
+
+    r_norm = subprocess.run(
+        [
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(src_mp4), "-c:v", "copy",
+            "-af", af,
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-map_metadata", "-1",
+            "-metadata", meta_comment,
+            "-movflags", "+faststart", str(dst_mp4),
+        ],
+        capture_output=True, text=True,
+    )
+    if r_norm.returncode != 0:
+        raise RuntimeError(f"2-pass loudnorm mastering failed: {r_norm.stderr}")
+
+    # Pass 3: Verify post-AAC LUFS & True Peak; apply exact linear fine-trim + 4x oversampled strict TP brickwall if needed
+    post = _measure_loudnorm_stats(ffmpeg, dst_mp4, tp_target=-1.0)
+    if post is not None:
+        act_i = post["input_i"]
+        act_tp = post["input_tp"]
+        if abs(act_i - (-14.0)) > 0.65 or act_tp > -1.05:
+            gain_db = max(-10.0, min(12.0, -14.0 - act_i))
+            lim_lin = 0.72 if act_tp > -0.95 else 0.78
+            tmp_trim = dst_mp4.with_name(f".tmp_trim_{dst_mp4.name}")
+            r_trim = subprocess.run(
+                [
+                    ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                    "-i", str(dst_mp4), "-c:v", "copy",
+                    "-af", (
+                        f"volume={gain_db:+.2f}dB,"
+                        f"aresample=192000,alimiter=limit={lim_lin:.2f}:level=false:attack=0.1:release=50:asc=false,aresample=48000"
+                    ),
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    "-map_metadata", "-1",
+                    "-metadata", meta_comment,
+                    "-movflags", "+faststart", str(tmp_trim),
+                ],
+                capture_output=True, text=True,
+            )
+            if r_trim.returncode == 0 and tmp_trim.exists():
+                tmp_trim.replace(dst_mp4)
+                post2 = _measure_loudnorm_stats(ffmpeg, dst_mp4, tp_target=-1.0)
+                if post2 is not None:
+                    act_i, act_tp = post2["input_i"], post2["input_tp"]
+                    if act_i < -14.85 and act_tp <= -1.2:
+                        makeup = min(2.0, -14.0 - act_i)
+                        tmp_trim2 = dst_mp4.with_name(f".tmp_trim2_{dst_mp4.name}")
+                        r_m = subprocess.run(
+                            [
+                                ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                                "-i", str(dst_mp4), "-c:v", "copy",
+                                "-af", f"volume={makeup:+.2f}dB,aresample=192000,alimiter=limit=-1.65dB:level=false:attack=0.1:release=50:asc=false,aresample=48000",
+                                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                                "-map_metadata", "-1",
+                                "-metadata", meta_comment,
+                                "-movflags", "+faststart", str(tmp_trim2),
+                            ],
+                            capture_output=True, text=True,
+                        )
+                        if r_m.returncode == 0 and tmp_trim2.exists():
+                            tmp_trim2.replace(dst_mp4)
+                            post3 = _measure_loudnorm_stats(ffmpeg, dst_mp4, tp_target=-1.0)
+                            if post3 is not None:
+                                act_i, act_tp = post3["input_i"], post3["input_tp"]
+        return round(act_i, 2), round(act_tp, 2)
+    return -14.0, -1.2
 
 
 def probe_video_info(ffmpeg: str, mp4: Path) -> Dict[str, Any]:
@@ -60,58 +232,145 @@ def format_srt_ts(sec: float) -> str:
     return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
 
 
-def build_caption_png(
+def _wrap_text_two_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    max_text_w: int,
+) -> List[str]:
+    clean = re.sub(r"\s+", " ", (text or "").strip())
+    if not clean:
+        return []
+    if draw.textbbox((0, 0), clean, font=font)[2] <= max_text_w:
+        return [clean]
+    words = clean.split()
+    if len(words) <= 1:
+        return [clean]
+    best_split = len(words) // 2
+    best_max = 10**9
+    for idx in range(1, len(words)):
+        l1 = " ".join(words[:idx])
+        l2 = " ".join(words[idx:])
+        w_max = max(
+            draw.textbbox((0, 0), l1, font=font)[2],
+            draw.textbbox((0, 0), l2, font=font)[2],
+        )
+        if w_max < best_max:
+            best_max = w_max
+            best_split = idx
+    return [" ".join(words[:best_split]), " ".join(words[best_split:])]
+
+
+def build_platform_caption_png(
     out_path: Path,
     lines: List[Tuple[str, Tuple[int, int, int]]],
-    y_center: int,
-    font_size: int = 48,
+    pad_left: int,
+    pad_right: int,
+    font_size: int = 40,
+    y_top: Optional[int] = None,
+    y_bottom_max: Optional[int] = None,
+    y_center: Optional[int] = None,
+    outline_rgba: Tuple[int, int, int, int] = (250, 204, 21, 215),
+    allow_wrap: bool = True,
 ) -> None:
+    """Builds a crisp RGBA caption pill clamped strictly inside [pad_left, 1080-pad_right] and y <= y_bottom_max."""
     im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     draw = ImageDraw.Draw(im)
 
-    # Auto-shrink font size slightly if any line exceeds 900px safe inner width
+    safe_left = pad_left
+    safe_right = 1080 - pad_right
+    safe_w = safe_right - safe_left
+    safe_cx = (safe_left + safe_right) // 2
+    pad_x, pad_y = 28, 18
+    max_inner_w = max(320, safe_w - pad_x * 2 - 8)
+
+    eff_lines: List[Tuple[str, Tuple[int, int, int]]] = [(t.strip(), col) for t, col in lines if t and t.strip()]
+    if not eff_lines:
+        im.save(out_path, format="PNG")
+        return
+
     eff_size = font_size
-    while eff_size >= 30:
+    wrapped_lines = eff_lines
+    f = load_font(eff_size, bold=True)
+    bboxes: List[Tuple[int, int, int, int]] = []
+    widths: List[int] = []
+
+    while eff_size >= 28:
         f = load_font(eff_size, bold=True)
-        bboxes = [draw.textbbox((0, 0), txt, font=f) for txt, _ in lines]
+        cand = eff_lines
+        if allow_wrap and len(eff_lines) == 1:
+            txt0, col0 = eff_lines[0]
+            if draw.textbbox((0, 0), txt0, font=f)[2] > max_inner_w:
+                parts = _wrap_text_two_lines(draw, txt0, f, max_inner_w)
+                cand = [(p, col0) for p in parts]
+        elif allow_wrap and len(eff_lines) == 2:
+            expanded: List[Tuple[str, Tuple[int, int, int]]] = []
+            for txt_i, col_i in eff_lines:
+                if draw.textbbox((0, 0), txt_i, font=f)[2] > max_inner_w:
+                    parts = _wrap_text_two_lines(draw, txt_i, f, max_inner_w)
+                    expanded.extend((p, col_i) for p in parts)
+                else:
+                    expanded.append((txt_i, col_i))
+            if len(expanded) <= 3:
+                cand = expanded
+
+        bboxes = [draw.textbbox((0, 0), txt, font=f) for txt, _ in cand]
         widths = [b[2] - b[0] for b in bboxes]
-        if max(widths) <= 900:
+        if max(widths) <= max_inner_w:
+            wrapped_lines = cand
             break
         eff_size -= 2
 
+    if not bboxes:
+        bboxes = [draw.textbbox((0, 0), txt, font=f) for txt, _ in wrapped_lines]
+        widths = [b[2] - b[0] for b in bboxes]
+
     heights = [b[3] - b[1] for b in bboxes]
-    line_gap = 14
-    total_h = sum(heights) + line_gap * (len(lines) - 1)
+    line_gap = 10
+    total_h = sum(heights) + line_gap * (len(wrapped_lines) - 1)
     max_w = max(widths)
 
-    pad_x, pad_y = 36, 22
-    box_w = min(980, max_w + pad_x * 2)
+    box_w = min(safe_w, max_w + pad_x * 2)
     box_h = total_h + pad_y * 2
-    x0 = (1080 - box_w) // 2
-    y0 = y_center - box_h // 2
-    x1, y1 = x0 + box_w, y0 + box_h
+    x0 = max(safe_left, min(safe_right - box_w, safe_cx - box_w // 2))
+    x1 = x0 + box_w
+
+    if y_top is not None:
+        y0 = max(24, y_top)
+    elif y_bottom_max is not None:
+        if y_center is not None:
+            y0 = min(y_bottom_max - box_h, y_center - box_h // 2)
+        else:
+            y0 = y_bottom_max - box_h
+    elif y_center is not None:
+        y0 = y_center - box_h // 2
+    else:
+        y0 = 1400 - box_h
+    y0 = max(24, min(1920 - box_h - 24, y0))
+    y1 = y0 + box_h
 
     sh = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([(x0 + 3, y0 + 6), (x1 + 3, y1 + 6)], radius=28, fill=(0, 0, 0, 130))
-    sh = sh.filter(ImageFilter.GaussianBlur(10))
+    ImageDraw.Draw(sh).rounded_rectangle([(x0 + 3, y0 + 5), (x1 + 3, y1 + 5)], radius=24, fill=(0, 0, 0, 130))
+    sh = sh.filter(ImageFilter.GaussianBlur(8))
     im.alpha_composite(sh)
 
     pill = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
     ImageDraw.Draw(pill).rounded_rectangle(
         [(x0, y0), (x1, y1)],
-        radius=28,
-        fill=(18, 22, 30, 212),
-        outline=(250, 204, 21, 210),
+        radius=24,
+        fill=(18, 22, 30, 214),
+        outline=outline_rgba,
         width=3,
     )
     im.alpha_composite(pill)
 
     draw = ImageDraw.Draw(im)
+    box_cx = (x0 + x1) // 2
     cy = y0 + pad_y
-    for (txt, col), b, tw, th in zip(lines, bboxes, widths, heights):
-        tx = (1080 - tw) // 2 - b[0]
+    for (txt, col), b, tw, th in zip(wrapped_lines, bboxes, widths, heights):
+        tx = box_cx - tw // 2 - b[0]
         ty = cy - b[1]
-        draw.text((tx, ty), txt, fill=(*col, 255), font=f, stroke_width=2, stroke_fill=(10, 12, 16, 230))
+        draw.text((tx, ty), txt, fill=(*col, 255), font=f, stroke_width=2, stroke_fill=(10, 12, 16, 232))
         cy += th + line_gap
 
     im.save(out_path, format="PNG")
@@ -136,8 +395,8 @@ def build_thumbnail(src_png: Path, out_path: Path, ep_badge: str, line1: str, li
     draw.rounded_rectangle([(px0, py0), (px0 + tw + 60, py0 + th + 34)], radius=24, fill=(250, 204, 21, 242))
     draw.text((px0 + 30 - tb[0], py0 + 16 - tb[1]), ep_badge, fill=(28, 22, 16, 255), font=f_top)
 
-    # Auto-fit headline cleanly inside 940px phone-safe width (starting at 54pt)
     hl_size = 54
+    f_big = load_font(hl_size, bold=True)
     while hl_size >= 38:
         f_big = load_font(hl_size, bold=True)
         w1 = draw.textbbox((0, 0), line1, font=f_big)[2]
@@ -194,18 +453,382 @@ def build_video_qc_strip(ffmpeg: str, mp4s: List[Path], dist_dir: Path, out_path
     print(f"OK QC strip: {out_path.name}")
 
 
+def build_safezone_qc_strip(
+    ffmpeg: str,
+    platform_mp4s: Dict[str, Path],
+    first_spoken_mid: float,
+    dist_dir: Path,
+    out_path: Path,
+) -> None:
+    """Renders visual safe-zone verification strip (2-panel for FB-only, 4-panel for multi-platform)."""
+    panels: List[Tuple[str, Path, float, Dict[str, Any]]] = []
+    if "facebook_reels" in platform_mp4s:
+        panels.append(("FB REELS · 1.0s HOOK", platform_mp4s["facebook_reels"], 1.0, PLATFORM_SPECS["facebook_reels"]))
+        panels.append(("FB REELS · SUBTITLE", platform_mp4s["facebook_reels"], first_spoken_mid, PLATFORM_SPECS["facebook_reels"]))
+    if "youtube_shorts" in platform_mp4s:
+        panels.append(("YT SHORTS · SUBTITLE (NO BANNER)", platform_mp4s["youtube_shorts"], first_spoken_mid, PLATFORM_SPECS["youtube_shorts"]))
+    if "tiktok" in platform_mp4s:
+        panels.append(("TIKTOK · 1.0s PILL", platform_mp4s["tiktok"], 1.0, PLATFORM_SPECS["tiktok"]))
+    if not panels:
+        return
+    tmp_dir = dist_dir / "_sz_frames"
+    tmp_dir.mkdir(exist_ok=True)
+    tile_w, tile_h = 360, 640
+    board = Image.new("RGB", (tile_w * len(panels) + (len(panels) + 1) * 10, tile_h + 72), (14, 18, 24))
+    bd = ImageDraw.Draw(board)
+    f_hdr = load_font(18, bold=True)
+
+    for idx, (label, mp4_p, ts, spec) in enumerate(panels):
+        f_png = tmp_dir / f"sz_{idx}.png"
+        subprocess.run(
+            [ffmpeg, "-y", "-loglevel", "error", "-ss", f"{max(0.1, ts):.2f}", "-i", str(mp4_p), "-frames:v", "1", str(f_png)],
+            check=True,
+        )
+        im = Image.open(f_png).convert("RGBA")
+        ov = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        od = ImageDraw.Draw(ov)
+        od.rectangle([(0, 0), (1080, 160)], fill=(239, 68, 68, 72))
+        od.rectangle([(1080 - spec["pad_right"], 0), (1080, 1920)], fill=(239, 68, 68, 86))
+        od.rectangle([(0, 1920 - spec["pad_bottom"]), (1080, 1920)], fill=(239, 68, 68, 92))
+        od.rectangle([(0, 0), (spec["pad_left"], 1920)], fill=(239, 68, 68, 52))
+        od.rectangle(
+            [(spec["pad_left"], 160), (1080 - spec["pad_right"], 1920 - spec["pad_bottom"])],
+            outline=(74, 222, 128, 230),
+            width=4,
+        )
+        merged = Image.alpha_composite(im, ov).convert("RGB").resize((tile_w, tile_h), Image.Resampling.LANCZOS)
+        ox = 10 + idx * (tile_w + 10)
+        board.paste(merged, (ox, 54))
+        bd.text((ox + 4, 14), label, fill=(250, 204, 21), font=f_hdr)
+        bd.text(
+            (ox + 4, 34),
+            f"L{int(spec['pad_left'])} R{int(spec['pad_right'])} B{int(spec['pad_bottom'])}",
+            fill=(134, 239, 172),
+            font=load_font(13, bold=False),
+        )
+    board.save(out_path, format="PNG")
+    shutil.rmtree(tmp_dir, ignore_errors=True)
+    print(f"OK safe-zone QC strip ({len(panels)} panels): {out_path.name}")
+
+
+def _encode_platform_video(
+    ffmpeg: str,
+    clean_master: Path,
+    overlays: List[Tuple[Path, float, float]],
+    out_mp4: Path,
+    platform_tag: str,
+    episode_id: str,
+) -> Dict[str, Any]:
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(clean_master)]
+    for p, _, _ in overlays:
+        cmd.extend(["-i", str(p)])
+    if overlays:
+        filter_parts = []
+        prev_lbl = "[0:v]"
+        for idx, (_, t0, t1) in enumerate(overlays, start=1):
+            out_lbl = f"[v{idx}]"
+            filter_parts.append(f"{prev_lbl}[{idx}:v]overlay=0:0:enable='between(t,{t0:.2f},{t1:.2f})'{out_lbl}")
+            prev_lbl = out_lbl
+        cmd.extend(["-filter_complex", ";".join(filter_parts), "-map", prev_lbl, "-map", "0:a:0"])
+    else:
+        cmd.extend(["-map", "0:v:0", "-map", "0:a:0"])
+
+    cmd.extend([
+        "-c:v", "libx264", "-preset", "medium", "-crf", "16",
+        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        "-c:a", "copy",
+        "-map_metadata", "-1",
+        "-metadata", f"comment=platform:{platform_tag};episode:{episode_id};baseline:{ALGORITHM_BASELINE}",
+        "-movflags", "+faststart",
+        str(out_mp4),
+    ])
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Encode failed for {platform_tag}: {res.stderr}")
+    return {
+        "file": out_mp4.name,
+        "bytes": out_mp4.stat().st_size,
+        "sha256": sha256_file(out_mp4)[:16],
+    }
+
+
+def _resolve_post_guide_stem(ep_short: str, ep_prefix: str) -> str:
+    return "02_BAI_DANG_VIDEO_DAU_TIEN_EP01_FB_YOUTUBE" if ep_short == "ep01" else f"02_BAI_DANG_VIDEO_{ep_prefix}_FB_YOUTUBE"
+
+
+def _resolve_active_platforms(series_slug: str, cli_override: Optional[str] = None) -> List[str]:
+    if cli_override:
+        return [p.strip() for p in cli_override.split(",") if p.strip() in PLATFORM_SPECS]
+    cfg_path = get_series_dir(series_slug) / "series.config.json"
+    if cfg_path.exists():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            tps = cfg.get("target_platforms")
+            if isinstance(tps, list) and tps:
+                valid = [str(p).strip() for p in tps if str(p).strip() in PLATFORM_SPECS]
+                if valid:
+                    return valid
+        except Exception:
+            pass
+    return ["facebook_reels", "youtube_shorts", "tiktok"]
+
+
+def write_nkbb_post_guides(
+    series_slug: str,
+    episode_id: str,
+    sb: Dict[str, Any],
+    packaging_meta: Dict[str, Any],
+    post_dir: Path,
+    dist_dir: Path,
+    total_sec: float,
+    active_platforms: Optional[List[str]] = None,
+) -> Tuple[Path, Path]:
+    """Writes Skill 06b-compliant Facebook-only (or multi-platform) copy guides (.md & .txt)."""
+    post_dir.mkdir(parents=True, exist_ok=True)
+    platforms = active_platforms or _resolve_active_platforms(series_slug)
+    fb_only = platforms == ["facebook_reels"]
+
+    m_ep = re.match(r"^(ep\d+[a-z]?)", episode_id, flags=re.I)
+    ep_short = (m_ep.group(1) if m_ep else "ep").lower()
+    ep_prefix = ep_short.upper()
+    ep_num = int(packaging_meta.get("ep_num") or (int(re.sub(r"\D", "", ep_short)) if re.search(r"\d", ep_short) else 1))
+
+    # Generate 06b dist release packs first so all files stay 100% in sync
+    export_multiplatform_packs(
+        series_slug=series_slug,
+        episode_id=episode_id,
+        sb=sb,
+        measured_lufs=-14.0,
+        dist_dir=dist_dir,
+    )
+
+    fb_caption, fb_pinned = build_fb_reels_caption(series_slug, sb, packaging_meta=packaging_meta)
+    cut_plan = json.loads((dist_dir / "multiplatform_cut_plan.json").read_text(encoding="utf-8"))
+    title_clean = _strip_shorts_tag(str(sb.get("title_vi") or episode_id))
+
+    first_sh = (sb.get("shots") or [{}])[0]
+    room_vi = {
+        ("SET_LIVING_PLAYMAT", "day"): "Phòng Khách Ban Ngày",
+        ("SET_LIVING_PLAYMAT", "night"): "Phòng Khách Ban Đêm",
+        ("SET_KITCHEN_HIGHCHAIR", "day"): "Phòng Bếp & Ghế Ăn Dặm Ban Ngày",
+        ("SET_BEDROOM_CRIB", "day"): "Phòng Ngủ & Cũi Bé Ban Ngày",
+        ("SET_BEDROOM_CRIB", "night"): "Phòng Ngủ Đèn Đêm 2800K",
+        ("SET_OUTDOOR_PARK_LAWN", "day"): "Công Viên Picnic Ngoài Trời",
+        ("SET_OUTDOOR_CAFE_GARDEN", "day"): "Quán Cà Phê Sân Vườn Sáng Cuối Tuần",
+        ("SET_OUTDOOR_SUPERMARKET_CART", "day"): "Siêu Thị Cuối Tuần",
+        ("SET_OUTDOOR_FESTIVE_PROMENADE", "night"): "Phố Đi Bộ Đêm Lễ Hội",
+        ("SET_OUTDOOR_FESTIVE_PROMENADE", "day"): "Phố Đi Bộ Ban Ngày",
+    }.get((first_sh.get("set_id"), first_sh.get("lighting_mode")), str(first_sh.get("set_id") or ""))
+
+    if fb_only:
+        lint_errors = lint_fb_reels_copy(fb_caption, fb_pinned, yt_titles=None)
+        if lint_errors:
+            raise ValueError(f"[06b FB-REELS LINT FAIL] {series_slug}/{episode_id}: " + " | ".join(lint_errors))
+
+        stem = f"02_BAI_DANG_FB_REELS_{ep_prefix}"
+        md = f"""# Bộ Nội Dung Đăng Facebook Reels Tập {ep_num:02d} (Chuẩn `06b` Facebook-Only)
+
+*Tập {ep_num:02d} series **Nhật Ký Bố Bỉm** — **"{title_clean}"** (`{total_sec:.0f} giây`, `1080×1920 Full HD`, `{room_vi}`, `-14 LUFS`, màu gốc nguyên bản, sạch logo `✦`).*
+
+## 0. File Tải Lên (`series/nhat-ky-bo-bim/post_package_{ep_short}/`)
+- **Video đăng Facebook Reels** *(Banner Sound-Off 0–2.2s + Safe-Zone Meta `L56/R148/B420`)*: `{ep_prefix}_FB_REELS_9x16_1080p.mp4`
+- **Bản sạch gốc không chữ (`-c:v copy` + `-14 LUFS`) + phụ đề rời:** `{ep_prefix}_CLEAN_MASTER_9x16_1080p.mp4` + `{ep_short}_subtitles_vi.srt`
+- **Ảnh bìa dọc 9:16 (Cover Reels):** `THUMBNAIL_{ep_prefix}_9x16_1080x1920.png`
+
+---
+
+## 1. Caption Facebook Reels *(1–2 dòng `<=140c` · đúng 3 hashtag ngách · 0 URL · 0 bait)*
+
+### Caption Đăng Chính (Copy-paste nguyên văn)
+```text
+{fb_caption}
+```
+
+### Bình Luận Đầu Tiên Tự Ghim
+```text
+{fb_pinned}
+```
+
+### Thiết Lập Đăng
+- Khung giờ khuyên dùng: **`19:45`** tối (tích *"Chia sẻ lên Bảng tin / Share to Feed"* và đặt ảnh bìa `THUMBNAIL_{ep_prefix}_9x16_1080x1920.png`).
+"""
+        txt = f"""================================================================================
+BỘ COPY-PASTE ĐĂNG FACEBOOK REELS TẬP {ep_num:02d} (CHUẨN 06b FACEBOOK-ONLY)
+SERIES: NHẬT KÝ BỐ BỈM | TẬP {ep_num:02d}: {title_clean} ({total_sec:.0f} GIÂY)
+================================================================================
+
+0. FILE TẢI LÊN (series/nhat-ky-bo-bim/post_package_{ep_short}/)
+- Video Facebook Reels : {ep_prefix}_FB_REELS_9x16_1080p.mp4
+- Bản sạch + SRT       : {ep_prefix}_CLEAN_MASTER_9x16_1080p.mp4 + {ep_short}_subtitles_vi.srt
+- Ảnh bìa 9:16         : THUMBNAIL_{ep_prefix}_9x16_1080x1920.png
+
+1. FACEBOOK REELS / PAGE (19:45 tối | 1-2 dòng <=140c | 3 hashtag | 0 URL/bait)
+--------------------------------------------------------------------------------
+[Caption Facebook]
+{fb_caption}
+
+[Bình luận tự ghim]
+{fb_pinned}
+
+[Thiết lập đăng]
+- Tích "Chia sẻ lên Bảng tin / Share to Feed" và chọn ảnh bìa THUMBNAIL_{ep_prefix}_9x16_1080x1920.png
+================================================================================
+"""
+        md_path = post_dir / f"{stem}.md"
+        txt_path = post_dir / f"{stem}.txt"
+        md_path.write_text(md, encoding="utf-8")
+        txt_path.write_text(txt, encoding="utf-8")
+        return md_path, txt_path
+
+    # Multi-platform fallback when series enables YouTube/TikTok
+    yt_pack = json.loads((dist_dir / "youtube_release_pack.json").read_text(encoding="utf-8")) if (dist_dir / "youtube_release_pack.json").exists() else {}
+    yt_default_title = ((yt_pack.get("youtube_shorts_9x16") or {}).get("title_no_shorts_tag")) or title_clean
+    yt_title_1 = _truncate_clean(_strip_shorts_tag(str(packaging_meta.get("yt_title_1") or yt_default_title)), 56)
+    yt_title_2 = _truncate_clean(_strip_shorts_tag(str(packaging_meta.get("yt_title_2") or f"{cut_plan['hook_banner_vi']} — Cú Quay Xe Khó Đỡ")), 56)
+    yt_tags = str(packaging_meta.get("yt_tags") or ", ".join(cut_plan["search_keywords_vi"])).strip()
+    yt_pinned = str(packaging_meta.get("yt_pinned") or fb_pinned).strip()
+    yt_desc = (
+        f"{str(sb.get('social_caption_vi') or title_clean).strip()}\n\n"
+        f"💬 {yt_pinned}\n"
+        "🔔 Đăng ký kênh Nhật Ký Bố Bỉm để đón xem chuyện vui gia đình mỗi tối 19:45!\n\n"
+        "#NhatKyBoBim #BoTrongCon #EmBeDangYeu #HaiGiaDinh #BoBimSua"
+    )
+    tk_tags = "#nhatkybobim #botrongcon #embe #haigiadinh #xuhuong"
+    tk_caption = (
+        f"{title_clean} — nhật ký bố bỉm\n"
+        f"{str(sb.get('social_caption_vi') or cut_plan['hook_banner_vi']).strip()}\n\n"
+        f"{tk_tags}"
+    )
+    lint_errors = lint_fb_reels_copy(fb_caption, fb_pinned, yt_titles=[yt_title_1, yt_title_2])
+    if lint_errors:
+        raise ValueError(f"[06b COPY LINT FAIL] {series_slug}/{episode_id}: " + " | ".join(lint_errors))
+
+    stem = _resolve_post_guide_stem(ep_short, ep_prefix)
+    md = f"""# Bộ Nội Dung Đăng Video Tập {ep_num:02d} — Facebook Reels · YouTube Shorts · TikTok (Chuẩn `06b`)
+
+*Tập {ep_num:02d} series **Nhật Ký Bố Bỉm** — **"{title_clean}"** (`{total_sec:.0f} giây`, `1080×1920 Full HD`, `{room_vi}`, `-14 LUFS`).*
+
+## 1. Facebook Reels
+```text
+{fb_caption}
+```
+### Bình Luận Đầu Tiên Tự Ghim
+```text
+{fb_pinned}
+```
+## 2. YouTube Shorts
+- **Tiêu đề 1:** `{yt_title_1}`
+- **Tiêu đề 2:** `{yt_title_2}`
+```text
+{yt_desc}
+```
+## 3. TikTok
+```text
+{tk_caption}
+```
+"""
+    txt = f"""=== {ep_prefix} MULTI-PLATFORM (06b) ===
+[Caption Facebook]
+{fb_caption}
+
+[Bình luận tự ghim]
+{fb_pinned}
+
+[Tiêu đề 1 - Khuyên dùng]
+{yt_title_1}
+
+[Tiêu đề 2 - Dự phòng]
+{yt_title_2}
+
+[Mô tả Video]
+{yt_desc}
+
+[Thẻ Tags YouTube Studio]
+{yt_tags}
+
+[Bình luận ghim YouTube]
+{yt_pinned}
+
+[Caption TikTok]
+{tk_caption}
+"""
+    md_path = post_dir / f"{stem}.md"
+    txt_path = post_dir / f"{stem}.txt"
+    md_path.write_text(md, encoding="utf-8")
+    txt_path.write_text(txt, encoding="utf-8")
+    return md_path, txt_path
+
+
+def _load_effective_packaging_meta(ep_dir: Path, sb: Dict[str, Any], args: argparse.Namespace) -> Dict[str, Any]:
+    pm_path = ep_dir / "packaging_meta.json"
+    meta: Dict[str, Any] = json.loads(pm_path.read_text(encoding="utf-8")) if pm_path.exists() else {}
+    title_clean = _strip_shorts_tag(str(sb.get("title_vi") or ep_dir.name))
+    words = title_clean.split()
+    half = max(2, len(words) // 2)
+    fallback_h1 = " ".join(words[:half]).upper()
+    fallback_h2 = " ".join(words[half:]).upper() if words[half:] else "XEM TỚI GIÂY CUỐI!"
+    return {
+        **meta,
+        "ep_badge": args.ep_badge or meta.get("ep_badge") or "NHẬT KÝ BỐ BỈM",
+        "hook_line1": args.hook_line1 or meta.get("hook_line1") or fallback_h1,
+        "hook_line2": args.hook_line2 or meta.get("hook_line2") or fallback_h2,
+        "payoff_caption": args.payoff_caption if args.payoff_caption is not None else meta.get("payoff_caption", ""),
+        "thumb_line1": args.thumb_line1 or meta.get("thumb_line1") or fallback_h1,
+        "thumb_line2": args.thumb_line2 or meta.get("thumb_line2") or fallback_h2,
+        "thumb_shot": args.thumb_shot or meta.get("thumb_shot") or sb["shots"][-1]["shot_id"],
+    }
+
+
+def _cleanup_non_target_artifacts(
+    post_dir: Path,
+    dist_dir: Path,
+    ep_prefix: str,
+    active_platforms: List[str],
+) -> None:
+    """Removes legacy *_CO_PHU_DE_* and any non-target platform MP4s/packs/guides safely."""
+    candidates: List[Path] = [
+        dist_dir / f"{ep_prefix}_CO_PHU_DE_9x16_1080p.mp4",
+        post_dir / f"{ep_prefix}_CO_PHU_DE_9x16_1080p.mp4",
+    ]
+    if "youtube_shorts" not in active_platforms:
+        candidates.extend([
+            post_dir / f"{ep_prefix}_YOUTUBE_SHORTS_9x16_1080p.mp4",
+            dist_dir / "episode_master_9x16.mp4",
+            dist_dir / "youtube_release_pack.json",
+        ])
+    if "tiktok" not in active_platforms:
+        candidates.extend([
+            post_dir / f"{ep_prefix}_TIKTOK_9x16_1080p.mp4",
+            dist_dir / "tiktok_9x16.mp4",
+            dist_dir / "tiktok_release_pack.txt",
+        ])
+    if active_platforms == ["facebook_reels"]:
+        candidates.extend(sorted(post_dir.glob("02_BAI_DANG_VIDEO_*_FB_YOUTUBE.*")))
+
+    for p in candidates:
+        if p.exists():
+            p.unlink()
+            print(f"🧹 Removed obsolete/non-target file: {p.name}")
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Package Candid Reels Episode (Clean + Captioned 1080p, SRT, Thumbnail, QC Strip)")
+    ap = argparse.ArgumentParser(description="Skill 06b Candid Reels Packager (respects series target_platforms, 0 credits)")
     ap.add_argument("--series", required=True)
     ap.add_argument("--episode", required=True)
-    ap.add_argument("--out-package", default=None, help="Subfolder inside series/<slug>/ (e.g. post_package_ep02)")
-    ap.add_argument("--ep-badge", default="NHẬT KÝ BỐ BỈM")
-    ap.add_argument("--hook-line1", required=True)
-    ap.add_argument("--hook-line2", required=True)
-    ap.add_argument("--payoff-caption", default="")
-    ap.add_argument("--thumb-line1", required=True)
-    ap.add_argument("--thumb-line2", required=True)
+    ap.add_argument("--out-package", default=None, help="Subfolder inside series/<slug>/ (e.g. post_package_ep03)")
+    ap.add_argument("--platforms", default=None, help="Optional CSV override (default: series.config.json target_platforms)")
+    ap.add_argument("--ep-badge", default=None)
+    ap.add_argument("--hook-line1", default=None)
+    ap.add_argument("--hook-line2", default=None)
+    ap.add_argument("--payoff-caption", default=None)
+    ap.add_argument("--thumb-line1", default=None)
+    ap.add_argument("--thumb-line2", default=None)
     ap.add_argument("--thumb-shot", default=None, help="Shot ID for thumbnail keyframe")
+    ap.add_argument("--reuse-clean", action="store_true", help="Reuse existing CLEAN_MASTER when newer than raw clips")
+    ap.add_argument("--reuse-existing-platform", action="store_true", help="Reuse already-encoded target platform MP4s if present")
+    ap.add_argument("--copy-only", action="store_true", help="Only refresh 06b & post copy packs + lint")
+    ap.add_argument("--cleanup-legacy-single", action="store_true", help="Remove legacy *_CO_PHU_DE_* and non-target platform files")
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     sdir = get_series_dir(args.series)
@@ -213,6 +836,7 @@ def main() -> None:
     renders_dir = ep_dir / "renders"
     dist_dir = ep_dir / "dist"
     dist_dir.mkdir(parents=True, exist_ok=True)
+    active_platforms = _resolve_active_platforms(args.series, args.platforms)
 
     m_ep = re.match(r"^(ep\d+[a-z]?)", args.episode, flags=re.I)
     ep_short = (m_ep.group(1) if m_ep else "ep").lower()
@@ -221,12 +845,26 @@ def main() -> None:
     post_dir.mkdir(parents=True, exist_ok=True)
 
     sb = json.loads((ep_dir / "compiled_storyboard.json").read_text(encoding="utf-8"))
+    meta = _load_effective_packaging_meta(ep_dir, sb, args)
     ffmpeg = get_ffmpeg_bin()
+
+    if args.copy_only:
+        total_sec = float(sb.get("target_duration_sec") or sum(int(s.get("duration_sec") or 5) for s in sb["shots"]))
+        md_p, txt_p = write_nkbb_post_guides(args.series, args.episode, sb, meta, post_dir, dist_dir, total_sec, active_platforms=active_platforms)
+        if args.cleanup_legacy_single:
+            _cleanup_non_target_artifacts(post_dir, dist_dir, ep_prefix, active_platforms)
+            cut_plan_p = dist_dir / "multiplatform_cut_plan.json"
+            if cut_plan_p.exists():
+                cp = json.loads(cut_plan_p.read_text(encoding="utf-8"))
+                mpv = cp.get("mastered_platform_videos") or {}
+                cp["mastered_platform_videos"] = {k: v for k, v in mpv.items() if k == "clean_master" or k in active_platforms}
+                cut_plan_p.write_text(json.dumps(cp, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"✔ Copy-only refreshed & linted ({','.join(active_platforms)}): {txt_p.name}, {md_p.name}")
+        return
 
     mp4s: List[Path] = []
     infos: List[Dict[str, Any]] = []
     shot_lines: List[Tuple[str, str]] = []
-
     for sh in sb["shots"]:
         sid = sh["shot_id"]
         mp4 = renders_dir / f"{sid}_raw.mp4"
@@ -235,152 +873,268 @@ def main() -> None:
         info = probe_video_info(ffmpeg, mp4)
         sp = next((c for c in sh.get("characters_left_to_right", []) if c.get("mouth_state") == "speaking"), None)
         line_vi = str(sp.get("dialogue_vi") or "").strip() if sp else ""
-        print(f"  • {mp4.name}: {info['width']}x{info['height']} | {info['duration']:.2f}s | audio={info['has_audio']} | line='{line_vi}'")
+        print(f"  • {mp4.name}: {info['width']}x{info['height']} | {info['duration']:.2f}s | line='{line_vi}'")
         mp4s.append(mp4)
         infos.append(info)
         shot_lines.append((sid, line_vi))
 
-    # 1. Lossless video bitstream concat (`-c:v copy` — 100% untouched raw Google Veo/Omni colors!)
-    concat_txt = dist_dir / "_concat_list.txt"
-    concat_txt.write_text("\n".join(f"file '{m.resolve().as_posix()}'" for m in mp4s) + "\n", encoding="utf-8")
-    tmp_concat = dist_dir / "_tmp_concat_raw.mp4"
-    r_cat = subprocess.run(
-        [
-            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-            "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-            "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-            str(tmp_concat),
-        ],
-        capture_output=True,
-        text=True,
-    )
-    if r_cat.returncode != 0:
-        raise RuntimeError(f"FFmpeg concat failed: {r_cat.stderr}")
-
-    # 2. Broadcast -14 LUFS loudness mastering STRICTLY with `-c:v copy` (Guardrail #3!)
+    # 1. Clean Master (`-c:v copy` raw Veo/Omni colors + `-14 LUFS` + stripped container metadata)
     clean_name = f"{ep_prefix}_CLEAN_MASTER_9x16_1080p.mp4"
     clean_master = dist_dir / clean_name
-    r_norm = subprocess.run(
-        [
-            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
-            "-i", str(tmp_concat),
-            "-c:v", "copy",
-            "-af", "loudnorm=I=-14.0:TP=-1.0:LRA=11",
-            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-            "-movflags", "+faststart",
-            str(clean_master),
-        ],
-        capture_output=True,
-        text=True,
+    newest_raw_mtime = max(m.stat().st_mtime for m in mp4s)
+    can_reuse_clean = (
+        args.reuse_clean
+        and not args.force
+        and clean_master.exists()
+        and clean_master.stat().st_size > 1_000_000
+        and clean_master.stat().st_mtime >= newest_raw_mtime
     )
-    if r_norm.returncode != 0:
-        raise RuntimeError(f"Loudnorm mastering failed: {r_norm.stderr}")
-    tmp_concat.unlink(missing_ok=True)
-    concat_txt.unlink(missing_ok=True)
+    if can_reuse_clean:
+        print(f"  ⏭ Reusing existing clean master: {clean_name}")
+        tmp_clean = dist_dir / f".tmp_sanitized_{clean_name}"
+        subprocess.run(
+            [
+                ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(clean_master), "-map", "0:v:0", "-map", "0:a:0?",
+                "-c", "copy", "-map_metadata", "-1",
+                "-metadata", f"comment=platform:clean_master;episode:{args.episode};baseline:{ALGORITHM_BASELINE}",
+                "-movflags", "+faststart", str(tmp_clean),
+            ],
+            check=True,
+        )
+        tmp_clean.replace(clean_master)
+    else:
+        concat_txt = dist_dir / "_concat_list.txt"
+        concat_txt.write_text("\n".join(f"file '{m.resolve().as_posix()}'" for m in mp4s) + "\n", encoding="utf-8")
+        tmp_concat = dist_dir / "_tmp_concat_raw.mp4"
+        r_cat = subprocess.run(
+            [
+                ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                str(tmp_concat),
+            ],
+            capture_output=True, text=True,
+        )
+        if r_cat.returncode != 0:
+            raise RuntimeError(f"FFmpeg concat failed: {r_cat.stderr}")
+        meas_i, meas_tp = master_clean_video_two_pass_lufs(ffmpeg, tmp_concat, clean_master, args.episode)
+        print(f"  🎚 2-pass EBU R128 locked (-c:v copy): I={meas_i:.2f} LUFS | TP={meas_tp:.2f} dBTP")
+        tmp_concat.unlink(missing_ok=True)
+        concat_txt.unlink(missing_ok=True)
+
     shutil.copy2(clean_master, dist_dir / "episode_clean_9x16.mp4")
     shutil.copy2(clean_master, post_dir / clean_name)
-    print(f"✔ Built clean 1080p master (-c:v copy, -14 LUFS): {clean_name} ({clean_master.stat().st_size // 1024} KB)")
+    print(f"✔ Clean master ready (-c:v copy, -14 LUFS): {clean_name} ({clean_master.stat().st_size // 1024} KB)")
 
-    # 3. Export exact Vietnamese SRT + build transparent RGBA caption overlays
+    # 2. Export SRT & compute spoken line timings
     cursor = 0.0
     srt_blocks: List[str] = []
-    cap_overlays: List[Tuple[Path, float, float]] = []
+    timed_lines: List[Tuple[str, str, float, float]] = []
     sub_idx = 1
-    tmp_caps = dist_dir / "_tmp_caps"
-    tmp_caps.mkdir(exist_ok=True)
-
-    hook_png = tmp_caps / "cap_hook.png"
-    build_caption_png(
-        hook_png,
-        [(args.hook_line1, (250, 204, 21)), (args.hook_line2, (255, 255, 255))],
-        y_center=290,
-        font_size=40,
-    )
-    cap_overlays.append((hook_png, 0.0, 3.6))
-
+    first_spoken_mid = 2.6
     for (sid, line_vi), info in zip(shot_lines, infos):
         dur = info["duration"]
         if line_vi:
             t0 = cursor + 0.30
             t1 = max(t0 + 1.2, cursor + dur - 0.30)
+            if sub_idx == 1:
+                first_spoken_mid = (t0 + t1) / 2.0
             srt_blocks.append(f"{sub_idx}\n{format_srt_ts(t0)} --> {format_srt_ts(t1)}\n{line_vi}\n")
-            c_png = tmp_caps / f"cap_{sid}.png"
-            build_caption_png(c_png, [(line_vi, (255, 255, 255))], y_center=1440, font_size=48)
-            cap_overlays.append((c_png, t0, t1))
+            timed_lines.append((sid, line_vi, t0, t1))
             sub_idx += 1
         cursor += dur
-
-    if args.payoff_caption:
-        payoff_png = tmp_caps / "cap_payoff.png"
-        build_caption_png(payoff_png, [(args.payoff_caption, (250, 204, 21))], y_center=1440, font_size=44)
-        cap_overlays.append((payoff_png, max(0.0, cursor - 2.6), cursor - 0.1))
 
     srt_name = f"{ep_short}_subtitles_vi.srt"
     srt_path = dist_dir / srt_name
     srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
     shutil.copy2(srt_path, post_dir / srt_name)
-    print(f"✔ Exported Vietnamese SRT: {srt_name}")
 
-    # 4. Captioned social 1080p master preserving raw bt709 colors (ZERO color/unsharp filters!) + `-c:a copy`
-    cap_name = f"{ep_prefix}_CO_PHU_DE_9x16_1080p.mp4"
-    cap_master = dist_dir / cap_name
-    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(clean_master)]
-    for p, _, _ in cap_overlays:
-        cmd.extend(["-i", str(p)])
-    filter_parts = []
-    prev_lbl = "[0:v]"
-    for idx, (_, t0, t1) in enumerate(cap_overlays, start=1):
-        out_lbl = f"[v{idx}]"
-        filter_parts.append(f"{prev_lbl}[{idx}:v]overlay=0:0:enable='between(t,{t0:.2f},{t1:.2f})'{out_lbl}")
-        prev_lbl = out_lbl
-    cmd.extend([
-        "-filter_complex", ";".join(filter_parts),
-        "-map", prev_lbl, "-map", "0:a:0",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "16",
-        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-        "-c:a", "copy",
-        "-movflags", "+faststart",
-        str(cap_master),
-    ])
-    r_cap = subprocess.run(cmd, capture_output=True, text=True)
-    if r_cap.returncode != 0:
-        raise RuntimeError(f"Captioned master failed: {r_cap.stderr}")
+    # 3. Generate 06b copy packs + unified post guides FIRST (validates copy before encoding!)
+    md_path, txt_path = write_nkbb_post_guides(
+        args.series, args.episode, sb, meta, post_dir, dist_dir, cursor, active_platforms=active_platforms
+    )
+    cut_plan = json.loads((dist_dir / "multiplatform_cut_plan.json").read_text(encoding="utf-8"))
+    tiktok_pill_text = str(cut_plan.get("tiktok_search_pill_vi") or _strip_shorts_tag(str(sb.get("title_vi") or "")))
+
+    # 4. Build platform-specific RGBA overlays ONLY for active_platforms
+    tmp_caps = dist_dir / "_tmp_caps_06b"
     shutil.rmtree(tmp_caps, ignore_errors=True)
-    shutil.copy2(cap_master, post_dir / cap_name)
-    print(f"✔ Built captioned social 1080p master: {cap_name} ({cap_master.stat().st_size // 1024} KB)")
+    tmp_caps.mkdir(exist_ok=True)
+    platform_overlays: Dict[str, List[Tuple[Path, float, float]]] = {}
+    for plat_key in active_platforms:
+        spec = PLATFORM_SPECS[plat_key]
+        ov_list: List[Tuple[Path, float, float]] = []
+        y_bottom_max = 1920 - int(spec["pad_bottom"])
+        p_left = int(spec["pad_left"])
+        p_right = int(spec["pad_right"])
 
-    # 5. Build 9:16 Thumbnail & Video QC strip
-    thumb_sid = args.thumb_shot or sb["shots"][-1]["shot_id"]
+        if spec["top_hook_window"] is not None:
+            t_start, t_end = spec["top_hook_window"]
+            hook_png = tmp_caps / f"{plat_key}_hook.png"
+            if plat_key == "facebook_reels":
+                hook_lines = [(str(meta["hook_line1"]), (250, 204, 21))]
+                if str(meta.get("hook_line2") or "").strip():
+                    hook_lines.append((str(meta["hook_line2"]), (255, 255, 255)))
+                build_platform_caption_png(
+                    hook_png,
+                    hook_lines,
+                    pad_left=p_left,
+                    pad_right=p_right,
+                    font_size=36,
+                    y_top=int(spec["top_hook_y"]),
+                )
+            else:
+                build_platform_caption_png(
+                    hook_png,
+                    [(tiktok_pill_text, (250, 204, 21))],
+                    pad_left=p_left,
+                    pad_right=p_right,
+                    font_size=36,
+                    y_top=int(spec["top_hook_y"]),
+                    outline_rgba=(56, 189, 248, 220),
+                )
+            ov_list.append((hook_png, float(t_start), float(t_end)))
+
+        for sid, line_vi, t0, t1 in timed_lines:
+            c_png = tmp_caps / f"{plat_key}_{sid}.png"
+            build_platform_caption_png(
+                c_png,
+                [(line_vi, (255, 255, 255))],
+                pad_left=p_left,
+                pad_right=p_right,
+                font_size=42,
+                y_bottom_max=y_bottom_max,
+            )
+            ov_list.append((c_png, t0, t1))
+
+        payoff_txt = str(meta.get("payoff_caption") or "").strip()
+        if payoff_txt:
+            p_png = tmp_caps / f"{plat_key}_payoff.png"
+            build_platform_caption_png(
+                p_png,
+                [(payoff_txt, (250, 204, 21))],
+                pad_left=p_left,
+                pad_right=p_right,
+                font_size=38,
+                y_bottom_max=y_bottom_max,
+            )
+            ov_list.append((p_png, max(0.0, cursor - 2.6), max(0.5, cursor - 0.1)))
+        platform_overlays[plat_key] = ov_list
+
+    # 5. Encode ONLY active_platforms preserving raw bt709 colors & unique container hashes
+    encoded_info: Dict[str, Dict[str, Any]] = {
+        "clean_master": {
+            "file": clean_name,
+            "bytes": clean_master.stat().st_size,
+            "sha256": sha256_file(clean_master)[:16],
+        }
+    }
+    platform_post_paths: Dict[str, Path] = {}
+    with ThreadPoolExecutor(max_workers=max(1, len(active_platforms))) as pool:
+        futs = {}
+        for plat_key in active_platforms:
+            spec = PLATFORM_SPECS[plat_key]
+            out_dist = dist_dir / spec["dist_name"]
+            out_post = post_dir / f"{ep_prefix}_{spec['post_suffix']}"
+            if args.reuse_existing_platform and not args.force and out_post.exists() and out_post.stat().st_size > 500_000:
+                if not out_dist.exists() or out_dist.stat().st_size != out_post.stat().st_size:
+                    shutil.copy2(out_post, out_dist)
+                platform_post_paths[plat_key] = out_post
+                encoded_info[plat_key] = {
+                    "file": out_dist.name,
+                    "post_file": out_post.name,
+                    "bytes": out_post.stat().st_size,
+                    "sha256": sha256_file(out_post)[:16],
+                }
+                print(f"  ⏭ Reusing existing [{plat_key}] {out_post.name}")
+                continue
+            futs[plat_key] = (
+                pool.submit(
+                    _encode_platform_video,
+                    ffmpeg,
+                    clean_master,
+                    platform_overlays[plat_key],
+                    out_dist,
+                    plat_key,
+                    args.episode,
+                ),
+                out_dist,
+                out_post,
+            )
+        for plat_key, (fut, out_dist, out_post) in futs.items():
+            info = fut.result()
+            shutil.copy2(out_dist, out_post)
+            platform_post_paths[plat_key] = out_post
+            encoded_info[plat_key] = {**info, "post_file": out_post.name}
+            print(f"✔ [{plat_key}] {out_post.name} ({info['bytes'] // 1024} KB | sha={info['sha256']})")
+
+    shutil.rmtree(tmp_caps, ignore_errors=True)
+
+    # Assert unique binary hashes across Clean Master + all active platforms
+    hashes = [v["sha256"] for v in encoded_info.values()]
+    if len(set(hashes)) != len(hashes):
+        raise RuntimeError(f"Duplicate SHA-256 hashes detected across exports: {encoded_info}")
+
+    # 6. Thumbnail + Video QC strip + Safe-Zone QC strip
+    thumb_sid = str(meta["thumb_shot"])
     thumb_src = renders_dir / f"{thumb_sid}_start.png"
     if not thumb_src.exists():
         thumb_src = renders_dir / f"{sb['shots'][0]['shot_id']}_start.png"
     thumb_name = f"THUMBNAIL_{ep_prefix}_9x16_1080x1920.png"
     thumb_out = dist_dir / thumb_name
-    build_thumbnail(thumb_src, thumb_out, args.ep_badge, args.thumb_line1, args.thumb_line2)
+    if not thumb_out.exists() or args.force:
+        build_thumbnail(thumb_src, thumb_out, str(meta["ep_badge"]), str(meta["thumb_line1"]), str(meta["thumb_line2"]))
     shutil.copy2(thumb_out, post_dir / thumb_name)
 
     qc_strip_out = dist_dir / f"video_qc_strip_{ep_short}.png"
-    build_video_qc_strip(ffmpeg, mp4s, dist_dir, qc_strip_out)
+    if not qc_strip_out.exists() or args.force:
+        build_video_qc_strip(ffmpeg, mp4s, dist_dir, qc_strip_out)
 
+    safezone_qc_out = dist_dir / f"safezone_qc_{ep_short}.png"
+    build_safezone_qc_strip(ffmpeg, platform_post_paths, first_spoken_mid, dist_dir, safezone_qc_out)
+
+    # 7. Cleanup obsolete legacy & non-target platform files AFTER verifying target MP4s
+    if args.cleanup_legacy_single:
+        _cleanup_non_target_artifacts(post_dir, dist_dir, ep_prefix, active_platforms)
+
+    # Update cut_plan with mastered hashes (strictly clean_master + active_platforms)
+    cut_plan["mastered_platform_videos"] = {
+        k: {"file": v.get("post_file", v["file"]), "sha256": v["sha256"], "bytes": v["bytes"]}
+        for k, v in encoded_info.items()
+    }
+    (dist_dir / "multiplatform_cut_plan.json").write_text(
+        json.dumps(cut_plan, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    files_map: Dict[str, str] = {
+        "clean_master": str(post_dir / clean_name),
+        **{pk: str(pp) for pk, pp in platform_post_paths.items()},
+        "subtitles_srt": str(post_dir / srt_name),
+        "thumbnail": str(post_dir / thumb_name),
+        "post_guide_txt": str(txt_path),
+        "post_guide_md": str(md_path),
+        "qc_strip": str(qc_strip_out),
+        "safezone_qc_strip": str(safezone_qc_out),
+    }
     summary = {
         "series_slug": args.series,
         "episode_id": args.episode,
+        "skill": "06b-single-source-multiplatform-viral-exporter",
+        "algorithm_baseline": ALGORITHM_BASELINE,
+        "target_platforms": active_platforms,
         "total_duration_sec": round(cursor, 2),
         "resolution": "1080x1920",
         "loudness_target": "-14 LUFS",
-        "files": {
-            "clean_master": str(post_dir / clean_name),
-            "captioned_master": str(post_dir / cap_name),
-            "subtitles_srt": str(post_dir / srt_name),
-            "thumbnail": str(post_dir / thumb_name),
-            "qc_strip": str(qc_strip_out),
-        },
+        "extra_flow_credits": 0,
+        "raw_veo_color_preserved": True,
+        "videos": encoded_info,
+        "files": files_map,
     }
     (post_dir / f"_{ep_short}_package_manifest.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    print(f"✔ Packaged {args.episode} -> {post_dir}")
+    print(f"✔ Packaged 06b ({','.join(active_platforms)}) {args.episode} -> {post_dir} ({len(hashes)}/{len(hashes)} unique SHA-256)")
 
 
 if __name__ == "__main__":

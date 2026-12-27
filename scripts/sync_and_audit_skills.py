@@ -256,8 +256,8 @@ def sync_episode_to_latest_skills(
 
     if needs_refresh and auto_refresh and not check_only:
         py = sys.executable
-        if pre.get("is_released_archive") and pre["ok"]:
-            # Already released & verified archive (e.g. ep01a): stamp live skill metadata cleanly without mutating locked renders/prompts
+        if (pre.get("is_released_archive") or pre.get("has_renders")) and pre["ok"]:
+            # Already released or rendered episode (e.g. ep01a..ep06b): stamp live skill metadata cleanly without mutating locked renders/prompts
             man_path = ep_dir / "flow_batches" / "flow_zero_token_manifest.json"
             if man_path.exists():
                 man = json.loads(man_path.read_text(encoding="utf-8"))
@@ -287,9 +287,9 @@ def sync_episode_to_latest_skills(
                             "--preview-sheet",
                         ]
                     )
-                _run_cmd([py, "scripts/audit_story_gate.py", "--series", series_slug, "--episode", episode_id])
                 if not pre["has_renders"]:
-                    # Unrendered upcoming episode: recompile all latest prompt skills automatically!
+                    # Unrendered upcoming episode: audit story & recompile all latest prompt skills automatically!
+                    _run_cmd([py, "scripts/audit_story_gate.py", "--series", series_slug, "--episode", episode_id])
                     _run_cmd([py, "scripts/compile_and_audit_prompts.py", "--series", series_slug, "--episode", episode_id])
                 _run_cmd([py, "scripts/ai_director_continuity_engine.py", "--series", series_slug, "--episode", episode_id])
                 _run_cmd([py, "scripts/export_flow_dom_macros.py", "--series", series_slug, "--episode", episode_id])

@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duyệt Ảnh Phase 1 — Đại Chiến Chung Cư (Tập 3B + 4A + 4B)</title>
+  <style>
+    :root {
+      --bg: #0f1117; --panel: #171a24; --card: #1d2130; --border: #2c3245;
+      --text: #eef1f7; --muted: #98a2b8; --gold: #fbbf24; --green: #34d399;
+      --blue: #38bdf8; --purple: #a78bfa; --amber: #f59e0b; --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.45;
+    }
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 17, 23, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 22px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 20px; color: var(--gold); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #26304a; border-color: var(--blue); color: #fff; }
+    .credit-bar {
+      margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--panel);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; font-size: 13px;
+    }
+    .credit-metrics { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .verdict-ok { color: var(--green); font-weight: 700; }
+    .verdict-mid { color: var(--amber); font-weight: 700; }
+    .verdict-low { color: var(--red); font-weight: 700; }
+    .acct-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .acct-pill {
+      padding: 4px 10px; border-radius: 8px; font-size: 12px; border: 1px solid var(--border); background: #12151f;
+    }
+    .pill-ok { border-color: rgba(52, 211, 153, 0.45); }
+    .pill-warn { border-color: rgba(248, 113, 113, 0.55); color: #fca5a5; }
+    main { padding: 18px 22px 60px; max-width: 1920px; margin: 0 auto; }
+    .ep-section { margin-bottom: 38px; }
+    .ep-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .ep-header h2 { margin: 0 0 4px; font-size: 17px; color: #fff; }
+    .ep-id { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .ep-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    .ep-stats b { color: var(--text); }
+    .ep-links { display: flex; gap: 10px; }
+    .ep-links a {
+      color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08);
+    }
+    .ep-links a:hover { background: rgba(56, 189, 248, 0.18); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card.has-note { border-color: var(--amber); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    .img-wrap { position: relative; background: #0b0d12; aspect-ratio: 9 / 16; overflow: hidden; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s ease; }
+    .img-wrap a:hover img { transform: scale(1.02); }
+    .shot-num {
+      position: absolute; top: 8px; left: 8px; background: rgba(0, 0, 0, 0.72); color: var(--gold);
+      font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(251,191,36,0.4);
+    }
+    .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .sid { font-weight: 700; color: #f8fafc; font-size: 12px; word-break: break-all; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    }
+    .badge-talk { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .badge-silent { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .badge-zero { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .badge-360 { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .badge-720 { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .badge-bridge { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+    .submeta { color: var(--muted); font-size: 11px; }
+    .dialogue { color: #e2e8f0; font-size: 12px; background: rgba(0,0,0,0.22); padding: 6px 8px; border-radius: 7px; }
+    .qc-note {
+      color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 6px 8px; border-radius: 7px; font-size: 11px;
+    }
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88);
+      align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-height: 88vh; max-width: 92vw; border-radius: 10px; border: 1px solid var(--border); }
+    #lightbox-caption { color: #fff; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-row">
+      <h1>🎬 Duyệt Ảnh Phase 1 — Đại Chiến Chung Cư (Tập 3B + 4A + 4B · 78 Cảnh)</h1>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterEp('all', this)">Tất cả (78 cảnh)</button>
+        <button class="tab-btn" onclick="filterEp('ep03b', this)">Tập 3B (24 cảnh)</button>
+        <button class="tab-btn" onclick="filterEp('ep04a', this)">Tập 4A (30 cảnh)</button>
+        <button class="tab-btn" onclick="filterEp('ep04b', this)">Tập 4B (24 cảnh)</button>
+      </div>
+    </div>
+    <div class="credit-bar">
+      <div class="credit-metrics">
+        <span>💳 <b>Pro hiện có (4/4 acc đăng nhập): 512 cr</b> (chỉ tính Pro, 0 dùng Ultra)</span>
+        <span>📉 <b>360p→1080p:</b> 388 cr (dự phòng ~446 cr)</span>
+        <span>🎯 <b>Smart Auto (720p cảnh đông):</b> 514 cr (dự phòng ~591 cr)</span>
+        <span class="verdict-mid">→ ĐỦ cho chế độ 360p→1080p (388 cr / dự phòng 446 cr), nhưng THIẾU ~79 cr nếu chạy Smart Auto 720p cảnh đông (nên thêm 1 acc Pro).</span>
+      </div>
+      <div class="acct-pills"><span class='acct-pill pill-ok'><b>acc2</b> (quytat.ftu@gmail.com): <b>63 cr</b> · Đặt lại lúc 00:12 vào 29 thg 12</span><span class='acct-pill pill-ok'><b>acc3</b> (saodoingoi73@gmail.com): <b>73 cr</b> · Đặt lại lúc 23:02 vào 31 thg 12</span><span class='acct-pill pill-ok'><b>acc_731</b> (saodoingoi731@gmail.com): <b>282 cr</b> · Đặt lại lúc 21:49 vào 2 thg 1</span><span class='acct-pill pill-ok'><b>acc_732</b> (saodoingoi732@gmail.com): <b>94 cr</b> · Đặt lại lúc 06:08 vào 12 thg 1</span></div>
+    </div>
+  </header>
+
+  <main>
+    
+            <section class="ep-section" id="sec-ep03b" data-ep="ep03b">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 3B: Phi Vụ Thẻ Từ Đen 804 <span class="ep-id">(ep03b_phi_vu_the_tu_den_804)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>24/24</b> ảnh Phase 1</span>
+                    <span>🧊 <b>9</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>18</b> Flow Video</span>
+                    <span>💰 360p→1080p: <b>126 cr</b></span>
+                    <span>🎯 Smart Auto (720p cảnh đông): <b>142 cr</b></span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep03b_phi_vu_the_tu_den_804/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep03b_phi_vu_the_tu_den_804/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh27_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh27_start.png', 'Tập 3B #01 · ep03_sc03_sh27')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh27_start.png" loading="lazy" alt="ep03_sc03_sh27" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh27</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_start.png', 'Tập 3B #02 · ep03_sc03_sh28')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_start.png" loading="lazy" alt="ep03_sc03_sh28" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh28</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Tao trốn luôn trong rèm kho này tới tối mới về! Ra đường mèo cái hàng xóm cười thối mũi!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_rx1_start.png', 'Tập 3B #03 · ep03_sc03_sh28_rx1')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh28_rx1_start.png" loading="lazy" alt="ep03_sc03_sh28_rx1" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh28_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh29_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh29_start.png', 'Tập 3B #04 · ep03_sc03_sh29')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh29_start.png" loading="lazy" alt="ep03_sc03_sh29" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh29</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Thôi đừng dỗi bác bí ơi, về nhà cháu cho mượn áo len đỏ hở rốn của cháu mặc tạm!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh30_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh30_start.png', 'Tập 3B #05 · ep03_sc03_sh30')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh30_start.png" loading="lazy" alt="ep03_sc03_sh30" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh30</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Áo len củ lạc của mày xỏ vừa một bên đùi tao à?! Cút ra đừng nhìn vào rốn tao!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh31_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh31_start.png', 'Tập 3B #06 · ep03_sc03_sh31')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh31_start.png" loading="lazy" alt="ep03_sc03_sh31" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh31</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa</div>
+                    <div class="dialogue">Nhìn tích cực đi Mướp, hè này Hà Nội 40 độ mày có sẵn điều hòa thông gió dưới bụng.</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh32_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh32_start.png', 'Tập 3B #07 · ep03_sc03_sh32')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh32_start.png" loading="lazy" alt="ep03_sc03_sh32" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh32</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_start.png', 'Tập 3B #08 · ep03_sc03_sh33')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_start.png" loading="lazy" alt="ep03_sc03_sh33" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh33</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Đúng rồi! Mai mốt lông mọc lại xoăn tít như mì tôm sống nhìn càng phong độ bác ạ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card has-note" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_ins1_start.png', 'Tập 3B #09 · ep03_sc03_sh33_ins1')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh33_ins1_start.png" loading="lazy" alt="ep03_sc03_sh33_ins1" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh33_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    <div class='qc-note'>⚠ Lưu ý nhỏ (cảnh tĩnh 0 cr): Sàn phòng tắm là vân gỗ thay vì gạch kem như các cảnh khác — có thể chốt luôn hoặc re-gen ảnh 0 cr.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_start.png', 'Tập 3B #10 · ep03_sc03_sh34')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_start.png" loading="lazy" alt="ep03_sc03_sh34" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh34</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang</div>
+                    <div class="dialogue">Hai anh em mày hùa nhau trêu tao hả?! Tao mách Bà Tròn cắt khẩu phần cá kho bây giờ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card has-note" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_ins1_start.png', 'Tập 3B #11 · ep03_sc03_sh34_ins1')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh34_ins1_start.png" loading="lazy" alt="ep03_sc03_sh34_ins1" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh34_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    <div class='qc-note'>⚠ Lưu ý nhỏ (cảnh tĩnh 0 cr): Sàn phòng tắm là vân gỗ thay vì gạch kem như các cảnh khác — có thể chốt luôn hoặc re-gen ảnh 0 cr.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh35_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh35_start.png', 'Tập 3B #12 · ep03_sc03_sh35')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc03_sh35_start.png" loading="lazy" alt="ep03_sc03_sh35" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc03_sh35</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa</div>
+                    <div class="dialogue">Suỵt im mồm ngay cả hai đứa! Nghe giọng ai đang thì thầm ngoài khe cửa ngách sau kho kìa!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh36_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh36_start.png', 'Tập 3B #13 · ep03_sc04_sh36')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh36_start.png" loading="lazy" alt="ep03_sc04_sh36" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh36</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh37_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh37_start.png', 'Tập 3B #14 · ep03_sc04_sh37')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh37_start.png" loading="lazy" alt="ep03_sc04_sh37" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh37</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @GaNhon</div>
+                    <div class="dialogue">Tối qua cháy sạch túi rồi! May bà già quê nhà 802 mới mang lên cục vàng to lắm!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_start.png', 'Tập 3B #15 · ep03_sc04_sh38')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_start.png" loading="lazy" alt="ep03_sc04_sh38" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh38</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">6s • set_spa_day • @GaNhon</div>
+                    <div class="dialogue">Có cái thẻ từ sao chép thang hàng này trong tay là ngon rồi!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_tr1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_tr1_start.png', 'Tập 3B #16 · ep03_sc04_sh38_tr1')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh38_tr1_start.png" loading="lazy" alt="ep03_sc04_sh38_tr1" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh38_tr1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (4s · ~4cr)</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh39_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh39_start.png', 'Tập 3B #17 · ep03_sc04_sh39')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh39_start.png" loading="lazy" alt="ep03_sc04_sh39" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh39</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_spa_day • @GaNhon</div>
+                    <div class="dialogue">Đêm mai cả nhà tám lẻ hai ngủ say, tao sang quẹt nhẹ là êm!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh40_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh40_start.png', 'Tập 3B #18 · ep03_sc04_sh40')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh40_start.png" loading="lazy" alt="ep03_sc04_sh40" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh40</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa</div>
+                    <div class="dialogue">Là thằng cha Nhọn phòng tám lẻ bốn sát vách nhà mình! Nó thuê thợ chép trộm thẻ từ kìa!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh41_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh41_start.png', 'Tập 3B #19 · ep03_sc04_sh41')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh41_start.png" loading="lazy" alt="ep03_sc04_sh41" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh41</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh42_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh42_start.png', 'Tập 3B #20 · ep03_sc04_sh42')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh42_start.png" loading="lazy" alt="ep03_sc04_sh42" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh42</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Á à thằng cha cằm mũi khoan dám rình trộm vàng dưỡng già của Bà Nội tao hả?!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_start.png', 'Tập 3B #21 · ep03_sc04_sh43')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_start.png" loading="lazy" alt="ep03_sc04_sh43" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh43</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Bịt cái mõm hộp giày của mày lại Vàng ơi, tiếng vang ra tới cửa sau rồi kìa!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_rx1_start.png', 'Tập 3B #22 · ep03_sc04_sh43_rx1')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh43_rx1_start.png" loading="lazy" alt="ep03_sc04_sh43_rx1" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh43_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh44_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh44_start.png', 'Tập 3B #23 · ep03_sc04_sh44')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh44_start.png" loading="lazy" alt="ep03_sc04_sh44" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh44</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">6s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">Đứa nào vừa sủa gâu gâu sau kệ khăn bông kia?! Ra đây mau!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep03b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh45_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh45_start.png', 'Tập 3B #24 · ep03_sc04_sh45')">
+                      <img src="episodes/ep03b_phi_vu_the_tu_den_804/renders/ep03_sc04_sh45_start.png" loading="lazy" alt="ep03_sc04_sh45" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep03_sc04_sh45</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="ep-section" id="sec-ep04a" data-ep="ep04a">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 4A: Nụ Cười Quý Tộc Hóa Chó Dại <span class="ep-id">(ep04a_nu_cuoi_quy_toc_hoa_cho_dai)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>30/30</b> ảnh Phase 1</span>
+                    <span>🧊 <b>8</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>23</b> Flow Video</span>
+                    <span>💰 360p→1080p: <b>164 cr</b></span>
+                    <span>🎯 Smart Auto (720p cảnh đông): <b>258 cr</b></span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh01_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh01_start.png', 'Tập 4A #01 · ep04_sc01_sh01')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh01_start.png" loading="lazy" alt="ep04_sc01_sh01" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh01</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (4s · ~12cr)</span></div>
+                    <div class="submeta">4s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_start.png', 'Tập 4A #02 · ep04_sc01_sh02')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_start.png" loading="lazy" alt="ep04_sc01_sh02" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh02</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">Ơ không có người... tiệm nay nhập con thú nhồi bông hình củ lạc xấu ma chê quỷ hờn thế!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_rx1_start.png', 'Tập 4A #03 · ep04_sc01_sh02_rx1')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh02_rx1_start.png" loading="lazy" alt="ep04_sc01_sh02_rx1" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh02_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh03_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh03_start.png', 'Tập 4A #04 · ep04_sc01_sh03')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh03_start.png" loading="lazy" alt="ep04_sc01_sh03" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh03</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Phù... may mà tao nhịn thở giỏi, không thì lão vặt trụi nốt nửa lông bụng còn lại rồi!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh04_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh04_start.png', 'Tập 4A #05 · ep04_sc01_sh04')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh04_start.png" loading="lazy" alt="ep04_sc01_sh04" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh04</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa</div>
+                    <div class="dialogue">Nghe rõ chưa hai thằng đệ? Mục tiêu đêm nay của lão Nhọn chính là túi vải của Bà Tròn!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh05_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh05_start.png', 'Tập 4A #06 · ep04_sc01_sh05')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh05_start.png" loading="lazy" alt="ep04_sc01_sh05" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh05</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Về tới hành lang cháu gặp lão là cháu táp cho rụng cằm mũi khoan khỏi đi ăn trộm luôn!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh06_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh06_start.png', 'Tập 4A #07 · ep04_sc01_sh06')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh06_start.png" loading="lazy" alt="ep04_sc01_sh06" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh06</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_spa_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh07_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh07_start.png', 'Tập 4A #08 · ep04_sc01_sh07')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc01_sh07_start.png" loading="lazy" alt="ep04_sc01_sh07" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc01_sh07</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_spa_day • @XamDaiCa</div>
+                    <div class="dialogue">Đừng manh động! Chưa có bằng chứng mà mày sủa bậy là con Sen khóa mõm mày trước đấy.</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh08_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh08_start.png', 'Tập 4A #09 · ep04_sc02_sh08')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh08_start.png" loading="lazy" alt="ep04_sc02_sh08" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh08</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_hallway_day • @BaTron, @MeVuong, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh09_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh09_start.png', 'Tập 4A #10 · ep04_sc02_sh09')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh09_start.png" loading="lazy" alt="ep04_sc02_sh09" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh09</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">6s • set_hallway_day • @BaTron, @GaNhon</div>
+                    <div class="dialogue">Chào bác gái dưới quê mới lên thăm cháu ạ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh10_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh10_start.png', 'Tập 4A #11 · ep04_sc02_sh10')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh10_start.png" loading="lazy" alt="ep04_sc02_sh10" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh10</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_hallway_day • @BaTron, @GaNhon</div>
+                    <div class="dialogue">Bác đeo túi vải căng phồng thế kia chắc nhiều quà quý lắm nhỉ?</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh11_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh11_start.png', 'Tập 4A #12 · ep04_sc02_sh11')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh11_start.png" loading="lazy" alt="ep04_sc02_sh11" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh11</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_hallway_day • @CauVang</div>
+                    <div class="dialogue">Gâu gâu! Lùi xa cái túi của Bà Nội tao ra đồ trộm thẻ từ lươn lẹo!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh12_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh12_start.png', 'Tập 4A #13 · ep04_sc02_sh12')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh12_start.png" loading="lazy" alt="ep04_sc02_sh12" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh12</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_hallway_day • @BaTron, @MeVuong, @CauVang, @GaNhon</div>
+                    <div class="dialogue">Chết thật Vàng hư quá! Đeo ngay rọ vải mềm này vào cho chừa tật sủa hàng xóm nhé!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh13_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh13_start.png', 'Tập 4A #14 · ep04_sc02_sh13')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh13_start.png" loading="lazy" alt="ep04_sc02_sh13" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh13</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_hallway_day • @BaTron, @MeVuong, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh14_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh14_start.png', 'Tập 4A #15 · ep04_sc02_sh14')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh14_start.png" loading="lazy" alt="ep04_sc02_sh14" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh14</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Ư ư... Khóa mõm thế này tối nay trộm vào cháu lấy răng đâu mà táp hả đại ca Xám?!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card has-note" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh15_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh15_start.png', 'Tập 4A #16 · ep04_sc02_sh15')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh15_start.png" loading="lazy" alt="ep04_sc02_sh15" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh15</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • living_room_day • @XamDaiCa</div>
+                    <div class="dialogue">Dùng mưu đi em! Lát lão Nhọn giả vờ sang xin hành lá...</div>
+                    <div class='qc-note'>⚠ Lưu ý nhỏ: Xám Đại Ca đang ngồi mép băng gỗ thấp, trong khi cảnh #17 và #29 ngồi trên thảm lông kem — xem có muốn giữ hay re-gen ảnh 0 cr.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh16_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh16_start.png', 'Tập 4A #17 · ep04_sc02_sh16')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh16_start.png" loading="lazy" alt="ep04_sc02_sh16" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh16</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">4s • living_room_day • @XamDaiCa</div>
+                    <div class="dialogue">...chú cứ nhoẻn miệng tỏ vẻ ngoan ngoãn là Sen cởi rọ ngay!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh17_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh17_start.png', 'Tập 4A #18 · ep04_sc02_sh17')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh17_start.png" loading="lazy" alt="ep04_sc02_sh17" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh17</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Đúng đấy! Nhếch nhẹ khóe môi híp mắt giống mèo phố bọn tao xem nào củ lạc!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh18_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh18_start.png', 'Tập 4A #19 · ep04_sc02_sh18')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh18_start.png" loading="lazy" alt="ep04_sc02_sh18" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh18</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh19_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh19_start.png', 'Tập 4A #20 · ep04_sc02_sh19')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh19_start.png" loading="lazy" alt="ep04_sc02_sh19" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh19</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">6s • foyer_day • @MeVuong, @GaNhon</div>
+                    <div class="dialogue">Chị Vuông ơi em sang xin cọng hành lá nấu mì ạ...</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh20_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh20_start.png', 'Tập 4A #21 · ep04_sc02_sh20')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh20_start.png" loading="lazy" alt="ep04_sc02_sh20" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh20</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">4s • foyer_day • @MeVuong, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">...không biết con chó quê nhà mình đã bớt dữ chưa chị?</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh21_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh21_start.png', 'Tập 4A #22 · ep04_sc02_sh21')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh21_start.png" loading="lazy" alt="ep04_sc02_sh21" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh21</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • foyer_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Hì... khè khè... Cháu đang cười mỉm quý tộc thân thiện hết cỡ đây bà chủ tháo dây đi ạ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh22_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh22_start.png', 'Tập 4A #23 · ep04_sc02_sh22')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh22_start.png" loading="lazy" alt="ep04_sc02_sh22" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh22</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • foyer_day • @MeVuong, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">Ối mẹ ơi chị nhìn nó nhe nanh trợn ngược mắt giật mép y hệt chó lên cơn dại kìa!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh23_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh23_start.png', 'Tập 4A #24 · ep04_sc02_sh23')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh23_start.png" loading="lazy" alt="ep04_sc02_sh23" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh23</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • foyer_day • @MeVuong, @MuopCam, @CauVang, @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh24_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh24_start.png', 'Tập 4A #25 · ep04_sc02_sh24')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh24_start.png" loading="lazy" alt="ep04_sc02_sh24" />
+                    </a>
+                    <span class="shot-num">#25</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh24</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">6s • living_room_day • @MeVuong, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Trời ơi sao mặt nó co giật trông đáng sợ thế kia?!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh25_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh25_start.png', 'Tập 4A #26 · ep04_sc02_sh25')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh25_start.png" loading="lazy" alt="ep04_sc02_sh25" />
+                    </a>
+                    <span class="shot-num">#26</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh25</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (7s · ~21cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">6s • living_room_day • @MeVuong, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Tối nay buộc dây cố định vào chân ghế ăn cho an toàn tuyệt đối!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh26_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh26_start.png', 'Tập 4A #27 · ep04_sc02_sh26')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh26_start.png" loading="lazy" alt="ep04_sc02_sh26" />
+                    </a>
+                    <span class="shot-num">#27</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh26</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh27_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh27_start.png', 'Tập 4A #28 · ep04_sc02_sh27')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh27_start.png" loading="lazy" alt="ep04_sc02_sh27" />
+                    </a>
+                    <span class="shot-num">#28</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh27</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Thầy Xám dạy kiểu gì mà từ tháo rọ mõm thành bị xích luôn vào chân ghế thế hả trời?!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh28_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh28_start.png', 'Tập 4A #29 · ep04_sc02_sh28')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh28_start.png" loading="lazy" alt="ep04_sc02_sh28" />
+                    </a>
+                    <span class="shot-num">#29</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh28</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @XamDaiCa</div>
+                    <div class="dialogue">Ai bảo cái răng khểnh của mày móc ngược vào dây vải nhìn như quái thú săn mồi chứ.</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh29_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh29_start.png', 'Tập 4A #30 · ep04_sc02_sh29')">
+                      <img src="episodes/ep04a_nu_cuoi_quy_toc_hoa_cho_dai/renders/ep04_sc02_sh29_start.png" loading="lazy" alt="ep04_sc02_sh29" />
+                    </a>
+                    <span class="shot-num">#30</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc02_sh29</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+              </div>
+            </section>
+            
+            <section class="ep-section" id="sec-ep04b" data-ep="ep04b">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 4B: Vụ Án Hộp Nhung 2 Cây Vàng <span class="ep-id">(ep04b_vu_an_hop_nhung_2_cay_vang)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>24/24</b> ảnh Phase 1</span>
+                    <span>🧊 <b>11</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>13</b> Flow Video</span>
+                    <span>💰 360p→1080p: <b>98 cr</b></span>
+                    <span>🎯 Smart Auto (720p cảnh đông): <b>114 cr</b></span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh30_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh30_start.png', 'Tập 4B #01 · ep04_sc03_sh30')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh30_start.png" loading="lazy" alt="ep04_sc03_sh30" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh30</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong, @BoCoi, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_start.png', 'Tập 4B #02 · ep04_sc03_sh31')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_start.png" loading="lazy" alt="ep04_sc03_sh31" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh31</span>
+                      <span class="badge badge-talk">@BaTron</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @BaTron, @BoCoi</div>
+                    <div class="dialogue">Mẹ gom tiền bán nhãn cả năm đánh chiếc lắc hai cây vàng này mừng thôi nôi Cục Bột đấy!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_rx1_start.png', 'Tập 4B #03 · ep04_sc03_sh31_rx1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh31_rx1_start.png" loading="lazy" alt="ep04_sc03_sh31_rx1" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh31_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_start.png', 'Tập 4B #04 · ep04_sc03_sh32')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_start.png" loading="lazy" alt="ep04_sc03_sh32" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh32</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @BaTron, @MeVuong</div>
+                    <div class="dialogue">Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh chín mươi mấy triệu một lượng liền đấy!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_ins1_start.png', 'Tập 4B #05 · ep04_sc03_sh32_ins1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh32_ins1_start.png" loading="lazy" alt="ep04_sc03_sh32_ins1" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh32_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_start.png', 'Tập 4B #06 · ep04_sc03_sh33')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_start.png" loading="lazy" alt="ep04_sc03_sh33" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh33</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MeVuong, @BoCoi</div>
+                    <div class="dialogue">Hai cây gần 200 củ! Mẹ cất kỹ vào ngăn kéo kệ tivi khóa lại cho chắc ăn mẹ ạ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_rx1_start.png', 'Tập 4B #07 · ep04_sc03_sh33_rx1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh33_rx1_start.png" loading="lazy" alt="ep04_sc03_sh33_rx1" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh33_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong, @BoCoi, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh34_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh34_start.png', 'Tập 4B #08 · ep04_sc03_sh34')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh34_start.png" loading="lazy" alt="ep04_sc03_sh34" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh34</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_night • @XamDaiCa</div>
+                    <div class="dialogue">Một giờ sáng rồi. Thằng Vàng bị buộc chân ghế thế kia, tao phải canh cửa ban công mới được.</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh35_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh35_start.png', 'Tập 4B #09 · ep04_sc03_sh35')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh35_start.png" loading="lazy" alt="ep04_sc03_sh35" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh35</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_start.png', 'Tập 4B #10 · ep04_sc03_sh36')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_start.png" loading="lazy" alt="ep04_sc03_sh36" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh36</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Kéo ngăn tủ mượn vàng thật soi xem lông bụng mình mọc lại được phân nào chưa... Ấy trượt tay!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_ins1_start.png', 'Tập 4B #11 · ep04_sc03_sh36_ins1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh36_ins1_start.png" loading="lazy" alt="ep04_sc03_sh36_ins1" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh36_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_night • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh37_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh37_start.png', 'Tập 4B #12 · ep04_sc03_sh37')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh37_start.png" loading="lazy" alt="ep04_sc03_sh37" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh37</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Chết cha cái hộp nhung lăn tọt sâu vào gầm ghế sofa rồi, có tiếng mở khóa ngoài kia!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh38_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh38_start.png', 'Tập 4B #13 · ep04_sc03_sh38')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc03_sh38_start.png" loading="lazy" alt="ep04_sc03_sh38" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc03_sh38</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">6s • living_room_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Gừm... Đợi ông cắn đứt dây rọ mõm đã tên trộm kia!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc04_sh39_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc04_sh39_start.png', 'Tập 4B #14 · ep04_sc04_sh39')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc04_sh39_start.png" loading="lazy" alt="ep04_sc04_sh39" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc04_sh39</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_night • @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh40_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh40_start.png', 'Tập 4B #15 · ep04_sc05_sh40')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh40_start.png" loading="lazy" alt="ep04_sc05_sh40" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh40</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong, @BoCoi, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_start.png', 'Tập 4B #16 · ep04_sc05_sh41')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_start.png" loading="lazy" alt="ep04_sc05_sh41" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh41</span>
+                      <span class="badge badge-talk">@BaTron</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @BaTron, @MeVuong</div>
+                    <div class="dialogue">Trời đất ơi! Hai cây vàng biến mất rồi! Sao trong hộp chỉ còn cái điều khiển bọc túi bóng?!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_rx1_start.png', 'Tập 4B #17 · ep04_sc05_sh41_rx1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh41_rx1_start.png" loading="lazy" alt="ep04_sc05_sh41_rx1" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh41_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_start.png', 'Tập 4B #18 · ep04_sc05_sh42')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_start.png" loading="lazy" alt="ep04_sc05_sh42" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh42</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @BaTron, @MeVuong</div>
+                    <div class="dialogue">Nhìn dưới chân ghế kìa! Rọ mõm con Vàng bị cắn rách toạc lại còn dính sợi vải nhung đỏ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_tr1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_tr1_start.png', 'Tập 4B #19 · ep04_sc05_sh42_tr1')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh42_tr1_start.png" loading="lazy" alt="ep04_sc05_sh42_tr1" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh42_tr1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (4s · ~4cr)</span></div>
+                    <div class="submeta">4s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh43_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh43_start.png', 'Tập 4B #20 · ep04_sc05_sh43')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh43_start.png" loading="lazy" alt="ep04_sc05_sh43" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh43</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @BaTron, @MeVuong, @BoCoi, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Khoan đã vợ ơi, con Vàng thật thà lắm làm sao nó biết mở hộp tráo điều khiển vào được!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh44_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh44_start.png', 'Tập 4B #21 · ep04_sc05_sh44')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh44_start.png" loading="lazy" alt="ep04_sc05_sh44" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh44</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Oan cháu quá bà ơi! Cháu giật đứt dây đuổi gã trộm còm nhom ngoài cửa đấy chứ!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh45_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh45_start.png', 'Tập 4B #22 · ep04_sc05_sh45')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh45_start.png" loading="lazy" alt="ep04_sc05_sh45" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh45</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong, @BoCoi, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh46_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh46_start.png', 'Tập 4B #23 · ep04_sc05_sh46')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh46_start.png" loading="lazy" alt="ep04_sc05_sh46" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh46</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • living_room_day • @MeVuong, @GaNhon</div>
+                    <div class="dialogue">Tôi nói cấm có sai! Giống chó quê thấy cục vàng là tưởng khúc xương tha đi chôn ngay ấy!</div>
+                    
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep04b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh47_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh47_start.png', 'Tập 4B #24 · ep04_sc05_sh47')">
+                      <img src="episodes/ep04b_vu_an_hop_nhung_2_cay_vang/renders/ep04_sc05_sh47_start.png" loading="lazy" alt="ep04_sc05_sh47" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep04_sc05_sh47</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • living_room_day • @BaTron, @MeVuong, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                    
+                  </div>
+                </div>
+                
+              </div>
+            </section>
+            
+  </main>
+
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    function filterEp(ep, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.ep-section').forEach(sec => {
+        sec.style.display = (ep === 'all' || sec.dataset.ep === ep) ? '' : 'none';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openLightbox(ev, src, cap) {
+      ev.preventDefault();
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = cap + ' (Bấm bất kỳ đâu để đóng)';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep19_thu_thach_chon_bo_hay_me",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 20.05,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP19_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 34099410,
+      "sha256": "b00e72332faa422a"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "bytes": 25189160,
+      "sha256": "943c69c9c586571a",
+      "post_file": "EP19_FB_REELS_9x16_1080p.mp4"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\EP19_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\EP19_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\EP19_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\ep19_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\THUMBNAIL_EP19_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep19_thu_thach_chon_bo_hay_me\\dist\\video_qc_strip_ep19.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\02_BAI_DANG_FB_REELS_EP19.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep19\\02_BAI_DANG_FB_REELS_EP19.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep19_thu_thach_chon_bo_hay_me\\dist\\video_qc_strip_ep19.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep19_thu_thach_chon_bo_hay_me\\dist\\safezone_qc_ep19.png"
   }
 }

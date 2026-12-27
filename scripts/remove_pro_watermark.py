@@ -886,6 +886,43 @@ def _eval_chroma_inlier_shading(
     return sh_roi, p75, p98, inlier_collar, w_non_occ
 
 
+def _detect_striped_corner_star(
+    z1_bgr_stack: List[np.ndarray],
+) -> Tuple[Optional[Dict[str, Any]], str]:
+    """
+    1D. Vertical-stripe-cancelled Zone-1 `✦` star detector:
+    cancels high-contrast vertical striped garments (e.g., striped shorts behind the star)
+    using top/bottom per-column median baseline subtraction before matching D4 templates.
+    Strict zero-false-positive gate: corr >= 0.58, raw_gain >= 0.16, |dx| <= 9.0, |dy| <= 9.0.
+    """
+    if not z1_bgr_stack:
+        return None, "upscale"
+    emps: List[np.ndarray] = []
+    for roi in z1_bgr_stack:
+        rf = roi.astype(np.float32)
+        rh = rf.shape[0]
+        pad = max(8, rh // 6)
+        bg_col = np.median(np.vstack([rf[:pad], rf[-pad:]]), axis=0, keepdims=True)
+        ea = np.clip(((rf - bg_col) / np.maximum(16.0, 255.0 - bg_col)).mean(axis=2), 0.0, 0.94)
+        emps.append(ea)
+    med_e = np.median(np.stack(emps, axis=0), axis=0)
+    best_m: Optional[Dict[str, Any]] = None
+    best_k = "upscale"
+    for cand_k in ("upscale", "mp4", "png"):
+        mc = match_star_template_on_emp_alpha(med_e, kind=cand_k, roi_gray=None, refine_subpixel=True)
+        if best_m is None or float(mc["corr"]) > float(best_m["corr"]):
+            best_m, best_k = mc, cand_k
+    if (
+        best_m is not None
+        and float(best_m["corr"]) >= 0.58
+        and float(best_m["raw_gain"]) >= 0.16
+        and abs(float(best_m["dx"])) <= 9.0
+        and abs(float(best_m["dy"])) <= 9.0
+    ):
+        return {**best_m, "detected": True, "gain": best_m["raw_gain"]}, best_k
+    return None, "upscale"
+
+
 def _restore_roi_v22_multikeyframe(
     frame_full_u8: np.ndarray,
     prepared_donors: List[Dict[str, Any]],
@@ -1035,6 +1072,10 @@ def video_has_pro_watermark(
 
         # Mid-clip moving-frame D4 hollow-ring check (catches leftover 1080p rings on camera pans / moving shadows)
         if _detect_midclip_hollow_ring(z1_rois, scale=scale)["detected"]:
+            return True
+
+        # Vertical-stripe-cancelled Zone-1 `✦` star check (catches stars sitting over striped garments)
+        if _detect_striped_corner_star(z1_rois)[0] is not None:
             return True
 
         ref_z2 = None
@@ -1396,6 +1437,14 @@ def ensure_watermark_cleaned(
                         "raw_gain": 0.0,
                         "tpl_shifted": best_sh_up,
                     }
+
+    # 1D. Vertical-stripe-cancelled Zone-1 `✦` star detector (catches stars over striped garments)
+    if not has_z1:
+        v_m, v_k = _detect_striped_corner_star(z1_bgr_stack)
+        if v_m is not None:
+            best_m = v_m
+            best_kind = v_k
+            has_z1 = True
 
     # 1C. Mid-Clip Moving Hollow-Ring Detector (catches camera pans & moving shadows where Frame 0 was already clean!)
     if not has_z1:

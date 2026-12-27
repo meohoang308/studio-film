@@ -513,7 +513,7 @@ def main() -> None:
         choices=["google-flow-cdp", "local-comfy-wan22", "hybrid-local-omni", "gemini-api", "animatic-3d"],
     )
     parser.add_argument("--only", default=None, help="Comma-separated shot IDs")
-    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="auto", help="Phase 1 image batching mode when using google-flow-cdp")
+    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="solo", help="Phase 1 image batching mode when using google-flow-cdp (default 'solo')")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--strict-provider", action="store_true")

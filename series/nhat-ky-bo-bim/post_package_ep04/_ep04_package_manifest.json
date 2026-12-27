@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep04_tieu_chuan_kep_cua_ba_noi",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 20.05,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP04_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 29996138,
+      "sha256": "6dba59537fa9119e"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "post_file": "EP04_FB_REELS_9x16_1080p.mp4",
+      "bytes": 23345855,
+      "sha256": "14940c8a9ed41fa2"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\EP04_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\EP04_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\EP04_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\ep04_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\THUMBNAIL_EP04_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep04_tieu_chuan_kep_cua_ba_noi\\dist\\video_qc_strip_ep04.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\02_BAI_DANG_FB_REELS_EP04.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep04\\02_BAI_DANG_FB_REELS_EP04.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep04_tieu_chuan_kep_cua_ba_noi\\dist\\video_qc_strip_ep04.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep04_tieu_chuan_kep_cua_ba_noi\\dist\\safezone_qc_ep04.png"
   }
 }

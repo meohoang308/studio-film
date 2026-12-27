@@ -641,6 +641,22 @@ def export_macros(
                 base_chips = [c for c in p1_chips if c != guide_chip]
                 if len(base_chips) + 1 > 6 and any(c.startswith("KF_") or c.startswith("V3KF_") for c in base_chips):
                     base_chips = [c for c in base_chips if not c.startswith("REF_SET_")]
+                # Fix 4: Dense 4-6 char 6-chip packing via 1-chip REF_PETS_TRIO composite sheet
+                trio_ref_path = ep_dir.parent.parent / "flow_upload_refs" / "REF_PETS_TRIO.png"
+                pet_ref_set = {"REF_MUOP_CAM", "REF_CAU_VANG", "REF_XAM_DAI_CA"}
+                present_pet_refs = [c for c in base_chips if c in pet_ref_set]
+                if trio_ref_path.exists() and len(present_pet_refs) >= 2 and (len(base_chips) + 1 > 6):
+                    non_pet_chips = [c for c in base_chips if c not in pet_ref_set]
+                    room_or_kf = [c for c in non_pet_chips if c.startswith("REF_SET_") or re.match(r"^(?:V\d+)?KF_", c)]
+                    other_refs = [c for c in non_pet_chips if c not in room_or_kf]
+                    base_chips = room_or_kf + ["REF_PETS_TRIO"] + other_refs
+                    p1_prompt = (
+                        f"TRIO PET REFERENCE SHEET LOCK (@REF_PETS_TRIO): match exact pet models and relative heights from @REF_PETS_TRIO "
+                        f"(left = upright 1:3 pear-bellied orange tabby cat @MuopCam in lime-green bib; "
+                        f"center = slightly taller upright bipedal golden puppy @CauVang in red wool vest; "
+                        f"right = upright boxy brick-shaped blue-grey cat @XamDaiCa with round black sunglasses on forehead and two chubby arms) "
+                        f"— render ONLY the specific pet(s) listed in this shot at their exact @{guide_chip} positions! "
+                    ) + p1_prompt
                 p1_chips = ([guide_chip] + base_chips)[:6]
                 perch_prefix = ""
 
@@ -649,7 +665,7 @@ def export_macros(
                 if len(p1_chips) < 6:
                     p1_chips.append("REF_BA_TRON")
                 p1_prompt += " SECONDARY CAST MODEL LOCK: grandma shown in frame MUST strictly match compact plump gourd-shaped hand-sculpted matte plasticine clay @BaTron from @REF_BA_TRON (visible handmade clay facets, black velvet hair coil, lavender traditional shirt, black beauty mole — NEVER a realistic human grandma!)."
-            if ("grey cat" in raw_act_low or "gray cat" in raw_act_low or "@xamdaica" in raw_act_low) and "REF_XAM_DAI_CA" not in p1_chips:
+            if ("grey cat" in raw_act_low or "gray cat" in raw_act_low or "@xamdaica" in raw_act_low) and "REF_XAM_DAI_CA" not in p1_chips and "REF_PETS_TRIO" not in p1_chips:
                 if len(p1_chips) < 6:
                     p1_chips.append("REF_XAM_DAI_CA")
                 p1_prompt += " SECONDARY CAST MODEL LOCK: the grey cat on the TV shelf MUST strictly match boxy rectangular brick-shaped @XamDaiCa from @REF_XAM_DAI_CA wearing round black sunglasses on forehead (NEVER a realistic curled-up furry cat!)."
@@ -790,12 +806,12 @@ def export_macros(
                 else:
                     kitchen_prefix = (
                         f"TIGHT DIRECT FLOOR-LEVEL PET ZOOM LOCK: strictly follow @{guide_chip}'s low floor close-up zoomed directly onto ONLY {pet_handles_cur} (~48%-55% vertical frame height) "
-                        f"on the fluffy cream sheepskin rug and warm honey-oak hardwood planks (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). "
+                        f"on the clean bare smooth warm honey-oak hardwood floor planks running front-to-back (STRICTLY ZERO white sheepskin rug or floor mat; STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). "
                     )
             elif sg_mode_up == "MACRO_FLOOR_SHARDS":
                 kitchen_prefix = (
                     f"TIGHT DIRECT MACRO FLOOR INSERT LOCK: strictly follow @{guide_chip}'s downward macro close-up zoomed directly onto the jagged broken pale-green celadon ceramic vase shards and scattered green-blue 500,000 VND banknotes "
-                    f"on the fluffy cream sheepskin rug edge and smooth warm honey-oak hardwood planks (STRICTLY tight macro close-up — ZERO wide living-room walls, ZERO ceiling, ZERO full sofa, ZERO intact vase!). "
+                    f"on the clean bare smooth warm honey-oak hardwood floor planks running front-to-back (STRICTLY ZERO white sheepskin rug or floor mat; STRICTLY tight macro close-up — ZERO wide living-room walls, ZERO ceiling, ZERO full sofa, ZERO intact vase!). "
                 )
 
             tabletop_lock = (shot.get("tabletop_continuity_lock") or "").strip()

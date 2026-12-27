@@ -43,8 +43,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="04d Self-Healing Flow Render + QC + Auto-Reroll Orchestrator")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
-    parser.add_argument("--stage", choices=["images", "pro-draft", "ultra-final"], required=True)
-    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="auto", help="Phase 1 image batching mode (hybrid 2x2 + solo 2K exceptions vs all solo)")
+    parser.add_argument("--stage", choices=["images", "pro-draft", "pro-final", "ultra-final"], required=True)
+    parser.add_argument("--grid-mode", choices=["auto", "hybrid", "solo"], default="solo", help="Phase 1 image batching mode (default 'solo' -> 100% standalone 2K per shot, no 2x2 grids)")
     parser.add_argument("--max-retries", type=int, default=2)
     parser.add_argument("--workers", type=int, default=None, help="Override worker count (1..8; default: auto Pro pool count up to 8 for pro-*, 1 for ultra-final)")
     parser.add_argument("--projects", type=int, default=None, help="Optional parallel Flow projects per account (1..3, opens separate Chrome windows)")
@@ -73,13 +73,35 @@ def main() -> None:
 
     if args.stage == "images":
         phase = "images"
-        tier = "pro-only"
         qc_mode = "keyframe"
-        workers = max(1, min(8, args.workers or default_pro_workers))
+        req_accts = {
+            x.strip().lower()
+            for x in (args.only_accounts or "").split(",")
+            if x.strip()
+        }
+        has_req_ultra = bool(req_accts) and any(
+            str(a.get("tier", "")).lower() == "ultra"
+            and (
+                str(a.get("id", "")).lower() in req_accts
+                or any(tok in str(a.get("label", "")).lower() for tok in req_accts)
+            )
+            for a in flow_pool
+        )
+        if has_req_ultra:
+            tier = "ultra-only"
+            workers = max(1, min(8, args.workers or 1))
+        else:
+            tier = "pro-only"
+            workers = max(1, min(8, args.workers or default_pro_workers))
     elif args.stage == "pro-draft":
         phase = "videos"
         tier = "pro-draft"
         qc_mode = "video-draft"
+        workers = max(1, min(8, args.workers or default_pro_workers))
+    elif args.stage == "pro-final":
+        phase = "videos"
+        tier = "pro-only"
+        qc_mode = "video-final"
         workers = max(1, min(8, args.workers or default_pro_workers))
     else:
         phase = "videos"
@@ -204,6 +226,10 @@ def main() -> None:
                 "--mode",
                 "approve-draft",
             ]
+        )
+    elif args.stage == "pro-final":
+        console.print(
+            "[bold green]✔ Stage 'pro-final' complete on Pro pool with 04f watermark auto-clean & 0 continuity defects![/bold green]"
         )
     else:
         console.print(f"[bold green]✔ Stage 'ultra-final' complete with 0 watermarks & 0 continuity defects![/bold green]")

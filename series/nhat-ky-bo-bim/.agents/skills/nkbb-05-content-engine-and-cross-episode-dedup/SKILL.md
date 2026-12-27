@@ -22,6 +22,8 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `guilty_freeze_cookie_crumbs` (Đứng hình mở to mắt ngây thơ vô tội trong khi mép dính vụn bánh)
      - `excited_wobble_arm_reach` (Nhoài người giơ hai tay mũm mĩm đòi mẹ bế với nụ cười rạng rỡ)
      - `instant_snitch_chubby_point` (Mặt nghiêm túc đáng yêu giơ ngón trỏ mũm mĩm chỉ thẳng "tố giác" bố)
+     - `puffy_cheeks_guilty_chew_freeze` (Hai má bánh bao phồng tròn nhai dở đứng hình khi cửa phòng vừa mở)
+     - `adorable_sulky_lip_quiver_no_tears` (Mếu môi dưới rung nhẹ dỗi yêu không khóc ré, mắt long lanh tự nhiên)
 2. **👨 `@BoMinh` (27–28 tuổi — Bố Trẻ Đẹp Trai Ấm Áp)**:
    - *Visual Appeal*: Clean-shaven handsome East Asian young dad, warm bright eyes, affectionate dimpled smile, natural layered dark hair, soft clean home cotton/waffle tee.
    - *Adorable Expression Atlas (6)*:
@@ -49,6 +51,8 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `innocent_blinking_angel_look` (Chớp mắt ngây thơ vô số tội khi mẹ hỏi ai vẽ lên tường)
      - `dramatic_sigh_little_adult` (Thở dài lắc đầu kiểu "bà cụ non" nhìn ông bố vụng về)
      - `excited_tiptoe_peek_doorway` (Kiễng chân thò nửa đầu qua khung cửa rình xem bố làm gì)
+     - `sneaky_behind_back_snack_hide` (Nhanh tay giấu đồ ăn vặt ra sau lưng, mắt mở to giả vờ chăm chú đọc sách ngây thơ)
+     - `empty_hand_shock_double_blink` (Đưa bàn tay trống không ra trước mặt chớp mắt 2 cái đứng hình đầy ngỡ ngàng siêu cưng)
 5. **👵 `@BaMai` (54–56 tuổi — Bà Ngoại / Bà Nội Phúc Hậu Xì-Tin Cưng Cháu)**:
    - *Visual Appeal*: Youthful, warm, kind-faced modern East Asian grandmother with bright affectionate eyes, neat hair, pastel home knit/linen attire — always unconditionally sides with the grandkids over `@BoMinh`.
    - *Adorable Expression Atlas (5)*:
@@ -66,8 +70,8 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `happy_tongue_out_tail_wag` (Thè lưỡi cười híp mắt mừng rỡ đón mẹ về)
      - `unbothered_sofa_loaf_stare` (Nằm cuộn tròn như ổ bánh mì trên sofa nhìn cả nhà đầy sang chảnh)
 
-## 2. Fifteen Repeatable `10M+`-View Cute Family Reels Archetypes
-Rotate across all 15 premises so 30–100+ daily episodes feel fresh and never repeat:
+## 2. Twenty Repeatable `10M+`-View Cute Family Reels Archetypes
+Rotate across all 20 premises so 30–100+ daily episodes feel fresh and never repeat:
 1. `accomplice_betrayal` — Dad bribes baby to hide midnight snack/game; Mom arrives; baby snitches instantly.
 2. `fake_cry_instant_switch` — Baby pouts & fake-cries until handed phone/snack/mom hug; instant 0.2s sunshine giggle.
 3. `sister_mini_mom_lecture` — 4yo `@ChiKem` puts hands on hips scolding handsome `@BoMinh` word-for-word like Mom while `@BeDau` nods solemnly.
@@ -83,6 +87,11 @@ Rotate across all 15 premises so 30–100+ daily episodes feel fresh and never r
 13. `mom_fake_leave_test` — Mom pretends to walk out doorway; Dad panics trying to entertain baby; baby bursts into adorable giggles when Mom peeks back.
 14. `who_drew_on_face` — `@BoMinh` wakes up with cute sticker/washable doodle on cheek; `@ChiKem` & `@BeDau` point simultaneously at `@ThuCungMochi`.
 15. `mirror_twin_discovery` — `@BeDau` discovers his own chubby reflection in low mirror, tries sharing his biscuit with "mirror baby", and gets confusedly cute.
+16. `behind_back_snack_pomeranian_heist` — `@ChiKem` (or `@BoMinh`) hides a yummy snack behind her back pretending to read innocently when parents walk in; `@ThuCungMochi` sneaks behind and steals it right out of her hand while `@BeDau` grins with dimples -> empty-hand double-blink & adorable sulky lip quiver!
+17. `baby_bribe_double_agent` — `@ChiKem` bribes `@BeDau` with one tiny baby puff to stay quiet while hiding the snack box; `@MeLinh` asks gently; `@BeDau` eats the puff AND points both chubby hands straight at the hidden box beaming with two milk teeth.
+18. `synchronized_guilty_cheeks_freeze` — `@BoMinh`, `@ChiKem`, and `@BeDau` all freeze mid-chew simultaneously with round puffed cheeks when `@MeLinh` opens the door, while `@ThuCungMochi` sits in front licking crumbs.
+19. `pomeranian_decoy_frameup_backfire` — `@BoMinh` slides an empty snack wrapper beside sleepy `@ThuCungMochi` to blame the dog; `@ThuCungMochi` calmly nudges the wrapper right back onto Dad's knee while `@BeDau` claps cheering the dog.
+20. `mini_teacher_rollcall_pout` — `@ChiKem` wearing cute ribbon hair bows plays strict kindergarten teacher calling roll for `@BoMinh`, `@BeDau`, and `@ThuCungMochi`; `@BeDau` gets the gold star sticker first while Dad gets put in playful "time-out".
 
 ## 3. Five Mechanical Cross-Episode Anti-Duplication Laws (`content_dedup_ledger.json`)
 Enforced automatically by `scripts/compile_candid_reels_series.py` before Gate 1 (`STORY_AUDIT_PASS`):
@@ -90,4 +99,12 @@ Enforced automatically by `scripts/compile_candid_reels_series.py` before Gate 1
 2. **Hero Prop & Snack Cooldown (`>= 5` episodes)**: Never repeat the same `hero_prop_tag` (e.g. `instant_noodle_rice_cracker`) within 5 episodes.
 3. **Climax Payoff Gesture Cooldown (`>= 4` episodes)**: Never reuse the same `payoff_gesture_tag` (e.g. `drop_cracker_point_finger_snitch`) within 4 episodes.
 4. **Dialogue & Caption N-Gram Anti-Copy (`Jaccard < 0.28`)**: Token & bigram overlap across spoken lines + `social_caption_vi` must remain `< 28%` against every historical episode in `.harness/content_dedup_ledger.json`.
-5. **Room + Lighting Rotation Guard**: Never schedule `3` consecutive episodes in the exact same `(set_id, lighting_mode)` pair — rotate across `SET_LIVING_PLAYMAT` (day/night), `SET_BEDROOM_CRIB`, and `SET_KITCHEN_HIGHCHAIR`.
+5. **Room + Lighting Rotation Guard (`>= 80%` Bright Daytime Schedule)**: Schedule **`>= 80%`** of episodes in bright cheerful `day` lighting (reserve `night` strictly for specific midnight-snack/sleep/festive-night hooks, max `1` night episode every `4–5` episodes), and never schedule `3` consecutive episodes in the exact same `(set_id, lighting_mode)` pair — rotate across `SET_LIVING_PLAYMAT`, `SET_KITCHEN_HIGHCHAIR`, `SET_BEDROOM_CRIB`, and `SET_OUTDOOR_*`.
+
+## 4. Seasonal (`Lễ Tết`), Weekend Outdoor Outings & Facebook Trend Integration (Bound to `01b`)
+- Always pair this content engine with Shared Skill `.agents/skills/01b-vn-seasonal-trend-and-family-comedy/SKILL.md` and `scripts/plan_vn_seasonal_and_trend_episodes.py --series nhat-ky-bo-bim`:
+  1. **Cadence Mix (`55% Indoor Everyday : 15% Weekend Outdoor Outing : 20% Lễ Tết (Indoor/Outdoor) : 10% Live FB Trend`)**: Keep the 15 everyday family archetypes as the core engine, rotate **at least `1` outdoor outing episode (`SET_OUTDOOR_*`) every `3–4` episodes** (especially weekends & holidays like `2/9`, `30/4–1/5`, `1/6`, `Trung Thu`, `Noel`, `Du xuân Tết`) to prevent indoor visual fatigue, and remix vetted Facebook VN trends passing all 4 gates (`FIT -> SAFETY -> TIMING -> STUDIO LOCK`).
+  2. **Indoor Locked Rooms + 4 Canonical Outdoor Outing Zones**:
+     - **Indoor**: Use `REF_SET_LIVING_PLAYMAT`, `REF_SET_LIVING_NIGHT`, `REF_SET_KITCHEN_HIGHCHAIR`, `REF_SET_BEDROOM_CRIB` + strictly `1–2` portable seasonal props (`bao lì xì đỏ`, `cây thông mini 45cm`).
+     - **Outdoor (`Cuối tuần` & `Lễ Tết đi chơi`)**: Use the 4 canonical outdoor zones in `apartment_unit_spec.json` (`SET_OUTDOOR_PARK_LAWN`, `SET_OUTDOOR_CAFE_GARDEN`, `SET_OUTDOOR_SUPERMARKET_CART`, `SET_OUTDOOR_FESTIVE_PROMENADE`), keeping canonical `REF_*` base outfits recognizable + light outing gear (stroller, canvas diaper bag, soft chest harness on `@ThuCungMochi`) and chaining Shots 2–4 to `KF_<master_sid>`.
+  3. **Optional Seasonal/Weekend Metadata in `raw_script.json`**: Add `"seasonal_occasion"` and `"seasonal_hashtag"` (e.g., `"#NoelCungBe"`, `"#TetGiaDinh"`, `"#NghiLe2Thang9"`, `"#TrungThuChoBe"`, `"#CuoiTuanCungBe"`, `"#CaPheCuoiTuan"`, `"#DiSieuThiCungCon"`) so `scripts/export_multiplatform_viral_pack.py` automatically outputs strictly **3** focused Facebook Reels hashtags (`#NhatKyBoBim #<CoreTag> #<SeasonalTag>`).

@@ -44,6 +44,11 @@ from scripts.media_utils import (
     update_pipeline_gate,
 )
 from scripts.sync_and_audit_skills import compute_skills_catalog_snapshot
+from scripts.export_multiplatform_viral_pack import (
+    FB_BANNED_SPAM_HASHTAGS,
+    FB_ENGAGEMENT_BAIT_RE,
+    FB_EXTERNAL_URL_RE,
+)
 
 console = Console()
 
@@ -74,6 +79,11 @@ BANNED_AI_SHEEN_AND_CLAY_PATTERNS: List[Tuple[str, str]] = [
     (r"\bpuppet\b", "Cross-series clay token 'puppet'"),
     (r"\bdiorama\b", "Cross-series clay token 'diorama'"),
     (r"\bbead eyes\b", "Cross-series clay token 'bead eyes'"),
+    (r"\bporcelain skin\b", "Uncanny doll-skin trigger 'porcelain skin'"),
+    (r"\bdoll-like\b", "Uncanny doll trigger 'doll-like'"),
+    (r"\bbug-eyed\b", "Cartoon eye-distortion trigger 'bug-eyed'"),
+    (r"\bunhinged jaw\b", "Uncanny mouth-distortion trigger 'unhinged jaw'"),
+    (r"\bwailing meltdown\b", "Uncanny toddler distortion trigger 'wailing meltdown'"),
 ]
 
 IPHONE_ISP_BASE_NIGHT = (
@@ -81,27 +91,141 @@ IPHONE_ISP_BASE_NIGHT = (
     "deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 88% legible in focus "
     "(zero fake DSLR background blur), uneven uncorrected indoor night lighting mixing a slightly harsh 4500K kitchen hallway LED spill from one side "
     "with a dim 3000K corner lamp, natural auto-exposure highlight clipping on bright edges, subtle ISO 640 smartphone CMOS shadow luminance grain in darker corners, "
-    "casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero subtitles, zero watermark."
+    "casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
 )
 
 IPHONE_ISP_BASE_DAY = (
     "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: "
-    "deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus "
-    "(zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, "
-    "uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero subtitles, zero watermark."
+    "deep small-sensor hyperfocal sharpness keeping foreground, midground, and lived-in apartment background roughly 90% legible in focus "
+    "(zero fake DSLR background blur), bright cheerful natural apartment window daylight filling the warm-oak room cleanly with lively natural window catchlights in the children's dark eyes "
+    "and vibrant true-to-life cotton wardrobe colors, subtle natural highlight roll-off on the sheer curtain edge, "
+    "uncorrected warm-neutral Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, "
+    "zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
+)
+
+IPHONE_ISP_OUTDOOR_DAY = (
+    "Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: "
+    "deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus "
+    "(zero fake DSLR background blur), bright cheerful morning daylight with lively natural eye catchlights and vibrant true-to-life family cotton wardrobe colors, "
+    "natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, "
+    "uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
+)
+
+IPHONE_ISP_OUTDOOR_NIGHT = (
+    "Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors at night on an iPhone main 24mm f/1.8 wide-angle camera: "
+    "deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the evening Vietnamese pedestrian street background roughly 88% legible in focus "
+    "(zero fake DSLR background blur), uneven uncorrected night street lighting mixing 3000K overhead string lights with 4800K storefront LED spill, "
+    "natural auto-exposure highlight clipping on bright bulbs, authentic ISO 640 smartphone CMOS shadow luminance grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
 )
 
 CAMERA_RIG_VIDEO_DIRECTIVES: Dict[str, str] = {
+    "BABY_EYE_LEVEL_HANDHELD_POV": (
+        "Continuous 24fps real-time handheld smartphone home video filmed by mom crouching at 80cm child eye-level 1.2m away: "
+        "foreground child fills 50-60% of the vertical 9:16 frame with zero wasted upper ceiling or air-conditioner dead space, "
+        "deep smartphone focus keeping foreground culprit, midground pet or sibling, and background parents clearly legible simultaneously, "
+        "subtle organic human breathing micro-sway (~1% natural hand tremor), brief 0.2s natural smartphone autofocus breath, "
+        "zero robotic gimbal stabilization and zero dead-frozen tripod stillness."
+    ),
     "MOM_HANDHELD_PHONE_POV": (
         "Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: "
         "subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, "
         "brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness."
+    ),
+    "OUTDOOR_WALKING_HANDHELD_POV": (
+        "Continuous 24fps real-time handheld smartphone outdoor family video filmed by mom standing or strolling 1.6m away: "
+        "organic human walking/breathing micro-sway (~1.5% natural hand drift), tiny instinctive framing adjustment keeping the baby centered, "
+        "brief 0.2s natural smartphone outdoor auto-exposure/autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness."
     ),
     "HOME_BABYCAM_WIDE_CORNER": (
         "Continuous 24fps real-time wide 24mm elevated corner home baby-camera / shelf-propped phone capture looking slightly downward "
         "across the cluttered EVA playmat and living room, deep focus across the entire room, authentic domestic micro-life with subtle curtain/shadow movement."
     ),
 }
+
+CHEERFUL_WARDROBE_PALETTE_PRESETS: Dict[str, Dict[str, str]] = {
+    "berry_butter": {
+        "char_be_dau": "a cheerful warm butter-yellow cotton bear-ear snap-button baby romper",
+        "char_chi_kem": "a cheerful cherry-burgundy cotton knit button cardigan over a crisp white tee, warm brown plaid skirt, and two small cream hair ribbon bows on her double space-bun hair",
+        "char_bo_minh": "a coordinated warm burgundy-maroon casual cotton polo shirt and dark home lounge shorts",
+        "char_me_linh": "a soft butter-cream puff-sleeve cotton home blouse with chestnut-brown half-up claw-clip hair",
+        "char_ba_mai": "a warm rose-berry breathable linen home blouse",
+    },
+    "sunshine_sky": {
+        "char_be_dau": "a fresh pastel sky-blue and cream striped cotton snap-button baby romper",
+        "char_chi_kem": "a sunny butter-yellow cotton pinafore dress over a crisp white tee with cute pastel star hairclips on her double space-bun hair",
+        "char_bo_minh": "a fresh sky-blue casual cotton crewneck T-shirt and dark home shorts",
+        "char_me_linh": "a cheerful pastel peach-pink cotton knit cardigan over a crisp white tee",
+        "char_ba_mai": "a soft warm apricot-linen home blouse",
+    },
+    "mint_peach": {
+        "char_be_dau": "a cute fresh pastel mint-green cotton snap-button baby romper",
+        "char_chi_kem": "a sweet coral-peach cotton pinafore dress over a white tee with tiny mint hair clips on her double space-bun hair",
+        "char_bo_minh": "a clean sage-mint casual cotton home polo T-shirt and dark lounge shorts",
+        "char_me_linh": "a soft coral-blush cotton home knit top",
+        "char_ba_mai": "a fresh sage-cream breathable linen blouse",
+    },
+    "festive_warm": {
+        "char_be_dau": "a joyful crimson-red and warm cream cotton trim snap-button baby romper",
+        "char_chi_kem": "a festive cherry-red knit cardigan over a cream cotton dress with cute red-and-cream hair bows on her double space-bun hair",
+        "char_bo_minh": "a warm brick-red casual cotton crewneck sweater-tee and dark shorts",
+        "char_me_linh": "a warm cream-and-berry trim cotton knit cardigan over a white tee",
+        "char_ba_mai": "a warm dusty-crimson breathable linen blouse",
+    },
+}
+
+CHEERFUL_PALETTE_ORDER: Tuple[str, ...] = ("berry_butter", "sunshine_sky", "mint_peach", "festive_warm")
+
+
+def _resolve_episode_wardrobe(
+    raw_script: Dict[str, Any],
+    ep_dir: Path,
+    episode_id: str,
+) -> Tuple[str, Dict[str, str]]:
+    """
+    Resolve nkbb-07 Cheerful Color-Pop Wardrobe decoupling (preserving REF_* face identity while
+    breaking monochrome cream-on-beige monotony on new unrendered episodes, without mutating legacy
+    already-rendered ep01..ep24 manifests).
+    """
+    preset = str(raw_script.get("color_palette_preset") or "").strip().lower()
+    explicit_ovr: Dict[str, str] = {
+        str(k): str(v).strip()
+        for k, v in (raw_script.get("wardrobe_overrides") or {}).items()
+        if str(v).strip()
+    }
+    renders_dir = ep_dir / "renders"
+    has_existing_renders = renders_dir.exists() and any(renders_dir.glob("*_start.png"))
+
+    if preset == "none":
+        return ("none", explicit_ovr)
+    if preset in CHEERFUL_WARDROBE_PALETTE_PRESETS:
+        return (preset, {**CHEERFUL_WARDROBE_PALETTE_PRESETS[preset], **explicit_ovr})
+    if preset == "auto" or (not preset and not has_existing_renders):
+        m_num = re.search(r"(\d+)", episode_id or "")
+        ep_num = int(m_num.group(1)) if m_num else 0
+        chosen = CHEERFUL_PALETTE_ORDER[ep_num % len(CHEERFUL_PALETTE_ORDER)]
+        return (chosen, {**CHEERFUL_WARDROBE_PALETTE_PRESETS[chosen], **explicit_ovr})
+    return ("", explicit_ovr)
+
+
+def _apply_wardrobe_to_char_brief(
+    cm: Dict[str, Any],
+    outfit_override: Optional[str],
+    active_p1_chips: List[str],
+) -> Tuple[str, str]:
+    """Swap only the clothing clause while locking facial features, age, hair & proportions to REF_*."""
+    if not outfit_override:
+        return (
+            cm["live_action_appearance_brief"],
+            cm.get("outfit_lock") or cm["live_action_appearance_brief"][:80],
+        )
+    base = re.sub(r",\s*wearing\s+.*$", "", str(cm["live_action_appearance_brief"]), flags=re.IGNORECASE).strip()
+    ref_chip = str(cm.get("flow_ref_chip") or "").strip()
+    ref_note = (
+        f" (preserve exact facial features, age, hair, and proportions from @{ref_chip})"
+        if ref_chip and ref_chip in active_p1_chips
+        else ""
+    )
+    return (f"{base}{ref_note}, wearing {outfit_override}", outfit_override)
 
 BANNED_VOICE_BREAKING_TERMS: List[str] = [
     r"\bscreaming\b",
@@ -140,6 +264,12 @@ def _sanitize_delivery_note(note: str) -> str:
 RAW_PHONE_AUDIO_LOCK = (
     "Raw unedited consumer smartphone microphone indoor room acoustics: faint everyday apartment fridge/AC hum, "
     "natural close-mic room slap, soft realistic domestic Foley (paper cup rustle, cracker tap, fabric shift). "
+    "Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+)
+
+RAW_PHONE_OUTDOOR_AUDIO_LOCK = (
+    "Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, "
+    "faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). "
     "Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
 )
 
@@ -333,6 +463,8 @@ def _render_portrait_framing_guide(
     span_px = floor_y - ceil_y  # 920 px
     if shot_type in ("REACTION_CUTAWAY", "MACRO_INSERT"):
         visible_cm = 125.0
+    elif str(shot.get("camera_rig") or "") == "BABY_EYE_LEVEL_HANDHELD_POV":
+        visible_cm = 185.0
     elif shot_type in ("OTS_LOW", "MEDIUM_TWO_SHOT"):
         visible_cm = 205.0
     else:
@@ -442,11 +574,58 @@ def _render_portrait_framing_guide(
 def _audit_anti_ai_and_story(
     raw_script: Dict[str, Any],
     compiled_shots: List[Dict[str, Any]],
+    ep_dir: Optional[Path] = None,
 ) -> List[str]:
-    """Run Gate 1 (Story/Reels Hook) & Gate 2 (Anti-AI / Anti-Clay Token Firewall) audits."""
+    """Run Gate 1 (Story/Reels Hook + 06b FB Reels Copy Gate) & Gate 2 (Anti-AI / Anti-Clay Token Firewall) audits."""
     errors: List[str] = []
     if not compiled_shots:
         return ["No shots in raw_script.json"]
+
+    # Skill 06b / nkbb-01 single-Reel completion sweet spot & Sound-Off visual hook gate
+    total_dur = sum(int(s.get("duration_sec") or 0) for s in compiled_shots)
+    if not (12 <= total_dur <= 35):
+        errors.append(f"[06b-FB-REELS] Total duration {total_dur}s outside single-Reel sweet spot [12..35]s")
+    first_sh = compiled_shots[0]
+    if str(first_sh.get("narrative_phase") or "") != "hook_in_medias_res":
+        errors.append(f"[06b-FB-REELS] Shot 1 narrative_phase must be 'hook_in_medias_res' (got '{first_sh.get('narrative_phase')}')")
+    if len(str(first_sh.get("still_composition_brief") or "").strip()) < 100:
+        errors.append("[06b-FB-REELS] Shot 1 still_composition_brief too short (< 100 chars) for mute-legible 0.0-1.5s visual hook")
+
+    cap_vi = str(raw_script.get("social_caption_vi") or "").strip()
+    if not cap_vi:
+        errors.append("[06b-FB-REELS] social_caption_vi is empty")
+    elif len(cap_vi) > 120:
+        errors.append(f"[06b-FB-REELS] social_caption_vi too long ({len(cap_vi)} > 120 chars)")
+    if "#" in cap_vi:
+        errors.append("[06b-FB-REELS] social_caption_vi must NOT embed hashtags (06b attaches strictly 3 niche tags)")
+    if FB_EXTERNAL_URL_RE.search(cap_vi):
+        errors.append("[06b-FB-REELS] social_caption_vi must NOT contain external URLs")
+    m_bait = FB_ENGAGEMENT_BAIT_RE.search(cap_vi)
+    if m_bait:
+        errors.append(f"[06b-FB-REELS] social_caption_vi triggers Meta engagement-bait rule: '{m_bait.group(0)}'")
+
+    s_tag = str(raw_script.get("seasonal_hashtag") or "").strip()
+    if s_tag:
+        if not re.fullmatch(r"#[A-Za-z0-9_]+", s_tag):
+            errors.append(f"[01b-SEASONAL] Invalid seasonal_hashtag format (must be #AsciiTag, no spaces): '{s_tag}'")
+        elif s_tag.lower() in FB_BANNED_SPAM_HASHTAGS:
+            errors.append(f"[01b-SEASONAL] seasonal_hashtag '{s_tag}' is a banned generic spam tag on Facebook Reels")
+
+    if ep_dir is not None:
+        pm_path = ep_dir / "packaging_meta.json"
+        if pm_path.exists():
+            try:
+                pm = json.loads(pm_path.read_text(encoding="utf-8"))
+                hl1 = str(pm.get("hook_line1") or "").strip()
+                hl2 = str(pm.get("hook_line2") or "").strip()
+                if hl1 or hl2:
+                    comb_len = len(f"{hl1} {hl2}".strip())
+                    if comb_len > 86:
+                        errors.append(
+                            f"[06b-FB-REELS] packaging_meta hook_line1+hook_line2 too long ({comb_len} > 86 chars) for Meta 876px safe width"
+                        )
+            except Exception as exc:
+                errors.append(f"[06b-FB-REELS] Invalid packaging_meta.json: {exc}")
 
     silent_count = 0
     max_consec_wide = 0
@@ -550,7 +729,15 @@ def _audit_and_update_cross_episode_dedup(
     max_jac = float(rules.get("max_dialogue_caption_jaccard", 0.28))
     max_consec_room = int(rules.get("max_consecutive_same_room_lighting", 2))
 
-    prior = [e for e in (ledger.get("episodes") or []) if e.get("episode_id") != episode_id]
+    existing_eps = list(ledger.get("episodes") or [])
+    existing_idx = next((i for i, e in enumerate(existing_eps) if e.get("episode_id") == episode_id), None)
+    if existing_idx is not None:
+        prior_chrono = existing_eps[:existing_idx]
+        other_eps = [e for i, e in enumerate(existing_eps) if i != existing_idx]
+    else:
+        prior_chrono = existing_eps
+        other_eps = existing_eps
+
     cur_arch = str(raw_script.get("viral_archetype") or "").strip().lower()
     cur_prop = str(raw_script.get("hero_prop_tag") or "").strip().lower()
     cur_payoff = str(raw_script.get("payoff_gesture_tag") or "").strip().lower()
@@ -566,18 +753,18 @@ def _audit_and_update_cross_episode_dedup(
     cur_tokens = _tokenize_vi(" ".join(cur_lines + [cur_cap]))
 
     errors: List[str] = []
-    if cur_arch and any(str(e.get("viral_archetype") or "").lower() == cur_arch for e in prior[-arch_cd:]):
+    if cur_arch and any(str(e.get("viral_archetype") or "").lower() == cur_arch for e in prior_chrono[-arch_cd:]):
         errors.append(f"[DEDUP-GATE] viral_archetype '{cur_arch}' already used within last {arch_cd} episodes!")
-    if cur_prop and any(str(e.get("hero_prop_tag") or "").lower() == cur_prop for e in prior[-prop_cd:]):
+    if cur_prop and any(str(e.get("hero_prop_tag") or "").lower() == cur_prop for e in prior_chrono[-prop_cd:]):
         errors.append(f"[DEDUP-GATE] hero_prop_tag '{cur_prop}' already used within last {prop_cd} episodes!")
-    if cur_payoff and any(str(e.get("payoff_gesture_tag") or "").lower() == cur_payoff for e in prior[-payoff_cd:]):
+    if cur_payoff and any(str(e.get("payoff_gesture_tag") or "").lower() == cur_payoff for e in prior_chrono[-payoff_cd:]):
         errors.append(f"[DEDUP-GATE] payoff_gesture_tag '{cur_payoff}' already used within last {payoff_cd} episodes!")
-    if len(prior) >= max_consec_room and all(
-        str(e.get("room_lighting_key") or "") == cur_room_light for e in prior[-max_consec_room:]
+    if len(prior_chrono) >= max_consec_room and all(
+        str(e.get("room_lighting_key") or "") == cur_room_light for e in prior_chrono[-max_consec_room:]
     ):
         errors.append(f"[DEDUP-GATE] Room/lighting '{cur_room_light}' repeated >{max_consec_room} consecutive episodes!")
 
-    for prev in prior:
+    for prev in other_eps:
         prev_tokens = _tokenize_vi(" ".join((prev.get("dialogue_lines") or []) + [str(prev.get("social_caption_vi") or "")]))
         if cur_tokens and prev_tokens:
             jac = len(cur_tokens & prev_tokens) / max(1, len(cur_tokens | prev_tokens))
@@ -598,9 +785,11 @@ def _audit_and_update_cross_episode_dedup(
             "dialogue_lines": cur_lines,
             "social_caption_vi": cur_cap,
         }
-        updated = [e for e in (ledger.get("episodes") or []) if e.get("episode_id") != episode_id]
-        updated.append(entry)
-        ledger["episodes"] = updated
+        if existing_idx is not None:
+            existing_eps[existing_idx] = entry
+        else:
+            existing_eps.append(entry)
+        ledger["episodes"] = existing_eps
         ledger_path.parent.mkdir(parents=True, exist_ok=True)
         ledger_path.write_text(json.dumps(ledger, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -772,6 +961,31 @@ def lock_selected_cast(series_slug: str, picks: Dict[str, Optional[str]]) -> Non
     console.print(f"  🔒 World lock SHA-256 updated: {digest[:16]}...")
 
 
+def _sanitize_p1_non_chip_handles(text: str, roster_map: Dict[str, Dict[str, Any]]) -> str:
+    """
+    Replace raw non-chip social-handle tokens (`@BoMinh`, `@MeLinh`, `@BeDau`, `@ChiKem`,
+    `@BaMai`, `@ThuCungMochi`) inside Phase-1 Nano Banana prompts with plain natural names
+    so Nano Banana 3 never renders floating `@Handle` text onto walls/headboards, while
+    preserving valid Flow chip references (`@REF_*`, `@KF_*`).
+    """
+    plain_labels = {
+        "@BoMinh": "young dad Bo Minh",
+        "@MeLinh": "young mom Me Linh",
+        "@BeDau": "9-month baby Be Dau",
+        "@ChiKem": "4-year-old sister Chi Kem",
+        "@BaMai": "grandma Ba Mai",
+        "@ThuCungMochi": "cream Pomeranian Mochi",
+    }
+    out = str(text or "")
+    for ch in roster_map.values():
+        h = str(ch.get("handle_pascal") or "").strip()
+        if not h or not h.startswith("@"):
+            continue
+        repl = plain_labels.get(h, h.lstrip("@"))
+        out = re.sub(rf"(?<![A-Za-z0-9_]){re.escape(h)}(?![A-Za-z0-9_])", repl, out)
+    return out
+
+
 def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: bool = False) -> None:
     cfg = load_studio_config(series_slug)
     sdir = get_series_dir(series_slug)
@@ -797,6 +1011,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
     upload_refs_dir = sdir / "flow_upload_refs"
 
     master_sid = str(raw_script.get("master_anchor_shot_id") or raw_script["shots"][0]["shot_id"])
+    resolved_palette_preset, ep_wardrobe_map = _resolve_episode_wardrobe(raw_script, ep_dir, episode_id)
     compiled_shots: List[Dict[str, Any]] = []
     p1_jobs: List[Dict[str, Any]] = []
     p2_jobs: List[Dict[str, Any]] = []
@@ -828,24 +1043,16 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
                 if night_room_key in rooms_map:
                     effective_room_info = rooms_map[night_room_key]
 
-        isp_base = IPHONE_ISP_BASE_NIGHT if lighting_mode == "night" else IPHONE_ISP_BASE_DAY
+        is_outdoor = (
+            str(effective_room_info.get("environment_type") or "").lower() == "outdoor"
+            or str(room_id or "").upper().startswith("SET_OUTDOOR_")
+        )
+        if is_outdoor:
+            isp_base = IPHONE_ISP_OUTDOOR_NIGHT if lighting_mode == "night" else IPHONE_ISP_OUTDOOR_DAY
+        else:
+            isp_base = IPHONE_ISP_BASE_NIGHT if lighting_mode == "night" else IPHONE_ISP_BASE_DAY
+        audio_lock = RAW_PHONE_OUTDOOR_AUDIO_LOCK if is_outdoor else RAW_PHONE_AUDIO_LOCK
         chars = sh.get("characters_left_to_right") or []
-
-        # Build authentic human/infant appearance anchors from character_roster.json
-        char_briefs = []
-        scale_notes = []
-        for ch in chars:
-            cm = roster_map[ch["id"]]
-            char_briefs.append(f"{cm['handle_pascal']} ({ch['position_hint']}): {cm['live_action_appearance_brief']}")
-            if ch["id"] == "char_be_dau":
-                scale_notes.append(f"{cm['handle_pascal']} (9-month infant, seated {cm.get('seated_height_cm', 44)}cm, standing {cm.get('height_cm', 71)}cm)")
-            elif ch["id"] == "char_cun_mochi":
-                scale_notes.append(f"{cm['handle_pascal']} (fluffy cream Pomeranian {cm.get('height_cm', 26)}cm, strictly smaller than 43cm sofa seat, on 4 real dog paws)")
-            else:
-                scale_notes.append(f"{cm['handle_pascal']} ({cm.get('height_cm', 165)}cm)")
-
-        clutter_items = effective_room_info.get("mandatory_lived_in_clutter", [])[:4]
-        clutter_clause = "Lived-in domestic details visible in frame: " + "; ".join(clutter_items) + "." if clutter_items else ""
 
         # Resolve Phase 1 photographic chips safely (<= 6 chips; never attach wireframe diagram PNGs into candid live-action)
         p1_chips: List[str] = []
@@ -859,13 +1066,39 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
                 p1_chips.append(ref_chip)
         p1_chips = p1_chips[:6]
 
-        cast_outfit_locks = "; ".join(
-            f"{roster_map[ch['id']]['handle_pascal']} in {roster_map[ch['id']].get('outfit_lock') or roster_map[ch['id']]['live_action_appearance_brief'][:80]}"
-            for ch in chars
+        # Build authentic human/infant appearance anchors with nkbb-07 episode-level cheerful wardrobe decoupling
+        char_briefs = []
+        scale_notes = []
+        outfit_lock_parts = []
+        for ch in chars:
+            cm = roster_map[ch["id"]]
+            ep_outfit = str(ch.get("wardrobe_override") or ep_wardrobe_map.get(ch["id"]) or "").strip() or None
+            resolved_brief, resolved_outfit = _apply_wardrobe_to_char_brief(cm, ep_outfit, p1_chips)
+            char_briefs.append(f"{cm['handle_pascal']} ({ch['position_hint']}): {resolved_brief}")
+            outfit_lock_parts.append(f"{cm['handle_pascal']} in {resolved_outfit}")
+            if ch["id"] == "char_be_dau":
+                scale_notes.append(f"{cm['handle_pascal']} (9-month infant, seated {cm.get('seated_height_cm', 44)}cm, standing {cm.get('height_cm', 71)}cm)")
+            elif ch["id"] == "char_cun_mochi":
+                if is_outdoor:
+                    scale_notes.append(f"{cm['handle_pascal']} (fluffy cream Pomeranian {cm.get('height_cm', 26)}cm wearing a soft pastel chest harness, strictly smaller than 45cm park bench / 52cm stroller seat, on 4 real dog paws)")
+                else:
+                    scale_notes.append(f"{cm['handle_pascal']} (fluffy cream Pomeranian {cm.get('height_cm', 26)}cm, strictly smaller than 43cm sofa seat, on 4 real dog paws)")
+            else:
+                scale_notes.append(f"{cm['handle_pascal']} ({cm.get('height_cm', 165)}cm)")
+
+        clutter_items = effective_room_info.get("mandatory_lived_in_clutter", [])[:4]
+        clutter_prefix = "Authentic lived-in family outing gear visible in frame: " if is_outdoor else "Lived-in domestic details visible in frame: "
+        clutter_clause = clutter_prefix + "; ".join(clutter_items) + "." if clutter_items else ""
+
+        cast_outfit_locks = "; ".join(outfit_lock_parts)
+        env_cont_desc = (
+            "identical outdoor Vietnamese location lighting/landmarks/stroller gear"
+            if is_outdoor
+            else "identical lived-in apartment lighting/furniture/clutter"
         )
         continuity_prefix = (
             f"CONTINUITY LOCK TO @{('KF_' + master_sid)}: preserve the exact same East Asian Vietnamese family faces, ages, proportions, "
-            f"locked wardrobes ({cast_outfit_locks}), and identical lived-in apartment lighting/furniture/clutter from @{('KF_' + master_sid)}. "
+            f"locked wardrobes ({cast_outfit_locks}), and {env_cont_desc} from @{('KF_' + master_sid)}. "
             if sid != master_sid
             else ""
         )
@@ -873,20 +1106,24 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         lr_order = " -> ".join(roster_map[ch["id"]]["handle_pascal"] for ch in chars)
         sandwich_lock = str(effective_room_info.get("architectural_sandwich_lock") or "").strip()
         room_tag = f"@{resolved_room_chip}" if resolved_room_chip else room_id
+        axis_label = "180-degree spatial axis" if is_outdoor else "180-degree room axis"
         spatial_layout_clause = (
             f"SPATIAL LAYOUT & SCALE LOCK ({room_tag}, Left-to-Right order: {lr_order}): "
             f"{sandwich_lock} "
             f"Strict metric scale proportions: {'; '.join(scale_notes)}. "
-            "Zero duplicate furniture, zero floating objects, preserve 180-degree room axis."
+            f"Zero duplicate furniture, zero floating objects, preserve {axis_label}."
         ).strip()
 
-        p1_prompt = (
-            f"{continuity_prefix}{isp_base} "
-            f"{spatial_layout_clause} "
-            f"{sh['still_composition_brief']} "
-            f"Cast appearance lock (all resting mouths naturally closed in start frame): {' | '.join(char_briefs)}. "
-            f"{clutter_clause}"
-        ).strip()
+        p1_prompt = _sanitize_p1_non_chip_handles(
+            (
+                f"{continuity_prefix}{isp_base} "
+                f"{spatial_layout_clause} "
+                f"{sh['still_composition_brief']} "
+                f"Cast appearance lock (all resting mouths naturally closed in start frame): {' | '.join(char_briefs)}. "
+                f"{clutter_clause}"
+            ).strip(),
+            roster_map,
+        )
 
         # Compile Phase 2 video prompt (24fps real-time organic handheld + 4-Layer Pure Hanoi Northern Voice Lock)
         rig_key = sh.get("camera_rig", "MOM_HANDHELD_PHONE_POV")
@@ -918,13 +1155,18 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
             action_clauses_frames.append(lst_line)
             action_clauses_ing.append(lst_line)
 
+        p2_env_desc = (
+            f"identical outdoor Vietnamese location landmarks, natural outdoor {lighting_mode} lighting, and authentic outing gear"
+            if is_outdoor
+            else f"room furniture coordinates, uneven indoor {lighting_mode} lighting, and lived-in apartment clutter"
+        )
         p2_base_head = (
-            f"START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone home photo keeping identical faces, "
-            f"ages, proportions, locked outfits, room furniture coordinates, uneven indoor {lighting_mode} lighting, and lived-in apartment clutter "
+            f"START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, "
+            f"ages, proportions, locked outfits, {p2_env_desc} "
             f"(zero morphing, zero beauty filter). {rig_directive} "
         )
-        p2_prompt = f"{p2_base_head}{' '.join(action_clauses_frames)} {RAW_PHONE_AUDIO_LOCK}".strip()
-        p2_prompt_ing = f"{p2_base_head}{' '.join(action_clauses_ing)} {RAW_PHONE_AUDIO_LOCK}".strip()
+        p2_prompt = _sanitize_p1_non_chip_handles(f"{p2_base_head}{' '.join(action_clauses_frames)} {audio_lock}".strip(), roster_map)
+        p2_prompt_ing = f"{p2_base_head}{' '.join(action_clauses_ing)} {audio_lock}".strip()
 
         dur = max(4, min(8, int(sh.get("duration_sec") or 5)))
         tier = "OMNI_FLASH_DIALOGUE" if speaker is not None else "VEO_FAST_SILENT"
@@ -995,7 +1237,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         )
 
     # Run Gate 1 & Gate 2 Anti-AI + Story Audit + nkbb-05 Cross-Episode Anti-Duplication Gate
-    audit_errors = _audit_anti_ai_and_story(raw_script, compiled_shots)
+    audit_errors = _audit_anti_ai_and_story(raw_script, compiled_shots, ep_dir=ep_dir)
     audit_errors.extend(_audit_and_update_cross_episode_dedup(sdir, episode_id, raw_script, compiled_shots))
     if audit_errors:
         for err in audit_errors:
@@ -1008,6 +1250,12 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         "title_vi": raw_script["title_vi"],
         "title_en": raw_script["title_en"],
         "visual_style_mode": "candid_live_action_smartphone",
+        "color_palette_preset": resolved_palette_preset,
+        "viral_archetype": raw_script.get("viral_archetype", ""),
+        "hero_prop_tag": raw_script.get("hero_prop_tag", ""),
+        "payoff_gesture_tag": raw_script.get("payoff_gesture_tag", ""),
+        "seasonal_occasion": raw_script.get("seasonal_occasion", ""),
+        "seasonal_hashtag": raw_script.get("seasonal_hashtag", ""),
         "social_caption_vi": raw_script.get("social_caption_vi", ""),
         "target_duration_sec": sum(int(s["duration_sec"]) for s in compiled_shots),
         "shots": compiled_shots,

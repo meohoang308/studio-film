@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 20.05,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP22_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 31414565,
+      "sha256": "0de0a8c7fa466f66"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "bytes": 24953535,
+      "sha256": "0aaec7a1ee7f8788",
+      "post_file": "EP22_FB_REELS_9x16_1080p.mp4"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\EP22_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\EP22_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\EP22_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\ep22_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\THUMBNAIL_EP22_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep\\dist\\video_qc_strip_ep22.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\02_BAI_DANG_FB_REELS_EP22.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep22\\02_BAI_DANG_FB_REELS_EP22.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep\\dist\\video_qc_strip_ep22.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep\\dist\\safezone_qc_ep22.png"
   }
 }

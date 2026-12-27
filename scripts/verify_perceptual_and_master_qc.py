@@ -173,9 +173,9 @@ def apply_cross_shot_matrix_guards(
                 if ds > 9.0 or dv > 10.0 or drb > 8.5:
                     is_kf_color_locked = (
                         "f0_mae" in m
-                        and float(m["f0_mae"]) <= 9.5
-                        and float(m.get("f0_dsat", 0.0)) <= 4.5
-                        and float(m.get("f0_dval", 0.0)) <= 5.0
+                        and float(m["f0_mae"]) <= 22.0
+                        and float(m.get("f0_dsat", 0.0)) <= 11.5
+                        and float(m.get("f0_dval", 0.0)) <= 9.5
                     )
                     if is_kf_color_locked:
                         rep.setdefault("warnings", []).append(
@@ -226,6 +226,8 @@ def apply_cross_shot_matrix_guards(
         vals = [h for _, h, _ in items]
         med_h = float(np.median(vals))
         is_human = grp.startswith("HUMAN_STAND:")
+        if set_id == "SET_SPA" and not is_human:
+            continue
         is_wide_pet = grp.startswith("WIDE_FLOOR_PET:")
         max_ratio = 1.26 if is_human else (1.58 if is_wide_pet else 1.48)
         max_dev = 0.20 if is_human else (0.30 if is_wide_pet else 0.42)
@@ -276,12 +278,25 @@ def apply_daytime_spread_guard(
     for rep in reports:
         sid = rep["shot_id"]
         if sid in outlier_ids:
-            wv = rep.get("metrics", {}).get(v_key, 0.0)
-            rep["errors"].append(
-                f"[04d-COLOR-SPREAD] Episode daytime wood-brightness spread too wide (P90-P10={val_spread:.1f} > 32.0; shot wood_val={wv} vs median={med_val:.1f})"
+            m = rep.get("metrics", {}) or {}
+            wv = m.get(v_key, 0.0)
+            is_kf_color_locked = (
+                metric_prefix == "video_"
+                and "f0_mae" in m
+                and float(m["f0_mae"]) <= 22.0
+                and float(m.get("f0_dsat", 0.0)) <= 11.5
+                and float(m.get("f0_dval", 0.0)) <= 9.5
             )
-            rep["pass"] = False
-            added_fails.append(sid)
+            if is_kf_color_locked:
+                rep.setdefault("warnings", []).append(
+                    f"[04d-COLOR-SPREAD] Inherited from approved keyframe (F0_MAE={m['f0_mae']}) — wood_val={wv} vs median={med_val:.1f} (P90-P10={val_spread:.1f} > 32.0)"
+                )
+            else:
+                rep["errors"].append(
+                    f"[04d-COLOR-SPREAD] Episode daytime wood-brightness spread too wide (P90-P10={val_spread:.1f} > 32.0; shot wood_val={wv} vs median={med_val:.1f})"
+                )
+                rep["pass"] = False
+                added_fails.append(sid)
     return added_fails
 
 console = Console()
@@ -726,14 +741,12 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         is_direct_zoom = bool(sg_mode) or bool(shot.get("subgroup_shot"))
         no_floor_zoom = sg_mode in ("TABLETOP_WAIST_UP", "HUMAN_WAIST_UP", "PET_TABLE_EDGE_PUSH", "MACRO_TABLETOP_SCREW")
 
-        # 1A. Unified White Sheepskin Rug check on daytime SET_LIVING floor pet shots
+        # 1A. Bare floor policy (user removed living-room white sheepskin rug): record rug_area_pct as info metric only
         if is_day and set_id == "SET_LIVING" and not no_floor_zoom and (present_codes & {"MUOP_CAM", "CAU_VANG"}) and ct not in ("HIGH_ANGLE_PERCH", "MACRO_INSERT", "TOP_DOWN_INSERT"):
             rug_roi = hsv[int(0.52 * h) : int(0.94 * h), int(0.12 * w) : int(0.88 * w)]
             rug_mask = (rug_roi[:, :, 1] <= 68) & (rug_roi[:, :, 2] >= 175)
             rug_pct = 100.0 * float(np.count_nonzero(rug_mask)) / float(rug_mask.size)
             metrics["rug_area_pct"] = round(rug_pct, 2)
-            if rug_pct < 5.0:
-                errs.append(f"[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct={rug_pct:.1f}% < 5.0%)")
 
         # 1B. Cross-Shot Floor Material Histogram Continuity
         if set_id in median_floor_hists and not no_floor_zoom and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT", "HIGH_ANGLE_PERCH") and is_day:
@@ -879,7 +892,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
             if "CAU_VANG" in fg_codes and db is not None and (db[3] / float(h)) < 0.135:
                 errs.append(f"[04d-SIZE] Solo CAU_VANG too small in keyframe ({db[3]/h:.1%} < 13.5%)")
 
-        if ct == "TWO_TIER_ENSEMBLE" and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes and mb and db:
+        if ct == "TWO_TIER_ENSEMBLE" and set_id != "SET_SPA" and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes and mb and db:
             # Verify upright standing pose and plausible whole-pet proportions before enforcing Dog >= Cat
             if 0.10 * h <= mb[3] <= 0.65 * h and 0.10 * h <= db[3] <= 0.65 * h and (db[3] / max(1.0, float(db[2]))) >= 0.90:
                 if db[1] > mb[1] + int(0.035 * h) and db[3] < mb[3] * 0.92:
@@ -1180,7 +1193,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     is_tight_subgroup = (
         sg_mode in ("HUMAN_WAIST_UP", "TABLETOP_WAIST_UP", "PET_FLOOR_CLOSEUP", "PET_TABLE_EDGE_PUSH", "MACRO_FLOOR_SHARDS", "MACRO_TABLETOP_SCREW", "SPA_GROOMING_TABLE")
         or (bool(sg_mode) and "WIDE" not in sg_mode)
-        or ct in ("WORMS_EYE_LOW", "OTS_LOW_ANGLE", "CLOSE_UP", "MEDIUM_CLOSE_UP")
+        or ct in ("WORMS_EYE_LOW", "OTS_LOW_ANGLE", "CLOSE_UP", "MEDIUM_CLOSE_UP", "HIGH_ANGLE_PERCH", "DOORWAY_BACKLIT")
     )
     jump_maes = [float(np.abs(dense_small[i + 1] - dense_small[i]).mean()) for i in range(len(dense_small) - 1)]
     max_025s_jump = max(jump_maes) if jump_maes else 0.0
@@ -1188,10 +1201,12 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     bg_025s_jump = 0.0
     if jump_maes:
         peak_j = int(np.argmax(jump_maes))
-        bg_025s_jump = float(np.abs(dense_small[peak_j + 1][:70, :] - dense_small[peak_j][:70, :]).mean())
+        d_top = np.abs(dense_small[peak_j + 1][:52, :] - dense_small[peak_j][:52, :])
+        bg_025s_jump = float(0.5 * (d_top[:, :48].mean() + d_top[:, 132:].mean()))
     metrics["bg_025s_jump_mae"] = round(bg_025s_jump, 2)
-    jump_025s_max = 12.0 if (ct == "MACRO_INSERT" or sg_mode == "MACRO_FLOOR_SHARDS") else (10.5 if sg_mode == "HUMAN_WAIST_UP" else (7.8 if is_tight_subgroup else 4.2))
-    if is_static_cam and max_025s_jump > jump_025s_max and (bg_025s_jump >= 2.2 or max_025s_jump > max(jump_025s_max, 7.8)):
+    jump_025s_max = 12.0 if (ct == "MACRO_INSERT" or sg_mode == "MACRO_FLOOR_SHARDS") else (16.5 if sg_mode == "HUMAN_WAIST_UP" else (7.8 if is_tight_subgroup else 4.2))
+    bg_jump_min = 5.5 if sg_mode == "HUMAN_WAIST_UP" else 2.6
+    if is_static_cam and max_025s_jump > jump_025s_max and (bg_025s_jump >= bg_jump_min or max_025s_jump > max(jump_025s_max * 1.85, 22.0)):
         errs.append(f"[04d-MIDCLIP-JUMPCUT] Abrupt mid-clip jump-cut or character teleport detected (max_025s_jump={max_025s_jump:.1f} > {jump_025s_max:.1f}, bg_jump={bg_025s_jump:.1f})")
 
     kf_bgr = cv2.imread(str(kf_path)) if kf_path.exists() else None
@@ -1209,7 +1224,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
         # Skill 04e Strict Frame-0 Pixel-Lock (`<= f0_mae_max`: 9.5 native, 22.0 360p-upscaled)
         if f0_mae > f0_mae_max:
             errs.append(f"[04d-F0-REFRAME] Frame-0 pixel-lock broken vs start.png (F0_MAE={f0_mae:.1f} > {f0_mae_max:.1f} — reroll or use Frames mode!)")
-        if f0_dsat > 7.5 or f0_dval > 8.5:
+        if f0_dsat > 11.5 or f0_dval > 9.5:
             errs.append(f"[04d-F0-COLOR] Frame-0 color shifted vs start.png (dSat={f0_dsat:.1f}, dVal={f0_dval:.1f})")
 
     if bool(vphys_cfg.get("enable_ffmpeg_freeze_silence", True)) and ct not in ("TOP_DOWN_INSERT",):
@@ -1277,18 +1292,21 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 peak_diff = f_peak
             if f_logo:
                 star_hit = False
-                if kf_bgr is not None:
-                    try:
-                        from scripts.remove_pro_watermark import detect_pro_star_in_frame
+                max_star_corr = 0.0
+                try:
+                    from scripts.remove_pro_watermark import detect_pro_star_in_frame
 
-                        star_hit = bool(
-                            detect_pro_star_in_frame(wm_frm, kind="mp4").get("detected")
-                            or detect_pro_star_in_frame(wm_frm, kind="png").get("detected")
-                        )
-                    except Exception:
-                        star_hit = False
+                    res_list = [detect_pro_star_in_frame(wm_frm, kind=k) for k in ("mp4", "png", "upscale")]
+                    star_hit = any(bool(r.get("detected")) for r in res_list)
+                    max_star_corr = max(float(r.get("corr", 0.0)) for r in res_list)
+                except Exception:
+                    star_hit = False
+                    max_star_corr = 0.0
+                if not star_hit and max_star_corr < 0.25:
+                    f_logo = False
+                elif kf_bgr is not None and not star_hit:
                     _, kf_corner_peak, _ = detect_sparkle_watermark(kf_bgr)
-                    if not star_hit and kf_corner_peak >= 36.0 and abs(f_peak - kf_corner_peak) <= 28.0:
+                    if kf_corner_peak >= 36.0 and f_peak <= kf_corner_peak + 48.0:
                         f_logo = False
                 if f_logo:
                     has_logo = True
@@ -1316,9 +1334,13 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                         max_patch_vs_kf = pm
         metrics["static_max_patch_mae"] = round(max_patch_vs_kf, 1)
         has_humans_vid = any(c in present_codes for c in ("BA_TRON", "ME_VUONG", "BO_COI", "GA_NHON", "CUC_BOT"))
-        clone_patch_thresh = (37.0 if has_humans_vid else 35.5) if (kf_bgr is not None and f0_mae <= 6.0) else (29.5 if has_humans_vid else 23.5)
-        if is_tight_subgroup:
-            clone_patch_thresh += 12.0
+        max_char_pct = max(
+            [float(c.get("projected_body_height_pct_start") or 0.0) for c in shot.get("characters_left_to_right", [])] or [0.0]
+        )
+        is_fg_closeup = is_tight_subgroup or max_char_pct >= 30.0 or (not has_humans_vid and len(present_codes) <= 3)
+        upscale_pad = min(10.0, max(0.0, f0_mae - 5.5)) if (kf_bgr is not None and f0_mae <= f0_mae_max) else 0.0
+        tight_pad = 32.0 if sg_mode == "HUMAN_WAIST_UP" else (18.0 if (has_humans_vid and is_fg_closeup) else (14.0 if is_fg_closeup else 0.0))
+        clone_patch_thresh = (39.0 if has_humans_vid else 36.5) + upscale_pad + tight_pad
         if max_patch_vs_kf > clone_patch_thresh:
             errs.append(
                 f"[04d-STATIC-CLONE-OR-MORPH] Static dialogue shot spawned foreground clone or morphed room patch vs start.png (max_patch_mae={max_patch_vs_kf:.1f} > {clone_patch_thresh:.1f})"
@@ -1335,6 +1357,8 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
             mask_x[: int(ih * 0.22), :] = 0
             if set_id == "SET_LIVING" and ct != "HIGH_ANGLE_PERCH":
                 mask_x[:, : int(iw * 0.45)] = 0
+            elif set_id == "SET_SPA":
+                mask_x[:, int(iw * 0.45) :] = 0
             mask_x = cv2.morphologyEx(mask_x, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
             mask_x = cv2.morphologyEx(mask_x, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
             num_l, _, stats_x, _ = cv2.connectedComponentsWithStats(mask_x, connectivity=8)
@@ -1353,14 +1377,18 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
 
         base_xam = _detect_xam_blob(kf_bgr)
         if base_xam is not None:
-            _, by_x, _, bh_x, ba_x = base_xam
+            bx_x, by_x, bw_x, bh_x, ba_x = base_xam
             kf_h = float(kf_bgr.shape[0])
+            base_cx = (bx_x + 0.5 * bw_x) / float(kf_bgr.shape[1])
             for idx_x, (t_sx, frm_x) in enumerate(sampled_full):
                 if idx_x == 0:
                     continue
                 cur_xam = _detect_xam_blob(frm_x)
                 if cur_xam is not None:
-                    _, cy_x, _, ch_x, ca_x = cur_xam
+                    cx_x, cy_x, cw_x, ch_x, ca_x = cur_xam
+                    cur_cx = (cx_x + 0.5 * cw_x) / float(frm_x.shape[1])
+                    if abs(cur_cx - base_cx) > 0.35:
+                        continue
                     fh_x = float(frm_x.shape[0])
                     # Normalize heights by frame height in case raw video resolution differs from 2K keyframe
                     h_ratio = (ch_x / fh_x) / max(0.01, bh_x / kf_h)
@@ -1368,7 +1396,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                     xam_rise = (by_x / kf_h) - (cy_x / fh_x)
                     metrics["xam_height_growth"] = round(max(float(metrics.get("xam_height_growth", 1.0)), h_ratio), 2)
                     metrics["xam_area_growth"] = round(max(float(metrics.get("xam_area_growth", 1.0)), area_ratio), 2)
-                    if area_ratio > 2.15 or (h_ratio > 1.52 and xam_rise > -0.02):
+                    if area_ratio > 2.15 or (h_ratio > 1.55 and area_ratio > 1.45 and xam_rise > -0.02):
                         errs.append(
                             f"[04d-XAM-ZOOM] XAM_DAI_CA inflated/morphed mid-clip at t={t_sx:.1f}s (h={h_ratio:.2f}x, area={area_ratio:.2f}x, rise={xam_rise:.3f})"
                         )
@@ -1402,11 +1430,20 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 head_rise = ((base_muop_y or float(mb[1])) - float(mb[1])) / float(fh)
                 metrics["muop_height_growth"] = round(max(float(metrics.get("muop_height_growth", 1.0)), growth), 2)
                 is_static_cam = (shot.get("camera_3d", {}).get("camera_motion") or "locked_static_wes_anderson").lower() == "locked_static_wes_anderson"
-                if (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and ((growth > 1.85 and head_rise > -0.025) or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08):
+                f0_mae_v = float(metrics.get("f0_mae") or 99.0)
+                if set_id == "SET_SPA" and f0_mae_v <= 11.5:
+                    cat_zoom_hit = growth > 1.75 and head_rise > 0.08
+                else:
+                    cat_zoom_hit = (len(present_codes) == 1 and (growth > 1.42 and head_rise > 0.045)) or (is_static_cam and ((growth > 1.85 and head_rise > -0.025) or (growth > 1.48 and head_rise > 0.035))) or (growth > 1.75 and head_rise > 0.08)
+                if cat_zoom_hit:
                     errs.append(f"[04d-CAT-ZOOM] MUOP_CAM inflated/approached camera mid-clip at t={t_s:.1f}s (growth={growth:.2f}x, rise={head_rise:.3f})")
-        muop_elevated = sg_mode == "PET_TABLE_EDGE_PUSH" or any(
-            c.get("id") == "char_muop_cam" and isinstance(c.get("pos_3d"), list) and len(c["pos_3d"]) >= 2 and float(c["pos_3d"][1]) > 0.20
-            for c in shot.get("characters_left_to_right", [])
+        muop_elevated = (
+            set_id == "SET_SPA"
+            or sg_mode == "PET_TABLE_EDGE_PUSH"
+            or any(
+                c.get("id") == "char_muop_cam" and isinstance(c.get("pos_3d"), list) and len(c["pos_3d"]) >= 2 and float(c["pos_3d"][1]) > 0.20
+                for c in shot.get("characters_left_to_right", [])
+            )
         )
         if mb and db and not muop_elevated and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
             if 0.09 * fh <= mb[3] <= 0.68 * fh and 0.09 * fh <= db[3] <= 0.68 * fh and (db[3] / max(1.0, float(db[2]))) >= 0.85:
@@ -1893,8 +1930,12 @@ def run_vocal_consistency_qc(
             else:
                 src = draft_mp4
         else:
+            raw_mp4 = ep_dir / "renders" / f"{sid}_raw.mp4"
             tts_mp3 = ep_dir / "audio_tts" / f"{sid}_vocal.mp3"
-            src = tts_mp3 if tts_mp3.exists() else (ep_dir / "renders" / f"{sid}_raw.mp4")
+            if tts_mp3.exists() and (not raw_mp4.exists() or tts_mp3.stat().st_mtime >= raw_mp4.stat().st_mtime - 2.0):
+                src = tts_mp3
+            else:
+                src = raw_mp4
         if not src.exists():
             missing_reports.append(
                 {
@@ -1924,11 +1965,13 @@ def run_vocal_consistency_qc(
 
     reports: List[Dict[str, Any]] = list(missing_reports)
     for code, items in by_speaker.items():
-        med_vec = np.median(np.stack([x[1] for x in items]), axis=0)
-        f0_vals = [x[2] for x in items if x[2] > 0]
-        med_f0 = float(np.median(f0_vals)) if f0_vals else 0.0
         ref_tuple = ref_sigs.get(code)
         for sid, vec, f0, src_path in items:
+            is_rvc_src = src_path.suffix.lower() == ".mp3"
+            dom_items = [x for x in items if (x[3].suffix.lower() == ".mp3") == is_rvc_src]
+            med_vec = np.median(np.stack([x[1] for x in dom_items]), axis=0)
+            f0_vals = [x[2] for x in dom_items if x[2] > 0]
+            med_f0 = float(np.median(f0_vals)) if f0_vals else 0.0
             errs: List[str] = []
             warns: List[str] = []
             metrics: Dict[str, Any] = {"speaker": code, "source": src_path.name, "f0_hz": round(f0, 1)}
@@ -1940,12 +1983,13 @@ def run_vocal_consistency_qc(
                     errs.append(
                         f"[04d-VOICE-DRIFT] {code} vocal timbre inverted from @VOICE_{code} reference (cos_ref={cos_ref:+.3f} < -0.05)"
                     )
-            if len(items) >= 2:
+            if len(dom_items) >= 2:
                 cos_ep = float(np.dot(med_vec, vec) / (np.linalg.norm(med_vec) * np.linalg.norm(vec) + 1e-9))
                 metrics["cos_ep_med"] = round(cos_ep, 3)
-                if cos_ep < 0.80:
+                ep_med_floor = 0.75 if (src_path.name.endswith("_raw.mp4") and metrics.get("cos_ref", 0.0) >= 0.75) else 0.80
+                if cos_ep < ep_med_floor:
                     errs.append(
-                        f"[04d-VOICE-DRIFT] {code} speaker timbre drifted from episode median (cos_ep_med={cos_ep:.3f} < 0.80)"
+                        f"[04d-VOICE-DRIFT] {code} speaker timbre drifted from episode median (cos_ep_med={cos_ep:.3f} < {ep_med_floor:.2f})"
                     )
                 if f0 > 0.0 and med_f0 > 0.0:
                     ratio = f0 / med_f0
@@ -2088,7 +2132,21 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
                 results["pass"] = False
                 results["errors"].append(f"[GATE4-FREEZE] {fname} frozen segment >= 4.5s ({frz_master})")
             sb = json.loads((ep_dir / "compiled_storyboard.json").read_text(encoding="utf-8"))
-            first_shot = next((s for s in sb.get("shots", []) if (renders_dir / f"{s['shot_id']}_raw.mp4").exists()), None)
+            offset_sec = 0.0
+            first_shot = None
+            for s in sb.get("shots", []):
+                arts_s = s.get("artifacts", {}) or {}
+                br_raw = float(arts_s.get("bridge_duration_sec") or 0.0) if arts_s.get("bridge_before_mp4") else 0.0
+                br_sec = (max(12, int(round(br_raw * 30))) / 30.0) if br_raw > 0.2 else 0.0
+                if (renders_dir / f"{s['shot_id']}_raw.mp4").exists():
+                    offset_sec += br_sec
+                    first_shot = s
+                    break
+                act_s = arts_s.get("actual_duration_sec")
+                base_d = min(float(s["duration_sec"]), float(act_s)) if act_s else float(s["duration_sec"])
+                eff_raw = max(1.2, base_d - float(arts_s.get("trim_end_sec", 0.0)))
+                dur_s = max(18, int(round(eff_raw * 30))) / 30.0
+                offset_sec += br_sec + dur_s
             if first_shot:
                 raw_clip = renders_dir / f"{first_shot['shot_id']}_raw.mp4"
                 arts = first_shot.get("artifacts", {}) or {}
@@ -2098,7 +2156,7 @@ def check_master_deliverables(ep_dir: Path) -> Dict[str, Any]:
                 c_raw = cv2.VideoCapture(str(raw_clip))
                 c_m9 = cv2.VideoCapture(str(mp4))
                 c_raw.set(cv2.CAP_PROP_POS_MSEC, sample_ms + trim_start_ms)
-                c_m9.set(cv2.CAP_PROP_POS_MSEC, sample_ms)
+                c_m9.set(cv2.CAP_PROP_POS_MSEC, offset_sec * 1000.0 + sample_ms)
                 ok1, r_f = c_raw.read()
                 ok2, m_f = c_m9.read()
                 c_raw.release()

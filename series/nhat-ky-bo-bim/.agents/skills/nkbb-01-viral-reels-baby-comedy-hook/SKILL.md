@@ -44,6 +44,18 @@ Rotate across these high-shareability premises when auto-generating daily script
 7. **Caught on Home Baby-Cam (`Bắt Quả Tang Qua Cam`)**: Wide elevated corner baby-cam catches Dad quietly stealing baby's puffed snacks while baby watches silently from the crib rails.
 8. **Grandma/Mom Double Standard (`Tiêu Chuẩn Kép`)**: Dad gets scolded for dropping 1 crumb; `@BeDau` flips an entire bowl and gets cheered — Dad stares blankly into the handheld lens.
 
-## 4. Social Packaging & Caption Rules (Facebook Reels / Shorts / TikTok)
-- Top/bottom Vietnamese caption stays `<= 12` words, punchy relatable spouse-tag hook (e.g. `"Giao con cho bố 5 phút và cái kết bán đứng trong 1 nốt nhạc 😭"`).
-- End on a `0.5s` hard-cut freeze at maximum facial contrast (never fade to black or add slow outro logos).
+## 4. Facebook Reels ONLY Native Content, Safe-Zone & Short-Copy Engine (Bound to `06b`)
+*`nhat-ky-bo-bim` publishes **Facebook Reels ONLY** (`target_platforms: ["facebook_reels"]`). Distilled from Shared Skill `06b-single-source-multiplatform-viral-exporter`, GitHub `vyralcontent/content-skills/viral-captions-and-ctas`, `vyralcontent/content-skills/viral-instagram-reels`, and `Ootto-AI/claude-content-skills/caption-and-hashtags`.*
+
+1. **Content & Retention Structure (`16s–26s` Single High-Completion Reel)**:
+   - Never split `nhat-ky-bo-bim` episodes (`<= 85s`): export 1 tight loopable Reel engineered for `>= 90%` completion + replays.
+   - `0.0s–1.5s` mute-legible visual hook + crisp **`0.0s–2.2s` Sound-Off Hook Banner** (`<= 8–10` words, compact 1–2 lines, fades cleanly at `2.2s`).
+   - Drive organic **Messenger `Sends-per-Reach`** through instantly relatable spouse/family moments (zero artificial begging), ending on a `0.5s` hard-cut freeze at peak reaction (never fade to black or add slow outro logos).
+   - Export ONLY `<PREFIX>_CLEAN_MASTER_9x16_1080p.mp4` + `<PREFIX>_FB_REELS_9x16_1080p.mp4` with stripped container tags (`-map_metadata -1`) and unique SHA-256 hashes (do NOT render YouTube Shorts or TikTok bundles for `nhat-ky-bo-bim`).
+2. **Facebook Reels UI Safe Zone (`1080×1920`)**:
+   - **Facebook Reels** (`<PREFIX>_FB_REELS_9x16_1080p.mp4`): `paddingBottom: 420px`, `paddingLeft: 56px`, `paddingRight: 148px` (`x in [56..932]`, `y_bottom <= 1500`); `0.0s–2.2s` Sound-Off Hook Banner (`y_top = 172px`).
+3. **Facebook Reels Short-Copy, `2–3` Hashtags & Anti-Engagement-Bait Rules**:
+   - **Main FB Caption**: Strictly **`1–2` short punchy lines**, target **`<= 140` chars** (hard linter ceiling `<= 160` chars excluding hashtags) before `"... Xem thêm"`. Zero multi-paragraph recaps/spoilers.
+   - **Hashtags**: Strictly **`2–3` focused niche hashtags** (`#NhatKyBoBim` + 2 episode-relevant cast/topic tags). Ban `4+` hashtag walls and ban generic spam tags (`#ReelsVietNam`, `#Viral`, `#FYP`, `#XuHuong`, `#Shorts`, `#Trending`, `#Reels`).
+   - **Zero External URLs & Zero Engagement Bait**: Strictly `0` URLs and `0` Meta bait phrases (`điểm danh`, `like và share`, `comment ngay`, `bình luận chọn phe ngay`, `tag 3 bạn`, `thả tim nếu`).
+   - **Pinned First Comment**: Put witty open-ended conversation prompts strictly in `[Bình luận đầu tiên tự ghim]` inside `post_package_epXX/02_BAI_DANG_FB_REELS_<PREFIX>.{txt,md}`.

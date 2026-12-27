@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep07_hai_bo_con_ngu_gat_dong_bo_100",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 18.04,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP07_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 28076896,
+      "sha256": "819c961b2cf7dca6"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "bytes": 22973690,
+      "sha256": "70625c875835c3af",
+      "post_file": "EP07_FB_REELS_9x16_1080p.mp4"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\EP07_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\EP07_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\EP07_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\ep07_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\THUMBNAIL_EP07_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep07_hai_bo_con_ngu_gat_dong_bo_100\\dist\\video_qc_strip_ep07.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\02_BAI_DANG_FB_REELS_EP07.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep07\\02_BAI_DANG_FB_REELS_EP07.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep07_hai_bo_con_ngu_gat_dong_bo_100\\dist\\video_qc_strip_ep07.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep07_hai_bo_con_ngu_gat_dong_bo_100\\dist\\safezone_qc_ep07.png"
   }
 }

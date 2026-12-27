@@ -127,7 +127,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -362,9 +362,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -376,7 +385,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh30_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh30_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh30_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh30_end_guide.png",
+        "actual_duration_sec": 2.2,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -413,7 +426,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -535,15 +548,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ba_tron",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh31_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 7.17,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Mẹ",
+              "start_sec": 0.095,
+              "end_sec": 0.383
+            },
+            {
+              "word": "gom",
+              "start_sec": 0.353,
+              "end_sec": 0.691
+            },
+            {
+              "word": "tiền",
+              "start_sec": 0.661,
+              "end_sec": 0.939
+            },
+            {
+              "word": "bán",
+              "start_sec": 0.909,
+              "end_sec": 1.189
+            },
+            {
+              "word": "nhãn",
+              "start_sec": 1.159,
+              "end_sec": 1.502
+            },
+            {
+              "word": "cả",
+              "start_sec": 1.472,
+              "end_sec": 1.754
+            },
+            {
+              "word": "năm",
+              "start_sec": 1.724,
+              "end_sec": 2.045
+            },
+            {
+              "word": "đánh",
+              "start_sec": 2.565,
+              "end_sec": 2.911
+            },
+            {
+              "word": "chiếc",
+              "start_sec": 2.881,
+              "end_sec": 3.294
+            },
+            {
+              "word": "lắc",
+              "start_sec": 3.264,
+              "end_sec": 3.602
+            },
+            {
+              "word": "hai",
+              "start_sec": 3.572,
+              "end_sec": 3.837
+            },
+            {
+              "word": "cây",
+              "start_sec": 3.807,
+              "end_sec": 4.115
+            },
+            {
+              "word": "vàng",
+              "start_sec": 4.085,
+              "end_sec": 4.375
+            },
+            {
+              "word": "này",
+              "start_sec": 5.155,
+              "end_sec": 5.42
+            },
+            {
+              "word": "mừng",
+              "start_sec": 5.39,
+              "end_sec": 5.717
+            },
+            {
+              "word": "thôi",
+              "start_sec": 5.687,
+              "end_sec": 5.941
+            },
+            {
+              "word": "nôi",
+              "start_sec": 5.911,
+              "end_sec": 6.235
+            },
+            {
+              "word": "Cục",
+              "start_sec": 6.205,
+              "end_sec": 6.475
+            },
+            {
+              "word": "Bột",
+              "start_sec": 6.565,
+              "end_sec": 6.786
+            },
+            {
+              "word": "đấy!",
+              "start_sec": 6.756,
+              "end_sec": 7.015
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh31_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh31_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh31_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh31_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh31_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh31_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.41,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 16.16,
+        "mid_frame_mae": 23.18,
+        "late_frame_mae": 21.87,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.49
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -581,7 +723,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -699,21 +841,31 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc03_sh31_rx1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc03_sh31_rx1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc03_sh31_rx1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.3,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -753,7 +905,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -830,9 +982,9 @@
           "mouth_state": "speaking",
           "reaction_beat_sec": 1.85,
           "physical_acting_beat": "expressive clay gesture (Immutable Voice Lock: @VOICE_ME_VUONG — crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation)",
-          "dialogue_vi": "Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh chín mươi mấy triệu một lượng liền đấy!",
+          "dialogue_vi": "Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh một trăm chín mươi triệu một lượng đấy!",
           "dialogue_en_sub": "Oh Mom, that's so precious! Gold is hitting record highs—over ninety million a tael!",
-          "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation): Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh chín mươi mấy triệu một lượng liền đấy!",
+          "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation): Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh một trăm chín mươi triệu một lượng đấy!",
           "projected_head_bbox_start": {
             "x": 287,
             "y": 47,
@@ -860,7 +1012,7 @@
         "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb clasps both clay hands near her cheeks marveling excitedly at the gleaming 2-tael dragon gold bracelet inside the crimson velvet box held by smiling the compact plump rounded Vietnamese grandmother stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin, NO giant bloated head), black beauty mole near her right lip, Northern black velvet hair coil, lavender buttoned shirt, and brown cloth crossbody bag on the LEFT. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @BaTron, @MeVuong appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO baby and NO yellow baby highchair; NO dad in glasses; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay grandma (on the left) is angled 3/4 screen-right facing the clay mom with direct eye contact with lips 100% closed sealed; the clay mom (on the right) is angled 3/4 screen-left facing the clay grandma with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb clasps both clay hands near her cheeks marveling excitedly at the gleaming 2-tael dragon gold bracelet inside the crimson velvet box held by smiling the compact plump rounded Vietnamese grandmother stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin, NO giant bloated head), black beauty mole near her right lip, Northern black velvet hair coil, lavender buttoned shirt, and brown cloth crossbody bag on the LEFT. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @BaTron, @MeVuong appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO baby and NO yellow baby highchair; NO dad in glasses; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay grandma (on the left) is angled 3/4 screen-right facing the clay mom with direct eye contact with lips 100% closed sealed; the clay mom (on the right) is angled 3/4 screen-left facing the clay grandma with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb clasps both clay hands near her cheeks marveling excitedly at the gleaming 2-tael dragon gold bracelet inside the crimson velvet box held by smiling the compact plump rounded Vietnamese grandmother stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin, NO giant bloated head), black beauty mole near her right lip, Northern black velvet hair coil, lavender buttoned shirt, and brown cloth crossbody bag on the LEFT. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @BaTron, @MeVuong appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO baby and NO yellow baby highchair; NO dad in glasses; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay grandma (on the left) is angled 3/4 screen-right facing the clay mom with direct eye contact with lips 100% closed sealed; the clay mom (on the right) is angled 3/4 screen-left facing the clay grandma with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. 3D guide mapping: replace dummy block #CE93D8 on the left with @BaTron ( short plump plump rounded Vietnamese grandmother hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), black beauty mole near right lip, Northern black velvet hair coil, lavender traditional buttoned shirt, and bulging brown cloth crossbody bag, expression 'warm_happy'); replace dummy block #FF007F on the right with @MeVuong ( compact geometric A-line triangle-bodied young Vietnamese mom hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), giant spherical matte-black spherical top hair bun with diagonal pink plastic comb, and pastel-pink kitchen apron, expression 'shocked_wide_eyes').",
-        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay mom moves and speaks (Me Vuong clasps her hands marveling excitedly at the gold dragon bracelet while Ba Tron); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_ME_VUONG (slender A-line matte plasticine clay mom puppet with high black bun, diagonal pink comb, pastel-pink apron on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation, sounding warm, natural, and lively: \"Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh chín mươi mấy triệu một lượng liền đấy!\". Silent cast listens silently with lips sealed: on the left plump clay grandma in lavender shirt (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay mom moves and speaks (Me Vuong clasps her hands marveling excitedly at the gold dragon bracelet while Ba Tron); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_ME_VUONG (slender A-line matte plasticine clay mom puppet with high black bun, diagonal pink comb, pastel-pink apron on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation, sounding warm, natural, and lively: \"Trời ơi quý quá mẹ ạ! Vàng đang lập đỉnh một trăm chín mươi triệu một lượng đấy!\". Silent cast listens silently with lips sealed: on the left plump clay grandma in lavender shirt (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
         "ingredients_start": [
           "assets/room_anchors/SET_LIVING.png",
           "assets/characters/sheets/BA_TRON.png",
@@ -875,15 +1027,134 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_me_vuong",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh32_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.65,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Trời",
+              "start_sec": 0.095,
+              "end_sec": 0.352
+            },
+            {
+              "word": "ơi",
+              "start_sec": 0.322,
+              "end_sec": 0.525
+            },
+            {
+              "word": "quý",
+              "start_sec": 0.605,
+              "end_sec": 0.95
+            },
+            {
+              "word": "quá",
+              "start_sec": 0.92,
+              "end_sec": 1.125
+            },
+            {
+              "word": "mẹ",
+              "start_sec": 1.095,
+              "end_sec": 1.29
+            },
+            {
+              "word": "ạ!",
+              "start_sec": 1.26,
+              "end_sec": 1.465
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 2.045,
+              "end_sec": 2.397
+            },
+            {
+              "word": "đang",
+              "start_sec": 2.367,
+              "end_sec": 2.645
+            },
+            {
+              "word": "lập",
+              "start_sec": 2.725,
+              "end_sec": 2.881
+            },
+            {
+              "word": "đỉnh",
+              "start_sec": 2.851,
+              "end_sec": 3.105
+            },
+            {
+              "word": "một",
+              "start_sec": 3.205,
+              "end_sec": 3.405
+            },
+            {
+              "word": "trăm",
+              "start_sec": 3.485,
+              "end_sec": 3.752
+            },
+            {
+              "word": "chín",
+              "start_sec": 3.722,
+              "end_sec": 4.043
+            },
+            {
+              "word": "mươi",
+              "start_sec": 4.013,
+              "end_sec": 4.288
+            },
+            {
+              "word": "triệu",
+              "start_sec": 4.258,
+              "end_sec": 4.52
+            },
+            {
+              "word": "một",
+              "start_sec": 4.49,
+              "end_sec": 4.705
+            },
+            {
+              "word": "lượng",
+              "start_sec": 5.195,
+              "end_sec": 5.535
+            },
+            {
+              "word": "đấy!",
+              "start_sec": 6.015,
+              "end_sec": 6.325
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh32_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh32_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh32_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh32_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh32_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh32_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.89,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 13.08,
+        "mid_frame_mae": 22.14,
+        "late_frame_mae": 21.56,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.05
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -921,7 +1192,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -960,21 +1231,31 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc03_sh32_ins1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc03_sh32_ins1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc03_sh32_ins1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.2,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -1017,7 +1298,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1094,9 +1375,9 @@
           "mouth_state": "speaking",
           "reaction_beat_sec": 1.85,
           "physical_acting_beat": "expressive clay gesture (Immutable Voice Lock: @VOICE_BO_COI — gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation)",
-          "dialogue_vi": "Hai cây gần 200 củ! Mẹ cất kỹ vào ngăn kéo kệ tivi khóa lại cho chắc ăn mẹ ạ!",
+          "dialogue_vi": "Hai cây vàng quý thế này! Mẹ cất kỹ hộp nhung vào ngăn kéo kệ tivi cho gọn gàng mẹ ạ!",
           "dialogue_en_sub": "Two taels is nearly two hundred million! Let's lock it tight inside the TV console drawer, Mom!",
-          "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation): Hai cây gần 200 củ! Mẹ cất kỹ vào ngăn kéo kệ tivi khóa lại cho chắc ăn mẹ ạ!",
+          "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation): Hai cây vàng quý thế này! Mẹ cất kỹ hộp nhung vào ngăn kéo kệ tivi cho gọn gàng mẹ ạ!",
           "projected_head_bbox_start": {
             "x": 267,
             "y": 0,
@@ -1124,7 +1405,7 @@
         "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT lanky the tall slender C-curved matchstick dad stop-motion puppet sculpted in dry matte plasticine clay matching Xam Dai Ca with visible thumbprints and uneven sculpted facets across matte pale-clay skin and matte clothing, small oval head, oversized round matte-black glasses, and clean matte sky-blue duck T-shirt gestures seriously toward the oak TV console advising the family to lock the 2-tael gold safely in the drawer; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb nods earnestly in agreement with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @BoCoi appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay dad with direct eye contact with lips 100% closed sealed; the clay dad (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT lanky the tall slender C-curved matchstick dad stop-motion puppet sculpted in dry matte plasticine clay matching Xam Dai Ca with visible thumbprints and uneven sculpted facets across matte pale-clay skin and matte clothing, small oval head, oversized round matte-black glasses, and clean matte sky-blue duck T-shirt gestures seriously toward the oak TV console advising the family to lock the 2-tael gold safely in the drawer; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb nods earnestly in agreement with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @BoCoi appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay dad with direct eye contact with lips 100% closed sealed; the clay dad (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Tight waist-up two-shot in Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT lanky the tall slender C-curved matchstick dad stop-motion puppet sculpted in dry matte plasticine clay matching Xam Dai Ca with visible thumbprints and uneven sculpted facets across matte pale-clay skin and matte clothing, small oval head, oversized round matte-black glasses, and clean matte sky-blue duck T-shirt gestures seriously toward the oak TV console advising the family to lock the 2-tael gold safely in the drawer; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb nods earnestly in agreement with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @BoCoi appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO spiky-haired neighbor anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay dad with direct eye contact with lips 100% closed sealed; the clay dad (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. 3D guide mapping: replace dummy block #FF007F on the left with @MeVuong ( compact geometric A-line triangle-bodied young Vietnamese mom hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), giant spherical matte-black spherical top hair bun with diagonal pink plastic comb, and pastel-pink kitchen apron, expression 'warm_happy'); replace dummy block #4FC3F7 on the right with @BoCoi ( tall lanky C-curved matchstick dad hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), tiny egg-shaped head, oversized round matte-black glasses, and clean sky-blue duck-emblem T-shirt, expression 'neutral_curious').",
-        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay dad moves and speaks (Bo Coi gestures earnestly advising to lock the gold in the TV cabinet drawer while Me Vuong); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_BO_COI (tall skinny stooped matte plasticine clay dad puppet with round black glasses, sky-blue duck tee, striped shorts on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation, sounding warm, natural, and lively: \"Hai cây gần 200 củ! Mẹ cất kỹ vào ngăn kéo kệ tivi khóa lại cho chắc ăn mẹ ạ!\". Silent cast listens silently with lips sealed: on the left A-line clay mom in pink apron (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the adult clay husband puppet moves and speaks (tall adult clay husband puppet with round black glasses gestures warmly suggesting to place the red velvet gift box safely inside the oak TV cabinet drawer while his adult clay wife puppet listens politely); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_BO_COI (tall slim adult matte plasticine clay husband puppet with round black glasses and sky-blue duck T-shirt on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation, sounding warm, natural, and lively: \"Hai cây vàng quý thế này! Mẹ cất kỹ hộp nhung vào ngăn kéo kệ tivi cho gọn gàng mẹ ạ!\". Silent cast listens silently with lips sealed: on the left adult woman clay wife puppet in pastel-pink kitchen apron (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
         "ingredients_start": [
           "assets/room_anchors/SET_LIVING.png",
           "assets/characters/sheets/ME_VUONG.png",
@@ -1139,15 +1420,149 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_bo_coi",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh33_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.64,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Hai",
+              "start_sec": 0.075,
+              "end_sec": 0.368
+            },
+            {
+              "word": "cây",
+              "start_sec": 0.338,
+              "end_sec": 0.55
+            },
+            {
+              "word": "vàng",
+              "start_sec": 0.52,
+              "end_sec": 0.787
+            },
+            {
+              "word": "quý",
+              "start_sec": 0.757,
+              "end_sec": 1.005
+            },
+            {
+              "word": "thế",
+              "start_sec": 0.975,
+              "end_sec": 1.209
+            },
+            {
+              "word": "này!",
+              "start_sec": 1.179,
+              "end_sec": 1.405
+            },
+            {
+              "word": "Mẹ",
+              "start_sec": 2.035,
+              "end_sec": 2.196
+            },
+            {
+              "word": "cất",
+              "start_sec": 2.166,
+              "end_sec": 2.415
+            },
+            {
+              "word": "kỹ",
+              "start_sec": 2.545,
+              "end_sec": 2.787
+            },
+            {
+              "word": "hộp",
+              "start_sec": 2.757,
+              "end_sec": 3.028
+            },
+            {
+              "word": "nhung",
+              "start_sec": 2.998,
+              "end_sec": 3.22
+            },
+            {
+              "word": "vào",
+              "start_sec": 3.19,
+              "end_sec": 3.43
+            },
+            {
+              "word": "ngăn",
+              "start_sec": 3.4,
+              "end_sec": 3.689
+            },
+            {
+              "word": "kéo",
+              "start_sec": 3.659,
+              "end_sec": 3.823
+            },
+            {
+              "word": "kệ",
+              "start_sec": 3.793,
+              "end_sec": 4.046
+            },
+            {
+              "word": "tivi",
+              "start_sec": 4.016,
+              "end_sec": 4.38
+            },
+            {
+              "word": "cho",
+              "start_sec": 4.35,
+              "end_sec": 4.665
+            },
+            {
+              "word": "gọn",
+              "start_sec": 4.635,
+              "end_sec": 4.852
+            },
+            {
+              "word": "gàng",
+              "start_sec": 4.822,
+              "end_sec": 5.088
+            },
+            {
+              "word": "mẹ",
+              "start_sec": 5.058,
+              "end_sec": 5.313
+            },
+            {
+              "word": "ạ!",
+              "start_sec": 5.283,
+              "end_sec": 5.475
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh33_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh33_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh33_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh33_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh33_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh33_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 5.88,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 15.76,
+        "mid_frame_mae": 23.35,
+        "late_frame_mae": 25.02,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.1
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -1185,7 +1600,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1420,21 +1835,31 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc03_sh33_rx1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc03_sh33_rx1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc03_sh33_rx1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.3,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -1472,7 +1897,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1552,16 +1977,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh34_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.26,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Một",
+              "start_sec": 0.085,
+              "end_sec": 0.39
+            },
+            {
+              "word": "giờ",
+              "start_sec": 0.36,
+              "end_sec": 0.661
+            },
+            {
+              "word": "sáng",
+              "start_sec": 0.631,
+              "end_sec": 0.925
+            },
+            {
+              "word": "rồi.",
+              "start_sec": 0.895,
+              "end_sec": 1.115
+            },
+            {
+              "word": "Thằng",
+              "start_sec": 2.085,
+              "end_sec": 2.379
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 2.349,
+              "end_sec": 2.57
+            },
+            {
+              "word": "bị",
+              "start_sec": 2.54,
+              "end_sec": 2.769
+            },
+            {
+              "word": "buộc",
+              "start_sec": 2.739,
+              "end_sec": 2.955
+            },
+            {
+              "word": "chân",
+              "start_sec": 3.075,
+              "end_sec": 3.344
+            },
+            {
+              "word": "ghế",
+              "start_sec": 3.314,
+              "end_sec": 3.449
+            },
+            {
+              "word": "thế",
+              "start_sec": 3.419,
+              "end_sec": 3.675
+            },
+            {
+              "word": "kia,",
+              "start_sec": 3.755,
+              "end_sec": 4.025
+            },
+            {
+              "word": "tao",
+              "start_sec": 4.605,
+              "end_sec": 4.77
+            },
+            {
+              "word": "phải",
+              "start_sec": 4.74,
+              "end_sec": 5.03
+            },
+            {
+              "word": "canh",
+              "start_sec": 5.0,
+              "end_sec": 5.263
+            },
+            {
+              "word": "cửa",
+              "start_sec": 5.233,
+              "end_sec": 5.364
+            },
+            {
+              "word": "ban",
+              "start_sec": 5.334,
+              "end_sec": 5.548
+            },
+            {
+              "word": "công",
+              "start_sec": 5.518,
+              "end_sec": 5.772
+            },
+            {
+              "word": "mới",
+              "start_sec": 5.742,
+              "end_sec": 5.982
+            },
+            {
+              "word": "được.",
+              "start_sec": 5.952,
+              "end_sec": 6.105
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh34_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh34_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh34_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh34_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh34_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh34_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.5,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 11.53,
+        "mid_frame_mae": 15.47,
+        "late_frame_mae": 17.69,
+        "max_changed_pct": 4.61,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.16
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -1598,7 +2152,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1715,10 +2269,19 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -1730,7 +2293,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh35_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh35_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh35_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh35_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -1770,7 +2337,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1877,7 +2444,7 @@
         "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (CLEARLY wearing a small criss-cross X-shaped beige adhesive bandage taped right on the front center of his round pale-orange belly) accidentally fumbles the open crimson velvet jewelry box containing the gleaming gold dragon bracelet straight out of his stubby paws in sudden shock; on the RIGHT upright bipedal golden clay puppy the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear in his red knitted vest CLEARLY wearing BOTH (1) a soft woven beige fabric muzzle strap wrapped securely around his square snout AND (2) a visible red nylon leash cord extending from his neck collar over to a heavy wooden dining chair leg on the far right edge freezes wide-eyed in silent horror with lips sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (CLEARLY wearing a small criss-cross X-shaped beige adhesive bandage taped right on the front center of his round pale-orange belly) accidentally fumbles the open crimson velvet jewelry box containing the gleaming gold dragon bracelet straight out of his stubby paws in sudden shock; on the RIGHT upright bipedal golden clay puppy the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear in his red knitted vest CLEARLY wearing BOTH (1) a soft woven beige fabric muzzle strap wrapped securely around his square snout AND (2) a visible red nylon leash cord extending from his neck collar over to a heavy wooden dining chair leg on the far right edge freezes wide-eyed in silent horror with lips sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. PITCH-DARK 1:00 AM MIDNIGHT MOONLIT FLOOR CLOSE-UP inside dark unlit Unit 802 living room (dark navy-black midnight city night sky outside the balcony glass behind, cool soft moonlight — STRICTLY ZERO daytime sunlight, ZERO awake humans!): on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (CLEARLY wearing a small criss-cross X-shaped beige adhesive bandage taped right on the front center of his round pale-orange belly) accidentally fumbles the open crimson velvet jewelry box containing the gleaming gold dragon bracelet straight out of his stubby paws in sudden shock; on the RIGHT upright bipedal golden clay puppy the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear in his red knitted vest CLEARLY wearing BOTH (1) a soft woven beige fabric muzzle strap wrapped securely around his square snout AND (2) a visible red nylon leash cord extending from his neck collar over to a heavy wooden dining chair leg on the far right edge freezes wide-eyed in silent horror with lips sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact with lips 100% closed sealed (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit walls and medium-rich honey-oak floor planks matching opening scenes 100% (strictly NO pale milky white washout, NO cool white desaturation, NO dark shadow crush, and NO cool blue ceiling shift), clean warm separation rim highlight on clay brows and props with crisp grounded contact shadows. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. 3D guide mapping: replace dummy block #FF6D00 on the left with @MuopCam ( hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of an inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round compact round head 3x narrower than massive spherical orange striped wide round lower belly), subtle visible fingerprints, uneven matte clay facets, matte dry orange pigment, ultra-short stubby legs, flat airplane-wing ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a matte sculpted lime-green bib (strictly ZERO smooth Pixar 3D CGI polish, ZERO airbrushed cartoon shading, ZERO glossy vinyl sheen), expression 'shocked_wide_eyes'); replace dummy block #FFD600 on the right with @CauVang ( hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a compact golden-yellow Vietnamese rural puppy with subtle visible fingerprints, uneven matte clay facets, matte dry ochre-yellow pigment, cute compact short stubby snout (half-length short square muzzle, strictly NO long protruding snout), one prominent white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest wearing his short red wool vest, and beige cloth neck amulet pouch (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen), expression 'shocked_wide_eyes').",
-        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the orange clay cat moves and speaks (Bandaged Muop Cam fumbles the crimson velvet jewelry box out of his paws in midnight); all other characters stay still with lips sealed. PET SCALE LOCK: orange cat stays compact and shorter than yellow puppy on two short hind legs at exact Frame-0 sizes and spots. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_MUOP_CAM (bipedal pear-shaped orange striped matte plasticine clay cat on two stubby legs, tiny head, flat ears, matte-black bead eyes, lime-green bib on the left, angled 3/4 right): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation, sounding warm, natural, and lively: \"Kéo ngăn tủ mượn vàng thật soi xem lông bụng mình mọc lại được phân nào chưa... Ấy trượt tay!\". Silent cast listens silently with lips sealed: on the right bipedal yellow clay puppy (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the orange clay cat moves and speaks (Bandaged Muop Cam fumbles the crimson velvet jewelry box out of his paws in midnight); all other characters stay still with lips sealed. PET SCALE LOCK: orange cat stays compact and shorter than yellow puppy on two short hind legs at exact Frame-0 sizes and spots. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 night shadows and 3200K warm doorway light. CADENCE & DEPTH: 12fps on twos (step-frame tactile clay, zero fluid CGI), feet glued to Frame-0 spots; subtle breathing and blinks. @VOICE_MUOP_CAM (bipedal pear-shaped orange striped matte plasticine clay cat on two stubby legs, tiny head, flat ears, matte-black bead eyes, lime-green bib on the left, angled 3/4 right): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation, sounding warm, natural, and lively: \"Kéo ngăn tủ mượn vàng thật soi xem lông bụng mình mọc lại được phân nào chưa... Ấy trượt tay!\". Silent cast listens silently with lips sealed: on the right bipedal yellow clay puppy (angled 3/4 left) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles. When the crimson velvet jewelry box drops, the thick wide carved solid-gold cuff bracelet stays intact inside or beside the velvet box (strictly NEVER morphing into a thin smooth finger ring!).",
         "ingredients_start": [
           "assets/room_anchors/SET_LIVING.png",
           "assets/characters/sheets/MUOP_CAM.png",
@@ -1891,16 +2458,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_muop_cam",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh36_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.9,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Kéo",
+              "start_sec": 0.095,
+              "end_sec": 0.313
+            },
+            {
+              "word": "ngăn",
+              "start_sec": 0.283,
+              "end_sec": 0.582
+            },
+            {
+              "word": "tủ",
+              "start_sec": 0.552,
+              "end_sec": 0.723
+            },
+            {
+              "word": "mượn",
+              "start_sec": 0.693,
+              "end_sec": 0.965
+            },
+            {
+              "word": "vàng",
+              "start_sec": 1.045,
+              "end_sec": 1.218
+            },
+            {
+              "word": "thật",
+              "start_sec": 1.188,
+              "end_sec": 1.445
+            },
+            {
+              "word": "soi",
+              "start_sec": 1.835,
+              "end_sec": 2.006
+            },
+            {
+              "word": "xem",
+              "start_sec": 1.976,
+              "end_sec": 2.274
+            },
+            {
+              "word": "lông",
+              "start_sec": 2.244,
+              "end_sec": 2.454
+            },
+            {
+              "word": "bụng",
+              "start_sec": 2.424,
+              "end_sec": 2.709
+            },
+            {
+              "word": "mình",
+              "start_sec": 2.679,
+              "end_sec": 2.958
+            },
+            {
+              "word": "mọc",
+              "start_sec": 2.928,
+              "end_sec": 3.179
+            },
+            {
+              "word": "lại",
+              "start_sec": 3.149,
+              "end_sec": 3.372
+            },
+            {
+              "word": "được",
+              "start_sec": 3.342,
+              "end_sec": 3.648
+            },
+            {
+              "word": "phân",
+              "start_sec": 3.618,
+              "end_sec": 3.833
+            },
+            {
+              "word": "nào",
+              "start_sec": 3.803,
+              "end_sec": 4.056
+            },
+            {
+              "word": "chưa...",
+              "start_sec": 4.026,
+              "end_sec": 4.215
+            },
+            {
+              "word": "Ấy",
+              "start_sec": 4.925,
+              "end_sec": 5.175
+            },
+            {
+              "word": "trượt",
+              "start_sec": 5.255,
+              "end_sec": 5.555
+            },
+            {
+              "word": "tay!",
+              "start_sec": 5.525,
+              "end_sec": 5.745
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh36_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh36_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh36_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh36_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh36_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh36_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.14,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 10.93,
+        "mid_frame_mae": 14.82,
+        "late_frame_mae": 22.91,
+        "max_changed_pct": 12.55,
+        "new_white_green_px": 2,
+        "trim_start_sec": 0.52
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -1938,7 +2634,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1976,22 +2672,32 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc03_sh36_ins1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc03_sh36_ins1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc03_sh36_ins1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.2,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -2030,7 +2736,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2151,16 +2857,140 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_muop_cam",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh37_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.36,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Chết",
+              "start_sec": 0.605,
+              "end_sec": 0.735
+            },
+            {
+              "word": "cha",
+              "start_sec": 0.855,
+              "end_sec": 1.06
+            },
+            {
+              "word": "cái",
+              "start_sec": 1.03,
+              "end_sec": 1.336
+            },
+            {
+              "word": "hộp",
+              "start_sec": 1.306,
+              "end_sec": 1.578
+            },
+            {
+              "word": "nhung",
+              "start_sec": 1.548,
+              "end_sec": 1.802
+            },
+            {
+              "word": "lăn",
+              "start_sec": 1.772,
+              "end_sec": 2.085
+            },
+            {
+              "word": "tọt",
+              "start_sec": 2.195,
+              "end_sec": 2.358
+            },
+            {
+              "word": "sâu",
+              "start_sec": 2.328,
+              "end_sec": 2.6
+            },
+            {
+              "word": "vào",
+              "start_sec": 2.57,
+              "end_sec": 2.856
+            },
+            {
+              "word": "gầm",
+              "start_sec": 2.826,
+              "end_sec": 3.144
+            },
+            {
+              "word": "ghế",
+              "start_sec": 3.114,
+              "end_sec": 3.325
+            },
+            {
+              "word": "sofa",
+              "start_sec": 3.295,
+              "end_sec": 3.521
+            },
+            {
+              "word": "rồi,",
+              "start_sec": 3.491,
+              "end_sec": 3.685
+            },
+            {
+              "word": "có",
+              "start_sec": 4.215,
+              "end_sec": 4.478
+            },
+            {
+              "word": "tiếng",
+              "start_sec": 4.448,
+              "end_sec": 4.733
+            },
+            {
+              "word": "mở",
+              "start_sec": 4.703,
+              "end_sec": 4.985
+            },
+            {
+              "word": "khóa",
+              "start_sec": 4.955,
+              "end_sec": 5.308
+            },
+            {
+              "word": "ngoài",
+              "start_sec": 5.278,
+              "end_sec": 5.515
+            },
+            {
+              "word": "kia!",
+              "start_sec": 5.925,
+              "end_sec": 6.215
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh37_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh37_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh37_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh37_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh37_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh37_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.6,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 10.15,
+        "mid_frame_mae": 18.67,
+        "late_frame_mae": 21.21,
+        "max_changed_pct": 10.48,
+        "new_white_green_px": 10,
+        "trim_start_sec": 0.9
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2198,7 +3028,7 @@
         "dust_motes": true
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2317,16 +3147,105 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_night_crickets.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc03_sh38_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.42,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Gừm...",
+              "start_sec": 0.055,
+              "end_sec": 0.665
+            },
+            {
+              "word": "Đợi",
+              "start_sec": 1.295,
+              "end_sec": 1.553
+            },
+            {
+              "word": "ông",
+              "start_sec": 1.523,
+              "end_sec": 1.842
+            },
+            {
+              "word": "cắn",
+              "start_sec": 1.812,
+              "end_sec": 2.085
+            },
+            {
+              "word": "đứt",
+              "start_sec": 2.165,
+              "end_sec": 2.422
+            },
+            {
+              "word": "dây",
+              "start_sec": 2.392,
+              "end_sec": 2.648
+            },
+            {
+              "word": "rọ",
+              "start_sec": 2.618,
+              "end_sec": 2.877
+            },
+            {
+              "word": "mõm",
+              "start_sec": 2.847,
+              "end_sec": 3.105
+            },
+            {
+              "word": "đã",
+              "start_sec": 3.365,
+              "end_sec": 3.639
+            },
+            {
+              "word": "tên",
+              "start_sec": 3.609,
+              "end_sec": 3.914
+            },
+            {
+              "word": "trộm",
+              "start_sec": 3.884,
+              "end_sec": 4.093
+            },
+            {
+              "word": "kia!",
+              "start_sec": 4.063,
+              "end_sec": 4.265
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc03_sh38_start.png",
         "guide_start_png": "guides_3d/ep04_sc03_sh38_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc03_sh38_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc03_sh38_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc03_sh38_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc03_sh38_trimmed.mp4",
+        "raw_duration_sec": 6.0,
+        "actual_duration_sec": 4.66,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 10.51,
+        "mid_frame_mae": 16.97,
+        "late_frame_mae": 17.43,
+        "max_changed_pct": 11.04,
+        "new_white_green_px": 29,
+        "trim_start_sec": 1.04
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2364,7 +3283,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2445,9 +3364,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_night_crickets.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "whoosh_tip.wav",
@@ -2459,7 +3387,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc04_sh39_start.png",
         "guide_start_png": "guides_3d/ep04_sc04_sh39_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc04_sh39_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc04_sh39_end_guide.png",
+        "actual_duration_sec": 2.2,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -2498,7 +3430,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2774,9 +3706,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -2788,7 +3729,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh40_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh40_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh40_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh40_end_guide.png",
+        "actual_duration_sec": 2.2,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -2825,7 +3770,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2947,15 +3892,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ba_tron",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh41_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.34,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Trời",
+              "start_sec": 0.105,
+              "end_sec": 0.299
+            },
+            {
+              "word": "đất",
+              "start_sec": 0.269,
+              "end_sec": 0.453
+            },
+            {
+              "word": "ơi!",
+              "start_sec": 0.423,
+              "end_sec": 0.645
+            },
+            {
+              "word": "Hai",
+              "start_sec": 0.755,
+              "end_sec": 1.175
+            },
+            {
+              "word": "cây",
+              "start_sec": 1.675,
+              "end_sec": 1.97
+            },
+            {
+              "word": "vàng",
+              "start_sec": 1.94,
+              "end_sec": 2.152
+            },
+            {
+              "word": "biến",
+              "start_sec": 2.122,
+              "end_sec": 2.346
+            },
+            {
+              "word": "mất",
+              "start_sec": 2.316,
+              "end_sec": 2.564
+            },
+            {
+              "word": "rồi!",
+              "start_sec": 2.534,
+              "end_sec": 2.735
+            },
+            {
+              "word": "Sao",
+              "start_sec": 2.815,
+              "end_sec": 3.105
+            },
+            {
+              "word": "trong",
+              "start_sec": 3.705,
+              "end_sec": 3.949
+            },
+            {
+              "word": "hộp",
+              "start_sec": 3.919,
+              "end_sec": 4.127
+            },
+            {
+              "word": "chỉ",
+              "start_sec": 4.097,
+              "end_sec": 4.255
+            },
+            {
+              "word": "còn",
+              "start_sec": 4.375,
+              "end_sec": 4.66
+            },
+            {
+              "word": "cái",
+              "start_sec": 4.63,
+              "end_sec": 4.899
+            },
+            {
+              "word": "điều",
+              "start_sec": 4.869,
+              "end_sec": 5.095
+            },
+            {
+              "word": "khiển",
+              "start_sec": 5.175,
+              "end_sec": 5.344
+            },
+            {
+              "word": "bọc",
+              "start_sec": 5.314,
+              "end_sec": 5.555
+            },
+            {
+              "word": "túi",
+              "start_sec": 5.685,
+              "end_sec": 5.937
+            },
+            {
+              "word": "bóng?!",
+              "start_sec": 5.907,
+              "end_sec": 6.175
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh41_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh41_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh41_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh41_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh41_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh41_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.58,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 13.09,
+        "mid_frame_mae": 20.01,
+        "late_frame_mae": 21.09,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.52
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2993,7 +4067,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3111,21 +4185,31 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc05_sh41_rx1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc05_sh41_rx1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc05_sh41_rx1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.3,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -3165,7 +4249,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3287,15 +4371,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_me_vuong",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh42_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.6,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Nhìn",
+              "start_sec": 0.095,
+              "end_sec": 0.399
+            },
+            {
+              "word": "dưới",
+              "start_sec": 0.369,
+              "end_sec": 0.636
+            },
+            {
+              "word": "chân",
+              "start_sec": 0.606,
+              "end_sec": 0.831
+            },
+            {
+              "word": "ghế",
+              "start_sec": 0.801,
+              "end_sec": 1.067
+            },
+            {
+              "word": "kìa!",
+              "start_sec": 1.037,
+              "end_sec": 1.245
+            },
+            {
+              "word": "Rọ",
+              "start_sec": 1.775,
+              "end_sec": 1.933
+            },
+            {
+              "word": "mõm",
+              "start_sec": 1.903,
+              "end_sec": 2.108
+            },
+            {
+              "word": "con",
+              "start_sec": 2.078,
+              "end_sec": 2.303
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 2.273,
+              "end_sec": 2.513
+            },
+            {
+              "word": "bị",
+              "start_sec": 2.483,
+              "end_sec": 2.725
+            },
+            {
+              "word": "cắn",
+              "start_sec": 2.815,
+              "end_sec": 2.972
+            },
+            {
+              "word": "rách",
+              "start_sec": 2.942,
+              "end_sec": 3.145
+            },
+            {
+              "word": "toạc",
+              "start_sec": 3.255,
+              "end_sec": 3.475
+            },
+            {
+              "word": "lại",
+              "start_sec": 3.905,
+              "end_sec": 4.141
+            },
+            {
+              "word": "còn",
+              "start_sec": 4.111,
+              "end_sec": 4.397
+            },
+            {
+              "word": "dính",
+              "start_sec": 4.367,
+              "end_sec": 4.661
+            },
+            {
+              "word": "sợi",
+              "start_sec": 4.631,
+              "end_sec": 4.912
+            },
+            {
+              "word": "vải",
+              "start_sec": 4.882,
+              "end_sec": 5.134
+            },
+            {
+              "word": "nhung",
+              "start_sec": 5.104,
+              "end_sec": 5.265
+            },
+            {
+              "word": "đỏ!",
+              "start_sec": 5.235,
+              "end_sec": 5.425
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh42_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh42_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh42_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh42_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh42_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh42_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 5.84,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 11.47,
+        "mid_frame_mae": 22.26,
+        "late_frame_mae": 20.96,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.66
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3333,7 +4546,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3451,21 +4664,36 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc05_sh42_tr1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc05_sh42_tr1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc05_sh42_tr1_start.png",
         "keyframe_end_png": null,
-        "raw_video_mp4": null,
-        "color_matched_mp4": null,
+        "raw_video_mp4": "renders/ep04_sc05_sh42_tr1_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh42_tr1_trimmed.mp4",
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "raw_duration_sec": 4.0,
+        "actual_duration_sec": 2.5,
+        "start_frame_mae": 14.51,
+        "mid_frame_mae": 16.31,
+        "late_frame_mae": 18.2,
+        "max_changed_pct": 8.13,
+        "new_white_green_px": 2
       },
       "video_render_tier": "VEO_FAST_SILENT",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3509,7 +4737,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3781,15 +5009,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_bo_coi",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh43_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.67,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Khoan",
+              "start_sec": 0.095,
+              "end_sec": 0.391
+            },
+            {
+              "word": "đã",
+              "start_sec": 0.361,
+              "end_sec": 0.627
+            },
+            {
+              "word": "vợ",
+              "start_sec": 0.597,
+              "end_sec": 0.813
+            },
+            {
+              "word": "ơi,",
+              "start_sec": 0.783,
+              "end_sec": 1.015
+            },
+            {
+              "word": "con",
+              "start_sec": 1.685,
+              "end_sec": 1.857
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 1.827,
+              "end_sec": 2.029
+            },
+            {
+              "word": "thật",
+              "start_sec": 1.999,
+              "end_sec": 2.285
+            },
+            {
+              "word": "thà",
+              "start_sec": 2.415,
+              "end_sec": 2.68
+            },
+            {
+              "word": "lắm",
+              "start_sec": 2.65,
+              "end_sec": 2.935
+            },
+            {
+              "word": "làm",
+              "start_sec": 3.355,
+              "end_sec": 3.629
+            },
+            {
+              "word": "sao",
+              "start_sec": 3.599,
+              "end_sec": 3.789
+            },
+            {
+              "word": "nó",
+              "start_sec": 3.759,
+              "end_sec": 3.946
+            },
+            {
+              "word": "biết",
+              "start_sec": 3.916,
+              "end_sec": 4.154
+            },
+            {
+              "word": "mở",
+              "start_sec": 4.124,
+              "end_sec": 4.355
+            },
+            {
+              "word": "hộp",
+              "start_sec": 4.465,
+              "end_sec": 4.687
+            },
+            {
+              "word": "tráo",
+              "start_sec": 4.657,
+              "end_sec": 4.918
+            },
+            {
+              "word": "điều",
+              "start_sec": 4.888,
+              "end_sec": 5.153
+            },
+            {
+              "word": "khiển",
+              "start_sec": 5.123,
+              "end_sec": 5.305
+            },
+            {
+              "word": "vào",
+              "start_sec": 6.075,
+              "end_sec": 6.251
+            },
+            {
+              "word": "được!",
+              "start_sec": 6.221,
+              "end_sec": 6.435
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh43_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh43_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh43_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh43_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh43_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh43_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.73,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 4.22,
+        "mid_frame_mae": 12.18,
+        "late_frame_mae": 11.75,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.27
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3813,7 +5170,7 @@
       },
       "narrative_phase": "false_bottom_twist",
       "set_id": "SET_LIVING",
-      "raw_action_detail": "Floor-level two-pet close-up on honey-oak planks beside the torn beige muzzle strap in Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal @CauVang clasps both furry paws pleading passionately upward with tearful earnest eyes explaining he chased a skinny sneaky neighbor; on the LEFT plump pear-shaped orange clay cat @MuopCam (wearing a criss-cross beige adhesive bandage taped across his shaved round belly) sweats nervously with lips tightly sealed.",
+      "raw_action_detail": "Floor-level two-pet close-up on honey-oak planks beside the torn beige muzzle strap in Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal @CauVang clasps both furry paws pleading passionately upward with tearful earnest eyes explaining he chased a sneaky thief outside the door; on the LEFT plump pear-shaped orange clay cat @MuopCam (wearing a criss-cross beige adhesive bandage taped across his shaved round belly) sweats nervously with lips tightly sealed.",
       "raw_motion_detail": "Cau Vang clasps both paws pleading earnestly upward explaining he chased a sneaky neighbor while bandaged Muop Cam sweats nervously with lips sealed.",
       "room_zone": "living_room_day",
       "room_anchor_id": "SET_LIVING",
@@ -3831,7 +5188,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3908,9 +5265,9 @@
           "mouth_state": "speaking",
           "reaction_beat_sec": 1.85,
           "physical_acting_beat": "expressive clay gesture (Immutable Voice Lock: @VOICE_CAU_VANG — honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation)",
-          "dialogue_vi": "Oan cháu quá bà ơi! Cháu giật đứt dây đuổi gã trộm còm nhom ngoài cửa đấy chứ!",
+          "dialogue_vi": "Oan cháu quá bà ơi! Đêm qua cháu giật đứt dây đuổi tên trộm ngoài cửa đấy chứ!",
           "dialogue_en_sub": "I'm innocent, Grandma! I snapped the strap chasing that skinny thief out the door!",
-          "prosody_tagged_vi": "Oan cháu quá bà ơi! Cháu giật đứt dây đuổi gã trộm còm nhom ngoài cửa đấy chứ!",
+          "prosody_tagged_vi": "Oan cháu quá bà ơi! Đêm qua cháu giật đứt dây đuổi tên trộm ngoài cửa đấy chứ!",
           "projected_head_bbox_start": {
             "x": 468,
             "y": 344,
@@ -3938,7 +5295,7 @@
         "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Floor-level two-pet close-up on honey-oak planks beside the torn beige muzzle strap in Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear clasps both furry paws pleading passionately upward with tearful earnest eyes explaining he chased a skinny sneaky neighbor; on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (wearing a criss-cross beige adhesive bandage taped across his shaved round belly) sweats nervously with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact with lips 100% closed sealed; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Floor-level two-pet close-up on honey-oak planks beside the torn beige muzzle strap in Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear clasps both furry paws pleading passionately upward with tearful earnest eyes explaining he chased a skinny sneaky neighbor; on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (wearing a criss-cross beige adhesive bandage taped across his shaved round belly) sweats nervously with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact with lips 100% closed sealed; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
         "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. TRUE-SCALE DIAGONAL TWO-CHARACTER CONVERSATIONAL FRAME (miniature scale-safe angle): camera placed at a clean 3/4 diagonal floor-level medium-wide angle showing BOTH characters at their exact compact miniature proportions on the same floor-plank plane (strictly NO giant blurred foreground head/shoulder filling the side of the frame — preserve 100% crisp full-body silhouettes and exact pairwise height ratio!). Floor-level two-pet close-up on honey-oak planks beside the torn beige muzzle strap in Unit 802 living room (ZERO humans!): on the RIGHT upright bipedal the compact bipedal anthropomorphic golden-yellow rural clay puppy puppet ALWAYS STANDING UPRIGHT ON TWO SHORT HIND LEGS like a playful tabletop figurine (two front paws free like little arms, hand-sculpted chalky matte plasticine with subtle visible fingerprints and dry ochre-yellow pigment, wearing a short red knitted wool vest over his matte round yellow tummy, beige cloth charm pouch around neck, plain matte yellow clay back with STRICTLY NO backpack and NO bag, STRICTLY NEVER on four legs, NEVER quadrupedal, and STRICTLY NO leash or cord!), with a broad rectangular square-jawed clay head and a cute COMPACT SHORT STUBBY SNOUT (half-length short flat muzzle protruding only slightly, strictly NO long protruding snout), single white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright pointed right ear clasps both furry paws pleading passionately upward with tearful earnest eyes explaining he chased a skinny sneaky neighbor; on the LEFT plump pear-shaped orange clay cat the compact bipedal anthropomorphic inverted-pear-shaped orange striped clay tabby cat ALWAYS STANDING UPRIGHT ON TWO SHORT STUBBY HIND LEGS with STRICT 1:3 HEAD-TO-BELLY PROPORTION (tiny round cat head three times narrower than his massive wide spherical orange striped lower belly, hand-sculpted chalky matte plasticine and modeling-wax surface with subtle fingerprints, uneven clay facets, matte dry orange pigment, two short orange arms at his sides, STRICTLY NEVER on four legs like a real cat, NO white muzzle pads, clean matte forehead with ZERO objects on head), short flat horizontal clay ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a molded matte lime-green cloth bib (wearing a criss-cross beige adhesive bandage taped across his shaved round belly) sweats nervously with lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MuopCam, @CauVang appear in this closer conversational camera angle (strictly NO grey cat; ZERO humans and ZERO baby highchair anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the orange clay cat (on the left) is angled 3/4 screen-right facing the yellow clay puppy with direct eye contact with lips 100% closed sealed; the yellow clay puppy (on the right) is angled 3/4 screen-left facing the orange clay cat with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT FLOOR-LEVEL TWO-PET CLOSE-UP ZOOM — ZERO HUMANS & ZERO HIGHCHAIR]: tight low floor-level close-up zoomed directly onto ONLY the listed clay pet character(s) filling 48%-58% of vertical 9:16 frame height on the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa (STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!). CANONICAL PET SCALE LOCK (EXACT DOORWAY SH09/SH10 RATIO): golden-yellow bipedal clay puppy stands ONLY SLIGHTLY (~8%-12%) taller than the plump inverted-pear orange tabby clay cat on the same floor plane (cat's forehead reaches right up to the puppy's eye/cheek level — strictly NEVER tower 30%+ over the cat!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. 3D guide mapping: replace dummy block #FF6D00 on the left with @MuopCam ( hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of an inverted-pear-shaped orange striped tabby cat with STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round compact round head 3x narrower than massive spherical orange striped wide round lower belly), subtle visible fingerprints, uneven matte clay facets, matte dry orange pigment, ultra-short stubby legs, flat airplane-wing ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a matte sculpted lime-green bib (strictly ZERO smooth Pixar 3D CGI polish, ZERO airbrushed cartoon shading, ZERO glossy vinyl sheen), expression 'guilty_sweat'); replace dummy block #FFD600 on the right with @CauVang ( hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a compact golden-yellow Vietnamese rural puppy with subtle visible fingerprints, uneven matte clay facets, matte dry ochre-yellow pigment, cute compact short stubby snout (half-length short square muzzle, strictly NO long protruding snout), one prominent white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest wearing his short red wool vest, and beige cloth neck amulet pouch (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen), expression 'sad_droop').",
-        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the yellow clay puppy moves and speaks (Cau Vang clasps both paws pleading earnestly upward explaining he chased a sneaky neighbor); all other characters stay still with lips sealed. PET SCALE LOCK: orange cat stays compact and shorter than yellow puppy on two short hind legs at exact Frame-0 sizes and spots. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_CAU_VANG (bipedal golden-yellow matte plasticine clay puppy STANDING UPRIGHT ON TWO SHORT HIND LEGS, square head, short snout, snaggletooth, red vest on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation, sounding warm, natural, and lively: \"Oan cháu quá bà ơi! Cháu giật đứt dây đuổi gã trộm còm nhom ngoài cửa đấy chứ!\". Silent cast listens silently with lips sealed: on the left orange striped clay cat (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the yellow clay puppy moves and speaks (Cau Vang clasps both paws pleading earnestly upward explaining he chased a sneaky neighbor); all other characters stay still with lips sealed. PET SCALE LOCK: orange cat stays compact and shorter than yellow puppy on two short hind legs at exact Frame-0 sizes and spots. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_CAU_VANG (bipedal golden-yellow matte plasticine clay puppy STANDING UPRIGHT ON TWO SHORT HIND LEGS, square head, short snout, snaggletooth, red vest on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation, sounding warm, natural, and lively: \"Oan cháu quá bà ơi! Đêm qua cháu giật đứt dây đuổi tên trộm ngoài cửa đấy chứ!\". Silent cast listens silently with lips sealed: on the left orange striped clay cat (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
         "ingredients_start": [
           "assets/room_anchors/SET_LIVING.png",
           "assets/characters/sheets/MUOP_CAM.png",
@@ -3953,15 +5310,134 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh44_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.93,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Oan",
+              "start_sec": 0.085,
+              "end_sec": 0.478
+            },
+            {
+              "word": "cháu",
+              "start_sec": 0.448,
+              "end_sec": 0.812
+            },
+            {
+              "word": "quá",
+              "start_sec": 0.782,
+              "end_sec": 1.089
+            },
+            {
+              "word": "bà",
+              "start_sec": 1.059,
+              "end_sec": 1.33
+            },
+            {
+              "word": "ơi!",
+              "start_sec": 1.3,
+              "end_sec": 1.605
+            },
+            {
+              "word": "Đêm",
+              "start_sec": 2.145,
+              "end_sec": 2.346
+            },
+            {
+              "word": "qua",
+              "start_sec": 2.316,
+              "end_sec": 2.566
+            },
+            {
+              "word": "cháu",
+              "start_sec": 2.536,
+              "end_sec": 2.745
+            },
+            {
+              "word": "giật",
+              "start_sec": 3.035,
+              "end_sec": 3.345
+            },
+            {
+              "word": "đứt",
+              "start_sec": 3.475,
+              "end_sec": 3.575
+            },
+            {
+              "word": "dây",
+              "start_sec": 3.725,
+              "end_sec": 3.949
+            },
+            {
+              "word": "đuổi",
+              "start_sec": 3.919,
+              "end_sec": 4.244
+            },
+            {
+              "word": "tên",
+              "start_sec": 4.214,
+              "end_sec": 4.507
+            },
+            {
+              "word": "trộm",
+              "start_sec": 4.477,
+              "end_sec": 4.751
+            },
+            {
+              "word": "ngoài",
+              "start_sec": 4.721,
+              "end_sec": 5.048
+            },
+            {
+              "word": "cửa",
+              "start_sec": 5.018,
+              "end_sec": 5.235
+            },
+            {
+              "word": "đấy",
+              "start_sec": 5.205,
+              "end_sec": 5.555
+            },
+            {
+              "word": "chứ!",
+              "start_sec": 6.475,
+              "end_sec": 6.645
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh44_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh44_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh44_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh44_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh44_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh44_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.17,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 13.56,
+        "mid_frame_mae": 16.07,
+        "late_frame_mae": 16.35,
+        "max_changed_pct": 7.24,
+        "new_white_green_px": 2,
+        "trim_start_sec": 0.57
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3999,7 +5475,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4273,21 +5749,39 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
             "at_sec": 0.3,
             "gain_db": -19
+          },
+          {
+            "file": "doorknob_click.wav",
+            "at_sec": 2.25,
+            "gain_db": -18
           }
         ]
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh45_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh45_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh45_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh45_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -4306,12 +5800,12 @@
         "object_gaze_anchor": "locked on prop_hop_nhung_2_cay_vang"
       },
       "narrative_phase": "true_payoff_cliffhanger",
-      "set_id": "SET_LIVING",
-      "raw_action_detail": "Tight waist-up confrontation portrait inside sunlit Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT spiky-haired pointy-chinned neighbor @GaNhon wearing purple silk pajamas and slick scheming eyebrows leans in from the open doorway pointing smugly downward accusing the country dog of burying the gold like a bone; on the LEFT @MeVuong turns startled with wide conflicted eyes and lips tightly sealed.",
+      "set_id": "SET_FOYER",
+      "raw_action_detail": "Medium-wide interior foyer entrance shot looking toward Unit 802's half-open wooden front Door 802 onto the 8th-floor hallway: spiky-haired @GaNhon in purple polka-dot pajamas stands right on the outer hallway threshold resting one hand on the open door edge, leaning inward calling out with fake neighborly concern.",
       "raw_motion_detail": "Ga Nhon smirks pointing accusingly downward framing Cau Vang while Me Vuong listens startled with lips sealed.",
       "room_zone": "living_room_day",
-      "room_anchor_id": "SET_LIVING",
-      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "room_anchor_id": "SET_FOYER_ENTRANCE",
+      "camera_shot_type": "DOORWAY_BACKLIT",
       "color_script_lighting": "ACT_CRISIS_LOW_KEY",
       "disney_acting_3beat": {
         "anticipation": "chalky matte eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking",
@@ -4324,8 +5818,8 @@
         "impact_shake_intensity": 5,
         "dust_motes": true
       },
-      "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "duration_sec": 5,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4349,81 +5843,42 @@
       },
       "characters_left_to_right": [
         {
-          "id": "char_me_vuong",
-          "handle_pascal": "@MeVuong",
-          "dummy_hex": "#FF007F",
-          "pos_3d": [
-            -0.22,
-            0,
-            -1.3
-          ],
-          "ensemble_tier": 1,
-          "start_expr": "shocked_wide_eyes",
-          "end_expr": "shocked_wide_eyes",
-          "mouth_state": "closed_silent",
-          "dialogue_vi": null,
-          "dialogue_en_sub": null,
-          "prosody_tagged_vi": null,
-          "reaction_beat_sec": 0.8,
-          "physical_acting_beat": "turns startled listening as Ga Nhon frames Cau Vang with lips tightly sealed",
-          "projected_head_bbox_start": {
-            "x": 0,
-            "y": 47,
-            "width": 756,
-            "height": 756,
-            "visibility_ratio": 1,
-            "screen_center_x": 0.0889
-          },
-          "projected_head_bbox_end": {
-            "x": 0,
-            "y": 47,
-            "width": 756,
-            "height": 756,
-            "visibility_ratio": 1,
-            "screen_center_x": -0.1052
-          },
-          "projected_body_height_pct_start": 113.2,
-          "projected_body_height_pct_end": 113.2,
-          "facing_view": "three_quarter",
-          "facing_dir": "right"
-        },
-        {
           "id": "char_ga_nhon",
           "handle_pascal": "@GaNhon",
           "dummy_hex": "#AB47BC",
           "pos_3d": [
-            0.22,
+            0.05,
             0,
-            -1.3
+            -1.35
           ],
           "ensemble_tier": 1,
           "start_expr": "smug_relief",
           "end_expr": "shock_meme",
           "mouth_state": "speaking",
           "reaction_beat_sec": 1.85,
-          "physical_acting_beat": "expressive clay gesture (Immutable Voice Lock: @VOICE_GA_NHON — flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation)",
-          "dialogue_vi": "Tôi nói cấm có sai! Giống chó quê thấy cục vàng là tưởng khúc xương tha đi chôn ngay ấy!",
-          "dialogue_en_sub": "Told you so! Country mutts spot a chunk of gold, think it's a bone, and bury it on the spot!",
-          "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation): Tôi nói cấm có sai! Giống chó quê thấy cục vàng là tưởng khúc xương tha đi chôn ngay ấy!",
+          "physical_acting_beat": "stands right on the outer hallway threshold leaning into the open Door 802 frame calling out with fake neighborly concern",
+          "dialogue_vi": "Nghe mất vàng tôi chạy sang!",
+          "dialogue_en_sub": "I heard you lost your gold so I rushed right over!",
+          "prosody_tagged_vi": "Nghe mất vàng tôi chạy sang!",
           "projected_head_bbox_start": {
-            "x": 254,
+            "x": 0,
             "y": 0,
-            "width": 502,
+            "width": 756,
             "height": 849,
             "visibility_ratio": 1,
-            "screen_center_x": 0.9198
+            "screen_center_x": 0.5
           },
           "projected_head_bbox_end": {
-            "x": 402,
+            "x": 23,
             "y": 0,
-            "width": 354,
-            "height": 849,
+            "width": 733,
+            "height": 817,
             "visibility_ratio": 1,
-            "screen_center_x": 1.124
+            "screen_center_x": 0.5916
           },
           "projected_body_height_pct_start": 122,
-          "projected_body_height_pct_end": 122,
-          "facing_view": "three_quarter",
+          "projected_body_height_pct_end": 118.2,
+          "facing_view": "front",
           "facing_dir": "left"
         }
       ],
@@ -4431,33 +5886,323 @@
         "prop_hop_nhung_2_cay_vang"
       ],
       "prompts": {
-        "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up confrontation portrait inside sunlit Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT spiky-haired pointy-chinned neighbor the inverted-triangle neighbor stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish, subtle visible thumbprints and uneven clay facets, broad shoulders, sharp pointy chin, spiky matte-black hair, and matte-purple pajamas with green coin emblems wearing purple silk pajamas and slick scheming eyebrows leans in from the open doorway pointing smugly downward accusing the country dog of burying the gold like a bone; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb turns startled with wide conflicted eyes and lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @GaNhon appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO dad in glasses anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay neighbor with direct eye contact with lips 100% closed sealed; the clay neighbor (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
-        "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up confrontation portrait inside sunlit Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT spiky-haired pointy-chinned neighbor the inverted-triangle neighbor stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish, subtle visible thumbprints and uneven clay facets, broad shoulders, sharp pointy chin, spiky matte-black hair, and matte-purple pajamas with green coin emblems wearing purple silk pajamas and slick scheming eyebrows leans in from the open doorway pointing smugly downward accusing the country dog of burying the gold like a bone; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb turns startled with wide conflicted eyes and lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @GaNhon appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO dad in glasses anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay neighbor with direct eye contact with lips 100% closed sealed; the clay neighbor (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths.",
-        "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted plasticine and modeling wax: every human and pet puppet has visible subtle thumbprints, uneven hand-pressed matte clay facets, dry chalky pigment, sculpted clay seams, miniature wood and plaster diorama props, solid matte-black bead eyes on pets, NO text, NO subtitles, NO watermarks). tight miniature portrait prime lens, f/2.4 zoomed-in direct close-up framing. CINEMATIC TWO-TIER ENSEMBLE WIDE FRAME: full-room composition staging compact chair-fit humans on the upper tier behind furniture while tiny bipedal clay pets react expressively on the foreground floor tier. Tight waist-up confrontation portrait inside sunlit Unit 802 living room (ZERO floor, ZERO pets!): on the RIGHT spiky-haired pointy-chinned neighbor the inverted-triangle neighbor stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish, subtle visible thumbprints and uneven clay facets, broad shoulders, sharp pointy chin, spiky matte-black hair, and matte-purple pajamas with green coin emblems wearing purple silk pajamas and slick scheming eyebrows leans in from the open doorway pointing smugly downward accusing the country dog of burying the gold like a bone; on the LEFT the compact slender geometric A-line young mom stop-motion puppet with hand-sculpted chalky matte plasticine and modeling-wax finish matching Grandma and Xam Dai Ca (visible thumbprints, uneven sculpted clay facets, chalky dry matte sculpted plasticine skin and pastel-pink apron, NO giant bloated head), topped with a spherical matte-black top hair bun and diagonal pink comb turns startled with wide conflicted eyes and lips tightly sealed. STRICT SUB-GROUP SHOT/REVERSE-SHOT CAST LOCK: ONLY @MeVuong, @GaNhon appear in this closer conversational camera angle (strictly ZERO cats and ZERO dogs on the floor; NO grandmother; NO baby and NO yellow baby highchair; NO dad in glasses anywhere in frame!). CONVERSATIONAL 3/4 EYELINE LOCK: the clay mom (on the left) is angled 3/4 screen-right facing the clay neighbor with direct eye contact with lips 100% closed sealed; the clay neighbor (on the right) is angled 3/4 screen-left facing the clay mom with direct eye contact (characters engage each other cinematically in 3/4 profile rather than staring blankly straight at the camera lens). 3-LAYER DIORAMA DEPTH: clean open warm honey-oak hardwood floor planks in the immediate foreground (STRICTLY ZERO blurred foreground chair back or stray table corner blocking the bottom corners!) framing the razor-sharp mid-room clay cast, receding deep to the balcony glass and perpendicular terracotta breeze-block partition in the background (strictly NO giant blurred character shoulders). AUTO SCALE-CAGE [DIRECT WAIST-UP TWO-SHOT ZOOM — ZERO FLOOR & ZERO PETS]: tight portrait medium close-up camera zoomed directly onto ONLY the listed standing human characters from the waist/hip upward (bottom edge of 9:16 frame cuts strictly at human waist level — STRICTLY ZERO floor planks, ZERO sheepskin rug, ZERO pets, and ZERO low oak TV console visible in frame!). BALANCED UNIFORM 3800K GOLDEN MORNING COLOR LOCK: identical warm golden-cream sunlit kitchen walls and medium-rich sunlit honey-oak planks matching the living room 100% (strictly NO pale bleached white kitchen washout, NO dark heavy under-table shadow crush, NO overly dark orange/brown cast, and NO cool cyan/blue shift!), clear warm rim lighting on chalky matte clay brows heightening comic surprise. Motivated practical lighting: 3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks contrasting against 5600K soft natural window daylight bounce keeping warm cream walls natural and bright, plus soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls. Foreground repoussoir: blurred wooden chair or table leg occupying 11% of foreground frame margin. All characters in this resting start frame have relaxed closed mouths. 3D guide mapping: replace dummy block #FF007F on the left with @MeVuong ( compact geometric A-line triangle-bodied young Vietnamese mom hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), giant spherical matte-black spherical top hair bun with diagonal pink plastic comb, and pastel-pink kitchen apron, expression 'shocked_wide_eyes'); replace dummy block #AB47BC on the right with @GaNhon ( inverted-triangle villain neighbor hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, uneven sculpted clay facets, matte dry pigment, and tactile clay clothing folds (strictly ZERO smooth Pixar 3D CGI sheen, ZERO glossy vinyl/plastic sheen), broad V-taper shoulders, pointy chin, spiky spiky matte-black hair, matte-purple pajamas printed with flat pastel-green round coin dots, and chunky matte-gold chain, expression 'smug_relief').",
-        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the clay neighbor moves and speaks (Ga Nhon smirks pointing accusingly downward framing Cau Vang while Me Vuong listens); all other characters stay still with lips sealed. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm daylight and honey-oak floor tone. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 spots; faint balcony leaf breeze in background and staggered listener blinks. @VOICE_GA_NHON (broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas on the right, angled 3/4 left): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding warm, natural, and lively: \"Tôi nói cấm có sai! Giống chó quê thấy cục vàng là tưởng khúc xương tha đi chôn ngay ấy!\". Silent cast listens silently with lips sealed: on the left A-line clay mom in pink apron (angled 3/4 right) keeps mouth tightly closed. Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT OPEN HALLWAY DOORWAY THRESHOLD FRAMING (matching @REF_SET_FOYER_ENTRANCE and @GUIDE_ep04_sc05_sh46): medium-wide interior foyer view looking toward Unit 802's warm-oak front entrance Door 802, which is pushed half-open ajar onto the bright beige-tiled 8th-floor apartment corridor outside; tall spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (wearing purple polka-dot pajamas and thick gold chain, matching @REF_GA_NHON) stands STRICTLY OUTSIDE on the outer beige-tiled hallway threshold right at the open doorway (NOT inside the living room!), resting one clay hand on the open wooden door edge and leaning his head inward through the doorway peering into Unit 802 with fake neighborly concern and relaxed closed mouth. Warm honey-oak foyer floor planks and white shoe cabinet in foreground, bright corridor behind @GaNhon, 3800K warm morning daylight.",
+        "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT OPEN HALLWAY DOORWAY THRESHOLD FRAMING (matching @REF_SET_FOYER_ENTRANCE and @GUIDE_ep04_sc05_sh46): medium-wide interior foyer view looking toward Unit 802's warm-oak front entrance Door 802, which is pushed half-open ajar onto the bright beige-tiled 8th-floor apartment corridor outside; tall spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (wearing purple polka-dot pajamas and thick gold chain, matching @REF_GA_NHON) stands STRICTLY OUTSIDE on the outer beige-tiled hallway threshold right at the open doorway (NOT inside the living room!), resting one clay hand on the open wooden door edge and leaning his head inward through the doorway peering into Unit 802 with fake neighborly concern and relaxed closed mouth. Warm honey-oak foyer floor planks and white shoe cabinet in foreground, bright corridor behind @GaNhon, 3800K warm morning daylight.",
+        "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT OPEN HALLWAY DOORWAY THRESHOLD FRAMING (matching @REF_SET_FOYER_ENTRANCE and @GUIDE_ep04_sc05_sh46): medium-wide interior foyer view looking toward Unit 802's warm-oak front entrance Door 802, which is pushed half-open ajar onto the bright beige-tiled 8th-floor apartment corridor outside; tall spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (wearing purple polka-dot pajamas and thick gold chain, matching @REF_GA_NHON) stands STRICTLY OUTSIDE on the outer beige-tiled hallway threshold right at the open doorway (NOT inside the living room!), resting one clay hand on the open wooden door edge and leaning his head inward through the doorway peering into Unit 802 with fake neighborly concern and relaxed closed mouth. Warm honey-oak foyer floor planks and white shoe cabinet in foreground, bright corridor behind @GaNhon, 3800K warm morning daylight.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the adult clay neighbor puppet moves and speaks (tall theatrical adult clay neighbor puppet with spiky hair and purple polka-dot shirt stands right in the open wooden apartment doorway threshold leaning in warmly with fake neighborly concern); strictly solo character in frame. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm morning daylight. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 hallway threshold spot. @VOICE_GA_NHON (tall theatrical adult matte plasticine clay neighbor puppet with spiky hair and purple polka-dot shirt standing in the open wooden apartment doorway): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding warm, natural, and lively: \"Nghe mất vàng tôi chạy sang!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
         "ingredients_start": [
-          "assets/room_anchors/SET_LIVING.png",
-          "assets/characters/sheets/ME_VUONG.png",
+          "assets/room_anchors/SET_FOYER_ENTRANCE.png",
           "assets/characters/sheets/GA_NHON.png"
         ],
         "ingredients_end": [
-          "assets/room_anchors/SET_LIVING.png",
-          "assets/characters/sheets/ME_VUONG.png",
+          "assets/room_anchors/SET_FOYER_ENTRANCE.png",
           "assets/characters/sheets/GA_NHON.png"
         ]
       },
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
+        "room_ambience_gain_db": -34.0,
         "pre_impact_silence_sec": 1.2,
-        "j_cut_lead_sec": 0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh46_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 2.03,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Nghe",
+              "start_sec": 0.055,
+              "end_sec": 0.285
+            },
+            {
+              "word": "mất",
+              "start_sec": 0.255,
+              "end_sec": 0.515
+            },
+            {
+              "word": "vàng",
+              "start_sec": 0.645,
+              "end_sec": 0.85
+            },
+            {
+              "word": "tôi",
+              "start_sec": 0.82,
+              "end_sec": 1.281
+            },
+            {
+              "word": "chạy",
+              "start_sec": 1.251,
+              "end_sec": 1.616
+            },
+            {
+              "word": "sang!",
+              "start_sec": 1.586,
+              "end_sec": 1.855
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh46_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh46_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh46_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh46_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh46_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh46_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 2.27,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 8.62,
+        "mid_frame_mae": 13.54,
+        "late_frame_mae": 13.95,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.35
+      },
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "combo_3d_mode": "A_SCALE_LOCK_START",
+      "subgroup_shot": true,
+      "tight_framing_exempt": true,
+      "subgroup_cam_mode": ""
+    },
+    {
+      "shot_id": "ep04_sc05_sh46_b",
+      "scene_id": "sc05",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks",
+        "body_micro_action": "leans sideways showing off chunky matte-gold chain, smoothing spiky black hair with smug narrowed eyes",
+        "object_gaze_anchor": "locked on prop_hop_nhung_2_cay_vang"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_FOYER",
+      "raw_action_detail": "Closer waist-up doorway-threshold shot of @GaNhon still standing right in the open wooden Door 802 frame with the bright hallway wall behind him, gesturing slickly inward into Unit 802 as he blames Vang for hiding the gold bracelet and baby Cuc Bot for placing the TV remote in the box.",
+      "raw_motion_detail": "Ga Nhon smirks pointing accusingly downward framing Cau Vang while Me Vuong listens startled with lips sealed.",
+      "room_zone": "living_room_day",
+      "room_anchor_id": "SET_FOYER_ENTRANCE",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ACT_CRISIS_LOW_KEY",
+      "disney_acting_3beat": {
+        "anticipation": "chalky matte eyes dart toward the rival with a crisp double-blink and slight chin/shoulder anticipation before speaking",
+        "action_overlap": "Expressive clay gesture synchronized cleanly with dialogue.",
+        "settle": "exhales smoothly letting shoulders relax with a quiet closing blink holding steady eye-line",
+        "living_bg": "potted green balcony plants and sheer white curtains outside the closed glass door sway gently in a light warm breeze while architecture remains 100% locked"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 5,
+        "dust_motes": true
+      },
+      "duration_sec": 8,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0,
+          0.65,
+          1.85
+        ],
+        "lookAt": [
+          0,
+          0.35,
+          -0.85
+        ],
+        "fov": 38,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm natural golden indoor daylight bouncing across continuous honey-oak wooden floor planks",
+        "secondary_source": "5600K soft natural window daylight bounce keeping warm cream walls natural and bright",
+        "rim_light": "soft warm rim light cleanly separating smooth soft-matte clay silhouettes from warm cream walls",
+        "foreground_repoussoir": "blurred wooden chair or table leg occupying 11% of foreground frame margin"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.05,
+            0,
+            -1.25
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_relief",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "reaction_beat_sec": 1.85,
+          "physical_acting_beat": "stands in the open wooden Door 802 threshold gesturing slickly inward blaming Vang for hiding the bracelet and the baby for putting the remote in the box",
+          "dialogue_vi": "Chắc Vàng tha chiếc lắc đi giấu, còn điều khiển là bé nghịch bỏ vào!",
+          "dialogue_en_sub": "Vang probably hid the bracelet like a toy, and the baby put the remote inside!",
+          "prosody_tagged_vi": "Chắc Vàng tha chiếc lắc đi giấu, còn điều khiển là bé nghịch bỏ vào!",
+          "projected_head_bbox_start": {
+            "x": 0,
+            "y": 0,
+            "width": 756,
+            "height": 859,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.4702
+          },
+          "projected_head_bbox_end": {
+            "x": 0,
+            "y": 0,
+            "width": 756,
+            "height": 898,
+            "visibility_ratio": 1,
+            "screen_center_x": 0.5615
+          },
+          "projected_body_height_pct_start": 121.7,
+          "projected_body_height_pct_end": 126,
+          "facing_view": "front",
+          "facing_dir": "left"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_hop_nhung_2_cay_vang"
+      ],
+      "prompts": {
+        "nano_banana_start_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT HALLWAY DOORWAY THRESHOLD WAIST-UP CONTINUITY (matching @KF_ep04_sc05_sh46 and @REF_SET_FOYER_ENTRANCE): closer medium waist-up framing of ONLY spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (purple polka-dot pajamas, thick gold chain, matching @REF_GA_NHON) still standing right in the open warm-oak wooden Door 802 threshold with the bright beige apartment corridor wall visible behind him, leaning slightly inward looking into Unit 802 with a sly know-it-all expression, one hand raised gesturing slickly as he explains away the missing gold bracelet and TV remote, relaxed closed mouth in this start frame. 3800K morning daylight, crisp matte clay texture.",
+        "nano_banana_end_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT HALLWAY DOORWAY THRESHOLD WAIST-UP CONTINUITY (matching @KF_ep04_sc05_sh46 and @REF_SET_FOYER_ENTRANCE): closer medium waist-up framing of ONLY spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (purple polka-dot pajamas, thick gold chain, matching @REF_GA_NHON) still standing right in the open warm-oak wooden Door 802 threshold with the bright beige apartment corridor wall visible behind him, leaning slightly inward looking into Unit 802 with a sly know-it-all expression, one hand raised gesturing slickly as he explains away the missing gold bracelet and TV remote, relaxed closed mouth in this start frame. 3800K morning daylight, crisp matte clay texture.",
+        "nano_banana_3d_guide_prompt": "Authentic physical stop-motion claymation miniature photographed on a real tabletop diorama film set (Aardman / Wallace & Gromit hand-sculpted dry matte plasticine clay with subtle thumbprints, NO text, NO subtitles, NO watermarks). STRICT HALLWAY DOORWAY THRESHOLD WAIST-UP CONTINUITY (matching @KF_ep04_sc05_sh46 and @REF_SET_FOYER_ENTRANCE): closer medium waist-up framing of ONLY spiky-haired pointy-chinned adult neighbor clay puppet @GaNhon (purple polka-dot pajamas, thick gold chain, matching @REF_GA_NHON) still standing right in the open warm-oak wooden Door 802 threshold with the bright beige apartment corridor wall visible behind him, leaning slightly inward looking into Unit 802 with a sly know-it-all expression, one hand raised gesturing slickly as he explains away the missing gold bracelet and TV remote, relaxed closed mouth in this start frame. 3800K morning daylight, crisp matte clay texture.",
+        "veo_movement_prompt": "STRICT START-FRAME & SCALE LOCK: pixel-locked 1:1 Frame 0 clay photo with 100% locked static tripod camera (no zoom, pan, dolly, crop, or enlarging), 1-take uncut (lock layout and heights to Frame 0, zero clones). Dry chalky matte plasticine clay with visible thumbprints and facets, ZERO photorealism. ACTION: ONLY the adult clay neighbor puppet moves and speaks (tall theatrical adult clay neighbor puppet with spiky hair and purple polka-dot shirt stands in the open wooden apartment doorway gesturing playfully while chatting in a lighthearted family comedy sitcom); strictly solo character in frame. FIXED-STATE UNIFORM COLOR & SATURATION LOCK: match Frame-0 warm morning daylight. CADENCE & DEPTH: 12fps on twos, feet glued to Frame-0 doorway threshold spot. @VOICE_GA_NHON (tall theatrical adult matte plasticine clay neighbor puppet with spiky hair and purple polka-dot shirt standing in the open wooden apartment doorway): expressive clay gesture, using subtle compact clay lip movements (small sculpted mouth opening, strictly NO wide gaping black mouth), speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent with flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation, sounding warm, natural, and lively: \"Chắc Vàng tha chiếc lắc đi giấu, còn điều khiển là bé nghịch bỏ vào!\". Clean dry indoor room acoustics, strictly NO background music, NO singing, NO subtitles.",
+        "ingredients_start": [
+          "assets/room_anchors/SET_FOYER_ENTRANCE.png",
+          "assets/characters/sheets/GA_NHON.png"
+        ],
+        "ingredients_end": [
+          "assets/room_anchors/SET_FOYER_ENTRANCE.png",
+          "assets/characters/sheets/GA_NHON.png"
+        ]
+      },
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 1.2,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc05_sh46_b_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.8,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Chắc",
+              "start_sec": 0.105,
+              "end_sec": 0.215
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 0.335,
+              "end_sec": 0.592
+            },
+            {
+              "word": "tha",
+              "start_sec": 0.562,
+              "end_sec": 0.897
+            },
+            {
+              "word": "chiếc",
+              "start_sec": 0.867,
+              "end_sec": 1.234
+            },
+            {
+              "word": "lắc",
+              "start_sec": 1.204,
+              "end_sec": 1.618
+            },
+            {
+              "word": "đi",
+              "start_sec": 1.588,
+              "end_sec": 1.754
+            },
+            {
+              "word": "giấu,",
+              "start_sec": 1.724,
+              "end_sec": 1.955
+            },
+            {
+              "word": "còn",
+              "start_sec": 3.005,
+              "end_sec": 3.435
+            },
+            {
+              "word": "điều",
+              "start_sec": 3.515,
+              "end_sec": 3.807
+            },
+            {
+              "word": "khiển",
+              "start_sec": 3.777,
+              "end_sec": 4.109
+            },
+            {
+              "word": "là",
+              "start_sec": 4.079,
+              "end_sec": 4.355
+            },
+            {
+              "word": "bé",
+              "start_sec": 4.325,
+              "end_sec": 4.575
+            },
+            {
+              "word": "nghịch",
+              "start_sec": 4.705,
+              "end_sec": 5.081
+            },
+            {
+              "word": "bỏ",
+              "start_sec": 5.051,
+              "end_sec": 5.325
+            },
+            {
+              "word": "vào!",
+              "start_sec": 6.215,
+              "end_sec": 6.475
+            }
+          ]
+        },
+        "sfx_cues": []
+      },
+      "artifacts": {
+        "keyframe_start_png": "renders/ep04_sc05_sh46_b_start.png",
+        "guide_start_png": "guides_3d/ep04_sc05_sh46_b_start_guide.png",
+        "guide_end_png": "guides_3d/ep04_sc05_sh46_b_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc05_sh46_b_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc05_sh46_b_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.82,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 15.02,
+        "mid_frame_mae": 19.18,
+        "late_frame_mae": 24.45,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.18
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -4495,7 +6240,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4652,9 +6397,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "cliffhanger_slam.wav",
@@ -4666,7 +6420,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc05_sh47_start.png",
         "guide_start_png": "guides_3d/ep04_sc05_sh47_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc05_sh47_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc05_sh47_end_guide.png",
+        "actual_duration_sec": 2.6,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "top_down_slow_drift",

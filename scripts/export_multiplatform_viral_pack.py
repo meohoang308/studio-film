@@ -46,6 +46,227 @@ NEXT_SCHEDULED_REVIEW = "2027-Q1"
 FB_REELS_SPLIT_THRESHOLD_SEC = 85.0
 TIKTOK_HOOK_CUT_THRESHOLD_SEC = 95.0
 
+# 2026-Q4 Facebook Reels short-copy & anti-engagement-bait guardrails (Skill 06b Section 2B)
+FB_MAX_BODY_CHARS_TARGET = 140
+FB_MAX_BODY_CHARS_HARD = 160
+FB_MIN_HASHTAGS = 2
+FB_MAX_HASHTAGS = 3
+FB_BANNED_SPAM_HASHTAGS = {
+    "#reelsvietnam",
+    "#viral",
+    "#fyp",
+    "#xuhuong",
+    "#shorts",
+    "#trending",
+    "#reels",
+}
+FB_EXTERNAL_URL_RE = re.compile(r"(?i)(?:https?://|youtu\.be|youtube\.com|\bwww\.)")
+FB_ENGAGEMENT_BAIT_PATTERNS = [
+    r"điểm\s+danh",
+    r"like\s*(?:và|&)\s*share",
+    r"comment\s+ngay",
+    r"bình\s+luận\s+chọn\s+phe\s+ngay",
+    r"tag\s+\d+\s+(?:người|bạn)",
+    r"thả\s+tim\s+nếu",
+    r"nhấn\s+like\s+nếu",
+]
+FB_ENGAGEMENT_BAIT_RE = re.compile(
+    "(?i)(" + "|".join(FB_ENGAGEMENT_BAIT_PATTERNS) + ")"
+)
+
+
+def _strip_urls_and_hashtags(text: str) -> str:
+    txt = FB_EXTERNAL_URL_RE.sub("", text or "")
+    txt = re.sub(r"#[\wÀ-ỹ]+", "", txt)
+    txt = re.sub(r"[ \t]{2,}", " ", txt)
+    return txt.strip()
+
+
+def _sanitize_engagement_bait(text: str) -> str:
+    txt = str(text or "")
+    txt = re.sub(r"(?i)bình\s+luận\s+chọn\s+phe\s+ngay[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)comment\s+ngay[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)điểm\s+danh[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)like\s*(?:và|&)\s*share[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)tag\s+\d+\s+(?:người|bạn)[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)thả\s+tim\s+nếu[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"(?i)nhấn\s+like\s+nếu[^.!?\n]*[.!?]?", "", txt)
+    txt = re.sub(r"[ \t]{2,}", " ", txt).strip()
+    return txt
+
+
+def pick_fb_niche_hashtags(series_slug: str, sb: Dict[str, Any]) -> List[str]:
+    """Returns strictly 3 focused niche hashtags for Facebook Reels (zero banned generic tags; supports optional 01b seasonal_hashtag)."""
+    seasonal_tag = str(sb.get("seasonal_hashtag") or "").strip()
+    valid_seasonal = (
+        seasonal_tag
+        if (
+            seasonal_tag.startswith("#")
+            and " " not in seasonal_tag
+            and re.fullmatch(r"#[\wÀ-ỹ]+", seasonal_tag)
+            and seasonal_tag.lower() not in FB_BANNED_SPAM_HASHTAGS
+        )
+        else ""
+    )
+
+    if "bo-bim" not in str(series_slug or ""):
+        base = ["#DaiChienChungCu", "#HoatHinhDatSet", "#XomDatSet"]
+        if valid_seasonal and valid_seasonal.lower() not in {t.lower() for t in base[:2]}:
+            return [base[0], base[1], valid_seasonal]
+        return base
+
+    cast_ids = {
+        str(ch.get("id") or "")
+        for sh in (sb.get("shots") or [])
+        for ch in (sh.get("characters_left_to_right") or [])
+    }
+    tags: List[str] = ["#NhatKyBoBim"]
+    if "char_cun_mochi" in cast_ids:
+        tags.append("#ThuCungDangYeu")
+    elif "char_chi_kem" in cast_ids:
+        tags.append("#ChiKem")
+    elif "char_ba_mai" in cast_ids:
+        tags.append("#BaNoiCungChau")
+    else:
+        tags.append("#BoTrongCon")
+
+    if valid_seasonal and valid_seasonal.lower() not in {t.lower() for t in tags}:
+        tags.append(valid_seasonal)
+    else:
+        fallback_pair = "#EmBeDangYeu" if "#BoTrongCon" in tags else "#BoTrongCon"
+        if fallback_pair not in tags:
+            tags.append(fallback_pair)
+        elif "#EmBeDangYeu" not in tags:
+            tags.append("#EmBeDangYeu")
+
+    # Enforce strict uniqueness & banned-tag hygiene
+    clean: List[str] = []
+    seen = set()
+    for t in tags:
+        tl = t.lower()
+        if tl not in seen and tl not in FB_BANNED_SPAM_HASHTAGS:
+            seen.add(tl)
+            clean.append(t)
+    return clean[:FB_MAX_HASHTAGS]
+
+
+def build_fb_reels_caption(
+    series_slug: str,
+    sb: Dict[str, Any],
+    packaging_meta: Optional[Dict[str, Any]] = None,
+) -> Tuple[str, str]:
+    """Builds a compliant 1-2 line (<=140 chars target) FB Reels caption + 3 niche tags + pinned comment."""
+    is_bo_bim = "bo-bim" in str(series_slug or "")
+    pkg = packaging_meta or {}
+    tags_line = " ".join(pick_fb_niche_hashtags(series_slug, sb))
+    hook_banner = _extract_hook_banner_vi(sb, max_words=8)
+
+    if is_bo_bim:
+        raw_cap = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(sb.get("social_caption_vi") or "")))
+        line1 = _truncate_clean(raw_cap or f"{hook_banner} 😂", 110)
+
+        cast_ids = {
+            str(ch.get("id") or "")
+            for sh in (sb.get("shots") or [])
+            for ch in (sh.get("characters_left_to_right") or [])
+        }
+        archetype = str(sb.get("viral_archetype") or "").lower()
+        if "char_bo_minh" in cast_ids and ("accomplice" in archetype or "babycam" in archetype or "betrayal" in archetype):
+            line2 = "Gửi nhẹ cho ông chồng xem có thấy quen không 😅"
+        elif "char_bo_minh" in cast_ids:
+            line2 = "Ông bố nào ở nhà cũng từng đứng hình y thế này 😅"
+        elif "char_cun_mochi" in cast_ids:
+            line2 = "Nhìn mặt boss cam chịu mà vừa thương vừa buồn cười 😂"
+        else:
+            line2 = "Nhìn biểu cảm mà chỉ muốn nựng cho cái 😂"
+
+        body = f"{line1}\n{line2}" if len(line1) + 1 + len(line2) <= FB_MAX_BODY_CHARS_TARGET else line1
+        fb_caption = f"{body}\n\n{tags_line}"
+
+        bespoke_pin = _sanitize_engagement_bait(str(pkg.get("fb_pinned_comment") or "").strip())
+        if bespoke_pin:
+            fb_pinned = bespoke_pin
+        else:
+            fb_pinned = "Các cô chú chấm pha xử lý này của nhà Đậu mấy điểm trên thang 10 đây ạ? 😂"
+        return fb_caption, fb_pinned
+
+    # Claymation / general studio series (e.g. dai-chien-chung-cu)
+    line1 = _truncate_clean(f"😂 {hook_banner} — xem tới giây cuối!", 78)
+    raw_logline = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(sb.get("logline_vi") or "")))
+    if raw_logline:
+        line2 = _truncate_clean(raw_logline, 60)
+        body = f"{line1}\n{line2}" if len(line1) + 1 + len(line2) <= FB_MAX_BODY_CHARS_TARGET else line1
+    else:
+        body = line1
+    fb_caption = f"{body}\n\n{tags_line}"
+
+    cliff_q = _sanitize_engagement_bait(
+        str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
+    )
+    if not cliff_q:
+        cliff_q = "Theo bạn ai mới là người bày trò lần này?"
+    split_applied = len(sb.get("shots") or []) >= 4 and _slice_duration_sec(sb.get("shots") or [], 0, len(sb.get("shots") or [])) > FB_REELS_SPLIT_THRESHOLD_SEC
+    fb_pinned = (
+        f"📌 Phần 2 bóc trần cú lật kèo đã lên sóng (hoặc xem trọn bộ bản nét 16:9 trên YouTube Xóm Đất Sét)! {cliff_q}"
+        if split_applied
+        else f"📌 Xem trọn bộ series bản nét căng trên YouTube Xóm Đất Sét! {cliff_q}"
+    )
+    return fb_caption, fb_pinned
+
+
+def lint_fb_reels_copy(
+    fb_caption: str,
+    pinned_comment: str,
+    yt_titles: Optional[List[str]] = None,
+) -> List[str]:
+    """Validates FB Reels caption length, line count, 2-3 niche hashtags, zero URLs/bait, and YT title hygiene."""
+    errors: List[str] = []
+    raw_lines = [ln.strip() for ln in (fb_caption or "").splitlines()]
+    body_lines: List[str] = []
+    tags: List[str] = []
+    for ln in raw_lines:
+        if not ln:
+            continue
+        found_tags = re.findall(r"#[\wÀ-ỹ]+", ln)
+        stripped_no_tags = re.sub(r"#[\wÀ-ỹ]+", "", ln).strip()
+        if found_tags and not stripped_no_tags:
+            tags.extend(found_tags)
+        else:
+            body_lines.append(ln)
+            tags.extend(found_tags)
+
+    body = "\n".join(body_lines).strip()
+    if not body:
+        errors.append("FB caption body is empty")
+    if len(body) > FB_MAX_BODY_CHARS_HARD:
+        errors.append(f"FB caption body too long ({len(body)} > {FB_MAX_BODY_CHARS_HARD} chars)")
+    if len(body_lines) > 2:
+        errors.append(f"FB caption body has {len(body_lines)} non-empty lines (> 2 max)")
+
+    if not (FB_MIN_HASHTAGS <= len(tags) <= FB_MAX_HASHTAGS):
+        errors.append(f"FB hashtag count {len(tags)} outside allowed range [{FB_MIN_HASHTAGS}..{FB_MAX_HASHTAGS}]: {tags}")
+    banned_hits = [t for t in tags if t.lower() in FB_BANNED_SPAM_HASHTAGS]
+    if banned_hits:
+        errors.append(f"FB caption contains banned generic spam hashtag(s): {banned_hits}")
+
+    if FB_EXTERNAL_URL_RE.search(fb_caption or ""):
+        errors.append("FB caption main body contains an external URL (move strictly to Pinned First Comment)")
+    m_bait = FB_ENGAGEMENT_BAIT_RE.search(fb_caption or "")
+    if m_bait:
+        errors.append(f"FB caption main body triggers Meta engagement-bait rule: '{m_bait.group(0)}'")
+
+    if not (pinned_comment or "").strip():
+        errors.append("FB Pinned First Comment is empty")
+
+    for idx, t in enumerate(yt_titles or [], start=1):
+        ts = str(t or "").strip()
+        if re.search(r"(?i)#\s*shorts?\b", ts):
+            errors.append(f"YouTube title #{idx} contains forbidden '#Shorts' tag: '{ts}'")
+        if len(ts) > 70:
+            errors.append(f"YouTube title #{idx} too long ({len(ts)} > 70 chars): '{ts}'")
+
+    return errors
+
 
 def _shot_durations_30fps(shot: Dict[str, Any], is_slice_first_after_zero: bool = False) -> Tuple[float, float]:
     """Match Remotion Root.tsx / EpisodeMaster16x9.tsx 30fps frame-quantized timing 1:1."""
@@ -486,8 +707,30 @@ def export_multiplatform_packs(
     series_dir = get_series_dir(series_slug)
     series_cfg_path = series_dir / "series.config.json"
     series_cfg = json.loads(series_cfg_path.read_text(encoding="utf-8")) if series_cfg_path.exists() else {}
+    pkg_meta_path = dist_dir.parent / "packaging_meta.json"
+    packaging_meta: Dict[str, Any] = {}
+    if pkg_meta_path.exists():
+        try:
+            packaging_meta = json.loads(pkg_meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            packaging_meta = {}
 
     cut_plan = compute_platform_cut_plan(sb, series_cfg)
+    raw_targets = series_cfg.get("target_platforms")
+    target_platforms: List[str] = (
+        [str(p).strip() for p in raw_targets if str(p).strip()]
+        if isinstance(raw_targets, list) and len(raw_targets) > 0
+        else ["youtube_shorts", "facebook_reels", "tiktok"]
+    )
+    cut_plan["target_platforms"] = target_platforms
+    if "bo-bim" in series_slug and (packaging_meta.get("hook_line1") or packaging_meta.get("hook_line2")):
+        hl1 = str(packaging_meta.get("hook_line1") or "").strip()
+        hl2 = str(packaging_meta.get("hook_line2") or "").strip()
+        combined_hook = " ".join(p for p in (hl1, hl2) if p).strip()
+        if combined_hook:
+            cut_plan["hook_banner_vi"] = _truncate_clean(combined_hook, 48)
+            for fc in cut_plan["platforms"]["facebook_reels"]["cuts"]:
+                fc["hook_banner_text"] = cut_plan["hook_banner_vi"]
     title_clean = _strip_shorts_tag(str(sb.get("title_vi") or episode_id))
     logline = str(sb.get("logline_vi") or "").strip()
     cliff_q = str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
@@ -500,7 +743,8 @@ def export_multiplatform_packs(
     is_bo_bim = "bo-bim" in series_slug
 
     # 1. YouTube Release Pack (Long 16:9 + Shorts 9:16) — zero `#shorts` in title, zero verbatim thumb/title duplication
-    shorts_title = _truncate_clean(title_clean, 56)
+    bespoke_yt1 = _strip_shorts_tag(str(packaging_meta.get("yt_title_1") or "").strip())
+    shorts_title = _truncate_clean(bespoke_yt1 or title_clean, 56)
     ab_pairs = [
         {
             "variant": "A",
@@ -523,7 +767,7 @@ def export_multiplatform_packs(
     ]
 
     yt_hashtags = (
-        ["#NhatKyBoBim", "#BoTrongCon", "#EmBeDeThuong", "#HaiGiaDinh", "#XomDatSet"]
+        ["#NhatKyBoBim", "#BoTrongCon", "#EmBeDeThuong", "#HaiGiaDinh", "#BoBimSua"]
         if is_bo_bim
         else ["#DaiChienChungCu", "#HoatHinhDatSet", "#ChoQueLenPho", "#XomDatSet", "#PhimNganHai"]
     )
@@ -563,20 +807,20 @@ def export_multiplatform_packs(
         },
     }
 
-    # 2. Facebook Reels Release Pack (Sound-Off 0–2.2s Hook + <=75s Part 1/Part 2 + Zero Link in Body)
+    # 2. Facebook Reels Release Pack (Sound-Off 0–2.2s Hook + 1–2 line <=140c body + strictly 2–3 niche tags + 0 URL/bait)
     fb_info = cut_plan["platforms"]["facebook_reels"]
-    fb_tags = (
-        "#NhatKyBoBim #BoTrongCon #GiaDinhHaiHuoc #ReelsVietNam #EmBeDangYeu"
-        if is_bo_bim
-        else "#DaiChienChungCu #HoatHinhDatSet #ChoMeoHaiHuoc #ReelsVietNam #XomDatSet"
-    )
+    fb_caption, fb_pinned = build_fb_reels_caption(series_slug, sb, packaging_meta=packaging_meta)
+    fb_lint_errors = lint_fb_reels_copy(fb_caption, fb_pinned, yt_titles=[shorts_title])
+    if fb_lint_errors:
+        raise ValueError(f"[06b FB-REELS LINT FAIL] {series_slug}/{episode_id}: " + " | ".join(fb_lint_errors))
+
     fb_lines = [
         f"=== FACEBOOK REELS RELEASE PACK — {episode_id} (Skill 06b | Baseline {ALGORITHM_BASELINE}) ===",
         f"Tổng thời lượng gốc : {cut_plan['total_duration_sec']}s",
         f"Chế độ chia tập     : {'CHIA 2 PHẦN (<=75s/phần giữ Completion Rate >85%)' if fb_info['split_applied'] else '1 REEL TRỌN BỘ (tối ưu <=85s)'}",
         f"Banner Sound-Off 2s : {hook_banner}",
         "Safe-Zone Phụ đề    : paddingBottom=420px, paddingLeft=56px, paddingRight=148px (né trọn thanh mô tả & cột nút Meta)",
-        "Quy tắc Reach Meta  : TUYỆT ĐỐI KHÔNG chèn link ngoài (YouTube/Web) vào phần bài đăng chính — chỉ dán ở Bình luận đầu tiên!",
+        "Quy tắc Copy Meta   : 1-2 dòng ngắn (<=140c), đúng 2-3 hashtag ngách, 0 URL ngoài & 0 engagement bait trong caption chính.",
         "",
         "--- KẾ HOẠCH FILE VIDEO ---",
     ]
@@ -589,21 +833,10 @@ def export_multiplatform_packs(
         [
             "",
             "--- 1. CAPTION ĐĂNG CHÍNH (KHÔNG CHÈN LINK NGOÀI) ---",
-            f"😂 {hook_banner} — xem tới giây cuối mới thấy cú lật kèo!",
-            logline or f"Cả nhà đứng hình vì pha xử lý không kịp trở tay trong tập này.",
-            "",
-            f"👉 {cliff_q}",
-            "📩 Gửi ngay cho người bạn hay gặp cảnh y hệt để cùng cười!",
-            "",
-            fb_tags,
+            fb_caption,
             "",
             "--- 2. BÌNH LUẬN ĐẦU TIÊN (GHIM NGAY SAU KHI ĐĂNG) ---",
-            (
-                "📌 Phần 2 bóc trần cú lật kèo đã lên sóng (hoặc xem liền mạch bản nét 16:9 trên YouTube Xóm Đất Sét)! "
-                f"Theo bạn {cliff_q}"
-                if fb_info["split_applied"]
-                else f"📌 Xem trọn bộ series bản nét căng không cắt trên YouTube! {cliff_q}"
-            ),
+            fb_pinned,
             "",
         ]
     )
@@ -680,27 +913,42 @@ def export_multiplatform_packs(
     fb_pack_path = dist_dir / "facebook_reels_release_pack.txt"
     tk_pack_path = dist_dir / "tiktok_release_pack.txt"
 
-    # Merge backward-compatible keys (thumbnails, clean_concat_masters, audio_qc) if already generated by Stage 6B
-    if yt_pack_path.exists():
+    # Preserve existing mastered/remuxed video hash records on text-only refreshes (e.g. dai-chien-chung-cu)
+    if cut_plan_path.exists():
         try:
-            existing_yt = json.loads(yt_pack_path.read_text(encoding="utf-8"))
-            if isinstance(existing_yt, dict):
-                existing_yt.update(yt_pack)
-                yt_pack = existing_yt
+            existing_plan = json.loads(cut_plan_path.read_text(encoding="utf-8"))
+            if isinstance(existing_plan, dict):
+                for keep_key in ("mastered_platform_videos", "fast_remuxed_videos"):
+                    if keep_key in existing_plan and keep_key not in cut_plan:
+                        cut_plan[keep_key] = existing_plan[keep_key]
         except Exception:
             pass
 
     cut_plan_path.write_text(json.dumps(cut_plan, indent=2, ensure_ascii=False), encoding="utf-8")
-    yt_pack_path.write_text(json.dumps(yt_pack, indent=2, ensure_ascii=False), encoding="utf-8")
-    fb_pack_path.write_text("\n".join(fb_lines), encoding="utf-8")
-    tk_pack_path.write_text("\n".join(tk_lines), encoding="utf-8")
+    out_paths: Dict[str, Path] = {"cut_plan": cut_plan_path}
 
-    return {
-        "cut_plan": cut_plan_path,
-        "youtube": yt_pack_path,
-        "facebook_reels": fb_pack_path,
-        "tiktok": tk_pack_path,
-    }
+    if "youtube_shorts" in target_platforms:
+        # Merge backward-compatible keys (thumbnails, clean_concat_masters, audio_qc) if already generated by Stage 6B
+        if yt_pack_path.exists():
+            try:
+                existing_yt = json.loads(yt_pack_path.read_text(encoding="utf-8"))
+                if isinstance(existing_yt, dict):
+                    existing_yt.update(yt_pack)
+                    yt_pack = existing_yt
+            except Exception:
+                pass
+        yt_pack_path.write_text(json.dumps(yt_pack, indent=2, ensure_ascii=False), encoding="utf-8")
+        out_paths["youtube"] = yt_pack_path
+
+    if "facebook_reels" in target_platforms:
+        fb_pack_path.write_text("\n".join(fb_lines), encoding="utf-8")
+        out_paths["facebook_reels"] = fb_pack_path
+
+    if "tiktok" in target_platforms:
+        tk_pack_path.write_text("\n".join(tk_lines), encoding="utf-8")
+        out_paths["tiktok"] = tk_pack_path
+
+    return out_paths
 
 
 def main() -> None:
@@ -738,11 +986,11 @@ def main() -> None:
     )
     plan_data = json.loads(outputs["cut_plan"].read_text(encoding="utf-8"))
     fb_mode = "2 Parts (<=75s)" if plan_data["platforms"]["facebook_reels"]["split_applied"] else "1 Single Reel"
+    out_names = ", ".join(p.name for p in outputs.values())
     console.print(
-        f"[bold green]✔ Skill 06b Multi-Platform Packs Ready ({series_slug}/{args.episode})[/bold green]\n"
-        f"  • Duration: {plan_data['total_duration_sec']}s | FB Reels: {fb_mode} | Extra Flow Credits: 0\n"
-        f"  • Files: {outputs['cut_plan'].name}, {outputs['youtube'].name}, "
-        f"{outputs['facebook_reels'].name}, {outputs['tiktok'].name}"
+        f"[bold green]✔ Skill 06b Packs Ready ({series_slug}/{args.episode})[/bold green]\n"
+        f"  • Duration: {plan_data['total_duration_sec']}s | Platforms: {','.join(plan_data.get('target_platforms', []))} | FB Reels: {fb_mode} | Extra Flow Credits: 0\n"
+        f"  • Files: {out_names}"
     )
 
 

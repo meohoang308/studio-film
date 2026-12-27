@@ -8,7 +8,9 @@ Supports:
                               before uploading KF_* to Phase 2 Frames-to-Video
   --phase approve             Stamp .harness/IMAGES_APPROVED.flag on verified episodes
   --phase videos_and_package  Render 720p->1080p videos with automatic multi-account credit failover
-                              (Pro ✦ logo auto-removed) + package 1080p masters/SRT/thumb
+                              (Pro ✦ logo auto-removed) + package 06b Facebook-Reels-ONLY 1080p master/SRT/thumb
+  --phase repackage_fb_reels  Re-package existing episodes to Skill 06b Facebook-Reels-ONLY standard (0 credits)
+  --phase repackage_multiplatform  Alias for repackage_fb_reels (respects series.config.json target_platforms)
   --phase showcase            Build 5x2 10-episode Thumbnail showcase board
 """
 
@@ -302,29 +304,56 @@ def run_phase_videos_and_package(ep_ids: List[str], accounts: List[str], force: 
             print(f"⏭ [{idx}/{len(ep_ids)}] {ep_id} Phase 2 videos already exist — skipping to packaging.")
 
         post_dir = SERIES_DIR / f"post_package_{ep_short}"
-        cap_master = post_dir / f"{ep_up}_CO_PHU_DE_9x16_1080p.mp4"
-        if cap_master.exists() and cap_master.stat().st_size > 1_000_000 and not force:
-            print(f"  ⏭ {ep_id} already packaged ({cap_master.name}) — skipping.")
+        fb_master = post_dir / f"{ep_up}_FB_REELS_9x16_1080p.mp4"
+        fb_guide = post_dir / f"02_BAI_DANG_FB_REELS_{ep_up}.txt"
+        if fb_master.exists() and fb_master.stat().st_size > 500_000 and fb_guide.exists() and not force:
+            print(f"  ⏭ {ep_id} already packaged (FB Reels 06b) — skipping.")
             continue
 
-        meta = json.loads((ep_dir / "packaging_meta.json").read_text(encoding="utf-8"))
         pkg_cmd = [
             sys.executable,
             str(WORKSPACE_ROOT / "scripts" / "package_candid_episode.py"),
             "--series", SERIES_SLUG,
             "--episode", ep_id,
             "--out-package", f"post_package_{ep_short}",
-            "--ep-badge", meta["ep_badge"],
-            "--hook-line1", meta["hook_line1"],
-            "--hook-line2", meta["hook_line2"],
-            "--payoff-caption", meta["payoff_caption"],
-            "--thumb-line1", meta["thumb_line1"],
-            "--thumb-line2", meta["thumb_line2"],
-            "--thumb-shot", meta["thumb_shot"],
+            "--cleanup-legacy-single",
         ]
+        if force:
+            pkg_cmd.append("--force")
         rp = subprocess.run(pkg_cmd, cwd=str(WORKSPACE_ROOT))
         if rp.returncode != 0:
             print(f"✘ Packaging failed for {ep_id} (exit={rp.returncode}).")
+            sys.exit(rp.returncode)
+
+
+def run_phase_repackage_fb_reels(ep_ids: List[str], force: bool) -> None:
+    """Re-packages NKBB episodes strictly to Skill 06b Facebook-Reels-ONLY standard (0 extra Flow credits)."""
+    for idx, ep_id in enumerate(ep_ids, start=1):
+        ep_short = ep_short_code(ep_id)
+        ep_up = ep_short.upper()
+        post_dir = SERIES_DIR / f"post_package_{ep_short}"
+        fb_master = post_dir / f"{ep_up}_FB_REELS_9x16_1080p.mp4"
+        has_fb_video = fb_master.exists() and fb_master.stat().st_size > 500_000
+        print(
+            f"\n=== [{idx}/{len(ep_ids)}] REPACKAGE 06b FB-REELS-ONLY "
+            f"({'reuse MP4 + cleanup' if has_fb_video and not force else 'encode FB only'}, 0 cr): {ep_id} ===",
+            flush=True,
+        )
+        cmd = [
+            sys.executable,
+            str(WORKSPACE_ROOT / "scripts" / "package_candid_episode.py"),
+            "--series", SERIES_SLUG,
+            "--episode", ep_id,
+            "--out-package", f"post_package_{ep_short}",
+            "--reuse-clean",
+            "--reuse-existing-platform",
+            "--cleanup-legacy-single",
+        ]
+        if force:
+            cmd.append("--force")
+        rp = subprocess.run(cmd, cwd=str(WORKSPACE_ROOT))
+        if rp.returncode != 0:
+            print(f"✘ FB Reels repackaging failed for {ep_id} (exit={rp.returncode}).")
             sys.exit(rp.returncode)
 
 
@@ -370,7 +399,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--phase",
-        choices=["images", "clean_2k_corners", "approve", "videos_and_package", "showcase"],
+        choices=["images", "clean_2k_corners", "approve", "videos_and_package", "repackage_fb_reels", "repackage_multiplatform", "showcase"],
         required=True,
     )
     ap.add_argument("--episodes", required=True, help="Comma-separated episode IDs")
@@ -391,6 +420,8 @@ def main() -> None:
         run_phase_approve(ep_ids)
     elif args.phase == "videos_and_package":
         run_phase_videos_and_package(ep_ids, accounts, args.force)
+    elif args.phase in ("repackage_fb_reels", "repackage_multiplatform"):
+        run_phase_repackage_fb_reels(ep_ids, args.force)
     elif args.phase == "showcase":
         build_showcase_10_thumbs(ep_ids, args.showcase_out, args.showcase_title)
 

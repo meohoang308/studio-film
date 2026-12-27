@@ -1721,150 +1721,66 @@ EPISODES_SPECS: List[Dict[str, Any]] = [
 
 
 def write_episode_post_guides(spec: Dict[str, Any]) -> None:
+    from scripts.export_multiplatform_viral_pack import _strip_shorts_tag, _truncate_clean
+    from scripts.package_candid_episode import write_nkbb_post_guides
+
     ep_num = spec["ep_num"]
+    ep_id = spec["episode_id"]
     ep_short = f"ep{ep_num:02d}"
-    ep_up = ep_short.upper()
     sp = spec["social_post"]
     total_sec = sum(int(s["duration_sec"]) for s in spec["shots"])
-    room_vi = {
-        ("SET_LIVING_PLAYMAT", "day"): "Phòng Khách Ban Ngày",
-        ("SET_LIVING_PLAYMAT", "night"): "Phòng Khách Ban Đêm",
-        ("SET_KITCHEN_HIGHCHAIR", "day"): "Phòng Bếp & Ghế Ăn Dặm Ban Ngày",
-        ("SET_BEDROOM_CRIB", "day"): "Phòng Ngủ & Cũi Bé Ban Ngày",
-        ("SET_BEDROOM_CRIB", "night"): "Phòng Ngủ Đèn Đêm 2800K",
-    }.get((spec["set_id"], spec["lighting_mode"]), spec["set_id"])
-
+    ep_dir = SERIES_DIR / "episodes" / ep_id
     post_dir = SERIES_DIR / f"post_package_{ep_short}"
-    post_dir.mkdir(parents=True, exist_ok=True)
-
-    md = f"""# Bộ Nội Dung Đăng Video Tập {ep_num:02d} Lên Facebook Reels & YouTube Shorts
-
-*Tập {ep_num:02d} series **Nhật Ký Bố Bỉm** — **"{spec['title_vi']}"** (`{total_sec} giây`, `1080×1920 Full HD`, bối cảnh `{room_vi}`, sạch 100% logo `✦`, giọng Hà Nội miền Bắc chuẩn, âm lượng `-14 LUFS`).*
-
-## 0. Chọn File Video & Ảnh Bìa Tải Lên (`series/nhat-ky-bo-bim/post_package_{ep_short}/`)
-- **Bản khuyên dùng đăng thẳng (có sẵn tiêu đề mở màn & phụ đề Việt):** `{ep_up}_CO_PHU_DE_9x16_1080p.mp4`
-- **Bản sạch 100% gốc không chữ (`-c:v copy` màu gốc + `-14 LUFS`) + phụ đề rời:** `{ep_up}_CLEAN_MASTER_9x16_1080p.mp4` + `{ep_short}_subtitles_vi.srt`
-- **Ảnh bìa dọc 9:16 (Cover Reels / Shorts `1080×1920`):** `THUMBNAIL_{ep_up}_9x16_1080x1920.png`
-
----
-
-## 1. Nội Dung Đăng Facebook Reels / Facebook Page
-
-### Caption Facebook (Copy-paste nguyên văn)
-```text
-{sp['fb_body']}
-```
-
-### Bình Luận Đầu Tiên Tự Ghim (Seeding kéo tương tác)
-```text
-{sp['fb_seeding']}
-```
-
-### Khung Giờ Đăng Khuyên Dùng
-- Lên lịch **`19:45`** tối (tích *"Chia sẻ lên Bảng tin / Share to Feed"* và đặt ảnh bìa `THUMBNAIL_{ep_up}_9x16_1080x1920.png`).
-
----
-
-## 2. Nội Dung Đăng YouTube Shorts
-
-### Tiêu Đề Video (`< 70` ký tự)
-- **Phương án 1 (Khuyên dùng):**
-```text
-{sp['yt_title_1']}
-```
-- **Phương án 2 (Dự phòng A/B):**
-```text
-{sp['yt_title_2']}
-```
-
-### Mô Tả Video (Description)
-```text
-{sp['yt_desc']}
-```
-
-### Thẻ Từ Khóa (YouTube Studio → Thẻ / Tags — dán 1 lần)
-```text
-{sp['yt_tags']}
-```
-
-### Bình Luận Ghim Trên YouTube Shorts
-```text
-{sp['yt_pinned']}
-```
-
-### Thiết Lập YouTube Studio
-- **Danh mục:** **`Mọi người và Blog`** *(People & Blogs — Khuyên chọn số 1)*
-- **Đối tượng người xem:** **`Không, đây không phải là nội dung dành cho trẻ em`**
-- **Phụ đề:** Tải lên `{ep_short}_subtitles_vi.srt` (`Tiếng Việt`)
-"""
-    txt = f"""================================================================================
-BỘ COPY-PASTE ĐĂNG VIDEO TẬP {ep_num:02d} — FACEBOOK REELS & YOUTUBE SHORTS
-SERIES: NHẬT KÝ BỐ BỈM | TẬP {ep_num:02d}: {spec['title_vi']} ({total_sec} GIÂY)
-================================================================================
-
-0. FILE TẢI LÊN (series/nhat-ky-bo-bim/post_package_{ep_short}/)
-- Video có phụ đề khuyên dùng : {ep_up}_CO_PHU_DE_9x16_1080p.mp4
-- Video sạch + phụ đề rời     : {ep_up}_CLEAN_MASTER_9x16_1080p.mp4 + {ep_short}_subtitles_vi.srt
-- Ảnh bìa 9:16                : THUMBNAIL_{ep_up}_9x16_1080x1920.png
-
-1. FACEBOOK REELS / PAGE (Lịch khuyên dùng: 19:45 tối)
---------------------------------------------------------------------------------
-[Caption Facebook]
-{sp['fb_body']}
-
-[Bình luận tự ghim]
-{sp['fb_seeding']}
-
-2. YOUTUBE SHORTS (Lịch khuyên dùng: 19:45 tối | Danh mục: Mọi người và Blog)
---------------------------------------------------------------------------------
-[Tiêu đề 1 - Khuyên dùng]
-{sp['yt_title_1']}
-
-[Tiêu đề 2 - Dự phòng]
-{sp['yt_title_2']}
-
-[Mô tả Video]
-{sp['yt_desc']}
-
-[Thẻ Tags YouTube Studio]
-{sp['yt_tags']}
-
-[Bình luận ghim YouTube]
-{sp['yt_pinned']}
-================================================================================
-"""
-    (post_dir / f"02_BAI_DANG_VIDEO_{ep_up}_FB_YOUTUBE.md").write_text(md, encoding="utf-8")
-    (post_dir / f"02_BAI_DANG_VIDEO_{ep_up}_FB_YOUTUBE.txt").write_text(txt, encoding="utf-8")
+    dist_dir = ep_dir / "dist"
+    sb = {
+        "series_slug": SERIES_SLUG,
+        "episode_id": ep_id,
+        "title_vi": spec["title_vi"],
+        "title_en": spec["title_en"],
+        "viral_archetype": spec["viral_archetype"],
+        "social_caption_vi": spec["social_caption_vi"],
+        "shots": spec["shots"],
+    }
+    pm = {
+        "ep_num": ep_num,
+        **spec["packaging"],
+        "fb_pinned_comment": str(sp.get("fb_seeding") or "").strip(),
+        "yt_title_1": _truncate_clean(_strip_shorts_tag(str(sp.get("yt_title_1") or "")), 56),
+        "yt_title_2": _truncate_clean(_strip_shorts_tag(str(sp.get("yt_title_2") or "")), 56),
+        "yt_tags": str(sp.get("yt_tags") or "").strip(),
+        "yt_pinned": str(sp.get("yt_pinned") or "").strip(),
+    }
+    write_nkbb_post_guides(SERIES_SLUG, ep_id, sb, pm, post_dir, dist_dir, float(total_sec))
 
 
 def write_master_12day_schedule() -> None:
     rows = [
-        ("Ngày 01", "11:45 (FB Ảnh) + 19:45 (Video)", "Tập 01 + Bài ảnh 1", "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng", "Phòng Khách Đêm", "post_package_ep01/EP01_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 02", "12:00 (FB Ảnh) + 19:45 (Video)", "Tập 02 + Bài ảnh 2", "Bà Cụ Non 4 Tuổi Bắt Quả Tang Bố Ăn Ké", "Bếp & Ghế Ăn Dặm", "post_package_ep02/EP02_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 03", "19:45 (Video) + 21:30 (FB Ảnh)", "Tập 03 + Bài ảnh 3", "Nước Mắt Cá Sấu Tắt Phụt Trong 0.2 Giây", "Phòng Ngủ Ban Ngày", "post_package_ep03/EP03_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 04", "19:45 tối (FB Reels + YT Shorts)", "Tập 04 (Ra mắt Bà Mai)", "Tiêu Chuẩn Kép Của Bà Khi Cháu Cưng Làm Đổ", "Phòng Khách Ngày", "post_package_ep04/EP04_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 05", "19:45 tối (FB Reels + YT Shorts)", "Tập 05 (Ra mắt Mẹ Linh)", "Gọi Bố Mười Lần Điếc Đặc, Nghe Túi Bánh Quay Đầu", "Bếp & Ghế Ăn Dặm", "post_package_ep05/EP05_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 06", "19:45 tối (FB Reels + YT Shorts)", "Tập 06 (Ra mắt cún Mochi)", "Phận Làm Boss Từ Ngày Nhà Có Em Bé 9 Tháng", "Phòng Khách Ngày", "post_package_ep06/EP06_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 07", "19:45 tối (FB Reels + YT Shorts)", "Tập 07", "Gen Di Truyền Không Trượt Phát Nào Khi Sập Nguồn", "Phòng Ngủ Đêm", "post_package_ep07/EP07_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 08", "19:45 tối (FB Reels + YT Shorts)", "Tập 08", "Khi Giao Bố Đẹp Trai Cho 2 Chị Em Mở Salon Tóc", "Phòng Khách Ngày", "post_package_ep08/EP08_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 09", "19:45 tối (FB Reels + YT Shorts)", "Tập 09", "Biểu Cảm Rùng Mình Khi Lần Đầu Nếm Miếng Quýt Chua", "Bếp & Ghế Ăn Dặm", "post_package_ep09/EP09_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 10", "19:45 tối (FB Reels + YT Shorts)", "Tập 10", "Phi Vụ Đột Kích Hộp Bánh Khi Bố Ngủ Quên Sofa", "Phòng Khách Đêm", "post_package_ep10/EP10_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 11", "19:45 tối (FB Reels + YT Shorts)", "Tập 11", "Mẹo Trông Con Rảnh Tay Của Bố Sập Tiệm Sau 3 Giây", "Phòng Khách Ngày", "post_package_ep11/EP11_CO_PHU_DE_9x16_1080p.mp4"),
-        ("Ngày 12", "19:45 tối (FB Reels + YT Shorts)", "Tập 12", "Thử Thách Giả Vờ Đi Vắng Và Nụ Cười Tan Chảy", "Phòng Ngủ Ban Ngày", "post_package_ep12/EP12_CO_PHU_DE_9x16_1080p.mp4"),
+        ("Ngày 01", "11:45 (FB Ảnh) + 19:45 (FB Reels)", "Tập 01 + Bài ảnh 1", "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng", "Phòng Khách Đêm", "post_package_ep01/EP01_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 02", "12:00 (FB Ảnh) + 19:45 (FB Reels)", "Tập 02 + Bài ảnh 2", "Bà Cụ Non 4 Tuổi Bắt Quả Tang Bố Ăn Ké", "Bếp & Ghế Ăn Dặm", "post_package_ep02/EP02_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 03", "19:45 (FB Reels) + 21:30 (FB Ảnh)", "Tập 03 + Bài ảnh 3", "Nước Mắt Cá Sấu Tắt Phụt Trong 0.2 Giây", "Phòng Ngủ Ban Ngày", "post_package_ep03/EP03_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 04", "19:45 tối (Facebook Reels)", "Tập 04 (Ra mắt Bà Mai)", "Tiêu Chuẩn Kép Của Bà Khi Cháu Cưng Làm Đổ", "Phòng Khách Ngày", "post_package_ep04/EP04_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 05", "19:45 tối (Facebook Reels)", "Tập 05 (Ra mắt Mẹ Linh)", "Gọi Bố Mười Lần Điếc Đặc, Nghe Túi Bánh Quay Đầu", "Bếp & Ghế Ăn Dặm", "post_package_ep05/EP05_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 06", "19:45 tối (Facebook Reels)", "Tập 06 (Ra mắt cún Mochi)", "Phận Làm Boss Từ Ngày Nhà Có Em Bé 9 Tháng", "Phòng Khách Ngày", "post_package_ep06/EP06_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 07", "19:45 tối (Facebook Reels)", "Tập 07", "Gen Di Truyền Không Trượt Phát Nào Khi Sập Nguồn", "Phòng Ngủ Đêm", "post_package_ep07/EP07_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 08", "19:45 tối (Facebook Reels)", "Tập 08", "Khi Giao Bố Đẹp Trai Cho 2 Chị Em Mở Salon Tóc", "Phòng Khách Ngày", "post_package_ep08/EP08_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 09", "19:45 tối (Facebook Reels)", "Tập 09", "Biểu Cảm Rùng Mình Khi Lần Đầu Nếm Miếng Quýt Chua", "Bếp & Ghế Ăn Dặm", "post_package_ep09/EP09_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 10", "19:45 tối (Facebook Reels)", "Tập 10", "Phi Vụ Đột Kích Hộp Bánh Khi Bố Ngủ Quên Sofa", "Phòng Khách Đêm", "post_package_ep10/EP10_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 11", "19:45 tối (Facebook Reels)", "Tập 11", "Mẹo Trông Con Rảnh Tay Của Bố Sập Tiệm Sau 3 Giây", "Phòng Khách Ngày", "post_package_ep11/EP11_FB_REELS_9x16_1080p.mp4"),
+        ("Ngày 12", "19:45 tối (Facebook Reels)", "Tập 12", "Thử Thách Giả Vờ Đi Vắng Và Nụ Cười Tan Chảy", "Phòng Ngủ Ban Ngày", "post_package_ep12/EP12_FB_REELS_9x16_1080p.mp4"),
     ]
 
     md_lines = [
-        "# Lịch Đăng Liên Tục 12 Ngày (12 Tập Video + 3 Bài Ảnh) — **Nhật Ký Bố Bỉm**",
+        "# Lịch Đăng Facebook Reels 12 Ngày (12 Tập Video + 3 Bài Ảnh) — **Nhật Ký Bố Bỉm**",
         "",
-        "*Tất cả 12 tập đều đã qua cổng chống trùng `nkbb-05` (12 kịch bản khác nhau, 12 đạo cụ khác nhau, xoay vòng đủ 4 phòng & 6 nhân vật: Bố Minh, Mẹ Linh, Bé Đậu, Chị Kem, Bà Mai, cún Mochi). Khuyên hẹn lịch tự động trên **Meta Business Suite** & **YouTube Studio** cố định lúc **`19:45`** mỗi tối.*",
+        "*Series **Nhật Ký Bố Bỉm** chỉ đăng **Facebook Reels** (Meta Business Suite, cố định **`19:45`** mỗi tối). Tất cả 12 tập đã qua cổng chống trùng `nkbb-05` và chuẩn caption ngắn `<=140c` + đúng 3 hashtag ngách.*",
         "",
-        "| Ngày | Khung giờ | Nội dung | Tiêu đề tập | Bối cảnh | File Video (bản có phụ đề) |",
+        "| Ngày | Khung giờ | Nội dung | Tiêu đề tập | Bối cảnh | File Video Facebook Reels (`06b`) |",
         "| :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     txt_lines = [
         "================================================================================",
         "LỊCH ĐĂNG LIÊN TỤC 12 NGÀY (12 TẬP VIDEO + 3 BÀI ẢNH) — NHẬT KÝ BỐ BỈM",
-        "Khung giờ cố định khuyên dùng: 19:45 mỗi tối trên cả Facebook Reels & YouTube Shorts",
+        "Khung giờ cố định khuyên dùng: 19:45 mỗi tối trên Facebook Reels (Meta Business Suite)",
         "================================================================================",
     ]
     for day, time_s, tag, title, room, vpath in rows:
@@ -1908,8 +1824,23 @@ def main() -> None:
             "shots": spec["shots"],
         }
         (ep_dir / "raw_script.json").write_text(json.dumps(raw_script, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        from scripts.export_multiplatform_viral_pack import _strip_shorts_tag, _truncate_clean
+        sp = spec["social_post"]
         (ep_dir / "packaging_meta.json").write_text(
-            json.dumps({"ep_num": spec["ep_num"], **spec["packaging"]}, indent=2, ensure_ascii=False) + "\n",
+            json.dumps(
+                {
+                    "ep_num": spec["ep_num"],
+                    **spec["packaging"],
+                    "fb_pinned_comment": str(sp.get("fb_seeding") or "").strip(),
+                    "yt_title_1": _truncate_clean(_strip_shorts_tag(str(sp.get("yt_title_1") or "")), 56),
+                    "yt_title_2": _truncate_clean(_strip_shorts_tag(str(sp.get("yt_title_2") or "")), 56),
+                    "yt_tags": str(sp.get("yt_tags") or "").strip(),
+                    "yt_pinned": str(sp.get("yt_pinned") or "").strip(),
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n",
             encoding="utf-8",
         )
         write_episode_post_guides(spec)

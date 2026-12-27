@@ -8,19 +8,30 @@
   "wall_finish": "matte warm off-white painted drywall",
   "scale_horizon_ladder_cm": {
     "char_cun_mochi": 26,
+    "cafe_rattan_seat": 42,
     "sofa_seat": 43,
     "char_be_dau_seated": 44,
+    "park_bench_seat": 45,
+    "stone_planter_ledge": 46,
     "walnut_tv_console": 48,
     "bedroom_nightstand": 50,
     "queen_bed_mattress": 52,
+    "stroller_seat": 52,
     "highchair_seat": 54,
     "sofa_armrest": 60,
+    "cafe_patio_table": 68,
+    "shopping_cart_child_seat": 68,
     "char_be_dau_standing": 71,
     "highchair_tray": 72,
     "dining_table": 75,
+    "park_bench_back": 80,
     "sofa_backrest": 82,
     "kitchen_counter": 86,
     "baby_crib_rail": 88,
+    "shopping_cart_rim": 88,
+    "stroller_canopy": 96,
+    "shopping_cart_handle": 98,
+    "stroller_handlebar": 100,
     "char_chi_kem": 102,
     "char_ba_mai": 156,
     "char_me_linh": 162,
@@ -184,6 +195,156 @@
           "aperture_sensor": "wide 24mm elevated crib-monitor corner angle",
           "height_m": 1.9,
           "horizon_tilt_deg": 0.0
+        }
+      }
+    },
+    "SET_OUTDOOR_PARK_LAWN": {
+      "environment_type": "outdoor",
+      "ref_chip": "REF_SET_OUTDOOR_PARK_LAWN",
+      "dimensions_m": [6.0, 8.0, 3.5],
+      "lighting_profile": "Natural uneven Vietnamese urban park daylight with dappled tree-canopy shade and slight natural highlight clipping on sunlit grass and paved lakeside path (uncorrected Rec.709 iPhone 24mm outdoor capture, zero fake DSLR background blur).",
+      "architectural_sandwich_lock": "Left-midground: slatted wooden park bench (seat 45cm, back 80cm) beside shaded tree trunk; Center foreground: checkered cotton picnic mat laid flat on short green park grass (floor 2cm); Right-midground: parked compact beige-grey baby stroller (seat 52cm, canopy 96cm, handlebar 100cm) beside paved park walkway; Deep background: leafy Hanoi lakeside trees and distant strolling park visitors clearly legible in 24mm deep focus.",
+      "scale_horizon_note": "Pomeranian @ThuCungMochi (26cm in soft chest harness) stays strictly shorter than 45cm park bench seat and 52cm stroller seat; seated 9-month @BeDau (44cm) matches 45cm bench seat; 4yo @ChiKem (102cm) aligns with 100cm stroller handlebar; @BoMinh (176cm) rises naturally above 96cm stroller canopy.",
+      "landmarks_metric": [
+        {"label": "Park Bench (45/80cm)", "x_norm": 0.04, "width_norm": 0.28, "height_cm": 80, "seat_cm": 45, "color_hex": "#92400E"},
+        {"label": "Picnic Mat on Grass (2cm)", "x_norm": 0.14, "width_norm": 0.68, "height_cm": 4, "color_hex": "#22C55E"},
+        {"label": "Baby Stroller (52/100cm)", "x_norm": 0.72, "width_norm": 0.22, "height_cm": 100, "seat_cm": 52, "color_hex": "#94A3B8"},
+        {"label": "Park Tree Trunk (240cm)", "x_norm": 0.88, "width_norm": 0.10, "height_cm": 240, "color_hex": "#4D7C0F"}
+      ],
+      "fixed_furniture": [
+        "slatted weathered-wood park bench (seat 45cm, back 80cm) on left-midground",
+        "checkered cotton picnic mat spread flat over short green park grass in center foreground",
+        "parked compact beige-grey folding baby stroller (seat 52cm, handlebar 100cm) on right-midground beside paved path"
+      ],
+      "mandatory_lived_in_clutter": [
+        "canvas baby diaper tote bag hooked casually over the stroller handlebar",
+        "pastel baby sippy cup and open wet-wipes packet resting on the picnic mat corner",
+        "stray small pastel plastic ball or crumpled paper tissue on the grass edge"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal outdoor focus",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.2
+        },
+        "OUTDOOR_WALKING_HANDHELD_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 handheld walking outdoor capture",
+          "height_m": 1.4,
+          "horizon_tilt_deg": 1.3
+        }
+      }
+    },
+    "SET_OUTDOOR_CAFE_GARDEN": {
+      "environment_type": "outdoor",
+      "ref_chip": "REF_SET_OUTDOOR_CAFE_GARDEN",
+      "dimensions_m": [4.5, 5.5, 3.0],
+      "lighting_profile": "Bright uneven Hanoi morning outdoor garden-cafe daylight filtered through potted canopy foliage onto tiled patio floor, uncorrected consumer phone Rec.709 auto white balance (zero fake DSLR background blur).",
+      "architectural_sandwich_lock": "Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus.",
+      "scale_horizon_note": "Seated @BeDau (44cm) inside 52cm stroller seat reaches slightly above 68cm cafe tabletop; @ThuCungMochi (26cm) stays well below 42cm rattan chair seat; standing @BoMinh (176cm) rises naturally above 165cm potted ficus.",
+      "landmarks_metric": [
+        {"label": "Rattan Chair (42/78cm)", "x_norm": 0.06, "width_norm": 0.24, "height_cm": 78, "seat_cm": 42, "color_hex": "#B45309"},
+        {"label": "Cafe Patio Table (68cm)", "x_norm": 0.30, "width_norm": 0.36, "height_cm": 68, "color_hex": "#D6C5B3"},
+        {"label": "Baby Stroller (52/100cm)", "x_norm": 0.68, "width_norm": 0.22, "height_cm": 100, "seat_cm": 52, "color_hex": "#94A3B8"},
+        {"label": "Potted Ficus (165cm)", "x_norm": 0.86, "width_norm": 0.12, "height_cm": 165, "color_hex": "#15803D"}
+      ],
+      "fixed_furniture": [
+        "low woven-rattan cafe patio chairs (seat 42cm, back 78cm) on tiled outdoor patio",
+        "low wooden-and-terrazzo Vietnamese cafe table (height 68cm) with two iced milk-coffee glasses and tissue box",
+        "compact folding baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table"
+      ],
+      "mandatory_lived_in_clutter": [
+        "canvas baby diaper bag looped over the rattan chair backrest",
+        "pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass",
+        "crumpled paper napkin and keys resting beside the coffee saucer"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal outdoor focus",
+          "height_m": 1.32,
+          "horizon_tilt_deg": 1.1
+        },
+        "OUTDOOR_WALKING_HANDHELD_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 handheld patio capture",
+          "height_m": 1.38,
+          "horizon_tilt_deg": 1.2
+        }
+      }
+    },
+    "SET_OUTDOOR_SUPERMARKET_CART": {
+      "environment_type": "outdoor",
+      "ref_chip": "REF_SET_OUTDOOR_SUPERMARKET_CART",
+      "dimensions_m": [3.8, 6.0, 3.2],
+      "lighting_profile": "Flat overhead 4500K commercial Vietnamese supermarket fluorescent ceiling tubes with modest specular reflections on tiled floor and packaged snack aisles (uncorrected consumer iPhone 24mm deep focus, zero fake DSLR background blur).",
+      "architectural_sandwich_lock": "Left side: stocked Vietnamese supermarket grocery shelves (height 165cm) filled with colorful baby snacks and fruit packs; Center aisle: standard metal family shopping cart (fold-out child seat 68cm, basket rim 88cm, push handle 98cm) positioned over light-grey supermarket floor tiles; Right side: low fruit and produce display bin (height 82cm).",
+      "scale_horizon_note": "Seated @BeDau inside the 68cm cart child seat reaches ~112cm eye level; 4yo @ChiKem (102cm) stands just above 98cm cart push handle; @BoMinh (176cm) rises slightly above 165cm grocery aisle shelf.",
+      "landmarks_metric": [
+        {"label": "Grocery Shelf Left (165cm)", "x_norm": 0.04, "width_norm": 0.24, "height_cm": 165, "color_hex": "#64748B"},
+        {"label": "Shopping Cart (68/88/98cm)", "x_norm": 0.30, "width_norm": 0.42, "height_cm": 98, "seat_cm": 68, "color_hex": "#CBD5E1"},
+        {"label": "Fruit Display Bin (82cm)", "x_norm": 0.74, "width_norm": 0.22, "height_cm": 82, "color_hex": "#EAB308"}
+      ],
+      "fixed_furniture": [
+        "stocked metal Vietnamese supermarket grocery shelves (height 165cm) along left aisle",
+        "standard metal family shopping cart (child seat 68cm, basket rim 88cm, handle 98cm) in center tiled aisle",
+        "low fruit and grocery display bin (height 82cm) along right aisle"
+      ],
+      "mandatory_lived_in_clutter": [
+        "jumbo baby diaper pack and yellow banana bunch resting inside the metal shopping cart basket",
+        "crumpled handwritten paper shopping list tucked near the cart handle",
+        "silicone baby teether clipped onto the child seat safety strap"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal focus",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.1
+        },
+        "OUTDOOR_WALKING_HANDHELD_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 handheld walking aisle capture",
+          "height_m": 1.38,
+          "horizon_tilt_deg": 1.2
+        }
+      }
+    },
+    "SET_OUTDOOR_FESTIVE_PROMENADE": {
+      "environment_type": "outdoor",
+      "ref_chip": "REF_SET_OUTDOOR_FESTIVE_PROMENADE",
+      "dimensions_m": [5.5, 8.0, 3.5],
+      "lighting_profile": "Uneven uncorrected Vietnamese evening pedestrian-street lighting mixing overhead 3000K warm festive string lights and lanterns with 4800K storefront LED sign spill, natural highlight clipping on light bulbs, authentic ISO 640 smartphone night shadow grain (zero fake DSLR background blur).",
+      "architectural_sandwich_lock": "Left-midground: low granite street planter ledge (height 46cm) with clipped shrubs and warm string lights; Center: wide paved Hanoi pedestrian promenade walkway with compact folding baby stroller (seat 52cm, handlebar 100cm); Right-background: decorative street lamp post (230cm) and lit Vietnamese storefront awnings clearly legible in 24mm deep focus.",
+      "scale_horizon_note": "Granite planter ledge (46cm) sits below 52cm stroller seat; 4yo @ChiKem (102cm) matches 100cm stroller handle; standing adults (156-176cm) stay clearly below 230cm decorative street lamp.",
+      "landmarks_metric": [
+        {"label": "Granite Planter (46cm)", "x_norm": 0.04, "width_norm": 0.24, "height_cm": 46, "color_hex": "#64748B"},
+        {"label": "Baby Stroller (52/100cm)", "x_norm": 0.34, "width_norm": 0.30, "height_cm": 100, "seat_cm": 52, "color_hex": "#94A3B8"},
+        {"label": "Street Lamp Post (230cm)", "x_norm": 0.78, "width_norm": 0.14, "height_cm": 230, "color_hex": "#F59E0B"}
+      ],
+      "fixed_furniture": [
+        "low granite street planter ledge (height 46cm) lining the left edge of the pedestrian walkway",
+        "wide stone-paved Vietnamese pedestrian promenade with parked folding baby stroller (seat 52cm, handlebar 100cm)",
+        "overhead warm 3000K festive string lights and decorative street lamp post (230cm) on right"
+      ],
+      "mandatory_lived_in_clutter": [
+        "canvas diaper bag draped over the baby stroller handlebar",
+        "small plastic star lantern or light festive toy clipped onto the stroller bumper bar",
+        "half-drunk clear water bottle tucked in the stroller side mesh pocket"
+      ],
+      "camera_rigs": {
+        "MOM_HANDHELD_PHONE_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 small-sensor deep hyperfocal night capture",
+          "height_m": 1.35,
+          "horizon_tilt_deg": 1.2
+        },
+        "OUTDOOR_WALKING_HANDHELD_POV": {
+          "fov_mm_equiv": 24,
+          "aperture_sensor": "smartphone 24mm f/1.8 handheld walking night promenade capture",
+          "height_m": 1.4,
+          "horizon_tilt_deg": 1.3
         }
       }
     }

@@ -32,6 +32,13 @@ Every episode shot MUST reference its lighting-matched empty master room plate f
    - **Center Anchor**: Low modern wooden queen bed (`mattress top 52cm, upholstered cream headboard 98cm`) with rumpled light-grey/oat cotton duvet and mismatched pillows.
    - **Right of Bed (Architectural Sandwich Lock)**: Natural beechwood slatted baby crib (`rail top 88cm, mattress 42cm`) pressed flush beside the right side of the queen bed, strictly sandwiched between the bed's right edge and the curtained bedroom window on the far right, with breathable mesh liner and a small soft bear plush tucked in the corner.
 
+## 1B. Four Canonical Outdoor Outing Zones (`SET_OUTDOOR_*` — Weekends & Holidays)
+To keep the feed visually fresh on weekends (`Cuối tuần`) and holidays (`2/9`, `30/4`, `1/6`, `Trung Thu`, `Noel`, `Tết Du xuân`) without breaking identity or metric scale, use these 4 official outdoor zones defined in `apartment_unit_spec.json` (chaining Shots 2–4 to `KF_<master_sid>` and using `IPHONE_ISP_OUTDOOR_DAY/NIGHT` + `RAW_PHONE_OUTDOOR_AUDIO_LOCK`):
+1. **`SET_OUTDOOR_PARK_LAWN`**: Urban Hanoi lakeside park lawn — slatted wooden park bench (`seat 45cm, back 80cm`), checkered cotton picnic mat (`2cm`), compact beige-grey baby stroller (`seat 52cm, canopy 96cm, handlebar 100cm`), leafy shade trees legible in deep `24mm` focus.
+2. **`SET_OUTDOOR_CAFE_GARDEN`**: Morning Vietnamese garden/sidewalk cafe patio — woven-rattan chairs (`seat 42cm, back 78cm`), low cafe table (`height 68cm`) with condensation-beaded iced milk-coffee glasses, baby stroller (`52/100cm`) parked flush beside table.
+3. **`SET_OUTDOOR_SUPERMARKET_CART`**: Vietnamese family supermarket aisle — metal grocery shelves (`165cm`), standard family shopping cart (`child seat 68cm, basket rim 88cm, handle 98cm`), flat `4500K` commercial fluorescent overhead lighting.
+4. **`SET_OUTDOOR_FESTIVE_PROMENADE`**: Evening pedestrian street (`phố đi bộ`) — low granite planter ledge (`46cm`), baby stroller (`52/100cm`), decorative street lamp (`230cm`), warm `3000K` festive string lights mixing with `4800K` storefront LED spill (`ISO 640`).
+
 ## 2. Strict Metric Scale-Horizon Cage (Zero Size Drift Across Shots)
 Every Phase 1 prompt and `guides_3d/<shot_id>_start_guide.png` framing blueprint MUST obey this physical height ladder (`cm` above floor):
 - **`@ThuCungMochi` (Cream Pomeranian `26cm`)** < Sofa seat (`43cm`) & Walnut TV console (`48cm`) — ALWAYS real 4-legged small fluffy dog, NEVER inflated to Corgi/Husky size!

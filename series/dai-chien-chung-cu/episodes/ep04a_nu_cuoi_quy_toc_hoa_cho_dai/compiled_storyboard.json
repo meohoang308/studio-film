@@ -109,7 +109,7 @@
       },
       "narrative_phase": "cold_open",
       "set_id": "SET_SPA",
-      "raw_action_detail": "Wide full-room comedy diorama inside @REF_SET_SPA pastel-pink boutique pet spa: on the RIGHT spiky-haired pointy-chinned neighbor @GaNhon wearing purple silk pajamas and sly scheming eyebrows holds back the deep crimson velvet VIP curtain squinting baffled at the back-left corner; on the LEFT two-armed @XamDaiCa on the cream towel shelf, plump pear-shaped orange clay cat @MuopCam (clearly sporting the wide pale-cream shaved fur stripe across his round belly), and upright bipedal @CauVang pose completely rigid and blank-eyed pretending to be inanimate stuffed plush toys with lips sealed.",
+      "raw_action_detail": "Wide full-room comedy diorama inside @REF_SET_SPA pastel-pink boutique pet spa (matching @KF_ep04_sc01_sh02 1:1): at the RIGHT wall brown wooden entrance door, spiky-haired neighbor @GaNhon (wearing purple green-dot pajamas and gold chain) pushes the wooden spa entrance door open from the doorway threshold with one hand on the wooden door edge/brass knob and steps inside looking around slyly — STRICTLY ZERO person behind the dark-red velvet storage curtain at back-left! On the cream-tiled floor in front-left, @MuopCam and upright bipedal @CauVang freeze motionless like statues while @XamDaiCa sits motionless atop the left white towel shelf.",
       "raw_motion_detail": "Ga Nhon pulls back the crimson spa curtain staring baffled at the three pets frozen stiff like stuffed plush toys.",
       "room_zone": "set_spa_day",
       "room_anchor_id": "SET_SPA",
@@ -127,7 +127,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -185,7 +185,12 @@
           "projected_body_height_pct_end": 6,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -1.02,
+            0.9,
+            -2.02
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -193,7 +198,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.56,
-            0.0,
+            0,
             -1.24
           ],
           "ensemble_tier": 1,
@@ -203,26 +208,31 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "freezes stiff as a toy plush holding both paws out awkwardly with shaved belly stripe visible and lips sealed",
           "projected_head_bbox_start": {
-            "x": 161,
-            "y": 800,
-            "width": 50,
-            "height": 42,
+            "x": 90,
+            "y": 820,
+            "width": 89,
+            "height": 71,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2466
+            "screen_center_x": 0.1783
           },
           "projected_head_bbox_end": {
-            "x": 161,
-            "y": 800,
-            "width": 50,
-            "height": 42,
+            "x": 90,
+            "y": 820,
+            "width": 89,
+            "height": 71,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2466
+            "screen_center_x": 0.1783
           },
-          "projected_body_height_pct_start": 7.4,
-          "projected_body_height_pct_end": 7.4,
+          "projected_body_height_pct_start": 12.5,
+          "projected_body_height_pct_end": 12.5,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.56,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -230,7 +240,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.18,
-            0.0,
+            0,
             -1.24
           ],
           "ensemble_tier": 1,
@@ -240,34 +250,39 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "freezes completely motionless upright staring blankly forward like a goofy plush doll with lips sealed",
           "projected_head_bbox_start": {
-            "x": 287,
-            "y": 771,
-            "width": 57,
-            "height": 54,
+            "x": 248,
+            "y": 772,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4177
+            "screen_center_x": 0.3941
           },
           "projected_head_bbox_end": {
-            "x": 287,
-            "y": 771,
-            "width": 57,
-            "height": 54,
+            "x": 248,
+            "y": 772,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4177
+            "screen_center_x": 0.3941
           },
-          "projected_body_height_pct_start": 9.4,
-          "projected_body_height_pct_end": 9.4,
+          "projected_body_height_pct_start": 15.9,
+          "projected_body_height_pct_end": 15.9,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.18,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_ga_nhon",
           "handle_pascal": "@GaNhon",
           "dummy_hex": "#AB47BC",
           "pos_3d": [
-            0.88,
-            0.0,
+            0.95,
+            0,
             -1.68
           ],
           "ensemble_tier": 1,
@@ -277,20 +292,20 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "yanks open the deep crimson velvet VIP curtain staring bewildered at the frozen pets with lips sealed",
           "projected_head_bbox_start": {
-            "x": 474,
+            "x": 471,
             "y": 379,
-            "width": 227,
+            "width": 226,
             "height": 206,
             "visibility_ratio": 1,
-            "screen_center_x": 0.7767
+            "screen_center_x": 0.7726
           },
           "projected_head_bbox_end": {
-            "x": 543,
+            "x": 563,
             "y": 379,
-            "width": 213,
+            "width": 193,
             "height": 206,
             "visibility_ratio": 1,
-            "screen_center_x": 0.8764
+            "screen_center_x": 0.9055
           },
           "projected_body_height_pct_start": 33.4,
           "projected_body_height_pct_end": 33.4,
@@ -298,7 +313,12 @@
           "facing_dir": "left",
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            0.95,
+            0,
+            -1.68
+          ]
         }
       ],
       "active_prop_ids": [
@@ -327,9 +347,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "cartoon_boing.wav",
@@ -341,7 +370,17 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh01_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh01_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh01_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh01_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh01_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh01_trimmed.mp4",
+        "raw_duration_sec": 4.0,
+        "actual_duration_sec": 2.5,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.6,
+        "mid_frame_mae": 14.29,
+        "late_frame_mae": 16.35,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0
       },
       "video_render_tier": "VEO_FAST_SILENT",
       "combo_3d_mode": "A_SCALE_LOCK_START"
@@ -376,7 +415,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -434,7 +473,12 @@
             "screen_center_x": 0.1137
           },
           "projected_body_height_pct_start": 6,
-          "projected_body_height_pct_end": 6
+          "projected_body_height_pct_end": 6,
+          "healed_pos_3d": [
+            -1.02,
+            0.9,
+            -2.02
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -442,7 +486,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.56,
-            0.0,
+            0,
             -1.24
           ],
           "ensemble_tier": 1,
@@ -455,23 +499,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "holds breath frozen stiff with lips sealed",
           "projected_head_bbox_start": {
-            "x": 161,
-            "y": 800,
-            "width": 50,
-            "height": 42,
+            "x": 90,
+            "y": 820,
+            "width": 89,
+            "height": 71,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2466
+            "screen_center_x": 0.1783
           },
           "projected_head_bbox_end": {
-            "x": 161,
-            "y": 800,
-            "width": 50,
-            "height": 42,
+            "x": 90,
+            "y": 820,
+            "width": 89,
+            "height": 71,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2466
+            "screen_center_x": 0.1783
           },
-          "projected_body_height_pct_start": 7.4,
-          "projected_body_height_pct_end": 7.4
+          "projected_body_height_pct_start": 12.5,
+          "projected_body_height_pct_end": 12.5,
+          "healed_pos_3d": [
+            -0.56,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -479,7 +528,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.18,
-            0.0,
+            0,
             -1.24
           ],
           "ensemble_tier": 1,
@@ -489,26 +538,31 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "holds stiff plush-doll pose with lips sealed",
           "projected_head_bbox_start": {
-            "x": 287,
-            "y": 771,
-            "width": 57,
-            "height": 54,
+            "x": 248,
+            "y": 772,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4177
+            "screen_center_x": 0.3941
           },
           "projected_head_bbox_end": {
-            "x": 287,
-            "y": 771,
-            "width": 57,
-            "height": 54,
+            "x": 248,
+            "y": 772,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4177
+            "screen_center_x": 0.3941
           },
-          "projected_body_height_pct_start": 9.4,
-          "projected_body_height_pct_end": 9.4,
+          "projected_body_height_pct_start": 15.9,
+          "projected_body_height_pct_end": 15.9,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.18,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -516,7 +570,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.88,
-            0.0,
+            0,
             -1.68
           ],
           "ensemble_tier": 1,
@@ -547,7 +601,12 @@
           "projected_body_height_pct_start": 33.4,
           "projected_body_height_pct_end": 33.4,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.88,
+            0,
+            -1.68
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -574,15 +633,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc01_sh02_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 7.62,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Ơ",
+              "start_sec": 0.445,
+              "end_sec": 0.656
+            },
+            {
+              "word": "không",
+              "start_sec": 0.626,
+              "end_sec": 1.007
+            },
+            {
+              "word": "có",
+              "start_sec": 0.977,
+              "end_sec": 1.232
+            },
+            {
+              "word": "người...",
+              "start_sec": 1.202,
+              "end_sec": 1.495
+            },
+            {
+              "word": "tiệm",
+              "start_sec": 1.835,
+              "end_sec": 2.164
+            },
+            {
+              "word": "nay",
+              "start_sec": 2.134,
+              "end_sec": 2.435
+            },
+            {
+              "word": "nhập",
+              "start_sec": 2.525,
+              "end_sec": 2.888
+            },
+            {
+              "word": "con",
+              "start_sec": 2.858,
+              "end_sec": 3.132
+            },
+            {
+              "word": "thú",
+              "start_sec": 3.102,
+              "end_sec": 3.385
+            },
+            {
+              "word": "nhồi",
+              "start_sec": 3.565,
+              "end_sec": 3.965
+            },
+            {
+              "word": "bông",
+              "start_sec": 3.935,
+              "end_sec": 4.205
+            },
+            {
+              "word": "hình",
+              "start_sec": 4.675,
+              "end_sec": 4.927
+            },
+            {
+              "word": "củ",
+              "start_sec": 4.897,
+              "end_sec": 5.133
+            },
+            {
+              "word": "lạc",
+              "start_sec": 5.103,
+              "end_sec": 5.406
+            },
+            {
+              "word": "xấu",
+              "start_sec": 5.376,
+              "end_sec": 5.724
+            },
+            {
+              "word": "ma",
+              "start_sec": 5.694,
+              "end_sec": 6.025
+            },
+            {
+              "word": "chê",
+              "start_sec": 5.995,
+              "end_sec": 6.315
+            },
+            {
+              "word": "quỷ",
+              "start_sec": 6.745,
+              "end_sec": 6.875
+            },
+            {
+              "word": "hờn",
+              "start_sec": 6.965,
+              "end_sec": 7.075
+            },
+            {
+              "word": "thế!",
+              "start_sec": 7.165,
+              "end_sec": 7.475
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh02_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh02_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh02_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh02_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh02_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh02_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.86,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 4.14,
+        "mid_frame_mae": 7.61,
+        "late_frame_mae": 7.5,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.0
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -618,7 +806,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -647,7 +835,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.78,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -676,7 +864,12 @@
             "screen_center_x": 0.1892
           },
           "projected_body_height_pct_start": 35.1,
-          "projected_body_height_pct_end": 25.3
+          "projected_body_height_pct_end": 25.3,
+          "healed_pos_3d": [
+            -0.78,
+            0,
+            -1.18
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -684,7 +877,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.36,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -713,7 +906,12 @@
             "screen_center_x": 0.8461
           },
           "projected_body_height_pct_start": 44.7,
-          "projected_body_height_pct_end": 32.1
+          "projected_body_height_pct_end": 32.1,
+          "healed_pos_3d": [
+            -0.36,
+            0,
+            -1.18
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -736,21 +934,31 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
-        "sfx_cues": [],
-        "dialogue_tts": null
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
+        "sfx_cues": []
       },
       "artifacts": {
         "guide_start_png": "guides_3d/ep04_sc01_sh02_rx1_start_guide.png",
         "guide_end_png": "guides_3d/ep04_sc01_sh02_rx1_end_guide.png",
-        "keyframe_start_png": null,
+        "keyframe_start_png": "renders/ep04_sc01_sh02_rx1_start.png",
         "keyframe_end_png": null,
         "raw_video_mp4": null,
         "color_matched_mp4": null,
         "playback_rate": 1,
-        "trim_end_sec": 0
+        "trim_end_sec": 0.0,
+        "actual_duration_sec": 2.3,
+        "start_frame_mae": 0.0
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -790,7 +998,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -819,7 +1027,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.78,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -850,7 +1058,12 @@
           "projected_body_height_pct_start": 35.1,
           "projected_body_height_pct_end": 25.3,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.78,
+            0,
+            -1.18
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -858,7 +1071,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.36,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -889,7 +1102,12 @@
           "projected_body_height_pct_start": 44.7,
           "projected_body_height_pct_end": 32.1,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            -0.36,
+            0,
+            -1.18
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -912,15 +1130,139 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_muop_cam",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc01_sh03_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 7.66,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Phù...",
+              "start_sec": 0.095,
+              "end_sec": 0.455
+            },
+            {
+              "word": "may",
+              "start_sec": 0.975,
+              "end_sec": 1.315
+            },
+            {
+              "word": "mà",
+              "start_sec": 1.825,
+              "end_sec": 2.052
+            },
+            {
+              "word": "tao",
+              "start_sec": 2.022,
+              "end_sec": 2.322
+            },
+            {
+              "word": "nhịn",
+              "start_sec": 2.292,
+              "end_sec": 2.655
+            },
+            {
+              "word": "thở",
+              "start_sec": 2.625,
+              "end_sec": 2.918
+            },
+            {
+              "word": "giỏi,",
+              "start_sec": 2.888,
+              "end_sec": 3.165
+            },
+            {
+              "word": "không",
+              "start_sec": 3.575,
+              "end_sec": 3.995
+            },
+            {
+              "word": "thì",
+              "start_sec": 3.965,
+              "end_sec": 4.265
+            },
+            {
+              "word": "lão",
+              "start_sec": 4.365,
+              "end_sec": 4.671
+            },
+            {
+              "word": "vặt",
+              "start_sec": 4.641,
+              "end_sec": 4.943
+            },
+            {
+              "word": "trụi",
+              "start_sec": 4.913,
+              "end_sec": 5.242
+            },
+            {
+              "word": "nốt",
+              "start_sec": 5.212,
+              "end_sec": 5.562
+            },
+            {
+              "word": "nửa",
+              "start_sec": 5.532,
+              "end_sec": 5.878
+            },
+            {
+              "word": "lông",
+              "start_sec": 5.848,
+              "end_sec": 6.125
+            },
+            {
+              "word": "bụng",
+              "start_sec": 6.445,
+              "end_sec": 6.705
+            },
+            {
+              "word": "còn",
+              "start_sec": 6.675,
+              "end_sec": 6.955
+            },
+            {
+              "word": "lại",
+              "start_sec": 7.035,
+              "end_sec": 7.247
+            },
+            {
+              "word": "rồi!",
+              "start_sec": 7.217,
+              "end_sec": 7.465
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh03_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh03_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh03_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh03_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh03_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh03_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.66,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 10.69,
+        "mid_frame_mae": 17.84,
+        "late_frame_mae": 16.96,
+        "max_changed_pct": 8.08,
+        "new_white_green_px": 9,
+        "trim_start_sec": 0.34
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -958,7 +1300,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1018,7 +1360,12 @@
           "projected_body_height_pct_start": 36,
           "projected_body_height_pct_end": 15.7,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.96,
+            0.88,
+            -2.02
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1039,15 +1386,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc01_sh04_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.26,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Nghe",
+              "start_sec": 0.065,
+              "end_sec": 0.335
+            },
+            {
+              "word": "rõ",
+              "start_sec": 0.305,
+              "end_sec": 0.469
+            },
+            {
+              "word": "chưa",
+              "start_sec": 0.439,
+              "end_sec": 0.685
+            },
+            {
+              "word": "hai",
+              "start_sec": 0.655,
+              "end_sec": 0.896
+            },
+            {
+              "word": "thằng",
+              "start_sec": 0.866,
+              "end_sec": 1.163
+            },
+            {
+              "word": "đệ?",
+              "start_sec": 1.133,
+              "end_sec": 1.325
+            },
+            {
+              "word": "Mục",
+              "start_sec": 2.205,
+              "end_sec": 2.335
+            },
+            {
+              "word": "tiêu",
+              "start_sec": 2.485,
+              "end_sec": 2.695
+            },
+            {
+              "word": "đêm",
+              "start_sec": 2.665,
+              "end_sec": 2.901
+            },
+            {
+              "word": "nay",
+              "start_sec": 2.871,
+              "end_sec": 3.133
+            },
+            {
+              "word": "của",
+              "start_sec": 3.103,
+              "end_sec": 3.429
+            },
+            {
+              "word": "lão",
+              "start_sec": 3.399,
+              "end_sec": 3.66
+            },
+            {
+              "word": "Nhọn",
+              "start_sec": 3.63,
+              "end_sec": 3.875
+            },
+            {
+              "word": "chính",
+              "start_sec": 4.235,
+              "end_sec": 4.502
+            },
+            {
+              "word": "là",
+              "start_sec": 4.472,
+              "end_sec": 4.675
+            },
+            {
+              "word": "túi",
+              "start_sec": 4.775,
+              "end_sec": 4.962
+            },
+            {
+              "word": "vải",
+              "start_sec": 4.932,
+              "end_sec": 5.19
+            },
+            {
+              "word": "của",
+              "start_sec": 5.16,
+              "end_sec": 5.472
+            },
+            {
+              "word": "Bà",
+              "start_sec": 5.442,
+              "end_sec": 5.665
+            },
+            {
+              "word": "Tròn!",
+              "start_sec": 5.745,
+              "end_sec": 6.045
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh04_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh04_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh04_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh04_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh04_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh04_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.5,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 12.37,
+        "mid_frame_mae": 14.95,
+        "late_frame_mae": 15.21,
+        "max_changed_pct": 3.26,
+        "new_white_green_px": 2,
+        "trim_start_sec": 0.72
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "bridge_transition": {
@@ -1090,7 +1566,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1119,7 +1595,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.78,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -1150,7 +1626,12 @@
           "projected_body_height_pct_start": 35.1,
           "projected_body_height_pct_end": 25.3,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.78,
+            0,
+            -1.18
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -1158,7 +1639,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.36,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -1189,7 +1670,12 @@
           "projected_body_height_pct_start": 44.7,
           "projected_body_height_pct_end": 32.1,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            -0.36,
+            0,
+            -1.18
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1212,15 +1698,144 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc01_sh05_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.7,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Về",
+              "start_sec": 0.085,
+              "end_sec": 0.317
+            },
+            {
+              "word": "tới",
+              "start_sec": 0.287,
+              "end_sec": 0.51
+            },
+            {
+              "word": "hành",
+              "start_sec": 0.48,
+              "end_sec": 0.723
+            },
+            {
+              "word": "lang",
+              "start_sec": 0.693,
+              "end_sec": 1.015
+            },
+            {
+              "word": "cháu",
+              "start_sec": 0.985,
+              "end_sec": 1.208
+            },
+            {
+              "word": "gặp",
+              "start_sec": 1.178,
+              "end_sec": 1.462
+            },
+            {
+              "word": "lão",
+              "start_sec": 1.432,
+              "end_sec": 1.665
+            },
+            {
+              "word": "là",
+              "start_sec": 2.015,
+              "end_sec": 2.211
+            },
+            {
+              "word": "cháu",
+              "start_sec": 2.181,
+              "end_sec": 2.365
+            },
+            {
+              "word": "táp",
+              "start_sec": 2.455,
+              "end_sec": 2.635
+            },
+            {
+              "word": "cho",
+              "start_sec": 2.725,
+              "end_sec": 2.95
+            },
+            {
+              "word": "rụng",
+              "start_sec": 2.92,
+              "end_sec": 3.251
+            },
+            {
+              "word": "cằm",
+              "start_sec": 3.221,
+              "end_sec": 3.5
+            },
+            {
+              "word": "mũi",
+              "start_sec": 3.47,
+              "end_sec": 3.714
+            },
+            {
+              "word": "khoan",
+              "start_sec": 3.684,
+              "end_sec": 3.905
+            },
+            {
+              "word": "khỏi",
+              "start_sec": 4.395,
+              "end_sec": 4.634
+            },
+            {
+              "word": "đi",
+              "start_sec": 4.604,
+              "end_sec": 4.827
+            },
+            {
+              "word": "ăn",
+              "start_sec": 4.797,
+              "end_sec": 5.075
+            },
+            {
+              "word": "trộm",
+              "start_sec": 5.045,
+              "end_sec": 5.322
+            },
+            {
+              "word": "luôn!",
+              "start_sec": 5.292,
+              "end_sec": 5.505
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh05_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh05_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh05_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh05_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh05_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh05_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 5.94,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 10.15,
+        "mid_frame_mae": 15.29,
+        "late_frame_mae": 17.62,
+        "max_changed_pct": 9.05,
+        "new_white_green_px": 5,
+        "trim_start_sec": 0.88
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "bridge_transition": {
@@ -1264,7 +1879,7 @@
         "dust_motes": true
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1293,7 +1908,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.78,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -1322,7 +1937,12 @@
             "screen_center_x": 0.1892
           },
           "projected_body_height_pct_start": 35.1,
-          "projected_body_height_pct_end": 25.3
+          "projected_body_height_pct_end": 25.3,
+          "healed_pos_3d": [
+            -0.78,
+            0,
+            -1.18
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -1330,7 +1950,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             -0.36,
-            0.0,
+            0,
             -1.18
           ],
           "ensemble_tier": 1,
@@ -1359,7 +1979,12 @@
           "projected_body_height_pct_end": 32.1,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.36,
+            0,
+            -1.18
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1382,9 +2007,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -1396,7 +2030,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh06_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh06_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh06_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh06_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -1436,7 +2074,7 @@
         "dust_motes": true
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1496,7 +2134,12 @@
           "projected_body_height_pct_start": 36,
           "projected_body_height_pct_end": 15.7,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.96,
+            0.88,
+            -2.02
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1517,15 +2160,139 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_apartment_morning.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc01_sh07_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.03,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Đừng",
+              "start_sec": 0.095,
+              "end_sec": 0.337
+            },
+            {
+              "word": "manh",
+              "start_sec": 0.307,
+              "end_sec": 0.567
+            },
+            {
+              "word": "động!",
+              "start_sec": 0.537,
+              "end_sec": 0.705
+            },
+            {
+              "word": "Chưa",
+              "start_sec": 1.525,
+              "end_sec": 1.702
+            },
+            {
+              "word": "có",
+              "start_sec": 1.672,
+              "end_sec": 1.88
+            },
+            {
+              "word": "bằng",
+              "start_sec": 1.85,
+              "end_sec": 2.125
+            },
+            {
+              "word": "chứng",
+              "start_sec": 2.205,
+              "end_sec": 2.475
+            },
+            {
+              "word": "mà",
+              "start_sec": 3.035,
+              "end_sec": 3.215
+            },
+            {
+              "word": "mày",
+              "start_sec": 3.185,
+              "end_sec": 3.355
+            },
+            {
+              "word": "sủa",
+              "start_sec": 3.465,
+              "end_sec": 3.617
+            },
+            {
+              "word": "bậy",
+              "start_sec": 3.587,
+              "end_sec": 3.786
+            },
+            {
+              "word": "là",
+              "start_sec": 3.756,
+              "end_sec": 3.965
+            },
+            {
+              "word": "con",
+              "start_sec": 4.105,
+              "end_sec": 4.415
+            },
+            {
+              "word": "Sen",
+              "start_sec": 4.495,
+              "end_sec": 4.7
+            },
+            {
+              "word": "khóa",
+              "start_sec": 4.67,
+              "end_sec": 4.944
+            },
+            {
+              "word": "mõm",
+              "start_sec": 4.914,
+              "end_sec": 5.128
+            },
+            {
+              "word": "mày",
+              "start_sec": 5.098,
+              "end_sec": 5.28
+            },
+            {
+              "word": "trước",
+              "start_sec": 5.25,
+              "end_sec": 5.495
+            },
+            {
+              "word": "đấy.",
+              "start_sec": 5.575,
+              "end_sec": 5.875
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc01_sh07_start.png",
         "guide_start_png": "guides_3d/ep04_sc01_sh07_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc01_sh07_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc01_sh07_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc01_sh07_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc01_sh07_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.27,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 12.34,
+        "mid_frame_mae": 15.41,
+        "late_frame_mae": 18.28,
+        "max_changed_pct": 3.24,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.03
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -1562,7 +2329,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1591,7 +2358,7 @@
           "dummy_hex": "#AA00FF",
           "pos_3d": [
             -0.72,
-            0.0,
+            0,
             -1.52
           ],
           "ensemble_tier": 2,
@@ -1620,7 +2387,12 @@
             "screen_center_x": 0.1663
           },
           "projected_body_height_pct_start": 30,
-          "projected_body_height_pct_end": 30
+          "projected_body_height_pct_end": 30,
+          "healed_pos_3d": [
+            -0.72,
+            0,
+            -1.52
+          ]
         },
         {
           "id": "char_me_vuong",
@@ -1628,7 +2400,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.26,
-            0.0,
+            0,
             -1.58
           ],
           "ensemble_tier": 2,
@@ -1641,23 +2413,28 @@
           "dialogue_en_sub": null,
           "prosody_tagged_vi": null,
           "projected_head_bbox_start": {
-            "x": 210,
+            "x": 209,
             "y": 434,
             "width": 194,
             "height": 188,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4054
+            "screen_center_x": 0.404
           },
           "projected_head_bbox_end": {
-            "x": 210,
+            "x": 209,
             "y": 434,
             "width": 194,
             "height": 188,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4054
+            "screen_center_x": 0.404
           },
           "projected_body_height_pct_start": 31.1,
-          "projected_body_height_pct_end": 31.1
+          "projected_body_height_pct_end": 31.1,
+          "healed_pos_3d": [
+            -0.26,
+            0,
+            -1.58
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -1665,7 +2442,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -1.16
           ],
           "ensemble_tier": 1,
@@ -1678,23 +2455,29 @@
           "dialogue_en_sub": null,
           "prosody_tagged_vi": null,
           "projected_head_bbox_start": {
-            "x": 405,
-            "y": 789,
-            "width": 57,
-            "height": 54,
+            "x": 401,
+            "y": 786,
+            "width": 96,
+            "height": 88,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5735
+            "screen_center_x": 0.5936
           },
           "projected_head_bbox_end": {
-            "x": 405,
-            "y": 789,
-            "width": 57,
-            "height": 54,
+            "x": 401,
+            "y": 786,
+            "width": 96,
+            "height": 88,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5735
+            "screen_center_x": 0.5936
           },
-          "projected_body_height_pct_start": 9.5,
-          "projected_body_height_pct_end": 9.5
+          "projected_body_height_pct_start": 15.5,
+          "projected_body_height_pct_end": 15.5,
+          "facing_view": "front",
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -1702,7 +2485,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.68,
-            0.0,
+            0,
             -1.46
           ],
           "ensemble_tier": 1,
@@ -1733,7 +2516,12 @@
           "facing_dir": "left",
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            0.68,
+            0,
+            -1.46
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1760,9 +2548,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
         "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "cartoon_boing.wav",
@@ -1774,7 +2571,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh08_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh08_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh08_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh08_end_guide.png",
+        "actual_duration_sec": 2.2,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "ken_burns_push_in",
@@ -1811,7 +2612,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -1840,7 +2641,7 @@
           "dummy_hex": "#AA00FF",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -1871,7 +2672,12 @@
             "screen_center_x": -0.1899
           },
           "projected_body_height_pct_start": 108.1,
-          "projected_body_height_pct_end": 108.9
+          "projected_body_height_pct_end": 108.9,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -1.3
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -1879,7 +2685,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -1910,7 +2716,12 @@
           "projected_body_height_pct_start": 120.5,
           "projected_body_height_pct_end": 119.7,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.22,
+            0,
+            -1.3
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -1933,15 +2744,94 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh09_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 2.61,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Chào",
+              "start_sec": 0.095,
+              "end_sec": 0.415
+            },
+            {
+              "word": "bác",
+              "start_sec": 0.495,
+              "end_sec": 0.674
+            },
+            {
+              "word": "gái",
+              "start_sec": 0.644,
+              "end_sec": 0.865
+            },
+            {
+              "word": "dưới",
+              "start_sec": 0.955,
+              "end_sec": 1.105
+            },
+            {
+              "word": "quê",
+              "start_sec": 1.185,
+              "end_sec": 1.355
+            },
+            {
+              "word": "mới",
+              "start_sec": 1.325,
+              "end_sec": 1.565
+            },
+            {
+              "word": "lên",
+              "start_sec": 1.535,
+              "end_sec": 1.734
+            },
+            {
+              "word": "thăm",
+              "start_sec": 1.704,
+              "end_sec": 2.127
+            },
+            {
+              "word": "cháu",
+              "start_sec": 2.097,
+              "end_sec": 2.311
+            },
+            {
+              "word": "ạ!",
+              "start_sec": 2.281,
+              "end_sec": 2.455
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh09_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh09_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh09_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh09_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh09_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh09_trimmed.mp4",
+        "raw_duration_sec": 6.0,
+        "actual_duration_sec": 2.85,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 12.97,
+        "mid_frame_mae": 30.99,
+        "late_frame_mae": 19.37,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.69
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -1979,7 +2869,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2008,7 +2898,7 @@
           "dummy_hex": "#AA00FF",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -2039,7 +2929,12 @@
             "screen_center_x": -0.177
           },
           "projected_body_height_pct_start": 107.3,
-          "projected_body_height_pct_end": 107.3
+          "projected_body_height_pct_end": 107.3,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -1.3
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -2047,7 +2942,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -2078,7 +2973,12 @@
           "projected_body_height_pct_start": 122,
           "projected_body_height_pct_end": 122,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.22,
+            0,
+            -1.3
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -2101,15 +3001,114 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh10_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.23,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Bác",
+              "start_sec": 0.095,
+              "end_sec": 0.365
+            },
+            {
+              "word": "đeo",
+              "start_sec": 0.335,
+              "end_sec": 0.499
+            },
+            {
+              "word": "túi",
+              "start_sec": 0.469,
+              "end_sec": 0.808
+            },
+            {
+              "word": "vải",
+              "start_sec": 0.778,
+              "end_sec": 0.995
+            },
+            {
+              "word": "căng",
+              "start_sec": 1.075,
+              "end_sec": 1.383
+            },
+            {
+              "word": "phồng",
+              "start_sec": 1.353,
+              "end_sec": 1.65
+            },
+            {
+              "word": "thế",
+              "start_sec": 1.62,
+              "end_sec": 1.897
+            },
+            {
+              "word": "kia",
+              "start_sec": 1.867,
+              "end_sec": 2.045
+            },
+            {
+              "word": "chắc",
+              "start_sec": 2.555,
+              "end_sec": 2.862
+            },
+            {
+              "word": "nhiều",
+              "start_sec": 2.832,
+              "end_sec": 3.104
+            },
+            {
+              "word": "quà",
+              "start_sec": 3.074,
+              "end_sec": 3.275
+            },
+            {
+              "word": "quý",
+              "start_sec": 3.355,
+              "end_sec": 3.656
+            },
+            {
+              "word": "lắm",
+              "start_sec": 3.626,
+              "end_sec": 3.866
+            },
+            {
+              "word": "nhỉ?",
+              "start_sec": 3.836,
+              "end_sec": 4.085
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh10_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh10_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh10_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh10_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh10_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh10_trimmed.mp4",
+        "raw_duration_sec": 7.0,
+        "actual_duration_sec": 4.47,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 12.32,
+        "mid_frame_mae": 23.3,
+        "late_frame_mae": 14.88,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.23
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2147,7 +3146,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2175,8 +3174,8 @@
           "handle_pascal": "@CauVang",
           "dummy_hex": "#FFD600",
           "pos_3d": [
-            0.0,
-            0.0,
+            0,
+            0,
             -1.05
           ],
           "ensemble_tier": 1,
@@ -2207,7 +3206,12 @@
           "projected_body_height_pct_start": 44.1,
           "projected_body_height_pct_end": 31.5,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            0,
+            0,
+            -1.05
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -2228,15 +3232,129 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh11_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.43,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Gâu",
+              "start_sec": 0.095,
+              "end_sec": 0.376
+            },
+            {
+              "word": "gâu!",
+              "start_sec": 0.346,
+              "end_sec": 0.585
+            },
+            {
+              "word": "Lùi",
+              "start_sec": 1.195,
+              "end_sec": 1.455
+            },
+            {
+              "word": "xa",
+              "start_sec": 1.545,
+              "end_sec": 1.725
+            },
+            {
+              "word": "cái",
+              "start_sec": 1.695,
+              "end_sec": 2.015
+            },
+            {
+              "word": "túi",
+              "start_sec": 1.985,
+              "end_sec": 2.228
+            },
+            {
+              "word": "của",
+              "start_sec": 2.198,
+              "end_sec": 2.436
+            },
+            {
+              "word": "Bà",
+              "start_sec": 2.406,
+              "end_sec": 2.613
+            },
+            {
+              "word": "Nội",
+              "start_sec": 2.583,
+              "end_sec": 2.847
+            },
+            {
+              "word": "tao",
+              "start_sec": 2.817,
+              "end_sec": 3.053
+            },
+            {
+              "word": "ra",
+              "start_sec": 3.023,
+              "end_sec": 3.225
+            },
+            {
+              "word": "đồ",
+              "start_sec": 3.765,
+              "end_sec": 3.922
+            },
+            {
+              "word": "trộm",
+              "start_sec": 3.892,
+              "end_sec": 4.185
+            },
+            {
+              "word": "thẻ",
+              "start_sec": 4.325,
+              "end_sec": 4.666
+            },
+            {
+              "word": "từ",
+              "start_sec": 4.636,
+              "end_sec": 4.88
+            },
+            {
+              "word": "lươn",
+              "start_sec": 4.85,
+              "end_sec": 5.098
+            },
+            {
+              "word": "lẹo!",
+              "start_sec": 5.068,
+              "end_sec": 5.285
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh11_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh11_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh11_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh11_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh11_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh11_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 5.67,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 8.48,
+        "mid_frame_mae": 16.8,
+        "late_frame_mae": 15.28,
+        "max_changed_pct": 8.95,
+        "new_white_green_px": 4,
+        "trim_start_sec": 0.87
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2274,7 +3392,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2303,7 +3421,7 @@
           "dummy_hex": "#AA00FF",
           "pos_3d": [
             -0.72,
-            0.0,
+            0,
             -1.52
           ],
           "ensemble_tier": 2,
@@ -2332,7 +3450,12 @@
             "screen_center_x": 0.126
           },
           "projected_body_height_pct_start": 35.1,
-          "projected_body_height_pct_end": 35
+          "projected_body_height_pct_end": 35,
+          "healed_pos_3d": [
+            -0.72,
+            0,
+            -1.52
+          ]
         },
         {
           "id": "char_me_vuong",
@@ -2340,7 +3463,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.24,
-            0.0,
+            0,
             -1.36
           ],
           "ensemble_tier": 1,
@@ -2353,23 +3476,28 @@
           "dialogue_en_sub": "Oh dear, naughty Vang! Put this soft cloth muzzle on until you stop barking at neighbors!",
           "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation): Chết thật Vàng hư quá! Đeo ngay rọ vải mềm này vào cho chừa tật sủa hàng xóm nhé!",
           "projected_head_bbox_start": {
-            "x": 160,
+            "x": 156,
             "y": 365,
-            "width": 265,
+            "width": 266,
             "height": 245,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3867
+            "screen_center_x": 0.3826
           },
           "projected_head_bbox_end": {
-            "x": 160,
+            "x": 156,
             "y": 365,
-            "width": 265,
+            "width": 266,
             "height": 245,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3867
+            "screen_center_x": 0.3826
           },
-          "projected_body_height_pct_start": 39.4,
-          "projected_body_height_pct_end": 39.4
+          "projected_body_height_pct_start": 39.3,
+          "projected_body_height_pct_end": 39.3,
+          "healed_pos_3d": [
+            -0.24,
+            0,
+            -1.36
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -2377,7 +3505,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -1.14
           ],
           "ensemble_tier": 1,
@@ -2390,23 +3518,29 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "freezes wide-eyed as soft beige fabric muzzle strap slips around his snout with lips sealed",
           "projected_head_bbox_start": {
-            "x": 410,
-            "y": 811,
-            "width": 71,
-            "height": 66,
+            "x": 386,
+            "y": 806,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5894
+            "screen_center_x": 0.5766
           },
           "projected_head_bbox_end": {
-            "x": 410,
-            "y": 811,
-            "width": 71,
-            "height": 66,
+            "x": 386,
+            "y": 806,
+            "width": 99,
+            "height": 91,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5895
+            "screen_center_x": 0.5767
           },
-          "projected_body_height_pct_start": 11.6,
-          "projected_body_height_pct_end": 11.6
+          "projected_body_height_pct_start": 16.1,
+          "projected_body_height_pct_end": 16.1,
+          "facing_view": "front",
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -2414,7 +3548,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.68,
-            0.0,
+            0,
             -1.46
           ],
           "ensemble_tier": 2,
@@ -2424,12 +3558,12 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "smirks smugly with hands behind back and lips sealed",
           "projected_head_bbox_start": {
-            "x": 396,
+            "x": 397,
             "y": 317,
-            "width": 269,
+            "width": 270,
             "height": 267,
             "visibility_ratio": 1,
-            "screen_center_x": 0.7024
+            "screen_center_x": 0.7033
           },
           "projected_head_bbox_end": {
             "x": 533,
@@ -2437,7 +3571,7 @@
             "width": 223,
             "height": 271,
             "visibility_ratio": 1,
-            "screen_center_x": 0.8893
+            "screen_center_x": 0.8902
           },
           "projected_body_height_pct_start": 42,
           "projected_body_height_pct_end": 42.5,
@@ -2445,7 +3579,12 @@
           "facing_dir": "left",
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            0.68,
+            0,
+            -1.46
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -2472,15 +3611,139 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_me_vuong",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh12_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 7.02,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Chết",
+              "start_sec": 0.095,
+              "end_sec": 0.255
+            },
+            {
+              "word": "thật",
+              "start_sec": 0.355,
+              "end_sec": 0.465
+            },
+            {
+              "word": "Vàng",
+              "start_sec": 0.615,
+              "end_sec": 1.003
+            },
+            {
+              "word": "hư",
+              "start_sec": 0.973,
+              "end_sec": 1.311
+            },
+            {
+              "word": "quá!",
+              "start_sec": 1.281,
+              "end_sec": 1.515
+            },
+            {
+              "word": "Đeo",
+              "start_sec": 2.055,
+              "end_sec": 2.242
+            },
+            {
+              "word": "ngay",
+              "start_sec": 2.212,
+              "end_sec": 2.468
+            },
+            {
+              "word": "rọ",
+              "start_sec": 2.438,
+              "end_sec": 2.678
+            },
+            {
+              "word": "vải",
+              "start_sec": 2.648,
+              "end_sec": 2.905
+            },
+            {
+              "word": "mềm",
+              "start_sec": 2.875,
+              "end_sec": 3.148
+            },
+            {
+              "word": "này",
+              "start_sec": 3.118,
+              "end_sec": 3.408
+            },
+            {
+              "word": "vào",
+              "start_sec": 3.378,
+              "end_sec": 3.595
+            },
+            {
+              "word": "cho",
+              "start_sec": 3.815,
+              "end_sec": 4.097
+            },
+            {
+              "word": "chừa",
+              "start_sec": 4.067,
+              "end_sec": 4.305
+            },
+            {
+              "word": "tật",
+              "start_sec": 4.415,
+              "end_sec": 4.735
+            },
+            {
+              "word": "sủa",
+              "start_sec": 4.815,
+              "end_sec": 5.05
+            },
+            {
+              "word": "hàng",
+              "start_sec": 5.02,
+              "end_sec": 5.285
+            },
+            {
+              "word": "xóm",
+              "start_sec": 5.995,
+              "end_sec": 6.395
+            },
+            {
+              "word": "nhé!",
+              "start_sec": 6.695,
+              "end_sec": 6.815
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh12_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh12_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh12_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh12_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh12_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh12_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.26,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 3.66,
+        "mid_frame_mae": 10.05,
+        "late_frame_mae": 11.6,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.52
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2516,7 +3779,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2545,7 +3808,7 @@
           "dummy_hex": "#AA00FF",
           "pos_3d": [
             -0.72,
-            0.0,
+            0,
             -1.52
           ],
           "ensemble_tier": 2,
@@ -2574,7 +3837,12 @@
             "screen_center_x": 0.0782
           },
           "projected_body_height_pct_start": 36.4,
-          "projected_body_height_pct_end": 36.8
+          "projected_body_height_pct_end": 36.8,
+          "healed_pos_3d": [
+            -0.72,
+            0,
+            -1.52
+          ]
         },
         {
           "id": "char_me_vuong",
@@ -2582,7 +3850,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.24,
-            0.0,
+            0,
             -1.48
           ],
           "ensemble_tier": 2,
@@ -2592,26 +3860,31 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "stands dusting her hands satisfied with lips sealed",
           "projected_head_bbox_start": {
-            "x": 173,
+            "x": 172,
             "y": 370,
             "width": 243,
             "height": 240,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3894
+            "screen_center_x": 0.3881
           },
           "projected_head_bbox_end": {
-            "x": 173,
+            "x": 172,
             "y": 370,
             "width": 243,
             "height": 240,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3894
+            "screen_center_x": 0.3881
           },
           "projected_body_height_pct_start": 38.5,
           "projected_body_height_pct_end": 38.5,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.24,
+            0,
+            -1.48
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -2619,7 +3892,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -1.14
           ],
           "ensemble_tier": 1,
@@ -2632,23 +3905,29 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "droops his ears wearing the soft beige fabric muzzle strap around his square snout with lips sealed",
           "projected_head_bbox_start": {
-            "x": 412,
-            "y": 808,
-            "width": 77,
-            "height": 65,
+            "x": 429,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5955
+            "screen_center_x": 0.6395
           },
           "projected_head_bbox_end": {
-            "x": 412,
-            "y": 808,
-            "width": 77,
-            "height": 65,
+            "x": 429,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5955
+            "screen_center_x": 0.6395
           },
-          "projected_body_height_pct_start": 11.4,
-          "projected_body_height_pct_end": 11.4
+          "projected_body_height_pct_start": 15.8,
+          "projected_body_height_pct_end": 15.8,
+          "facing_view": "front",
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -2656,7 +3935,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.68,
-            0.0,
+            0,
             -1.46
           ],
           "ensemble_tier": 1,
@@ -2687,7 +3966,12 @@
           "facing_dir": "left",
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            0.68,
+            0,
+            -1.46
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -2714,9 +3998,18 @@
       "audio_direction": {
         "veo_original_audio": "mute",
         "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -2728,7 +4021,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh13_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh13_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh13_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh13_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -2766,7 +4063,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2795,7 +4092,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -2826,7 +4123,12 @@
             "screen_center_x": 0.1486
           },
           "projected_body_height_pct_start": 34.3,
-          "projected_body_height_pct_end": 34.3
+          "projected_body_height_pct_end": 34.3,
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -2834,7 +4136,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -2865,7 +4167,12 @@
           "projected_body_height_pct_start": 44.1,
           "projected_body_height_pct_end": 44.1,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -2887,16 +4194,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh14_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.3,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Ư",
+              "start_sec": 0.085,
+              "end_sec": 0.463
+            },
+            {
+              "word": "ư...",
+              "start_sec": 0.433,
+              "end_sec": 0.785
+            },
+            {
+              "word": "Khóa",
+              "start_sec": 1.335,
+              "end_sec": 1.586
+            },
+            {
+              "word": "mõm",
+              "start_sec": 1.556,
+              "end_sec": 1.809
+            },
+            {
+              "word": "thế",
+              "start_sec": 1.779,
+              "end_sec": 2.064
+            },
+            {
+              "word": "này",
+              "start_sec": 2.034,
+              "end_sec": 2.295
+            },
+            {
+              "word": "tối",
+              "start_sec": 2.645,
+              "end_sec": 2.846
+            },
+            {
+              "word": "nay",
+              "start_sec": 2.816,
+              "end_sec": 3.042
+            },
+            {
+              "word": "trộm",
+              "start_sec": 3.012,
+              "end_sec": 3.387
+            },
+            {
+              "word": "vào",
+              "start_sec": 3.357,
+              "end_sec": 3.647
+            },
+            {
+              "word": "cháu",
+              "start_sec": 3.617,
+              "end_sec": 3.834
+            },
+            {
+              "word": "lấy",
+              "start_sec": 3.804,
+              "end_sec": 4.066
+            },
+            {
+              "word": "răng",
+              "start_sec": 4.036,
+              "end_sec": 4.267
+            },
+            {
+              "word": "đâu",
+              "start_sec": 4.237,
+              "end_sec": 4.558
+            },
+            {
+              "word": "mà",
+              "start_sec": 4.528,
+              "end_sec": 4.745
+            },
+            {
+              "word": "táp",
+              "start_sec": 5.115,
+              "end_sec": 5.338
+            },
+            {
+              "word": "hả",
+              "start_sec": 5.308,
+              "end_sec": 5.554
+            },
+            {
+              "word": "đại",
+              "start_sec": 5.524,
+              "end_sec": 5.778
+            },
+            {
+              "word": "ca",
+              "start_sec": 5.748,
+              "end_sec": 5.94
+            },
+            {
+              "word": "Xám?!",
+              "start_sec": 5.91,
+              "end_sec": 6.125
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh14_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh14_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh14_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh14_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh14_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh14_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.54,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 13.2,
+        "mid_frame_mae": 17.17,
+        "late_frame_mae": 19.26,
+        "max_changed_pct": 8.93,
+        "new_white_green_px": 7,
+        "trim_start_sec": 1.16
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -2934,7 +4370,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -2994,7 +4430,12 @@
           "projected_body_height_pct_start": 31.3,
           "projected_body_height_pct_end": 12.2,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.68,
+            0.5,
+            -2.04
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3014,16 +4455,110 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh15_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.69,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Dùng",
+              "start_sec": 0.095,
+              "end_sec": 0.435
+            },
+            {
+              "word": "mưu",
+              "start_sec": 0.405,
+              "end_sec": 0.615
+            },
+            {
+              "word": "đi",
+              "start_sec": 0.585,
+              "end_sec": 0.763
+            },
+            {
+              "word": "em!",
+              "start_sec": 0.733,
+              "end_sec": 0.975
+            },
+            {
+              "word": "Lát",
+              "start_sec": 1.655,
+              "end_sec": 2.004
+            },
+            {
+              "word": "lão",
+              "start_sec": 1.974,
+              "end_sec": 2.279
+            },
+            {
+              "word": "Nhọn",
+              "start_sec": 2.249,
+              "end_sec": 2.738
+            },
+            {
+              "word": "giả",
+              "start_sec": 2.708,
+              "end_sec": 2.965
+            },
+            {
+              "word": "vờ",
+              "start_sec": 3.045,
+              "end_sec": 3.245
+            },
+            {
+              "word": "sang",
+              "start_sec": 3.335,
+              "end_sec": 3.634
+            },
+            {
+              "word": "xin",
+              "start_sec": 3.604,
+              "end_sec": 3.875
+            },
+            {
+              "word": "hành",
+              "start_sec": 3.845,
+              "end_sec": 4.115
+            },
+            {
+              "word": "lá...",
+              "start_sec": 5.115,
+              "end_sec": 5.515
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh15_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh15_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh15_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh15_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh15_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh15_trimmed.mp4",
+        "raw_duration_sec": 7.0,
+        "actual_duration_sec": 5.93,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.25,
+        "mid_frame_mae": 15.37,
+        "late_frame_mae": 19.41,
+        "max_changed_pct": 7.49,
+        "new_white_green_px": 42,
+        "trim_start_sec": 0.85
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3060,7 +4595,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3120,7 +4655,12 @@
           "projected_body_height_pct_start": 31.3,
           "projected_body_height_pct_end": 12.2,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.68,
+            0.5,
+            -2.04
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3140,16 +4680,110 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh16_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.035,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "...chú",
+              "start_sec": 0.095,
+              "end_sec": 0.308
+            },
+            {
+              "word": "cứ",
+              "start_sec": 0.278,
+              "end_sec": 0.589
+            },
+            {
+              "word": "nhoẻn",
+              "start_sec": 0.559,
+              "end_sec": 0.785
+            },
+            {
+              "word": "miệng",
+              "start_sec": 0.755,
+              "end_sec": 1.015
+            },
+            {
+              "word": "tỏ",
+              "start_sec": 1.145,
+              "end_sec": 1.387
+            },
+            {
+              "word": "vẻ",
+              "start_sec": 1.357,
+              "end_sec": 1.636
+            },
+            {
+              "word": "ngoan",
+              "start_sec": 1.606,
+              "end_sec": 1.907
+            },
+            {
+              "word": "ngoãn",
+              "start_sec": 1.877,
+              "end_sec": 2.155
+            },
+            {
+              "word": "là",
+              "start_sec": 2.335,
+              "end_sec": 2.639
+            },
+            {
+              "word": "Sen",
+              "start_sec": 2.609,
+              "end_sec": 2.892
+            },
+            {
+              "word": "cởi",
+              "start_sec": 2.862,
+              "end_sec": 3.111
+            },
+            {
+              "word": "rọ",
+              "start_sec": 3.081,
+              "end_sec": 3.313
+            },
+            {
+              "word": "ngay!",
+              "start_sec": 3.283,
+              "end_sec": 3.535
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh16_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh16_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh16_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh16_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh16_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh16_trimmed.mp4",
+        "raw_duration_sec": 7.0,
+        "actual_duration_sec": 4.275,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.86,
+        "mid_frame_mae": 22.6,
+        "late_frame_mae": 22.13,
+        "max_changed_pct": 13.17,
+        "new_white_green_px": 16,
+        "trim_start_sec": 1.08
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3186,7 +4820,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3215,7 +4849,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -3246,7 +4880,12 @@
           "projected_body_height_pct_start": 34.3,
           "projected_body_height_pct_end": 34.3,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -3254,7 +4893,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -3285,7 +4924,12 @@
           "projected_body_height_pct_start": 44.1,
           "projected_body_height_pct_end": 44.1,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3307,16 +4951,130 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_muop_cam",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh17_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.94,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Đúng",
+              "start_sec": 0.085,
+              "end_sec": 0.372
+            },
+            {
+              "word": "đấy!",
+              "start_sec": 0.342,
+              "end_sec": 0.605
+            },
+            {
+              "word": "Nhếch",
+              "start_sec": 1.175,
+              "end_sec": 1.512
+            },
+            {
+              "word": "nhẹ",
+              "start_sec": 1.482,
+              "end_sec": 1.786
+            },
+            {
+              "word": "khóe",
+              "start_sec": 1.756,
+              "end_sec": 2.013
+            },
+            {
+              "word": "môi",
+              "start_sec": 1.983,
+              "end_sec": 2.142
+            },
+            {
+              "word": "híp",
+              "start_sec": 2.112,
+              "end_sec": 2.365
+            },
+            {
+              "word": "mắt",
+              "start_sec": 2.335,
+              "end_sec": 2.625
+            },
+            {
+              "word": "giống",
+              "start_sec": 3.225,
+              "end_sec": 3.523
+            },
+            {
+              "word": "mèo",
+              "start_sec": 3.493,
+              "end_sec": 3.811
+            },
+            {
+              "word": "phố",
+              "start_sec": 3.781,
+              "end_sec": 4.011
+            },
+            {
+              "word": "bọn",
+              "start_sec": 3.981,
+              "end_sec": 4.299
+            },
+            {
+              "word": "tao",
+              "start_sec": 4.269,
+              "end_sec": 4.594
+            },
+            {
+              "word": "xem",
+              "start_sec": 4.564,
+              "end_sec": 4.835
+            },
+            {
+              "word": "nào",
+              "start_sec": 5.405,
+              "end_sec": 5.645
+            },
+            {
+              "word": "củ",
+              "start_sec": 5.615,
+              "end_sec": 5.875
+            },
+            {
+              "word": "lạc!",
+              "start_sec": 6.345,
+              "end_sec": 6.725
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh17_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh17_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh17_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh17_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh17_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh17_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 7.18,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.74,
+        "mid_frame_mae": 18.62,
+        "late_frame_mae": 17.56,
+        "max_changed_pct": 6.91,
+        "new_white_green_px": 1,
+        "trim_start_sec": 0.68
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3359,7 +5117,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3388,7 +5146,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -3417,7 +5175,12 @@
             "screen_center_x": 0.1486
           },
           "projected_body_height_pct_start": 34.3,
-          "projected_body_height_pct_end": 34.3
+          "projected_body_height_pct_end": 34.3,
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -3425,7 +5188,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -3454,7 +5217,12 @@
             "screen_center_x": 0.8633
           },
           "projected_body_height_pct_start": 44.1,
-          "projected_body_height_pct_end": 44.1
+          "projected_body_height_pct_end": 44.1,
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3476,10 +5244,19 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -3491,7 +5268,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh18_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh18_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh18_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh18_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -3531,7 +5312,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3560,7 +5341,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -3591,7 +5372,12 @@
           "facing_dir": "right",
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -1.3
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -3599,7 +5385,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.22,
-            0.0,
+            0,
             -1.3
           ],
           "ensemble_tier": 1,
@@ -3630,7 +5416,12 @@
           "projected_body_height_pct_start": 120.5,
           "projected_body_height_pct_end": 119.9,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.22,
+            0,
+            -1.3
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3652,16 +5443,105 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh19_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 3.4,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Chị",
+              "start_sec": 0.065,
+              "end_sec": 0.358
+            },
+            {
+              "word": "Vuông",
+              "start_sec": 0.328,
+              "end_sec": 0.551
+            },
+            {
+              "word": "ơi",
+              "start_sec": 0.521,
+              "end_sec": 0.715
+            },
+            {
+              "word": "em",
+              "start_sec": 1.285,
+              "end_sec": 1.5
+            },
+            {
+              "word": "sang",
+              "start_sec": 1.47,
+              "end_sec": 1.715
+            },
+            {
+              "word": "xin",
+              "start_sec": 1.795,
+              "end_sec": 2.06
+            },
+            {
+              "word": "cọng",
+              "start_sec": 2.03,
+              "end_sec": 2.332
+            },
+            {
+              "word": "hành",
+              "start_sec": 2.302,
+              "end_sec": 2.559
+            },
+            {
+              "word": "lá",
+              "start_sec": 2.529,
+              "end_sec": 2.756
+            },
+            {
+              "word": "nấu",
+              "start_sec": 2.726,
+              "end_sec": 2.933
+            },
+            {
+              "word": "mì",
+              "start_sec": 2.903,
+              "end_sec": 3.091
+            },
+            {
+              "word": "ạ...",
+              "start_sec": 3.061,
+              "end_sec": 3.255
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh19_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh19_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh19_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh19_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh19_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh19_trimmed.mp4",
+        "raw_duration_sec": 6.0,
+        "actual_duration_sec": 3.64,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 11.72,
+        "mid_frame_mae": 26.09,
+        "late_frame_mae": 19.16,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.02
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3699,7 +5579,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3728,7 +5608,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.62,
-            0.0,
+            0,
             -1.42
           ],
           "ensemble_tier": 2,
@@ -3738,26 +5618,31 @@
           "reaction_beat_sec": 2.2,
           "physical_acting_beat": "looks down encouragingly at Cau Vang with lips sealed",
           "projected_head_bbox_start": {
-            "x": 56,
+            "x": 54,
             "y": 428,
             "width": 221,
             "height": 197,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2202
+            "screen_center_x": 0.2182
           },
           "projected_head_bbox_end": {
-            "x": 56,
+            "x": 54,
             "y": 428,
             "width": 221,
             "height": 197,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2202
+            "screen_center_x": 0.2182
           },
           "projected_body_height_pct_start": 32.4,
           "projected_body_height_pct_end": 32.4,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.62,
+            0,
+            -1.42
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -3765,7 +5650,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -3778,23 +5663,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "stands beside white shoe cabinet with belly bandage sweating nervously with lips sealed",
           "projected_head_bbox_start": {
-            "x": 272,
-            "y": 837,
-            "width": 49,
-            "height": 45,
+            "x": 248,
+            "y": 833,
+            "width": 77,
+            "height": 69,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3926
+            "screen_center_x": 0.3785
           },
           "projected_head_bbox_end": {
-            "x": 272,
-            "y": 837,
-            "width": 49,
-            "height": 45,
+            "x": 248,
+            "y": 833,
+            "width": 77,
+            "height": 69,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3926
+            "screen_center_x": 0.3785
           },
-          "projected_body_height_pct_start": 8,
-          "projected_body_height_pct_end": 8
+          "projected_body_height_pct_start": 12.2,
+          "projected_body_height_pct_end": 12.2,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -3802,7 +5692,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -3815,23 +5705,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "stands upright wearing beige fabric muzzle bracing himself to smile with lips sealed",
           "projected_head_bbox_start": {
-            "x": 407,
-            "y": 806,
-            "width": 62,
-            "height": 57,
+            "x": 392,
+            "y": 786,
+            "width": 95,
+            "height": 88,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5785
+            "screen_center_x": 0.582
           },
           "projected_head_bbox_end": {
-            "x": 407,
-            "y": 806,
-            "width": 62,
-            "height": 57,
+            "x": 392,
+            "y": 786,
+            "width": 95,
+            "height": 88,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5785
+            "screen_center_x": 0.582
           },
-          "projected_body_height_pct_start": 10.1,
-          "projected_body_height_pct_end": 10.1
+          "projected_body_height_pct_start": 15.5,
+          "projected_body_height_pct_end": 15.5,
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -3839,7 +5734,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.64,
-            0.0,
+            0,
             -1.38
           ],
           "ensemble_tier": 1,
@@ -3852,25 +5747,30 @@
           "dialogue_en_sub": "...has your country dog calmed down yet?",
           "prosody_tagged_vi": "...không biết con chó quê nhà mình đã bớt dữ chưa chị?",
           "projected_head_bbox_start": {
-            "x": 455,
+            "x": 460,
             "y": 386,
-            "width": 238,
+            "width": 239,
             "height": 218,
             "visibility_ratio": 1,
-            "screen_center_x": 0.7595
+            "screen_center_x": 0.767
           },
           "projected_head_bbox_end": {
-            "x": 479,
+            "x": 485,
             "y": 386,
-            "width": 243,
+            "width": 244,
             "height": 218,
             "visibility_ratio": 1,
-            "screen_center_x": 0.7948
+            "screen_center_x": 0.8023
           },
           "projected_body_height_pct_start": 35.3,
           "projected_body_height_pct_end": 35.3,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.64,
+            0,
+            -1.38
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -3896,16 +5796,105 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh20_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.32,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "...không",
+              "start_sec": 0.085,
+              "end_sec": 0.387
+            },
+            {
+              "word": "biết",
+              "start_sec": 0.357,
+              "end_sec": 0.638
+            },
+            {
+              "word": "con",
+              "start_sec": 0.608,
+              "end_sec": 0.886
+            },
+            {
+              "word": "chó",
+              "start_sec": 0.856,
+              "end_sec": 1.124
+            },
+            {
+              "word": "quê",
+              "start_sec": 1.094,
+              "end_sec": 1.261
+            },
+            {
+              "word": "nhà",
+              "start_sec": 1.231,
+              "end_sec": 1.457
+            },
+            {
+              "word": "mình",
+              "start_sec": 1.427,
+              "end_sec": 1.715
+            },
+            {
+              "word": "đã",
+              "start_sec": 2.165,
+              "end_sec": 2.535
+            },
+            {
+              "word": "bớt",
+              "start_sec": 2.655,
+              "end_sec": 2.852
+            },
+            {
+              "word": "dữ",
+              "start_sec": 2.822,
+              "end_sec": 3.038
+            },
+            {
+              "word": "chưa",
+              "start_sec": 3.008,
+              "end_sec": 3.295
+            },
+            {
+              "word": "chị?",
+              "start_sec": 3.755,
+              "end_sec": 4.065
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh20_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh20_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh20_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh20_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh20_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh20_trimmed.mp4",
+        "raw_duration_sec": 6.0,
+        "actual_duration_sec": 4.396,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 3.52,
+        "mid_frame_mae": 8.51,
+        "late_frame_mae": 6.0,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.62
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -3945,7 +5934,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -3974,7 +5963,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4005,7 +5994,12 @@
           "projected_body_height_pct_start": 34.3,
           "projected_body_height_pct_end": 29.1,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.82
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -4013,7 +6007,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.08,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4044,7 +6038,12 @@
           "projected_body_height_pct_start": 44.1,
           "projected_body_height_pct_end": 37.3,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            0.08,
+            0,
+            -0.82
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -4066,16 +6065,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh21_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.16,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Hì...",
+              "start_sec": 0.105,
+              "end_sec": 0.32
+            },
+            {
+              "word": "khè",
+              "start_sec": 0.29,
+              "end_sec": 0.511
+            },
+            {
+              "word": "khè...",
+              "start_sec": 0.481,
+              "end_sec": 0.725
+            },
+            {
+              "word": "Cháu",
+              "start_sec": 1.235,
+              "end_sec": 1.457
+            },
+            {
+              "word": "đang",
+              "start_sec": 1.427,
+              "end_sec": 1.717
+            },
+            {
+              "word": "cười",
+              "start_sec": 1.687,
+              "end_sec": 1.901
+            },
+            {
+              "word": "mỉm",
+              "start_sec": 1.871,
+              "end_sec": 2.195
+            },
+            {
+              "word": "quý",
+              "start_sec": 2.165,
+              "end_sec": 2.441
+            },
+            {
+              "word": "tộc",
+              "start_sec": 2.411,
+              "end_sec": 2.685
+            },
+            {
+              "word": "thân",
+              "start_sec": 2.815,
+              "end_sec": 3.122
+            },
+            {
+              "word": "thiện",
+              "start_sec": 3.092,
+              "end_sec": 3.355
+            },
+            {
+              "word": "hết",
+              "start_sec": 3.435,
+              "end_sec": 3.666
+            },
+            {
+              "word": "cỡ",
+              "start_sec": 3.636,
+              "end_sec": 3.915
+            },
+            {
+              "word": "đây",
+              "start_sec": 4.195,
+              "end_sec": 4.466
+            },
+            {
+              "word": "bà",
+              "start_sec": 4.436,
+              "end_sec": 4.695
+            },
+            {
+              "word": "chủ",
+              "start_sec": 4.665,
+              "end_sec": 4.891
+            },
+            {
+              "word": "tháo",
+              "start_sec": 4.861,
+              "end_sec": 5.091
+            },
+            {
+              "word": "dây",
+              "start_sec": 5.061,
+              "end_sec": 5.265
+            },
+            {
+              "word": "đi",
+              "start_sec": 5.655,
+              "end_sec": 5.846
+            },
+            {
+              "word": "ạ!",
+              "start_sec": 5.816,
+              "end_sec": 6.015
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh21_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh21_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh21_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh21_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh21_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh21_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 8.96,
+        "mid_frame_mae": 12.41,
+        "late_frame_mae": 12.08,
+        "max_changed_pct": 5.15,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.98
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -4113,7 +6241,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4142,7 +6270,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.62,
-            0.0,
+            0,
             -1.42
           ],
           "ensemble_tier": 2,
@@ -4171,7 +6299,12 @@
           "projected_body_height_pct_end": 39.8,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.62,
+            0,
+            -1.42
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -4179,7 +6312,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -4192,23 +6325,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "facepalms with one paw and lips sealed",
           "projected_head_bbox_start": {
-            "x": 268,
-            "y": 869,
-            "width": 60,
-            "height": 56,
+            "x": 264,
+            "y": 855,
+            "width": 77,
+            "height": 72,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3938
+            "screen_center_x": 0.3999
           },
           "projected_head_bbox_end": {
-            "x": 268,
-            "y": 869,
-            "width": 60,
-            "height": 56,
+            "x": 264,
+            "y": 855,
+            "width": 77,
+            "height": 72,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3937
+            "screen_center_x": 0.3998
           },
-          "projected_body_height_pct_start": 9.8,
-          "projected_body_height_pct_end": 9.8
+          "projected_body_height_pct_start": 12.7,
+          "projected_body_height_pct_end": 12.7,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -4216,7 +6354,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -4229,23 +6367,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "freezes holding his awkward snaggletooth grin under the beige muzzle with lips sealed",
           "projected_head_bbox_start": {
-            "x": 425,
-            "y": 827,
-            "width": 83,
-            "height": 70,
+            "x": 423,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.6177
+            "screen_center_x": 0.6309
           },
           "projected_head_bbox_end": {
-            "x": 425,
-            "y": 827,
-            "width": 83,
-            "height": 70,
+            "x": 423,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.6177
+            "screen_center_x": 0.6308
           },
-          "projected_body_height_pct_start": 12.3,
-          "projected_body_height_pct_end": 12.3
+          "projected_body_height_pct_start": 15.8,
+          "projected_body_height_pct_end": 15.8,
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -4253,7 +6396,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.64,
-            0.0,
+            0,
             -1.38
           ],
           "ensemble_tier": 1,
@@ -4266,25 +6409,30 @@
           "dialogue_en_sub": "Oh my goodness, look at him baring his fang with rolling eyes and twitching lips like a rabid hound!",
           "prosody_tagged_vi": "Speak at a comfortable, unhurried real-life pace pronouncing every syllable distinctly (flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation): Ối mẹ ơi chị nhìn nó nhe nanh trợn ngược mắt giật mép y hệt chó lên cơn dại kìa!",
           "projected_head_bbox_start": {
-            "x": 422,
-            "y": 319,
-            "width": 301,
+            "x": 397,
+            "y": 318,
+            "width": 296,
             "height": 266,
             "visibility_ratio": 1,
-            "screen_center_x": 0.7566
+            "screen_center_x": 0.7215
           },
           "projected_head_bbox_end": {
-            "x": 478,
+            "x": 482,
             "y": 320,
-            "width": 278,
+            "width": 274,
             "height": 264,
             "visibility_ratio": 1,
-            "screen_center_x": 0.8374
+            "screen_center_x": 0.8429
           },
-          "projected_body_height_pct_start": 41.8,
+          "projected_body_height_pct_start": 41.9,
           "projected_body_height_pct_end": 41.5,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.64,
+            0,
+            -1.38
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -4310,16 +6458,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_ga_nhon",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh22_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.83,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Ối",
+              "start_sec": 0.095,
+              "end_sec": 0.289
+            },
+            {
+              "word": "mẹ",
+              "start_sec": 0.259,
+              "end_sec": 0.489
+            },
+            {
+              "word": "ơi",
+              "start_sec": 0.459,
+              "end_sec": 0.663
+            },
+            {
+              "word": "chị",
+              "start_sec": 0.633,
+              "end_sec": 0.835
+            },
+            {
+              "word": "nhìn",
+              "start_sec": 1.225,
+              "end_sec": 1.467
+            },
+            {
+              "word": "nó",
+              "start_sec": 1.437,
+              "end_sec": 1.69
+            },
+            {
+              "word": "nhe",
+              "start_sec": 1.66,
+              "end_sec": 1.909
+            },
+            {
+              "word": "nanh",
+              "start_sec": 1.879,
+              "end_sec": 2.046
+            },
+            {
+              "word": "trợn",
+              "start_sec": 2.016,
+              "end_sec": 2.25
+            },
+            {
+              "word": "ngược",
+              "start_sec": 2.22,
+              "end_sec": 2.504
+            },
+            {
+              "word": "mắt",
+              "start_sec": 2.474,
+              "end_sec": 2.732
+            },
+            {
+              "word": "giật",
+              "start_sec": 2.702,
+              "end_sec": 2.995
+            },
+            {
+              "word": "mép",
+              "start_sec": 3.495,
+              "end_sec": 3.605
+            },
+            {
+              "word": "y",
+              "start_sec": 3.755,
+              "end_sec": 3.945
+            },
+            {
+              "word": "hệt",
+              "start_sec": 4.095,
+              "end_sec": 4.435
+            },
+            {
+              "word": "chó",
+              "start_sec": 4.565,
+              "end_sec": 4.758
+            },
+            {
+              "word": "lên",
+              "start_sec": 4.728,
+              "end_sec": 5.0
+            },
+            {
+              "word": "cơn",
+              "start_sec": 4.97,
+              "end_sec": 5.223
+            },
+            {
+              "word": "dại",
+              "start_sec": 5.193,
+              "end_sec": 5.474
+            },
+            {
+              "word": "kìa!",
+              "start_sec": 5.444,
+              "end_sec": 5.645
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh22_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh22_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh22_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh22_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh22_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh22_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.07,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 3.5,
+        "mid_frame_mae": 8.78,
+        "late_frame_mae": 7.07,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.67
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -4355,7 +6632,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4384,7 +6661,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.62,
-            0.0,
+            0,
             -1.42
           ],
           "ensemble_tier": 2,
@@ -4413,7 +6690,12 @@
           "projected_body_height_pct_end": 39.8,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            -0.62,
+            0,
+            -1.42
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -4421,7 +6703,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.22,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -4434,23 +6716,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "closes eyes shaking his head in total defeat with lips sealed",
           "projected_head_bbox_start": {
-            "x": 268,
-            "y": 869,
-            "width": 60,
-            "height": 56,
+            "x": 264,
+            "y": 855,
+            "width": 77,
+            "height": 72,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3938
+            "screen_center_x": 0.3999
           },
           "projected_head_bbox_end": {
-            "x": 268,
-            "y": 869,
-            "width": 60,
-            "height": 56,
+            "x": 264,
+            "y": 855,
+            "width": 77,
+            "height": 72,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3937
+            "screen_center_x": 0.3998
           },
-          "projected_body_height_pct_start": 9.8,
-          "projected_body_height_pct_end": 9.8
+          "projected_body_height_pct_start": 12.7,
+          "projected_body_height_pct_end": 12.7,
+          "healed_pos_3d": [
+            -0.22,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -4458,7 +6745,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.16,
-            0.0,
+            0,
             -0.92
           ],
           "ensemble_tier": 1,
@@ -4471,23 +6758,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "freezes awkwardly with his single snaggletooth still stuck over the beige fabric muzzle and lips sealed",
           "projected_head_bbox_start": {
-            "x": 426,
-            "y": 827,
-            "width": 84,
-            "height": 70,
+            "x": 428,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.6182
+            "screen_center_x": 0.6381
           },
           "projected_head_bbox_end": {
-            "x": 426,
-            "y": 827,
-            "width": 84,
-            "height": 70,
+            "x": 428,
+            "y": 802,
+            "width": 109,
+            "height": 90,
             "visibility_ratio": 1,
-            "screen_center_x": 0.6182
+            "screen_center_x": 0.6381
           },
-          "projected_body_height_pct_start": 12.3,
-          "projected_body_height_pct_end": 12.3
+          "projected_body_height_pct_start": 15.8,
+          "projected_body_height_pct_end": 15.8,
+          "healed_pos_3d": [
+            0.16,
+            0,
+            -0.76
+          ]
         },
         {
           "id": "char_ga_nhon",
@@ -4495,7 +6787,7 @@
           "dummy_hex": "#AB47BC",
           "pos_3d": [
             0.64,
-            0.0,
+            0,
             -1.38
           ],
           "ensemble_tier": 1,
@@ -4524,7 +6816,12 @@
           "projected_body_height_pct_end": 41.5,
           "dialogue_vi": null,
           "dialogue_en_sub": null,
-          "prosody_tagged_vi": null
+          "prosody_tagged_vi": null,
+          "healed_pos_3d": [
+            0.64,
+            0,
+            -1.38
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -4550,10 +6847,19 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -4565,7 +6871,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh23_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh23_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh23_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh23_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -4603,7 +6913,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4632,7 +6942,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.54,
-            0.0,
+            0,
             -1.42
           ],
           "ensemble_tier": 1,
@@ -4645,23 +6955,28 @@
           "dialogue_en_sub": "Good heavens, why is his face twitching so scarily?!",
           "prosody_tagged_vi": "Trời ơi sao mặt nó co giật trông đáng sợ thế kia?!",
           "projected_head_bbox_start": {
-            "x": 80,
+            "x": 74,
             "y": 466,
             "width": 179,
             "height": 173,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2245
+            "screen_center_x": 0.2161
           },
           "projected_head_bbox_end": {
-            "x": 80,
+            "x": 74,
             "y": 466,
             "width": 179,
             "height": 173,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2245
+            "screen_center_x": 0.2161
           },
           "projected_body_height_pct_start": 28.3,
-          "projected_body_height_pct_end": 28.3
+          "projected_body_height_pct_end": 28.3,
+          "healed_pos_3d": [
+            -0.54,
+            0,
+            -1.42
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -4669,7 +6984,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.14,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4682,23 +6997,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "backs away innocently with belly bandage and lips sealed",
           "projected_head_bbox_start": {
-            "x": 281,
-            "y": 825,
-            "width": 43,
-            "height": 40,
+            "x": 286,
+            "y": 812,
+            "width": 65,
+            "height": 59,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4007
+            "screen_center_x": 0.4207
           },
           "projected_head_bbox_end": {
-            "x": 281,
-            "y": 825,
-            "width": 43,
-            "height": 40,
+            "x": 286,
+            "y": 812,
+            "width": 65,
+            "height": 59,
             "visibility_ratio": 1,
-            "screen_center_x": 0.4007
+            "screen_center_x": 0.4207
           },
-          "projected_body_height_pct_start": 7.1,
-          "projected_body_height_pct_end": 7.1
+          "projected_body_height_pct_start": 10.5,
+          "projected_body_height_pct_end": 10.5,
+          "healed_pos_3d": [
+            -0.14,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -4706,7 +7026,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.24,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4719,23 +7039,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "sits muzzled beside a heavy wooden dining chair leg with a red leash cord looped on his collar and lips sealed",
           "projected_head_bbox_start": {
-            "x": 395,
-            "y": 795,
-            "width": 59,
-            "height": 50,
+            "x": 401,
+            "y": 769,
+            "width": 89,
+            "height": 74,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5615
+            "screen_center_x": 0.5892
           },
           "projected_head_bbox_end": {
-            "x": 395,
-            "y": 795,
-            "width": 59,
-            "height": 50,
+            "x": 401,
+            "y": 769,
+            "width": 89,
+            "height": 74,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5615
+            "screen_center_x": 0.5892
           },
-          "projected_body_height_pct_start": 8.8,
-          "projected_body_height_pct_end": 8.8
+          "projected_body_height_pct_start": 13.1,
+          "projected_body_height_pct_end": 13.1,
+          "healed_pos_3d": [
+            0.24,
+            0,
+            -0.5
+          ]
         },
         {
           "id": "char_xam_dai_ca",
@@ -4772,7 +7097,12 @@
             "screen_center_x": 0.6285
           },
           "projected_body_height_pct_start": 4,
-          "projected_body_height_pct_end": 4
+          "projected_body_height_pct_end": 4,
+          "healed_pos_3d": [
+            0.68,
+            0.5,
+            -2.04
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -4798,16 +7128,105 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_playful",
+          "file": "bgm_playful.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_me_vuong",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh24_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.77,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Trời",
+              "start_sec": 0.095,
+              "end_sec": 0.335
+            },
+            {
+              "word": "ơi",
+              "start_sec": 0.675,
+              "end_sec": 0.947
+            },
+            {
+              "word": "sao",
+              "start_sec": 0.917,
+              "end_sec": 1.178
+            },
+            {
+              "word": "mặt",
+              "start_sec": 1.148,
+              "end_sec": 1.385
+            },
+            {
+              "word": "nó",
+              "start_sec": 1.895,
+              "end_sec": 2.114
+            },
+            {
+              "word": "co",
+              "start_sec": 2.084,
+              "end_sec": 2.477
+            },
+            {
+              "word": "giật",
+              "start_sec": 2.447,
+              "end_sec": 2.626
+            },
+            {
+              "word": "trông",
+              "start_sec": 2.596,
+              "end_sec": 2.855
+            },
+            {
+              "word": "đáng",
+              "start_sec": 3.425,
+              "end_sec": 3.728
+            },
+            {
+              "word": "sợ",
+              "start_sec": 3.698,
+              "end_sec": 4.038
+            },
+            {
+              "word": "thế",
+              "start_sec": 4.008,
+              "end_sec": 4.419
+            },
+            {
+              "word": "kia?!",
+              "start_sec": 4.389,
+              "end_sec": 4.605
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh24_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh24_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh24_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh24_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh24_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh24_trimmed.mp4",
+        "raw_duration_sec": 6.0,
+        "actual_duration_sec": 5.01,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 4.12,
+        "mid_frame_mae": 8.04,
+        "late_frame_mae": 6.99,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 0.37
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START"
@@ -4842,7 +7261,7 @@
         "dust_motes": false
       },
       "duration_sec": 6,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -4871,7 +7290,7 @@
           "dummy_hex": "#FF007F",
           "pos_3d": [
             -0.54,
-            0.0,
+            0,
             -1.42
           ],
           "ensemble_tier": 1,
@@ -4884,23 +7303,28 @@
           "dialogue_en_sub": "Tie his leash firmly to the dining chair leg tonight just to be safe!",
           "prosody_tagged_vi": "Tối nay buộc dây cố định vào chân ghế ăn cho an toàn tuyệt đối!",
           "projected_head_bbox_start": {
-            "x": 31,
+            "x": 25,
             "y": 350,
-            "width": 271,
+            "width": 272,
             "height": 242,
             "visibility_ratio": 1,
-            "screen_center_x": 0.2205
+            "screen_center_x": 0.2137
           },
           "projected_head_bbox_end": {
             "x": 0,
             "y": 350,
-            "width": 282,
+            "width": 283,
             "height": 241,
             "visibility_ratio": 1,
-            "screen_center_x": 0.1377
+            "screen_center_x": 0.131
           },
           "projected_body_height_pct_start": 38.8,
-          "projected_body_height_pct_end": 38.7
+          "projected_body_height_pct_end": 38.7,
+          "healed_pos_3d": [
+            -0.54,
+            0,
+            -1.42
+          ]
         },
         {
           "id": "char_muop_cam",
@@ -4908,7 +7332,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.14,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4921,23 +7345,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "watches anxiously with lips sealed",
           "projected_head_bbox_start": {
-            "x": 208,
-            "y": 860,
-            "width": 67,
-            "height": 57,
+            "x": 206,
+            "y": 829,
+            "width": 82,
+            "height": 70,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3196
+            "screen_center_x": 0.3266
           },
           "projected_head_bbox_end": {
-            "x": 208,
-            "y": 860,
-            "width": 67,
-            "height": 57,
+            "x": 206,
+            "y": 829,
+            "width": 82,
+            "height": 70,
             "visibility_ratio": 1,
-            "screen_center_x": 0.3196
+            "screen_center_x": 0.3266
           },
-          "projected_body_height_pct_start": 10,
-          "projected_body_height_pct_end": 10
+          "projected_body_height_pct_start": 12.3,
+          "projected_body_height_pct_end": 12.3,
+          "healed_pos_3d": [
+            -0.14,
+            0,
+            -0.82
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -4945,7 +7374,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.24,
-            0.0,
+            0,
             -0.82
           ],
           "ensemble_tier": 1,
@@ -4958,23 +7387,28 @@
           "reaction_beat_sec": 0.8,
           "physical_acting_beat": "has his red leash cord tied tightly around the heavy wooden chair leg while muzzled with lips sealed",
           "projected_head_bbox_start": {
-            "x": 380,
-            "y": 823,
-            "width": 77,
-            "height": 73,
+            "x": 372,
+            "y": 783,
+            "width": 95,
+            "height": 89,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5541
+            "screen_center_x": 0.5542
           },
           "projected_head_bbox_end": {
-            "x": 380,
-            "y": 823,
-            "width": 77,
-            "height": 73,
+            "x": 372,
+            "y": 783,
+            "width": 95,
+            "height": 89,
             "visibility_ratio": 1,
-            "screen_center_x": 0.5541
+            "screen_center_x": 0.5542
           },
-          "projected_body_height_pct_start": 12.8,
-          "projected_body_height_pct_end": 12.8
+          "projected_body_height_pct_start": 15.7,
+          "projected_body_height_pct_end": 15.7,
+          "healed_pos_3d": [
+            0.24,
+            0,
+            -0.82
+          ]
         },
         {
           "id": "char_xam_dai_ca",
@@ -5011,7 +7445,12 @@
             "screen_center_x": 0.7507
           },
           "projected_body_height_pct_start": 5.6,
-          "projected_body_height_pct_end": 5.6
+          "projected_body_height_pct_end": 5.6,
+          "healed_pos_3d": [
+            0.68,
+            0.5,
+            -2.04
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -5037,16 +7476,124 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_me_vuong",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh25_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 4.38,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Tối",
+              "start_sec": 0.095,
+              "end_sec": 0.312
+            },
+            {
+              "word": "nay",
+              "start_sec": 0.282,
+              "end_sec": 0.5
+            },
+            {
+              "word": "buộc",
+              "start_sec": 0.47,
+              "end_sec": 0.785
+            },
+            {
+              "word": "dây",
+              "start_sec": 0.905,
+              "end_sec": 1.105
+            },
+            {
+              "word": "cố",
+              "start_sec": 1.195,
+              "end_sec": 1.374
+            },
+            {
+              "word": "định",
+              "start_sec": 1.344,
+              "end_sec": 1.664
+            },
+            {
+              "word": "vào",
+              "start_sec": 1.634,
+              "end_sec": 1.921
+            },
+            {
+              "word": "chân",
+              "start_sec": 1.891,
+              "end_sec": 2.111
+            },
+            {
+              "word": "ghế",
+              "start_sec": 2.081,
+              "end_sec": 2.285
+            },
+            {
+              "word": "ăn",
+              "start_sec": 2.835,
+              "end_sec": 3.067
+            },
+            {
+              "word": "cho",
+              "start_sec": 3.037,
+              "end_sec": 3.293
+            },
+            {
+              "word": "an",
+              "start_sec": 3.263,
+              "end_sec": 3.539
+            },
+            {
+              "word": "toàn",
+              "start_sec": 3.509,
+              "end_sec": 3.803
+            },
+            {
+              "word": "tuyệt",
+              "start_sec": 3.773,
+              "end_sec": 4.041
+            },
+            {
+              "word": "đối!",
+              "start_sec": 4.011,
+              "end_sec": 4.205
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh25_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh25_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh25_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh25_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh25_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh25_trimmed.mp4",
+        "raw_duration_sec": 7.0,
+        "actual_duration_sec": 4.62,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 4.19,
+        "mid_frame_mae": 8.83,
+        "late_frame_mae": 8.56,
+        "max_changed_pct": 0.0,
+        "new_white_green_px": 0,
+        "trim_start_sec": 1.68,
+        "bridge_before_mp4": "renders/ep04_sc02_sh25_bridge_trimmed.mp4",
+        "bridge_raw_duration_sec": 4.0,
+        "bridge_duration_sec": 2.286,
+        "bridge_playback_rate": 1.75
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -5092,7 +7639,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -5121,7 +7668,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5150,7 +7697,12 @@
             "screen_center_x": 0.1486
           },
           "projected_body_height_pct_start": 34.3,
-          "projected_body_height_pct_end": 34.3
+          "projected_body_height_pct_end": 34.3,
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -5158,7 +7710,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5187,7 +7739,12 @@
             "screen_center_x": 0.8633
           },
           "projected_body_height_pct_start": 44.1,
-          "projected_body_height_pct_end": 44.1
+          "projected_body_height_pct_end": 44.1,
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -5209,10 +7766,19 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -5224,7 +7790,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh26_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh26_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh26_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh26_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",
@@ -5269,7 +7839,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -5298,7 +7868,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5327,7 +7897,12 @@
             "screen_center_x": 0.1486
           },
           "projected_body_height_pct_start": 34.3,
-          "projected_body_height_pct_end": 34.3
+          "projected_body_height_pct_end": 34.3,
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -5335,7 +7910,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5366,7 +7941,12 @@
           "projected_body_height_pct_start": 44.1,
           "projected_body_height_pct_end": 44.1,
           "facing_view": "three_quarter",
-          "facing_dir": "right"
+          "facing_dir": "right",
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -5388,16 +7968,145 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.18,
+        "music_bed": {
+          "track_id": "bgm_sneaky",
+          "file": "bgm_sneaky.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_cau_vang",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh27_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 6.36,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Thầy",
+              "start_sec": 0.085,
+              "end_sec": 0.382
+            },
+            {
+              "word": "Xám",
+              "start_sec": 0.352,
+              "end_sec": 0.617
+            },
+            {
+              "word": "dạy",
+              "start_sec": 0.587,
+              "end_sec": 0.867
+            },
+            {
+              "word": "kiểu",
+              "start_sec": 0.837,
+              "end_sec": 1.09
+            },
+            {
+              "word": "gì",
+              "start_sec": 1.06,
+              "end_sec": 1.285
+            },
+            {
+              "word": "mà",
+              "start_sec": 1.525,
+              "end_sec": 1.856
+            },
+            {
+              "word": "từ",
+              "start_sec": 1.826,
+              "end_sec": 2.134
+            },
+            {
+              "word": "tháo",
+              "start_sec": 2.104,
+              "end_sec": 2.359
+            },
+            {
+              "word": "rọ",
+              "start_sec": 2.329,
+              "end_sec": 2.575
+            },
+            {
+              "word": "mõm",
+              "start_sec": 2.545,
+              "end_sec": 2.805
+            },
+            {
+              "word": "thành",
+              "start_sec": 2.925,
+              "end_sec": 3.315
+            },
+            {
+              "word": "bị",
+              "start_sec": 3.395,
+              "end_sec": 3.69
+            },
+            {
+              "word": "xích",
+              "start_sec": 3.66,
+              "end_sec": 3.892
+            },
+            {
+              "word": "luôn",
+              "start_sec": 3.862,
+              "end_sec": 4.216
+            },
+            {
+              "word": "vào",
+              "start_sec": 4.186,
+              "end_sec": 4.368
+            },
+            {
+              "word": "chân",
+              "start_sec": 4.338,
+              "end_sec": 4.586
+            },
+            {
+              "word": "ghế",
+              "start_sec": 4.556,
+              "end_sec": 4.884
+            },
+            {
+              "word": "thế",
+              "start_sec": 4.854,
+              "end_sec": 5.052
+            },
+            {
+              "word": "hả",
+              "start_sec": 5.022,
+              "end_sec": 5.245
+            },
+            {
+              "word": "trời?!",
+              "start_sec": 5.835,
+              "end_sec": 6.165
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh27_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh27_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh27_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh27_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh27_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh27_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 6.6,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.38,
+        "mid_frame_mae": 16.8,
+        "late_frame_mae": 16.33,
+        "max_changed_pct": 9.0,
+        "new_white_green_px": 1,
+        "trim_start_sec": 1.14
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -5435,7 +8144,7 @@
         "dust_motes": false
       },
       "duration_sec": 8,
-      "visual_cut_offset_sec": 0.2,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -5495,7 +8204,12 @@
           "projected_body_height_pct_start": 31.3,
           "projected_body_height_pct_end": 12.2,
           "facing_view": "three_quarter",
-          "facing_dir": "left"
+          "facing_dir": "left",
+          "healed_pos_3d": [
+            0.68,
+            0.5,
+            -2.04
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -5515,16 +8229,140 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 1,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 1.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": {
+          "character_id": "char_xam_dai_ca",
+          "provider_used": "doi-thuong-flow-native-rvc40k-locked",
+          "file": "audio_tts/ep04_sc02_sh28_vocal.mp3",
+          "start_sec": 0.0,
+          "duration_sec": 5.7,
+          "target_lufs": -14.5,
+          "word_timings": [
+            {
+              "word": "Ai",
+              "start_sec": 0.085,
+              "end_sec": 0.291
+            },
+            {
+              "word": "bảo",
+              "start_sec": 0.261,
+              "end_sec": 0.496
+            },
+            {
+              "word": "cái",
+              "start_sec": 0.466,
+              "end_sec": 0.786
+            },
+            {
+              "word": "răng",
+              "start_sec": 0.756,
+              "end_sec": 1.075
+            },
+            {
+              "word": "khểnh",
+              "start_sec": 1.155,
+              "end_sec": 1.464
+            },
+            {
+              "word": "của",
+              "start_sec": 1.434,
+              "end_sec": 1.659
+            },
+            {
+              "word": "mày",
+              "start_sec": 1.629,
+              "end_sec": 1.855
+            },
+            {
+              "word": "móc",
+              "start_sec": 2.265,
+              "end_sec": 2.582
+            },
+            {
+              "word": "ngược",
+              "start_sec": 2.552,
+              "end_sec": 2.745
+            },
+            {
+              "word": "vào",
+              "start_sec": 2.835,
+              "end_sec": 3.112
+            },
+            {
+              "word": "dây",
+              "start_sec": 3.082,
+              "end_sec": 3.344
+            },
+            {
+              "word": "vải",
+              "start_sec": 3.314,
+              "end_sec": 3.655
+            },
+            {
+              "word": "nhìn",
+              "start_sec": 3.625,
+              "end_sec": 3.902
+            },
+            {
+              "word": "như",
+              "start_sec": 3.872,
+              "end_sec": 4.155
+            },
+            {
+              "word": "quái",
+              "start_sec": 4.245,
+              "end_sec": 4.537
+            },
+            {
+              "word": "thú",
+              "start_sec": 4.507,
+              "end_sec": 4.852
+            },
+            {
+              "word": "săn",
+              "start_sec": 4.822,
+              "end_sec": 5.126
+            },
+            {
+              "word": "mồi",
+              "start_sec": 5.096,
+              "end_sec": 5.335
+            },
+            {
+              "word": "chứ.",
+              "start_sec": 5.415,
+              "end_sec": 5.535
+            }
+          ]
+        },
         "sfx_cues": []
       },
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh28_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh28_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh28_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh28_end_guide.png",
+        "raw_video_mp4": "renders/ep04_sc02_sh28_raw.mp4",
+        "color_matched_mp4": "renders/ep04_sc02_sh28_trimmed.mp4",
+        "raw_duration_sec": 8.0,
+        "actual_duration_sec": 5.94,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 14.23,
+        "mid_frame_mae": 19.33,
+        "late_frame_mae": 19.94,
+        "max_changed_pct": 5.44,
+        "new_white_green_px": 5,
+        "trim_start_sec": 0.8
       },
       "video_render_tier": "OMNI_FLASH_DIALOGUE",
       "combo_3d_mode": "A_SCALE_LOCK_START",
@@ -5561,7 +8399,7 @@
         "dust_motes": false
       },
       "duration_sec": 4,
-      "visual_cut_offset_sec": 0,
+      "visual_cut_offset_sec": 0.0,
       "camera_3d": {
         "pos": [
           0,
@@ -5590,7 +8428,7 @@
           "dummy_hex": "#FF6D00",
           "pos_3d": [
             -0.3,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5619,7 +8457,12 @@
             "screen_center_x": 0.1486
           },
           "projected_body_height_pct_start": 34.3,
-          "projected_body_height_pct_end": 34.3
+          "projected_body_height_pct_end": 34.3,
+          "healed_pos_3d": [
+            -0.3,
+            0,
+            -0.63
+          ]
         },
         {
           "id": "char_cau_vang",
@@ -5627,7 +8470,7 @@
           "dummy_hex": "#FFD600",
           "pos_3d": [
             0.02,
-            0.0,
+            0,
             -0.63
           ],
           "ensemble_tier": 1,
@@ -5656,7 +8499,12 @@
             "screen_center_x": 0.8633
           },
           "projected_body_height_pct_start": 44.1,
-          "projected_body_height_pct_end": 44.1
+          "projected_body_height_pct_end": 44.1,
+          "healed_pos_3d": [
+            0.02,
+            0,
+            -0.63
+          ]
         }
       ],
       "active_prop_ids": [],
@@ -5678,10 +8526,19 @@
       },
       "audio_direction": {
         "veo_original_audio": "mute",
-        "room_ambience_file": "amb_hallway_hum.wav",
-        "room_ambience_gain_db": -34,
-        "pre_impact_silence_sec": 0,
-        "j_cut_lead_sec": 0,
+        "room_ambience_file": "amb_apartment_morning.wav",
+        "room_ambience_gain_db": -34.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bgm_tension",
+          "file": "bgm_tension.wav",
+          "base_gain_db": -19.5,
+          "speech_duck_db": -23.0,
+          "hard_stop_at_sec": null,
+          "resume_at_sec": null
+        },
+        "dialogue_tts": null,
         "sfx_cues": [
           {
             "file": "sfx_double_blink_woodblock.wav",
@@ -5693,7 +8550,11 @@
       "artifacts": {
         "keyframe_start_png": "renders/ep04_sc02_sh29_start.png",
         "guide_start_png": "guides_3d/ep04_sc02_sh29_start_guide.png",
-        "guide_end_png": "guides_3d/ep04_sc02_sh29_end_guide.png"
+        "guide_end_png": "guides_3d/ep04_sc02_sh29_end_guide.png",
+        "actual_duration_sec": 2.4,
+        "trim_end_sec": 0.0,
+        "start_frame_mae": 0.0,
+        "color_matched_mp4": null
       },
       "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
       "motion_still_preset": "deadpan_freeze_zoom",

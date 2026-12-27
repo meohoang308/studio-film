@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep12_thu_thach_gia_vo_di_vang_cua_me",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 19.04,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP12_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 30650644,
+      "sha256": "2fc90392ece706ba"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "bytes": 23435347,
+      "sha256": "b6e27d58238557cf",
+      "post_file": "EP12_FB_REELS_9x16_1080p.mp4"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\EP12_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\EP12_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\EP12_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\ep12_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\THUMBNAIL_EP12_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep12_thu_thach_gia_vo_di_vang_cua_me\\dist\\video_qc_strip_ep12.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\02_BAI_DANG_FB_REELS_EP12.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep12\\02_BAI_DANG_FB_REELS_EP12.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep12_thu_thach_gia_vo_di_vang_cua_me\\dist\\video_qc_strip_ep12.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep12_thu_thach_gia_vo_di_vang_cua_me\\dist\\safezone_qc_ep12.png"
   }
 }

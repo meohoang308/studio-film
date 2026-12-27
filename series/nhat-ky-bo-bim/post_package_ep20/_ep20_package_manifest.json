@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep20_thuc_don_an_dam_bo_nau_vs_me_nau",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 19.04,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP20_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 33770958,
+      "sha256": "77b92811746da282"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "bytes": 26730152,
+      "sha256": "beefb021e6f30b61",
+      "post_file": "EP20_FB_REELS_9x16_1080p.mp4"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\EP20_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\EP20_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\EP20_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\ep20_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\THUMBNAIL_EP20_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep20_thuc_don_an_dam_bo_nau_vs_me_nau\\dist\\video_qc_strip_ep20.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\02_BAI_DANG_FB_REELS_EP20.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep20\\02_BAI_DANG_FB_REELS_EP20.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep20_thuc_don_an_dam_bo_nau_vs_me_nau\\dist\\video_qc_strip_ep20.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep20_thuc_don_an_dam_bo_nau_vs_me_nau\\dist\\safezone_qc_ep20.png"
   }
 }

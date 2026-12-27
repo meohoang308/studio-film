@@ -41,4 +41,5 @@ When a newly generated Pro-account video/image is cleaned:
    - Composites the isolated BGRA silhouette (`alpha=0` everywhere outside the watermark) in `yuv444p` (`yuva444p`) before encoding `yuv420p bt709` (`-crf 13 -preset fast -c:a copy`), preserving raw Google Veo color (`outside_MAE ~ 0.23/255`).
 
 ## 3. Gate 3 Multi-Frame Enforcement (`scripts/verify_perceptual_and_master_qc.py`)
-- Gate 3 (`--mode video-final`) verifies final `renders/*_raw.mp4` clips via multi-frame 16-sample `video_has_pro_watermark()` (covering full stars, mid-clip D4 hollow rings, and Zone-2 badges), confirming newly cleaned Pro videos pass with `0` remaining logos.
+- Gate 3 (`--mode video-final`) verifies final `renders/*_raw.mp4` clips via multi-frame 16-sample `video_has_pro_watermark()` (covering full stars, mid-clip D4 hollow rings, **1D vertical-stripe-cancelled Zone-1 detection** `corr >= 0.58, raw_gain >= 0.16, |dx|,|dy| <= 9.0` for stars over high-contrast striped garments like `@BoCoi`'s shorts, and Zone-2 badges), confirming newly cleaned Pro videos pass with `0` remaining logos.
+- Legacy `detect_sparkle_watermark()` fallback in `scripts/verify_perceptual_and_master_qc.py` runs `detect_pro_star_in_frame()` across `("mp4", "png", "upscale")` unconditionally and suppresses bright-stripe corner false positives whenever `not star_hit and max_star_corr < 0.25`.

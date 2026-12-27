@@ -141,7 +141,7 @@ CHAR_CLEAN_LABELS: Dict[str, str] = {
         "single question-mark hair curl, and matte-yellow duckling onesie"
     ),
     "BO_COI": (
-        "the tall slender C-curved matchstick dad stop-motion puppet sculpted in dry matte plasticine clay matching Xam Dai Ca with visible thumbprints and uneven sculpted facets across matte pale-clay skin and matte clothing, "
+        "the tall slim upright straight-backed dad stop-motion puppet (straight vertical neck and level shoulders, strictly NO hunched neck or stooped back) sculpted in dry matte plasticine clay matching Xam Dai Ca with visible thumbprints and uneven sculpted facets across matte pale-clay skin and matte clothing, "
         "small oval head, oversized round matte-black glasses, and clean matte sky-blue duck T-shirt"
     ),
     "ME_VUONG": (
@@ -169,7 +169,7 @@ CLAY_VIDEO_CHAR_LABELS: Dict[str, str] = {
     "XAM_DAI_CA": "cube-bodied blue-grey matte plasticine clay cat puppet with round black sunglasses pushed up on forehead",
     "CAU_VANG": "bipedal golden-yellow matte plasticine clay puppy STANDING UPRIGHT ON TWO SHORT HIND LEGS, square head, short snout, snaggletooth, red vest",
     "CUC_BOT": "tiny matte plasticine clay baby puppet with single hair curl and matte-yellow duckling onesie",
-    "BO_COI": "tall skinny stooped matte plasticine clay dad puppet with round black glasses, sky-blue duck tee, striped shorts",
+    "BO_COI": "tall slim upright straight-backed matte plasticine clay dad puppet (straight vertical neck and level shoulders, strictly NO hunched or stooped back) with round black glasses, sky-blue duck tee, striped shorts",
     "ME_VUONG": "slender A-line matte plasticine clay mom puppet with high black bun, diagonal pink comb, pastel-pink apron",
     "BA_TRON": "plump matte plasticine clay grandmother puppet with black hair coil, lip mole, lavender shirt, brown bag",
     "GA_NHON": "broad-shouldered pointy-chinned matte plasticine clay neighbor puppet with spiky hair and purple pajamas",
@@ -362,7 +362,7 @@ def build_scale_cage(
         return (
             "AUTO SCALE-CAGE [TIGHT OVERHEAD-ANGLED MACRO FLOOR INSERT — ZERO WIDE ROOM]: "
             "tight 85mm macro close-up zoomed directly down onto jagged pale-green broken celadon ceramic vase shards "
-            "and scattered green-blue 500,000 VND polymer banknotes resting on the fluffy cream sheepskin rug edge "
+            "and scattered green-blue 500,000 VND polymer banknotes resting on the clean bare smooth warm honey-oak hardwood floor planks running straight front-to-back (STRICTLY ZERO white sheepskin rug or floor mat!) "
             "and smooth warm honey-oak hardwood floor planks (STRICTLY tight macro close-up — ZERO wide room walls, "
             "ZERO ceiling, ZERO full sofa view, ZERO intact vase, ZERO characters!)."
         )
@@ -395,7 +395,7 @@ def build_scale_cage(
             "and upright @CauVang's tall pointed ear rises clearly ABOVE the wooden dining chair seat reaching ~80% up right near the underside apron of the 75cm oak dining table "
             "(STRICTLY NEVER shrink the pets tiny below the chair legs and NEVER draw a giant towering bar-table or giant chair; ZERO humans, ZERO yellow baby highchair, and ZERO silver refrigerator in frame!)"
             if set_id == "SET_KITCHEN"
-            else "the fluffy cream sheepskin rug and smooth warm honey-oak hardwood floor planks in front of the lower fabric edge of the beige sofa "
+            else "the clean bare smooth warm honey-oak hardwood floor planks running straight front-to-back (STRICTLY ZERO white sheepskin rug or floor mat!) in front of the lower fabric edge of the beige sofa "
             "(STRICTLY ZERO standing humans, ZERO oak TV console top, and ZERO ceiling visible in frame!)"
         )
         return (
@@ -868,8 +868,8 @@ def compile_shot_prompts(
     )
     if set_id == "SET_LIVING" and not subgroup_cam_mode and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and (not "XAM_DAI_CA" in present_codes or has_tier3_bg):
         scale_cage += (
-            " UNIFIED LIVING-ROOM RUG LOCK: floor pets interact grounded on the single canonical oval fluffy cream-white sheepskin rug "
-            f"beside the round wooden stool on continuous warm honey-oak planks ({tv_vase_note})."
+            " UNIFIED BARE HONEY-OAK FLOOR LOCK: clean bare warm honey-oak hardwood floor planks running straight front-to-back matching @REF_SET_LIVING_V2 (STRICTLY ZERO white sheepskin rug or floor mat; beige sofa strictly parallel to LEFT wall facing RIGHT; oak TV cabinet flush at back-right between balcony glass door and terracotta breeze-block divider; "
+            f"{tv_vase_note})."
         )
 
     has_human_present = any(c in HUMAN_CODES for c in present_codes)

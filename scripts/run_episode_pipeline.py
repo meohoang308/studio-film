@@ -94,9 +94,9 @@ def main() -> None:
     )
     parser.add_argument(
         "--grid-mode",
-        default="auto",
+        default="solo",
         choices=["auto", "hybrid", "solo"],
-        help="Phase 1 image batching mode (default 'auto' -> config hybrid-2x2 + solo 2K exceptions)",
+        help="Phase 1 image batching mode (default 'solo' -> 100% standalone 2K image per shot, no 2x2 grids)",
     )
     parser.add_argument("--tts-provider", default=None, choices=["gemini-tts", "elevenlabs", "edge-tts"])
     parser.add_argument("--workers", type=int, default=None, help="Override Flow Pro worker count (1..8; default auto Pro pool count for Pro, 1 for Ultra)")

@@ -1,0 +1,1996 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duyệt Ảnh Phase 1 — Đại Chiến Chung Cư (Tập 5A + 5B + 6A + 6B)</title>
+  <style>
+    :root {
+      --bg: #0f1117; --panel: #171a24; --card: #1d2130; --border: #2c3245;
+      --text: #eef1f7; --muted: #98a2b8; --gold: #fbbf24; --green: #34d399;
+      --blue: #38bdf8; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(15, 17, 23, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 22px;
+    }
+    .title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { margin: 0; font-size: 20px; color: var(--gold); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 13px;
+    }
+    .tab-btn.active, .tab-btn:hover { background: #26304a; border-color: var(--blue); color: #fff; }
+    .summary-bar {
+      margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--panel);
+      border: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px;
+    }
+    main { padding: 18px 22px 60px; max-width: 1920px; margin: 0 auto; }
+    .ep-section { margin-bottom: 38px; }
+    .ep-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 14px;
+    }
+    .ep-header h2 { margin: 0 0 4px; font-size: 17px; color: #fff; }
+    .ep-id { font-size: 12px; color: var(--muted); font-weight: 400; }
+    .ep-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+    .ep-stats b { color: var(--text); }
+    .ep-links { display: flex; gap: 10px; }
+    .ep-links a {
+      color: var(--blue); text-decoration: none; font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.08);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .img-wrap { position: relative; background: #0b0d12; aspect-ratio: 9 / 16; overflow: hidden; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot-num {
+      position: absolute; top: 8px; left: 8px; background: rgba(0, 0, 0, 0.72); color: var(--gold);
+      font-weight: 700; font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(251,191,36,0.4);
+    }
+    .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .sid { font-weight: 700; color: #f8fafc; font-size: 12px; word-break: break-all; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+    .badge-talk { background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+    .badge-silent { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .badge-zero { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .badge-360 { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .badge-720 { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .badge-bridge { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+    .submeta { color: var(--muted); font-size: 11px; }
+    .dialogue { color: #e2e8f0; font-size: 12px; background: rgba(0,0,0,0.22); padding: 6px 8px; border-radius: 7px; }
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88);
+      align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-height: 88vh; max-width: 92vw; border-radius: 10px; border: 1px solid var(--border); }
+    #lightbox-caption { color: #fff; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title-row">
+      <h1>🖼 Duyệt Ảnh Phase 1 — Đại Chiến Chung Cư (Tập 5A + 5B + 6A + 6B · 100 Cảnh · Ultra 735)</h1>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterEp('all', this)">Tất cả (100 cảnh)</button>
+        <button class="tab-btn" onclick="filterEp('ep05a', this)">Tập 5A (25)</button>
+        <button class="tab-btn" onclick="filterEp('ep05b', this)">Tập 5B (24)</button>
+        <button class="tab-btn" onclick="filterEp('ep06a', this)">Tập 6A (27)</button>
+        <button class="tab-btn" onclick="filterEp('ep06b', this)">Tập 6B (24)</button>
+      </div>
+    </div>
+    <div class="summary-bar">
+      <span>✅ <b>Ảnh gốc Ultra 735 (0 watermark · 0 video đã gen)</b></span>
+      <span>🧊 <b>28</b> Motion-Still (0 cr)</span>
+      <span>🎬 <b>82</b> Flow Video chờ chốt</span>
+      <span>🎯 <b>Dự toán Smart Auto 720p cảnh đông (4 tập): 864 cr</b> (dự phòng ~994 cr · chế độ 360p: 554 cr)</span>
+    </div>
+  </header>
+  <main>
+            <section class="ep-section" id="sec-ep05a" data-ep="ep05a">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 5A: Phiên Tòa Dịch Nhầm Đu Đủ <span class="ep-id">(ep05a_phien_toa_dich_nham_du_du)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>25/25</b> ảnh Phase 1 (Ultra 735 · 0 watermark)</span>
+                    <span>🧊 <b>6</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>23</b> Flow Video</span>
+                    <span>🎯 Smart Auto 720p cảnh đông: <b>280 cr</b> (360p: 154 cr)</span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep05a_phien_toa_dich_nham_du_du/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep05a_phien_toa_dich_nham_du_du/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh01_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh01_start.png', 'Tập 5A #01 · ep05_sc01_sh01')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh01_start.png" loading="lazy" alt="ep05_sc01_sh01" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh01</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (4s · ~12cr)</span></div>
+                    <div class="submeta">4s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh02_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh02_start.png', 'Tập 5A #02 · ep05_sc01_sh02')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh02_start.png" loading="lazy" alt="ep05_sc01_sh02" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh02</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Dây camera phòng khách tuột ngay ổ điện cạnh chỗ Vàng nằm! Rõ ràng nó tức vụ rọ mõm!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh03_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh03_start.png', 'Tập 5A #03 · ep05_sc01_sh03')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh03_start.png" loading="lazy" alt="ep05_sc01_sh03" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh03</span>
+                      <span class="badge badge-talk">@BaTron</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Cửa chính khóa vân tay không vết cạy... hai cây vàng dưỡng già của mẹ bốc hơi thật rồi Còi ơi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh04_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh04_start.png', 'Tập 5A #04 · ep05_sc01_sh04')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh04_start.png" loading="lazy" alt="ep05_sc01_sh04" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh04</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">6s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Từ từ để anh mở phiên tòa tâm lý phân xử ngay!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh05_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh05_start.png', 'Tập 5A #05 · ep05_sc01_sh05')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh05_start.png" loading="lazy" alt="ep05_sc01_sh05" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh05</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (7s · ~21cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">4s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Anh hiểu tiếng chó quê lắm, để anh trực tiếp hỏi cung thằng Vàng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh06_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh06_start.png', 'Tập 5A #06 · ep05_sc01_sh06')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh06_start.png" loading="lazy" alt="ep05_sc01_sh06" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh06</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @BaTron, @MeVuong, @CauVang, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh07_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh07_start.png', 'Tập 5A #07 · ep05_sc01_sh07')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc01_sh07_start.png" loading="lazy" alt="ep05_sc01_sh07" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc01_sh07</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @XamDaiCa</div>
+                    <div class="dialogue">Giao mạng cho ông thám tử đầu trứng gà này dịch tiếng chó thì xác định đi tàu suốt Vàng.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh08_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh08_start.png', 'Tập 5A #08 · ep05_sc02_sh08')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh08_start.png" loading="lazy" alt="ep05_sc02_sh08" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh08</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh09_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh09_start.png', 'Tập 5A #09 · ep05_sc02_sh09')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh09_start.png" loading="lazy" alt="ep05_sc02_sh09" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh09</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">4s • set_living_day • @CauVang, @BoCoi</div>
+                    <div class="dialogue">Nào Vàng nhìn thẳng mắt anh trả lời thật lòng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh10_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh10_start.png', 'Tập 5A #10 · ep05_sc02_sh10')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh10_start.png" loading="lazy" alt="ep05_sc02_sh10" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh10</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_living_day • @CauVang, @BoCoi</div>
+                    <div class="dialogue">Đêm qua đứa nào lấy vàng của Bà Nội, mày diễn tả dáng nó xem!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh11_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh11_start.png', 'Tập 5A #11 · ep05_sc02_sh11')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh11_start.png" loading="lazy" alt="ep05_sc02_sh11" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh11</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @BoCoi</div>
+                    <div class="dialogue">Gâu! Là thằng cha vai bè chân que tăm bụng lép kẹp ở phòng sát vách lẻn vào đấy ạ!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh12_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh12_start.png', 'Tập 5A #12 · ep05_sc02_sh12')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh12_start.png" loading="lazy" alt="ep05_sc02_sh12" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh12</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @BoCoi</div>
+                    <div class="dialogue">Á à anh đọc vị ra rồi! Nó khua tay lên đầu vỗ bẹp bụng kìa cả nhà thấy không?!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh13_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh13_start.png', 'Tập 5A #13 · ep05_sc02_sh13')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh13_start.png" loading="lazy" alt="ep05_sc02_sh13" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh13</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @CauVang, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh14_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh14_start.png', 'Tập 5A #14 · ep05_sc02_sh14')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh14_start.png" loading="lazy" alt="ep05_sc02_sh14" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh14</span>
+                      <span class="badge badge-talk">@BaTron</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">6s • set_living_day • @BaTron, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Nó bảo có thằng trộm bụng lép vào nhà hả con trai?</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh15_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh15_start.png', 'Tập 5A #15 · ep05_sc02_sh15')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh15_start.png" loading="lazy" alt="ep05_sc02_sh15" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh15</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @BaTron, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Không phải! Nó thú nhận vừa nuốt chửng cả cái lắc hai cây vào ruột nên đang quặn bụng đấy!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh16_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh16_start.png', 'Tập 5A #16 · ep05_sc02_sh16')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh16_start.png" loading="lazy" alt="ep05_sc02_sh16" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh16</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_living_day • @BaTron, @CauVang, @BoCoi</div>
+                    <div class="dialogue">Hả?! Dịch kiểu gì lệch 180 độ thế ông chủ?! Cái lắc to bằng cổ tay sao nuốt!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh17_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh17_start.png', 'Tập 5A #17 · ep05_sc02_sh17')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh17_start.png" loading="lazy" alt="ep05_sc02_sh17" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh17</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">4s • set_living_day • @CauVang, @BoCoi, @BaTron, @MeVuong</div>
+                    <div class="dialogue">Thế thì nguy quá! Anh Còi mau giữ chặt chân nó lại!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh18_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh18_start.png', 'Tập 5A #18 · ep05_sc02_sh18')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh18_start.png" loading="lazy" alt="ep05_sc02_sh18" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh18</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @CauVang, @BoCoi, @BaTron, @MeVuong</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh19_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh19_start.png', 'Tập 5A #19 · ep05_sc02_sh19')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh19_start.png" loading="lazy" alt="ep05_sc02_sh19" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh19</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @BoCoi, @BaTron, @MeVuong</div>
+                    <div class="dialogue">Cho nó ăn hết đĩa đu đủ chín một cân này để xổ vàng ra ngay!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh20_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh20_start.png', 'Tập 5A #20 · ep05_sc02_sh20')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh20_start.png" loading="lazy" alt="ep05_sc02_sh20" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh20</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @BoCoi, @BaTron, @MeVuong</div>
+                    <div class="dialogue">Ực... Cứu cháu với! Oan chưa rửa được bắt ăn nguyên cân đu đủ muốn bục cả khuy áo len!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh21_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh21_start.png', 'Tập 5A #21 · ep05_sc02_sh21')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh21_start.png" loading="lazy" alt="ep05_sc02_sh21" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh21</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @MuopCam, @CauVang, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh22_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh22_start.png', 'Tập 5A #22 · ep05_sc02_sh22')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh22_start.png" loading="lazy" alt="ep05_sc02_sh22" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh22</span>
+                      <span class="badge badge-talk">@BaTron</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @BoCoi, @BaTron, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">Đợi hai tiếng nó vệ sinh ba bận toàn hạt đu đủ chứ có thấy vảy vàng nào đâu Còi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh23_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh23_start.png', 'Tập 5A #23 · ep05_sc02_sh23')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh23_start.png" loading="lazy" alt="ep05_sc02_sh23" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh23</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @XamDaiCa</div>
+                    <div class="dialogue">Thám tử rởm phá án khét thật. Kho báu chẳng ra mà bụng cún quê sắp nổ rồi.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh24_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh24_start.png', 'Tập 5A #24 · ep05_sc02_sh24')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh24_start.png" loading="lazy" alt="ep05_sc02_sh24" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh24</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_day • @BaTron, @CauVang, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh25_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh25_start.png', 'Tập 5A #25 · ep05_sc02_sh25')">
+                      <img src="episodes/ep05a_phien_toa_dich_nham_du_du/renders/ep05_sc02_sh25_start.png" loading="lazy" alt="ep05_sc02_sh25" />
+                    </a>
+                    <span class="shot-num">#25</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc02_sh25</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_day • @CauVang, @MuopCam</div>
+                    <div class="dialogue">Nhìn cái bụng nó căng tròn ngang ngửa bụng thái tử của em luôn rồi anh Xám ơi...</div>
+                  </div>
+                </div>
+                </div>
+            </section>
+            
+            <section class="ep-section" id="sec-ep05b" data-ep="ep05b">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 5B: Bản Án Vé Xe 6h Sáng <span class="ep-id">(ep05b_ban_an_ve_xe_6h_sang)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>24/24</b> ảnh Phase 1 (Ultra 735 · 0 watermark)</span>
+                    <span>🧊 <b>7</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>21</b> Flow Video</span>
+                    <span>🎯 Smart Auto 720p cảnh đông: <b>185 cr</b> (360p: 137 cr)</span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh26_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh26_start.png', 'Tập 5B #01 · ep05_sc03_sh26')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh26_start.png" loading="lazy" alt="ep05_sc03_sh26" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh26</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_night • @MeVuong</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_start.png', 'Tập 5B #02 · ep05_sc03_sh27')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_start.png" loading="lazy" alt="ep05_sc03_sh27" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh27</span>
+                      <span class="badge badge-talk">@MeVuong</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_night • @MeVuong, @BoCoi</div>
+                    <div class="dialogue">Lão Nhọn vừa báo ban quản lý chuyện chó sủa hành lang rồi, em áp lực căng thẳng mất sữa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_rx1_start.png', 'Tập 5B #03 · ep05_sc03_sh27_rx1')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh27_rx1_start.png" loading="lazy" alt="ep05_sc03_sh27_rx1" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh27_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_night • @MeVuong, @BoCoi</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh28_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh28_start.png', 'Tập 5B #04 · ep05_sc03_sh28')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh28_start.png" loading="lazy" alt="ep05_sc03_sh28" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh28</span>
+                      <span class="badge badge-talk">@BoCoi</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_night • @MeVuong, @BoCoi</div>
+                    <div class="dialogue">Anh biết mày oan Vàng ạ... Nhưng sáu giờ sáng mai anh tạm gửi xe khách mày về quê.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh29_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh29_start.png', 'Tập 5B #05 · ep05_sc03_sh29')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh29_start.png" loading="lazy" alt="ep05_sc03_sh29" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh29</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_living_night • @MeVuong, @BoCoi, @CauVang</div>
+                    <div class="dialogue">Mang tiếng ăn cắp vàng của Bà Nội mà phải khăn gói về quê...</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh30_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh30_start.png', 'Tập 5B #06 · ep05_sc03_sh30')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh30_start.png" loading="lazy" alt="ep05_sc03_sh30" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh30</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">4s • set_living_night • @MeVuong, @BoCoi, @CauVang</div>
+                    <div class="dialogue">...thì cháu còn mặt mũi nào nhìn họ hàng chó cả xóm nữa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh31_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh31_start.png', 'Tập 5B #07 · ep05_sc03_sh31')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh31_start.png" loading="lazy" alt="ep05_sc03_sh31" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh31</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_living_night • @MeVuong, @BoCoi, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh32_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh32_start.png', 'Tập 5B #08 · ep05_sc03_sh32')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc03_sh32_start.png" loading="lazy" alt="ep05_sc03_sh32" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc03_sh32</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_living_night • @XamDaiCa</div>
+                    <div class="dialogue">Đứng dậy đi Vàng! Không tìm ra thủ phạm trước sáu giờ sáng là nhục cả lũ!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh33_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh33_start.png', 'Tập 5B #09 · ep05_sc04_sh33')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh33_start.png" loading="lazy" alt="ep05_sc04_sh33" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh33</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_start.png', 'Tập 5B #10 · ep05_sc04_sh34')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_start.png" loading="lazy" alt="ep05_sc04_sh34" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh34</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Lão Nhọn quẹt thẻ thang hàng rồi lẻn qua lối nối ban công đấy!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_ins1_start.png', 'Tập 5B #11 · ep05_sc04_sh34_ins1')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh34_ins1_start.png" loading="lazy" alt="ep05_sc04_sh34_ins1" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh34_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh35_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh35_start.png', 'Tập 5B #12 · ep05_sc04_sh35')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh35_start.png" loading="lazy" alt="ep05_sc04_sh35" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh35</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">4s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Nhìn sợi tóc nhọn cứng như gai kẹt ngay rãnh cửa này!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh36_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh36_start.png', 'Tập 5B #13 · ep05_sc04_sh36')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh36_start.png" loading="lazy" alt="ep05_sc04_sh36" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh36</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Đúng mùi sáp tóc hắc hôm qua rơi ốc vít rồi đại ca ơi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh37_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh37_start.png', 'Tập 5B #14 · ep05_sc04_sh37')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh37_start.png" loading="lazy" alt="ep05_sc04_sh37" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh37</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">4s • set_balcony_night • @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Mở chốt lồng ngay cho em sang tận nơi đòi nợ nào!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh38_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh38_start.png', 'Tập 5B #15 · ep05_sc04_sh38')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh38_start.png" loading="lazy" alt="ep05_sc04_sh38" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh38</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh39_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh39_start.png', 'Tập 5B #16 · ep05_sc04_sh39')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh39_start.png" loading="lazy" alt="ep05_sc04_sh39" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh39</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">6s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Để tao gạt chốt sắt lồng cho mày ra ngay đây.</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh40_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh40_start.png', 'Tập 5B #17 · ep05_sc04_sh40')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh40_start.png" loading="lazy" alt="ep05_sc04_sh40" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh40</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">4s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Nhớ sang lấy lại vàng thôi chứ đừng đớp mông lão nghe chưa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh41_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh41_start.png', 'Tập 5B #18 · ep05_sc04_sh41')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh41_start.png" loading="lazy" alt="ep05_sc04_sh41" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh41</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_balcony_night • @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">Em thề lấy nguyên hộp nhung mang về tận gối cho Bà Nội khỏi tốn tiền vé xe đò!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh42_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh42_start.png', 'Tập 5B #19 · ep05_sc04_sh42')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh42_start.png" loading="lazy" alt="ep05_sc04_sh42" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh42</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @CauVang, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">Cho em theo lập công chuộc tội với! Mất thằng Vàng lấy ai cãi nhau với em mỗi sáng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh43_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh43_start.png', 'Tập 5B #20 · ep05_sc04_sh43')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh43_start.png" loading="lazy" alt="ep05_sc04_sh43" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh43</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @CauVang, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh44_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh44_start.png', 'Tập 5B #21 · ep05_sc04_sh44')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh44_start.png" loading="lazy" alt="ep05_sc04_sh44" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh44</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @CauVang, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">Ái chà nay bác bí ngô biết thương em cơ đấy! Thế lát qua khe hẹp bác đừng run chân!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh45_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh45_start.png', 'Tập 5B #22 · ep05_sc04_sh45')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh45_start.png" loading="lazy" alt="ep05_sc04_sh45" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh45</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_balcony_night • @CauVang, @MuopCam, @XamDaiCa</div>
+                    <div class="dialogue">Chân tao tuy ngắn hai phân nhưng độ lì có thừa! Đi thì đi sợ gì lão cằm khoan!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh46_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh46_start.png', 'Tập 5B #23 · ep05_sc04_sh46')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh46_start.png" loading="lazy" alt="ep05_sc04_sh46" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh46</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Chỉ còn bốn tiếng trước giờ xe chạy. Đêm nay ba anh em đột kích hang ổ sầu riêng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep05b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh47_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh47_start.png', 'Tập 5B #24 · ep05_sc04_sh47')">
+                      <img src="episodes/ep05b_ban_an_ve_xe_6h_sang/renders/ep05_sc04_sh47_start.png" loading="lazy" alt="ep05_sc04_sh47" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep05_sc04_sh47</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (4s · ~4cr)</span></div>
+                    <div class="submeta">4s • set_balcony_night • @CauVang, @MuopCam, @BoCoi, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                </div>
+            </section>
+            
+            <section class="ep-section" id="sec-ep06a" data-ep="ep06a">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 6A: Loa Bluetooth Vong Đòi Nợ <span class="ep-id">(ep06a_loa_bluetooth_vong_doi_no)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>27/27</b> ảnh Phase 1 (Ultra 735 · 0 watermark)</span>
+                    <span>🧊 <b>7</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>22</b> Flow Video</span>
+                    <span>🎯 Smart Auto 720p cảnh đông: <b>256 cr</b> (360p: 150 cr)</span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh01_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh01_start.png', 'Tập 6A #01 · ep06_sc01_sh01')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh01_start.png" loading="lazy" alt="ep06_sc01_sh01" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh01</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (4s · ~12cr)</span></div>
+                    <div class="submeta">4s • set_balcony_night • @MuopCam, @CauVang, @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_start.png', 'Tập 6A #02 · ep06_sc01_sh02')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_start.png" loading="lazy" alt="ep06_sc01_sh02" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh02</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">6s • set_balcony_night • @MuopCam, @CauVang, @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Ối giời ơi nhìn xuống tận tầng một hoa hết cả mắt!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_rx1_start.png', 'Tập 6A #03 · ep06_sc01_sh02_rx1')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh02_rx1_start.png" loading="lazy" alt="ep06_sc01_sh02_rx1" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh02_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh03_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh03_start.png', 'Tập 6A #04 · ep06_sc01_sh03')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh03_start.png" loading="lazy" alt="ep06_sc01_sh03" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh03</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_balcony_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Trượt chân rớt xuống là em thành mứt bí dẹp lép mất anh Xám ơi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh04_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh04_start.png', 'Tập 6A #05 · ep06_sc01_sh04')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh04_start.png" loading="lazy" alt="ep06_sc01_sh04" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh04</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">8s • set_balcony_night • @MuopCam, @CauVang, @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Nãy bác vừa vỗ ngực bảo độ lì có thừa! Chưa bước qua gờ gạch đã run bần bật thế!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh05_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh05_start.png', 'Tập 6A #06 · ep06_sc01_sh05')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh05_start.png" loading="lazy" alt="ep06_sc01_sh05" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh05</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Khoan trèo vội! Nhìn trong phòng lão Nhọn qua tấm rèm kính kìa, lão đang thức chong đèn livestream đấy!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh06_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh06_start.png', 'Tập 6A #07 · ep06_sc01_sh06')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh06_start.png" loading="lazy" alt="ep06_sc01_sh06" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh06</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh07_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh07_start.png', 'Tập 6A #08 · ep06_sc01_sh07')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh07_start.png" loading="lazy" alt="ep06_sc01_sh07" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh07</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_balcony_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Á à nó đang ngồi chễm chệ ngay bàn trà canh chiếc lắc vàng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh08_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh08_start.png', 'Tập 6A #09 · ep06_sc01_sh08')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh08_start.png" loading="lazy" alt="ep06_sc01_sh08" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh08</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (7s · ~21cr)</span><span class='badge badge-bridge'>+ VEO BRIDGE</span></div>
+                    <div class="submeta">4s • set_balcony_night • @MuopCam, @CauVang, @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Thế thì hai đứa em lẻn vào lấy kiểu gì hả đại ca?</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh09_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh09_start.png', 'Tập 6A #10 · ep06_sc01_sh09')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh09_start.png" loading="lazy" alt="ep06_sc01_sh09" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh09</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">4s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">Trời độ chúng mày rồi! Loa Bluetooth Bố Còi để quên bên chậu cây...</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh10_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh10_start.png', 'Tập 6A #11 · ep06_sc01_sh10')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh10_start.png" loading="lazy" alt="ep06_sc01_sh10" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh10</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @XamDaiCa</div>
+                    <div class="dialogue">...vẫn đang bắt sóng ngon ơ với chiếc máy cũ ở đây này!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh11_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh11_start.png', 'Tập 6A #12 · ep06_sc01_sh11')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh11_start.png" loading="lazy" alt="ep06_sc01_sh11" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh11</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_balcony_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh12_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh12_start.png', 'Tập 6A #13 · ep06_sc01_sh12')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc01_sh12_start.png" loading="lazy" alt="ep06_sc01_sh12" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc01_sh12</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_balcony_night • @MuopCam, @CauVang, @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Hiểu ý quân sư! Bật mic điện thoại giả ma dọa cho lão chạy vắt giò lên cổ khỏi phòng!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh13_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh13_start.png', 'Tập 6A #14 · ep06_sc02_sh13')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh13_start.png" loading="lazy" alt="ep06_sc02_sh13" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh13</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh14_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh14_start.png', 'Tập 6A #15 · ep06_sc02_sh14')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh14_start.png" loading="lazy" alt="ep06_sc02_sh14" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh14</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Chào năm trăm anh em trên sóng đêm khuya nhé!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh15_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh15_start.png', 'Tập 6A #16 · ep06_sc02_sh15')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh15_start.png" loading="lazy" alt="ep06_sc02_sh15" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh15</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Chiêm ngưỡng lắc rồng hai cây vàng ròng đại gia mới tậu chiều nay!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh16_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh16_start.png', 'Tập 6A #17 · ep06_sc02_sh16')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh16_start.png" loading="lazy" alt="ep06_sc02_sh16" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh16</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Sống ở đời phải tâm đức sạch trong thì lộc lá tự khắc rơi đầy nhà nghe chưa các em!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh17_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh17_start.png', 'Tập 6A #18 · ep06_sc02_sh17')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh17_start.png" loading="lazy" alt="ep06_sc02_sh17" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh17</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang</div>
+                    <div class="dialogue">Nghe nó giảng đạo đức cháu sôi máu! Đưa mic điện thoại đây cháu gào trước cho nó rụng tim!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh18_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh18_start.png', 'Tập 6A #19 · ep06_sc02_sh18')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh18_start.png" loading="lazy" alt="ep06_sc02_sh18" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh18</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh19_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh19_start.png', 'Tập 6A #20 · ep06_sc02_sh19')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh19_start.png" loading="lazy" alt="ep06_sc02_sh19" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh19</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @XamDaiCa</div>
+                    <div class="dialogue">Nhớ bóp mũi ngân dài giọng âm binh đòi nợ vào, một hai ba bắt đầu!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh20_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh20_start.png', 'Tập 6A #21 · ep06_sc02_sh20')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh20_start.png" loading="lazy" alt="ep06_sc02_sh20" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh20</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang</div>
+                    <div class="dialogue">Nhọn ơiii... Trả ngay hai cây vàng cho bà già nhà tám lẻ haiii... Không trả đêm nay gãy cằmmm...</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh21_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh21_start.png', 'Tập 6A #22 · ep06_sc02_sh21')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh21_start.png" loading="lazy" alt="ep06_sc02_sh21" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh21</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang</div>
+                    <div class="dialogue">Hả?! Đứa nào bật nhạc ma dưới gầm bàn trà nhà tao thế?! Tắt ngay không khóa kênh bây giờ!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh22_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh22_start.png', 'Tập 6A #23 · ep06_sc02_sh22')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh22_start.png" loading="lazy" alt="ep06_sc02_sh22" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh22</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang, @MuopCam</div>
+                    <div class="dialogue">Tới lượt thái tử tung đòn kết liễu này: Nhọn ơi...</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh23_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh23_start.png', 'Tập 6A #24 · ep06_sc02_sh23')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh23_start.png" loading="lazy" alt="ep06_sc02_sh23" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh23</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang, @MuopCam</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh24_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh24_start.png', 'Tập 6A #25 · ep06_sc02_sh24')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh24_start.png" loading="lazy" alt="ep06_sc02_sh24" />
+                    </a>
+                    <span class="shot-num">#25</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh24</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (6s · ~18cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang, @MuopCam</div>
+                    <div class="dialogue">...Thần giữ của đang rình ngay dưới cổ chân mày kìa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh25_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh25_start.png', 'Tập 6A #26 · ep06_sc02_sh25')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh25_start.png" loading="lazy" alt="ep06_sc02_sh25" />
+                    </a>
+                    <span class="shot-num">#26</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh25</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang, @MuopCam</div>
+                    <div class="dialogue">Ối giời ơi ma đòi vàng thật! Cứu tôi với anh em trên sóng ơi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06a">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh26_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh26_start.png', 'Tập 6A #27 · ep06_sc02_sh26')">
+                      <img src="episodes/ep06a_loa_bluetooth_vong_doi_no/renders/ep06_sc02_sh26_start.png" loading="lazy" alt="ep06_sc02_sh26" />
+                    </a>
+                    <span class="shot-num">#27</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh26</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa, @CauVang, @MuopCam</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                </div>
+            </section>
+            
+            <section class="ep-section" id="sec-ep06b" data-ep="ep06b">
+              <div class="ep-header">
+                <div>
+                  <h2>Tập 6B: Rách Phông Cung Điện Đột Kích <span class="ep-id">(ep06b_rach_phong_cung_dien_dot_kich)</span></h2>
+                  <div class="ep-stats">
+                    <span>🖼 <b>24/24</b> ảnh Phase 1 (Ultra 735 · 0 watermark)</span>
+                    <span>🧊 <b>8</b> Motion-Still (0 cr)</span>
+                    <span>🎬 <b>16</b> Flow Video</span>
+                    <span>🎯 Smart Auto 720p cảnh đông: <b>143 cr</b> (360p: 113 cr)</span>
+                  </div>
+                </div>
+                <div class="ep-links">
+                  <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/dist/contact_sheet_phase1.png" target="_blank">Xem ảnh ghép PNG</a>
+                  <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/dist/contact_sheet_phase1.html" target="_blank">Mở bảng riêng</a>
+                </div>
+              </div>
+              <div class="grid">
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_start.png', 'Tập 6B #01 · ep06_sc02_sh27')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_start.png" loading="lazy" alt="ep06_sc02_sh27" />
+                    </a>
+                    <span class="shot-num">#01</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh27</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (5s · ~5cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Chết cha rách toạc phông nền cung điện rồi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_rx1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_rx1_start.png', 'Tập 6B #02 · ep06_sc02_sh27_rx1')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh27_rx1_start.png" loading="lazy" alt="ep06_sc02_sh27_rx1" />
+                    </a>
+                    <span class="shot-num">#02</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh27_rx1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh28_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh28_start.png', 'Tập 6B #03 · ep06_sc02_sh28')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh28_start.png" loading="lazy" alt="ep06_sc02_sh28" />
+                    </a>
+                    <span class="shot-num">#03</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh28</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Lộ sạch đống thùng mì tôm với hóa đơn nợ điện trước năm trăm mắt xem!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh29_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh29_start.png', 'Tập 6B #04 · ep06_sc02_sh29')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh29_start.png" loading="lazy" alt="ep06_sc02_sh29" />
+                    </a>
+                    <span class="shot-num">#04</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh29</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh30_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh30_start.png', 'Tập 6B #05 · ep06_sc02_sh30')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh30_start.png" loading="lazy" alt="ep06_sc02_sh30" />
+                    </a>
+                    <span class="shot-num">#05</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh30</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Cái lắc này vía nặng quá, tháo vứt tạm lên bàn trà đã!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh31_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh31_start.png', 'Tập 6B #06 · ep06_sc02_sh31')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh31_start.png" loading="lazy" alt="ep06_sc02_sh31" />
+                    </a>
+                    <span class="shot-num">#06</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh31</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">Vào nhà tắm rửa mặt đắp miếng mặt nạ trấn hồn cái đã!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_start.png', 'Tập 6B #07 · ep06_sc02_sh32')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_start.png" loading="lazy" alt="ep06_sc02_sh32" />
+                    </a>
+                    <span class="shot-num">#07</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh32</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @XamDaiCa</div>
+                    <div class="dialogue">Mục tiêu rời phòng khách và tháo vàng để trên bàn trà rồi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_ins1_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_ins1_start.png', 'Tập 6B #08 · ep06_sc02_sh32_ins1')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh32_ins1_start.png" loading="lazy" alt="ep06_sc02_sh32_ins1" />
+                    </a>
+                    <span class="shot-num">#08</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh32_ins1</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • (Không nhân vật)</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh33_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh33_start.png', 'Tập 6B #09 · ep06_sc02_sh33')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh33_start.png" loading="lazy" alt="ep06_sc02_sh33" />
+                    </a>
+                    <span class="shot-num">#09</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh33</span>
+                      <span class="badge badge-talk">@XamDaiCa</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (6s · ~6cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @XamDaiCa</div>
+                    <div class="dialogue">Mướp với Vàng lách qua song sắt hành động ngay lập tức!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh34_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh34_start.png', 'Tập 6B #10 · ep06_sc02_sh34')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc02_sh34_start.png" loading="lazy" alt="ep06_sc02_sh34" />
+                    </a>
+                    <span class="shot-num">#10</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc02_sh34</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh35_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh35_start.png', 'Tập 6B #11 · ep06_sc03_sh35')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh35_start.png" loading="lazy" alt="ep06_sc03_sh35" />
+                    </a>
+                    <span class="shot-num">#11</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh35</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh36_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh36_start.png', 'Tập 6B #12 · ep06_sc03_sh36')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh36_start.png" loading="lazy" alt="ep06_sc03_sh36" />
+                    </a>
+                    <span class="shot-num">#12</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh36</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (8s · ~24cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">May quá bụng cạo bớt lông của tao trơn tuột, lách qua khe sắt êm ru không kẹt tí nào!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh37_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh37_start.png', 'Tập 6B #13 · ep06_sc03_sh37')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh37_start.png" loading="lazy" alt="ep06_sc03_sh37" />
+                    </a>
+                    <span class="shot-num">#13</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh37</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Chiếc lắc rồng của Bà Nội nằm ngay mép bàn kính kia rồi! Kênh lưng cho em ngoạm lẹ rút!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh38_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh38_start.png', 'Tập 6B #14 · ep06_sc03_sh38')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh38_start.png" loading="lazy" alt="ep06_sc03_sh38" />
+                    </a>
+                    <span class="shot-num">#14</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh38</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-720'>720p WIDE → 1080p (7s · ~21cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Khoan... Đĩa chân gà rút xương sả tắc thơm điếc mũi kìa... Ọc ọc!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh39_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh39_start.png', 'Tập 6B #15 · ep06_sc03_sh39')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh39_start.png" loading="lazy" alt="ep06_sc03_sh39" />
+                    </a>
+                    <span class="shot-num">#15</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh39</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @MuopCam, @CauVang</div>
+                    <div class="dialogue">Bụng bác kêu to như máy cày thế kia tiếng nước trong nhà tắm tắt phụt luôn rồi kìa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh40_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh40_start.png', 'Tập 6B #16 · ep06_sc03_sh40')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc03_sh40_start.png" loading="lazy" alt="ep06_sc03_sh40" />
+                    </a>
+                    <span class="shot-num">#16</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc03_sh40</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @CauVang, @MuopCam</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh41_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh41_start.png', 'Tập 6B #17 · ep06_sc04_sh41')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh41_start.png" loading="lazy" alt="ep06_sc04_sh41" />
+                    </a>
+                    <span class="shot-num">#17</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh41</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh42_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh42_start.png', 'Tập 6B #18 · ep06_sc04_sh42')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh42_start.png" loading="lazy" alt="ep06_sc04_sh42" />
+                    </a>
+                    <span class="shot-num">#18</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh42</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @MuopCam</div>
+                    <div class="dialogue">Á à hóa ra hai con quỷ sứ nhà 802 bày trò giả ma phá sập buổi livestream của ông!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh43_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh43_start.png', 'Tập 6B #19 · ep06_sc04_sh43')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh43_start.png" loading="lazy" alt="ep06_sc04_sh43" />
+                    </a>
+                    <span class="shot-num">#19</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh43</span>
+                      <span class="badge badge-talk">@MuopCam</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @MuopCam</div>
+                    <div class="dialogue">Ối mẹ ơi lão đắp mặt nạ trắng ởn nhìn còn giống ma hơn cả giọng thằng Vàng nữa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh44_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh44_start.png', 'Tập 6B #20 · ep06_sc04_sh44')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh44_start.png" loading="lazy" alt="ep06_sc04_sh44" />
+                    </a>
+                    <span class="shot-num">#20</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh44</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">6s • set_neighbor_night • @GaNhon, @MuopCam, @CauVang</div>
+                    <div class="dialogue">Cửa kính ban công bị lão chốt cứng mất rồi bác Mướp ơi!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh45_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh45_start.png', 'Tập 6B #21 · ep06_sc04_sh45')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh45_start.png" loading="lazy" alt="ep06_sc04_sh45" />
+                    </a>
+                    <span class="shot-num">#21</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh45</span>
+                      <span class="badge badge-talk">@CauVang</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (7s · ~7cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @MuopCam, @CauVang</div>
+                    <div class="dialogue">Mà trên tay lão cầm vũ khí gì nổ tanh tách đáng sợ kìa!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh46_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh46_start.png', 'Tập 6B #22 · ep06_sc04_sh46')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh46_start.png" loading="lazy" alt="ep06_sc04_sh46" />
+                    </a>
+                    <span class="shot-num">#22</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh46</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-zero'>0 CR · MOTION-STILL</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @MuopCam, @CauVang</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh47_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh47_start.png', 'Tập 6B #23 · ep06_sc04_sh47')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh47_start.png" loading="lazy" alt="ep06_sc04_sh47" />
+                    </a>
+                    <span class="shot-num">#23</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh47</span>
+                      <span class="badge badge-talk">@GaNhon</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (8s · ~8cr)</span></div>
+                    <div class="submeta">8s • set_neighbor_night • @GaNhon, @MuopCam, @CauVang</div>
+                    <div class="dialogue">Cửa khóa kín rồi! Đêm nay ông lấy vợt muỗi điện nướng chín cả chó quê lẫn mèo phố!</div>
+                  </div>
+                </div>
+                
+                <div class="card" data-ep="ep06b">
+                  <div class="img-wrap">
+                    <a href="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh48_start.png" target="_blank" onclick="openLightbox(event, 'episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh48_start.png', 'Tập 6B #24 · ep06_sc04_sh48')">
+                      <img src="episodes/ep06b_rach_phong_cung_dien_dot_kich/renders/ep06_sc04_sh48_start.png" loading="lazy" alt="ep06_sc04_sh48" />
+                    </a>
+                    <span class="shot-num">#24</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="meta-row">
+                      <span class="sid">ep06_sc04_sh48</span>
+                      <span class="badge badge-silent">SILENT</span>
+                    </div>
+                    <div class="badges-row"><span class='badge badge-360'>360p → 1080p (4s · ~4cr)</span></div>
+                    <div class="submeta">4s • set_neighbor_night • @GaNhon, @MuopCam, @CauVang, @XamDaiCa</div>
+                    <div class="dialogue">(Cảnh không lời — hành động / cận đạo cụ / phản ứng)</div>
+                  </div>
+                </div>
+                </div>
+            </section>
+            </main>
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+  <script>
+    function filterEp(ep, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.ep-section').forEach(sec => {
+        sec.style.display = (ep === 'all' || sec.dataset.ep === ep) ? '' : 'none';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function openLightbox(ev, src, cap) {
+      ev.preventDefault();
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = cap + ' (Bấm bất kỳ đâu để đóng)';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

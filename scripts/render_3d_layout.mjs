@@ -123,6 +123,8 @@ function makeWoodPlankTexture(baseHex = "#bd8349", darkSeams = true) {
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(3, 4);
+  tex.center.set(0.5, 0.5);
+  tex.rotation = Math.PI / 2;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -152,6 +154,8 @@ function makeCeramicTileTexture(baseHex = "#ece7dc", groutRgba = "rgba(155, 146,
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(3, 4);
+  tex.center.set(0.5, 0.5);
+  tex.rotation = Math.PI / 2;
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
@@ -499,6 +503,7 @@ window.renderShotScene = async function(payload) {
     cushionUnderConsole,
     doorCrackLight,
     subgroupCamMode = "",
+    rawAction = "",
   } = payload;
 
   if (!window._renderer) {
@@ -760,17 +765,22 @@ window.renderShotScene = async function(payload) {
   const hasHumanInPayload = characters.some((c) =>
     ["char_ba_tron", "char_me_vuong", "char_bo_coi", "char_cuc_bot", "char_ga_nhon"].includes(c.id)
   );
+  const hasFloorPetInPayload = characters.some(
+    (c) => ["char_cau_vang", "char_muop_cam", "char_xam_dai_ca"].includes(c.id) && Number(c.active_pos_3d?.[1] || 0) < 0.25
+  );
   const effectiveSubgroupCamMode =
     rawSubgroupCamMode === "AUTO"
       ? characters.length === 0 && floorPropPreset === "broken_vase_shards"
         ? "MACRO_FLOOR_SHARDS"
         : !hasHumanInPayload && characters.length >= 1
         ? "PET_FLOOR_CLOSEUP"
-        : isKitchenSet && hasHumanInPayload
+        : isKitchenSet && hasHumanInPayload && !hasFloorPetInPayload
         ? "TABLETOP_WAIST_UP"
-        : hasHumanInPayload
+        : hasHumanInPayload && !hasFloorPetInPayload
         ? "HUMAN_WAIST_UP"
         : ""
+      : rawSubgroupCamMode === "HUMAN_WAIST_UP" && hasFloorPetInPayload
+      ? ""
       : rawSubgroupCamMode;
 
   // Room Furniture from apartment_unit_spec.json
@@ -786,6 +796,10 @@ window.renderShotScene = async function(payload) {
       continue;
     }
     if (!isFoyerSet && (furn.id === "front_entrance_door_802" || furn.id === "foyer_louvered_shoe_rack_85cm")) {
+      continue;
+    }
+    if (useStandee && furn.id === "sheepskin_pet_cushion") {
+      // Permanently removed white sheepskin rug from Unit 802 living room per user canon (bare front-to-back honey-oak planks!)
       continue;
     }
     if (useStandee && !isFoyerSet && furn.id === "wooden_stool_42cm") {
@@ -821,7 +835,10 @@ window.renderShotScene = async function(payload) {
         }
       }
     } else if (useStandee && isLivingSet) {
-      if (furn.id === "tv_cabinet_oak") {
+      if (furn.id === "sofa_beige_plush") {
+        // Canonical REF_SET_LIVING_V2: beige sofa strictly parallel to LEFT wall facing RIGHT
+        useFurn = { ...furn, size_m: [1.95, 0.80, 0.82], pos_3d: [-1.18, 0.0, -1.68], rotation_deg_y: 90 };
+      } else if (furn.id === "tv_cabinet_oak") {
         // Skill 02d: Deep back-right corner strictly BETWEEN balcony glass (-2.85m) and perpendicular terracotta partition (-1.24m), matching REF_SET_LIVING_V2
         useFurn = { ...furn, size_m: [1.18, 0.50, 0.40], pos_3d: [0.74, 0.0, -2.08], rotation_deg_y: 90 };
       } else if (furn.id === "fridge_brushed_silver") {
@@ -986,35 +1003,137 @@ window.renderShotScene = async function(payload) {
     return bestJ;
   };
 
+  const sanityStats = { grounded: 0, boosted: 0, antiOccluded: 0 };
+  const healedPositions = {};
+  const rawActionStr = String(rawAction || "");
+  const hasAdultsInFrame = characters.some((c) =>
+    ["char_ba_tron", "char_me_vuong", "char_bo_coi", "char_ga_nhon"].includes(c.id)
+  );
+  const shotTypePre = String(shotType || "").toUpperCase();
+  const isWide4Plus =
+    characters.length >= 4 &&
+    !shotTypePre.includes("OTS") &&
+    !shotTypePre.includes("WORM") &&
+    !shotTypePre.includes("REACTION");
+
   for (let idx = 0; idx < characters.length; idx++) {
     const ch = characters[idx];
     const sMeta = standeeManifest?.characters?.[ch.id];
     const rMeta = rosterMap[ch.id] || {};
     let totalH = sMeta?.visual_height_m || (rMeta.height_cm || 75) / 100.0;
     let [cx, cy, cz] = ch.active_pos_3d;
-    // Canonical 3D console alignment: snap legacy Xam perch [1.45, 0.54, -1.05] (which sits behind the terracotta wall / inside silver fridge)
-    // onto the canonical oak TV console top [0.62, 0.54, -1.68] in Living Room or visible right side in Kitchen/other sets!
-    if (useStandee && ch.id === "char_xam_dai_ca") {
-      if (isLivingSet && (cy >= 0.30 || cx > 0.90)) {
-        cx = 0.68;
-        cy = 0.50;
-        cz = -2.04;
-      } else if (isKitchenSet && (cx < -0.75 || cy >= 0.30)) {
-        cx = -0.90;
-        cy = 0.54;
-        cz = -0.86;
-      } else if (isKitchenSet && cx > 1.10) {
-        cx = 0.86;
-        cy = cy >= 0.30 ? 0.75 : 0.0;
-        cz = -1.32;
-      } else if (!isLivingSet && !isKitchenSet && cx > 1.10) {
-        cx = 0.72;
+    const isPetChar =
+      ch.id === "char_cau_vang" || ch.id === "char_muop_cam" || ch.id === "char_xam_dai_ca";
+    const isAdultHumanChar =
+      ch.id === "char_bo_coi" ||
+      ch.id === "char_ga_nhon" ||
+      ch.id === "char_me_vuong" ||
+      ch.id === "char_ba_tron";
+
+    // 3A. Automated 3D Physics Anti-Floating Grounding Guard (validates y > 0 against actual room surfaces)
+    const isIntentionalRailingHang =
+      ch.id === "char_cau_vang" &&
+      /dangling|hanging|railing|lơ lửng|móc vào lan can/i.test(rawActionStr);
+    if (useStandee && !isIntentionalRailingHang) {
+      // Deleted 9cm sheepskin pet cushion offset -> always ground cleanly to floor y = 0.0
+      if (cy > 0.02 && cy <= 0.14) {
+        cy = 0.0;
+        sanityStats.grounded += 1;
+      }
+      // Legacy @XamDaiCa TV-console coordinates [1.45, 0.54, -1.05]
+      if (ch.id === "char_xam_dai_ca") {
+        if (isLivingSet && (cy >= 0.30 || cx > 0.90)) {
+          cx = 0.68;
+          cy = 0.50;
+          cz = -2.04;
+        } else if (isKitchenSet && (cx < -0.75 || cy >= 0.30)) {
+          cx = -0.90;
+          cy = 0.54;
+          cz = -0.86;
+        } else if (isKitchenSet && cx > 1.10) {
+          cx = 0.86;
+          cy = cy >= 0.30 ? 0.75 : 0.0;
+          cz = -1.32;
+        } else if (!isLivingSet && !isKitchenSet && !isSpaSet) {
+          // SET_NEIGHBOR / SET_BALCONY / SET_HALLWAY / SET_BATHROOM have NO oak TV console mesh at [1.45, 0.54, -1.05]:
+          // snap floating y >= 0.30 solidly onto floor y = 0.0 and pull cleanly inside visible frame!
+          if (cy >= 0.25) {
+            cy = 0.0;
+            sanityStats.grounded += 1;
+          }
+          if (cx > 1.0) {
+            cx = 0.46;
+          } else {
+            cx = Math.max(-0.55, Math.min(0.58, cx));
+          }
+          if (cz < -0.62) {
+            cz = Math.max(cz, -0.58);
+          }
+        }
+      }
+      // Legacy @CucBot 45cm kitchen highchair offset outside SET_KITCHEN
+      if (ch.id === "char_cuc_bot" && !isKitchenSet && Math.abs(cy - 0.45) < 0.09) {
+        if (isBathroomSet && /step-stool|stool/i.test(rawActionStr)) {
+          cy = 0.22;
+          const stoolMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.22, 0.26),
+            new THREE.MeshStandardMaterial({ color: 0xf6d860, roughness: 0.72 })
+          );
+          stoolMesh.position.set(cx, 0.11, cz);
+          scene.add(stoolMesh);
+          sanityStats.grounded += 1;
+        } else if (!/highchair|sofa|couch/i.test(rawActionStr)) {
+          cy = 0.0;
+          if (cz < -1.20) cz = -1.12;
+          sanityStats.grounded += 1;
+        }
       }
     }
-    // Compact housecat-to-140cm-console scale lock: perched cats on the 0.54m oak TV console stay compact (~0.22-0.23m)
+
+    // Compact housecat-to-140cm-console scale lock: perched cats on the 0.50m-0.54m oak TV console stay compact (~0.22-0.23m)
     if (useStandee && (isLivingSet || isKitchenSet) && cy >= 0.45 && (ch.id === "char_xam_dai_ca" || (isLivingSet && ch.id === "char_muop_cam"))) {
       totalH = Math.min(totalH, isKitchenSet ? 0.22 : 0.23);
     }
+
+    // 3B. Chunky floor-pet scale & depth auto-boost across ALL 3 pets (@CauVang, @MuopCam, @XamDaiCa) & ALL sets
+    if (useStandee && isPetChar && cy < 0.2) {
+      if (hasAdultsInFrame) {
+        if (isWide4Plus) {
+          totalH *= 1.34;
+          if (cz < -0.56) {
+            cz = Math.max(cz, -0.50);
+          }
+        } else {
+          totalH *= 1.22;
+          if (cz < -0.85) {
+            cz = -0.76;
+          }
+        }
+        sanityStats.boosted += 1;
+      } else if (
+        !effectiveSubgroupCamMode &&
+        !shotTypePre.includes("MACRO") &&
+        !shotTypePre.includes("TOP_DOWN")
+      ) {
+        totalH *= 1.24;
+        if (cz < -0.72) {
+          cz = -0.62;
+        }
+        sanityStats.boosted += 1;
+      }
+    }
+
+    // 3C. Living-Room Terracotta Breeze-Block Anti-Occlusion Guard (prevents vis < 0.85 on right-side standing adults)
+    if (useStandee && isLivingSet && isAdultHumanChar && cz > -1.65 && cx > 0.46) {
+      cx = 0.44;
+      sanityStats.antiOccluded += 1;
+    }
+
+    healedPositions[ch.id] = [
+      Number(cx.toFixed(3)),
+      Number(cy.toFixed(3)),
+      Number(cz.toFixed(3)),
+    ];
 
     let viewName = ch.facing_view || "front";
     let desiredFacingDir = 0; // +1 = screen-right (+X), -1 = screen-left (-X), 0 = front
@@ -1376,7 +1495,11 @@ window.renderShotScene = async function(payload) {
   } else if (!camOverride && useStandee && !isLivingSet) {
     // Balcony / Bathroom / Spa / Neighbor locked standee framing
     lockedRoomCam = true;
-    if (isDiagonal3Q) {
+    if (shotTypeUp.includes("PERCH") && !isSpaSet && !isKitchenSet && !hasHumanInShot) {
+      camPos.set(meanCharX, 0.56, Math.max(0.55, meanCharZ + 1.45));
+      camLook.set(meanCharX, 0.24, meanCharZ);
+      fov = 48;
+    } else if (isDiagonal3Q) {
       camPos.set(diagShiftX * 0.8, hasHumanInShot ? 0.98 : 0.68, 1.78);
       camLook.set(meanCharX * 0.5, hasHumanInShot ? 0.66 : 0.34, -1.35);
       fov = 55;
@@ -1495,18 +1618,7 @@ window.renderShotScene = async function(payload) {
       };
     });
     if (isLivingSet) {
-      // Extreme bottom-right warm-oak dining-chair corner edge in Living Room (9:16 halfW ~0.31m at dz=0.95m -> outer 9%-13% corner)
-      const cornerBlocked = charBoxesScreen.some((b) => b.maxX > 0.82 && b.maxY > 0.72);
-      if (!cornerBlocked) {
-        const repMat = new THREE.MeshStandardMaterial({
-          color: new THREE.Color(isNight ? "#4f3620" : "#7a5533"),
-          roughness: 0.86,
-        });
-        const repMesh = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.28, 0.05), repMat);
-        repMesh.position.set(camera.position.x + 0.29, 0.50, camera.position.z - 0.95);
-        repMesh.rotation.y = -0.28;
-        scene.add(repMesh);
-      }
+      // Stray foreground brown dining-chair repoussoir removed per 02d zero-layout-drift & user review
     } else if (isKitchenSet) {
       // Extreme bottom-left terracotta partition / sofa-arm corner edge in Kitchen (outer 9%-13% corner)
       const cornerBlocked = charBoxesScreen.some((b) => b.minX < 0.18 && b.maxY > 0.70);
@@ -1697,6 +1809,8 @@ window.renderShotScene = async function(payload) {
   return {
     projected,
     projectedBody,
+    healedPositions,
+    sanityStats,
     usedCamera: {
       pos: [Number(camera.position.x.toFixed(3)), Number(camera.position.y.toFixed(3)), Number(camera.position.z.toFixed(3))],
       lookAt: [Number(camLook.x.toFixed(3)), Number(camLook.y.toFixed(3)), Number(camLook.z.toFixed(3))],
@@ -1925,6 +2039,9 @@ async function main() {
     );
 
     const warnings = [];
+    let totalGrounded = 0;
+    let totalBoosted = 0;
+    let totalAntiOccluded = 0;
     const previewResults = new Array(targetShots.length);
     const epOpenTxt = JSON.stringify(sb.shots[0] || {}).toLowerCase();
     const isPostVaseBreakEp = /^ep0[2-9]|^ep1\d/i.test(cli.episode);
@@ -1997,10 +2114,14 @@ async function main() {
             cushionUnderConsole: Boolean(shot.cushion_under_console),
             doorCrackLight: rz.includes("door_crack"),
             subgroupCamMode: shot.subgroup_cam_mode || (shot.subgroup_shot ? "AUTO" : ""),
+            rawAction: shot.raw_action_detail || "",
           }
         );
         const startRel = `guides_3d/${shotId}_start_guide.png`;
         await page.screenshot({ path: path.join(epDir, startRel) });
+        totalGrounded += Number(startRes.sanityStats?.grounded || 0);
+        totalBoosted += Number(startRes.sanityStats?.boosted || 0);
+        totalAntiOccluded += Number(startRes.sanityStats?.antiOccluded || 0);
 
         // End camera builds seamlessly from auto-framed Start camera
         const baseCam = startRes.usedCamera || shot.camera_3d;
@@ -2044,6 +2165,7 @@ async function main() {
             cushionUnderConsole: Boolean(shot.cushion_under_console),
             doorCrackLight: rz.includes("door_crack"),
             subgroupCamMode: shot.subgroup_cam_mode || (shot.subgroup_shot ? "AUTO" : ""),
+            rawAction: shot.raw_action_detail || "",
           }
         );
         const endRel = `guides_3d/${shotId}_end_guide.png`;
@@ -2053,6 +2175,9 @@ async function main() {
         for (const ch of shot.characters_left_to_right) {
           const bStart = startRes.projected[ch.id];
           const bEnd = endRes.projected[ch.id];
+          if (startRes.healedPositions?.[ch.id]) {
+            ch.healed_pos_3d = startRes.healedPositions[ch.id];
+          }
           ch.projected_head_bbox_start = bStart;
           ch.projected_head_bbox_end = bEnd;
           ch.projected_body_height_pct_start = startRes.projectedBody?.[ch.id]?.body_height_pct;
@@ -2147,7 +2272,7 @@ async function main() {
 
     const elapsed = ((Date.now() - t0) / 1000).toFixed(2);
     console.log(
-      `✔ Stage 2 BLOCKOUT_3D_READY (${effectiveMode}): Rendered ${targetShots.length * 2} shot guides + ${thumbs.length} thumbnail guides across ${pages.length} tabs in ${elapsed}s`
+      `✔ Stage 2 BLOCKOUT_3D_READY (${effectiveMode}): Rendered ${targetShots.length * 2} shot guides + ${thumbs.length} thumbnail guides across ${pages.length} tabs in ${elapsed}s | [3D-SANITY] grounded=${totalGrounded}, boosted=${totalBoosted}, anti_occluded=${totalAntiOccluded}`
     );
     if (warnings.length > 0) {
       console.warn("⚠ Spatial Advisories:\n  " + warnings.join("\n  "));

@@ -1,0 +1,97 @@
+{
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "next_scheduled_review": "2027-Q1",
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep13_bo_ngao_2h_sang_ru_nham_goi",
+  "total_shots": 4,
+  "total_duration_sec": 19.0,
+  "extra_flow_credits_required": 0,
+  "raw_veo_color_preserved_100pct": true,
+  "safe_zones_1080x1920": {
+    "youtube_shorts": {
+      "paddingBottom": 292,
+      "paddingLeft": 64,
+      "paddingRight": 104,
+      "top_hook_banner": false
+    },
+    "facebook_reels": {
+      "paddingBottom": 420,
+      "paddingLeft": 56,
+      "paddingRight": 148,
+      "top_hook_banner_sec": 2.2
+    },
+    "tiktok": {
+      "paddingBottom": 404,
+      "paddingLeft": 52,
+      "paddingRight": 156,
+      "top_hook_banner_sec": 1.8
+    }
+  },
+  "hook_banner_vi": "BỐ BUỒN NGỦ ÔM NHẦM GỐI RU NGỦ CÒN BÉ ĐẬU NGỒI…",
+  "tiktok_search_pill_vi": "Bố Buồn Ngủ Ôm Nhầm Gối Ru",
+  "search_keywords_vi": [
+    "Bố Buồn Ngủ Ôm Nhầm Gối Ru Ngủ Còn Con Ngồi Trong Cũi Nhìn",
+    "nhật ký bố bỉm",
+    "bố trông con hài hước",
+    "em bé biểu cảm dễ thương",
+    "gia đình hài hước đời thường",
+    "trông con kiểu bố"
+  ],
+  "platforms": {
+    "youtube_shorts": {
+      "output_filename": "episode_master_9x16.mp4",
+      "shot_start_idx": 0,
+      "shot_end_idx": 4,
+      "duration_sec": 19.0,
+      "duration_status": "OK",
+      "target_platform": "youtube_shorts"
+    },
+    "facebook_reels": {
+      "split_applied": false,
+      "split_threshold_sec": 85.0,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "facebook_reels_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 4,
+          "duration_sec": 19.0,
+          "hook_banner_text": "BỐ BUỒN NGỦ ÔM NHẦM GỐI RU NGỦ CÒN BÉ ĐẬU NGỒI…",
+          "target_platform": "facebook_reels"
+        }
+      ]
+    },
+    "tiktok": {
+      "hook_cut_included": false,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "tiktok_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 4,
+          "duration_sec": 19.0,
+          "hook_banner_text": "Bố Buồn Ngủ Ôm Nhầm Gối Ru",
+          "target_platform": "tiktok"
+        }
+      ]
+    }
+  },
+  "target_platforms": [
+    "facebook_reels"
+  ],
+  "mastered_platform_videos": {
+    "clean_master": {
+      "file": "EP13_CLEAN_MASTER_9x16_1080p.mp4",
+      "sha256": "a0b38b07e9c654ef",
+      "bytes": 28214812
+    },
+    "facebook_reels": {
+      "file": "EP13_FB_REELS_9x16_1080p.mp4",
+      "sha256": "062dff2469d45a0d",
+      "bytes": 21329381
+    }
+  }
+}

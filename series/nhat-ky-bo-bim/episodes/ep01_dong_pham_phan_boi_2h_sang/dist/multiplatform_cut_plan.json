@@ -28,8 +28,8 @@
       "top_hook_banner_sec": 1.8
     }
   },
-  "hook_banner_vi": "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
-  "tiktok_search_pill_vi": "Đồng Phạm Phản Bội Lúc 1",
+  "hook_banner_vi": "GIAO CON CHO BỐ LÚC 1H SÁNG VÀ PHA BÁN ĐỨNG…",
+  "tiktok_search_pill_vi": "Đồng Phạm Phản Bội Lúc 1 Giờ",
   "search_keywords_vi": [
     "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
     "nhật ký bố bỉm",
@@ -58,7 +58,7 @@
           "shot_start_idx": 0,
           "shot_end_idx": 4,
           "duration_sec": 20.0,
-          "hook_banner_text": "Đồng Phạm Phản Bội Lúc 1 Giờ Sáng",
+          "hook_banner_text": "GIAO CON CHO BỐ LÚC 1H SÁNG VÀ PHA BÁN ĐỨNG…",
           "target_platform": "facebook_reels"
         }
       ]
@@ -73,10 +73,25 @@
           "shot_start_idx": 0,
           "shot_end_idx": 4,
           "duration_sec": 20.0,
-          "hook_banner_text": "Đồng Phạm Phản Bội Lúc 1",
+          "hook_banner_text": "Đồng Phạm Phản Bội Lúc 1 Giờ",
           "target_platform": "tiktok"
         }
       ]
+    }
+  },
+  "target_platforms": [
+    "facebook_reels"
+  ],
+  "mastered_platform_videos": {
+    "clean_master": {
+      "file": "EP01_CLEAN_MASTER_9x16_1080p.mp4",
+      "sha256": "1bd33c204bae4e37",
+      "bytes": 28531735
+    },
+    "facebook_reels": {
+      "file": "EP01_FB_REELS_9x16_1080p.mp4",
+      "sha256": "1b4af9eeb8aaeabb",
+      "bytes": 26291777
     }
   }
 }

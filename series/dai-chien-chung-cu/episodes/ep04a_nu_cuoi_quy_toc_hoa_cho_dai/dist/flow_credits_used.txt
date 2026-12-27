@@ -3,68 +3,90 @@ BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep04a_nu_cuoi_quy_toc_h
 ================================================================================================
 Series        : dai-chien-chung-cu
 Tên tập       : Tập 4A: Nụ Cười Quý Tộc Hóa Chó Dại Ngoài Hành Lang
-Cập nhật lúc  : 2026-12-19T15:58:04.408Z
+Cập nhật lúc  : 2026-12-26T06:19:14.664Z
 Tổng số shot  : 30 shot (22 video Flow + 8 Motion-Still 0 tín dụng)
 
 1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
 ------------------------------------------------------------------------------------------------
-  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 0 tín dụng
-    • Phase 1 (Tạo ảnh Keyframe)   :  35 lượt tạo  —      0 tín dụng
-    • Phase 2 (Tạo Video lần đầu)  :   0 lượt tạo  —      0 tín dụng
-    • Phase 2 (Reroll / Tạo lại)   :   0 lượt tạo  —      0 tín dụng
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 452 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :  39 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :  23 lượt tạo  —    258 tín dụng
+    • Phase 2 (Reroll / Tạo lại)   :  11 lượt tạo  —    194 tín dụng
 
 2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
 ------------------------------------------------------------------------------------------------
   • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 720 tín dụng
   • Tiết kiệm từ 8 shot Motion-Still (0 credit)  : 192 tín dụng
-  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 0 tín dụng
-  • Tiết kiệm ròng (đã tính cả reroll QC)       : 0 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 462 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 268 tín dụng
   • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
 
 3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
 ------------------------------------------------------------------------------------------------
   Account ID     Email                        Gói     Ảnh  Vid  RR    Đã dùng     Số dư Flow
   --------------------------------------------------------------------------------------------
-  acc_735        saodoingoi735@gmail.com      ULTRA    35    0   0          0      23.144 cr
+  acc_735        saodoingoi735@gmail.com      ULTRA    39    0   0          0      23.130 cr
       ↳ Chu kỳ cấp lại: Đặt lại lúc 23:28 vào 17 thg 1
+  acc_pro4       ntq.quynguyen@gmail.com      PRO       0    8   5        152         782 cr
+      ↳ Chu kỳ cấp lại: Resets Dec 28 at 10:49 AM
+  acc_pro5       tq.tatquy.555@gmail.com      PRO       0    8   6        203          52 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 00:26 vào 1 thg 1
+  acc_731        saodoingoi731@gmail.com      PRO       0    7   0         97          23 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 21:49 vào 2 thg 1
+  acc2           quytat.ftu@gmail.com         PRO       0    0   0          0           5 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 00:12 vào 29 thg 12
 
 4. LỊCH SỬ PHIÊN CHẠY ĐO TRỰC TIẾP TỪ DOM FLOW
 ------------------------------------------------------------------------------------------------
-  [2026-12-19T14:07:58.819Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
-  [2026-12-19T15:58:04.407Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.144 -> Sau=23.144 | Thực trừ DOM=0 tín dụng
+  [2026-12-25T08:13:33.534Z] acc_731 (saodoingoi731@gmail.com) | phase=videos | Trước=132 -> Sau=23 | Thực trừ DOM=109 tín dụng
+  [2026-12-25T08:13:34.310Z] acc_pro4 (ntq.quynguyen@gmail.com) | phase=videos | Trước=938 -> Sau=850 | Thực trừ DOM=88 tín dụng
+  [2026-12-25T08:13:35.087Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=948 -> Sau=815 | Thực trừ DOM=133 tín dụng
+  [2026-12-25T08:23:14.797Z] acc_731 (saodoingoi731@gmail.com) | phase=videos | Trước=23 -> Sau=23 | Thực trừ DOM=0 tín dụng
+  [2026-12-25T08:23:15.584Z] acc_pro4 (ntq.quynguyen@gmail.com) | phase=videos | Trước=850 -> Sau=800 | Thực trừ DOM=50 tín dụng
+  [2026-12-25T08:23:16.371Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=815 -> Sau=773 | Thực trừ DOM=42 tín dụng
+  [2026-12-25T08:28:38.529Z] acc_731 (saodoingoi731@gmail.com) | phase=videos | Trước=23 -> Sau=23 | Thực trừ DOM=0 tín dụng
+  [2026-12-25T08:28:39.309Z] acc_pro4 (ntq.quynguyen@gmail.com) | phase=videos | Trước=800 -> Sau=782 | Thực trừ DOM=18 tín dụng
+  [2026-12-25T08:28:40.085Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=773 -> Sau=744 | Thực trừ DOM=29 tín dụng
+  [2026-12-25T12:19:37.949Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.130 -> Sau=23.130 | Thực trừ DOM=0 tín dụng
+  [2026-12-26T02:23:01.632Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=117 -> Sau=69 | Thực trừ DOM=48 tín dụng
+  [2026-12-26T06:06:09.925Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.130 -> Sau=23.130 | Thực trừ DOM=0 tín dụng
+  [2026-12-26T06:15:29.511Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=6 -> Sau=6 | Thực trừ DOM=0 tín dụng
+  [2026-12-26T06:16:15.890Z] acc2 (quytat.ftu@gmail.com) | phase=videos | Trước=5 -> Sau=5 | Thực trừ DOM=0 tín dụng
+  [2026-12-26T06:19:14.664Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=56 -> Sau=52 | Thực trừ DOM=4 tín dụng
 
 5. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
 ------------------------------------------------------------------------------------------------
   STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
   --------------------------------------------------------------------------------------------
-    1  ep04_sc01_sh01       VEO FAST SILENT      2K (Img)        —   0 (Img)         0  acc_735
-    2  ep04_sc01_sh02       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+    1  ep04_sc01_sh01       VEO FAST SILENT      360p->1080p    4s     1+1rr        16  acc_735,acc_731,acc_pro5
+    2  ep04_sc01_sh02       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_731
     3  ep04_sc01_sh02_rx1   0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-    4  ep04_sc01_sh03       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-    5  ep04_sc01_sh04       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-    6  ep04_sc01_sh05       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+    4  ep04_sc01_sh03       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
+    5  ep04_sc01_sh04       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro5
+    6  ep04_sc01_sh05       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
     7  ep04_sc01_sh06       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-    8  ep04_sc01_sh07       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+    8  ep04_sc01_sh07       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro5
     9  ep04_sc02_sh08       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-   10  ep04_sc02_sh09       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   11  ep04_sc02_sh10       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   12  ep04_sc02_sh11       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   13  ep04_sc02_sh12       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+   10  ep04_sc02_sh09       OMNI FLASH DIALOGUE  360p->1080p    6s         1         6  acc_735,acc_731
+   11  ep04_sc02_sh10       OMNI FLASH DIALOGUE  360p->1080p    7s         1         7  acc_735,acc_731
+   12  ep04_sc02_sh11       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
+   13  ep04_sc02_sh12       OMNI FLASH DIALOGUE  720p->1080p    8s     1+4rr       120  acc_735,acc_pro5,acc_pro4
    14  ep04_sc02_sh13       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-   15  ep04_sc02_sh14       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   16  ep04_sc02_sh15       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   17  ep04_sc02_sh16       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   18  ep04_sc02_sh17       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+   15  ep04_sc02_sh14       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
+   16  ep04_sc02_sh15       OMNI FLASH DIALOGUE  360p->1080p    7s         1         7  acc_735,acc_pro5
+   17  ep04_sc02_sh16       OMNI FLASH DIALOGUE  360p->1080p    7s         1         7  acc_735,acc_pro5
+   18  ep04_sc02_sh17       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
    19  ep04_sc02_sh18       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-   20  ep04_sc02_sh19       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   21  ep04_sc02_sh20       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   22  ep04_sc02_sh21       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   23  ep04_sc02_sh22       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+   20  ep04_sc02_sh19       OMNI FLASH DIALOGUE  360p->1080p    6s         1         6  acc_735,acc_731
+   21  ep04_sc02_sh20       OMNI FLASH DIALOGUE  720p->1080p    6s         1        18  acc_735,acc_731
+   22  ep04_sc02_sh21       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro4
+   23  ep04_sc02_sh22       OMNI FLASH DIALOGUE  720p->1080p    8s         1        24  acc_735,acc_731
    24  ep04_sc02_sh23       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-   25  ep04_sc02_sh24       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   26  ep04_sc02_sh25       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+   25  ep04_sc02_sh24       OMNI FLASH DIALOGUE  720p->1080p    6s     1+2rr        54  acc_735,acc_pro5,acc_pro4
+   26  ep04_sc02_sh25       OMNI FLASH DIALOGUE  720p->1080p    7s     1+2rr        63  acc_735,acc_pro5
    27  ep04_sc02_sh26       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
-   28  ep04_sc02_sh27       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
-   29  ep04_sc02_sh28       OMNI FLASH DIALOGUE  2K (Img)        —   0 (Img)         0  acc_735
+   28  ep04_sc02_sh27       OMNI FLASH DIALOGUE  360p->1080p    8s     1+2rr        24  acc_735,acc_pro4,acc_pro5
+   29  ep04_sc02_sh28       OMNI FLASH DIALOGUE  360p->1080p    8s         1         8  acc_735,acc_pro5
    30  ep04_sc02_sh29       0-CR MOTION STILL    2K (Img)        —   0 (Img)         0  acc_735
+   31  ep04_sc02_sh25_bridge VEO BRIDGE FIRST LA  360p->1080p    4s         1         4  acc_pro4
 ================================================================================================

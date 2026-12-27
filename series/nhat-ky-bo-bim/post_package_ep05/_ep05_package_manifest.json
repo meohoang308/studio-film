@@ -1,14 +1,37 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep05_goi_bo_khong_thua_nghe_tieng_boc_banh",
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "target_platforms": [
+    "facebook_reels"
+  ],
   "total_duration_sec": 19.04,
   "resolution": "1080x1920",
   "loudness_target": "-14 LUFS",
+  "extra_flow_credits": 0,
+  "raw_veo_color_preserved": true,
+  "videos": {
+    "clean_master": {
+      "file": "EP05_CLEAN_MASTER_9x16_1080p.mp4",
+      "bytes": 24059460,
+      "sha256": "049a38d12aeb962c"
+    },
+    "facebook_reels": {
+      "file": "facebook_reels_9x16.mp4",
+      "post_file": "EP05_FB_REELS_9x16_1080p.mp4",
+      "bytes": 23826413,
+      "sha256": "ba1899c55c5ed5bf"
+    }
+  },
   "files": {
     "clean_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\EP05_CLEAN_MASTER_9x16_1080p.mp4",
-    "captioned_master": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\EP05_CO_PHU_DE_9x16_1080p.mp4",
+    "facebook_reels": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\EP05_FB_REELS_9x16_1080p.mp4",
     "subtitles_srt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\ep05_subtitles_vi.srt",
     "thumbnail": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\THUMBNAIL_EP05_9x16_1080x1920.png",
-    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep05_goi_bo_khong_thua_nghe_tieng_boc_banh\\dist\\video_qc_strip_ep05.png"
+    "post_guide_txt": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\02_BAI_DANG_FB_REELS_EP05.txt",
+    "post_guide_md": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\post_package_ep05\\02_BAI_DANG_FB_REELS_EP05.md",
+    "qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep05_goi_bo_khong_thua_nghe_tieng_boc_banh\\dist\\video_qc_strip_ep05.png",
+    "safezone_qc_strip": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep05_goi_bo_khong_thua_nghe_tieng_boc_banh\\dist\\safezone_qc_ep05.png"
   }
 }

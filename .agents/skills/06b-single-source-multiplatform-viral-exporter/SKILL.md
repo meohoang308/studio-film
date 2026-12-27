@@ -10,7 +10,7 @@ description: Single-Source (0 Extra Flow Credits) -> Multi-Platform Native Viral
 - `algorithm_baseline`: **`2026-Q4`**
 - `review_cadence`: **Quarterly (`3–4 months`)** + **Event-Driven** on major UI/policy shifts or 2 consecutive weeks of abnormal metric drop.
 - `next_scheduled_review`: **`2027-Q1`**
-- `distilled_from`: `vyralcontent/content-skills`, `Jakeschincariol/youtube-agent-skill`, `AgriciDaniel/claude-youtube`, `rediumvex/viral-hooks-skill`, `tenfoldmarc/video-edit-skill`.
+- `distilled_from`: `vyralcontent/content-skills` (`viral-captions-and-ctas`, `viral-instagram-reels`), `Ootto-AI/claude-content-skills` (`caption-and-hashtags`), `Jakeschincariol/youtube-agent-skill`, `AgriciDaniel/claude-youtube`, `rediumvex/viral-hooks-skill`, `tenfoldmarc/video-edit-skill`.
 
 ---
 
@@ -36,8 +36,15 @@ description: Single-Source (0 Extra Flow Credits) -> Multi-Platform Native Viral
 | **Optimal Duration Bucket** | **Long**: `>= 8:00` (Merged Full Ep).<br>**Shorts**: `16–58s` teaser or `< 150s` micro-ep (cap `180s`). | **`45s – 75s`** sweet spot (hard split threshold **`> 85.0s`** -> auto-split at midpoint shot boundary into **`Part 1` + `Part 2`**, each `55–75s` with mini-cliffhanger!). Episodes `<= 85s` export as 1 Reel. | **Bucket A (`18–38s`)**: High-Completion FYP Sprint (`nhat-ky-bo-bim`).<br>**Bucket B (`62–95s`)**: Storytelling Deep-Watch (`dai-chien-chung-cu` Hook Cut or Full). |
 | **Top Hook Overlay (`0–2s`)** | **NONE** (YouTube is `>90%` sound-on; giant top banners look like recycled TikTok spam and depress `VVSA`). | **`0.0s – 2.2s` Sound-Off Hook Banner** (`top: 168px`, `4–8` punchy high-contrast words for ~45% muted Newsfeed autoplay; fades out cleanly at `2.2s`). | **`0.0s – 1.8s` TikTok Search Hook Pill** (`top: 172px`, aligns with spoken hook + first 2 lines of caption for TikTok Search indexing). |
 | **Caption Safe Zone (`1080×1920`)** | `paddingBottom: 292px`, `paddingLeft: 64px`, `paddingRight: 104px` (clears YT title bar & keeps floor-level pets unobstructed). | `paddingBottom: 420px`, `paddingLeft: 56px`, `paddingRight: 148px` (clears Meta's tall caption/audio drawer & wider right icon stack). | `paddingBottom: 404px`, `paddingLeft: 52px`, `paddingRight: 156px` (clears TikTok's tall right Avatar/Like/Comment/Save/Share/Disc column + bottom Search/Shop bar). |
-| **Title / Caption Rules** | **Shorts Title**: Title Case `45–56` chars (**strictly NO `#shorts` in title**).<br>**Long**: `3x` A/B/C Thumbnail + Title pairs with **zero verbatim word duplication**.<br>**Desc**: 4-tier retention (`0` external URLs in first 150 chars) + auto-Chapters. | **0 external URLs in main post body** (prevents Meta reach suppression).<br>2-line curiosity hook before `"Xem thêm"` + `"chọn phe"` debate prompt + Messenger share bait.<br>External / Part-2 / YouTube link goes **strictly in Pinned First Comment**. | **0 external URLs**.<br>First 2 lines pack target **TikTok Search SEO keywords** matching spoken audio & on-screen pill.<br>Include Save/Bookmark or `"chọn phe"` comment trigger + Pinned Comment + `4–5` niche+broad hashtags. |
+| **Title / Caption Rules** | **Shorts Title**: Title Case `45–56` chars (**strictly NO `#shorts` in title**).<br>**Long**: `3x` A/B/C Thumbnail + Title pairs with **zero verbatim word duplication**.<br>**Desc**: 4-tier retention (`0` external URLs in first 150 chars) + auto-Chapters. | **0 external URLs & 0 engagement bait in main body**.<br>**`1–2` short punchy lines (`<= 140` chars target, hard ceiling `<= 160` chars)** before `"... Xem thêm"` — zero multi-paragraph spoilers.<br>Strictly **`2–3` focused niche hashtags** (ban 4+ walls & spam tags like `#ReelsVietNam`, `#Viral`, `#FYP`, `#XuHuong`, `#Shorts`).<br>Open-ended conversation & any external/Part-2/YouTube link go **strictly in Pinned First Comment**. | **0 external URLs**.<br>First 2 lines pack target **TikTok Search SEO keywords** matching spoken audio & on-screen pill.<br>Include Save/Bookmark or `"chọn phe"` comment trigger + Pinned Comment + `4–5` niche+broad hashtags. |
 | **Audio Loudness** | `-14.0 LUFS (±1.0)`, `True Peak <= -1.0 dBTP`. | `-14.0 LUFS (±1.0)`, `True Peak <= -1.0 dBTP`. | `-14.0 LUFS (±1.0)`, `True Peak <= -1.0 dBTP`. |
+
+### 2B. Facebook Reels Short-Caption, `2–3` Hashtag & Anti-Engagement-Bait Law (2026-Q4)
+*Distilled from `vyralcontent/content-skills/viral-captions-and-ctas`, `vyralcontent/content-skills/viral-instagram-reels`, `Ootto-AI/claude-content-skills/caption-and-hashtags`, and Meta 2025/2026 Reels originality & spam guidance.*
+1. **Main Body Length**: Strictly **`1–2` short punchy lines**, target **`<= 140` chars** (hard linter ceiling **`<= 160` chars** excluding hashtags) so 100% of the hook displays cleanly before Facebook's `"... Xem thêm"` cut. Zero multi-paragraph plot recaps or joke spoilers.
+2. **Focused Niche Hashtags (`2–3` Max)**: Strictly **`2–3`** topic-specific hashtags per Reel (hard linter range `2..3`). Ban `4+` hashtag walls and ban generic spam tags on Facebook Reels (`#ReelsVietNam`, `#Viral`, `#FYP`, `#XuHuong`, `#Shorts`, `#Trending`, `#Reels`).
+3. **Zero External URLs & Zero Engagement Bait**: Strictly `0` external URLs (`http://`, `https://`, `youtu.be`, `youtube.com`, `www.`) and `0` explicit Meta engagement-bait phrases (`điểm danh`, `like và share`, `comment ngay`, `bình luận chọn phe ngay`, `tag 3 bạn`, `thả tim nếu`, `nhấn like nếu`) inside the main caption body. Drive **Messenger `Sends-per-Reach`** organically via relatable humor/situational truth.
+4. **Pinned First Comment (`Bình luận đầu tiên tự ghim`)**: Place witty open-ended questions, series teasers, and any Part-2/YouTube cross-references strictly inside the Pinned First Comment.
 
 ---
 
@@ -71,6 +78,10 @@ uv run python scripts/master_and_package_yt.py --series <series-slug> --episode 
 
 # 4. Optional instant container-sanitized platform copies from an already-approved episode_master_9x16.mp4:
 uv run python scripts/export_multiplatform_viral_pack.py --series <series-slug> --episode <ep_id> --fast-remux-from-master
+
+# 5. Candid Live-Action FFmpeg Multi-Platform Path (series/nhat-ky-bo-bim — 0 extra Flow credits, 0 Remotion overhead):
+uv run python scripts/package_candid_episode.py --series nhat-ky-bo-bim --episode <ep_id>
+uv run python scripts/run_nkbb_batch_stage.py --phase repackage_multiplatform --episodes <ep1,ep2,...>
 ```
 
 ---

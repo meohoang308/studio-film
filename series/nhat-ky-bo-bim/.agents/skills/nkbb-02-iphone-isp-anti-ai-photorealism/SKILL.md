@@ -15,7 +15,7 @@ description: >-
 
 ## 1. The Paradoxical Token Ban-List (HARD LINTER FIREWALL)
 Never include any of the following tokens in `nhat-ky-bo-bim` Nano Banana or Omni/Veo prompts — they actively push Google's image/video diffusion models into glossy commercial CGI, airbrushed skin, or clay animation:
-- **BANNED AI-Sheen Tokens**: `photorealistic`, `hyperrealistic`, `hyperdetailed`, `8k`, `4k`, `uhd`, `ultra sharp`, `cinematic lighting`, `studio lighting`, `cozy evening light`, `warm cozy`, `minimalist modern`, `dreamy bokeh`, `creamy bokeh`, `shallow depth of field`, `portrait mode`, `perfect skin`, `flawless`, `editorial`, `commercial`, `stock photo`, `unreal engine`, `masterpiece`.
+- **BANNED AI-Sheen Tokens**: `photorealistic`, `hyperrealistic`, `hyperdetailed`, `8k`, `4k`, `uhd`, `ultra sharp`, `cinematic lighting`, `studio lighting`, `cozy evening light`, `warm cozy`, `minimalist modern`, `dreamy bokeh`, `creamy bokeh`, `shallow depth of field`, `portrait mode`, `perfect skin`, `flawless`, `editorial`, `commercial`, `stock photo`, `unreal engine`, `masterpiece`, `porcelain skin`, `doll-like`, `bug-eyed`, `unhinged jaw`, `wailing meltdown`.
 - **BANNED Cross-Series Clay Contamination Tokens**: `clay`, `claymation`, `plasticine`, `aardman`, `laika`, `stop-motion`, `stopmotion`, `12fps`, `filmed on twos`, `matte-clay`, `vinyl miniature`, `puppet`, `diorama`, `bead eyes`.
 
 ## 2. Consumer Smartphone ISP & Optics Provenance (Required in Every Phase 1 & Phase 2 Prompt)
@@ -25,7 +25,7 @@ Replace vague realism adjectives with concrete consumer phone-camera physics:
 2. **Uncorrected Mixed Domestic Lighting & Auto-Exposure**:
    - Real homes NEVER have balanced three-point softboxes. Always describe **uneven, slightly imperfect everyday household light**:
      - *Night/Late Evening*: `"Mixed uncorrected indoor household light: slightly harsh 4500K cool-white kitchen hallway LED spilling from one side against a dim 3000K corner table lamp, slight auto-exposure highlight clipping on bright plastic and wall edges, faint authentic ISO 640 smartphone CMOS shadow luminance grain in darker corners, natural neutral-cool smartphone auto white balance (NO warm golden-orange movie filter)."`
-     - *Daytime*: `"Uneven natural apartment window daylight slightly overexposing the sheer curtain edge while leaving indoor furniture corners in modest flat ambient shadow, ungraded consumer phone Rec.709 color profile, faint natural lens edge softness."`
+     - *Daytime*: `"Bright cheerful natural apartment window daylight filling the warm-oak room cleanly with lively natural window catchlights in the children's dark eyes, vibrant true-to-life cotton wardrobe colors, subtle natural highlight roll-off on the sheer curtain edge, uncorrected warm-neutral Rec.709 phone auto white balance, faint natural shadow grain (cross-reference nkbb-07 for 60-25-15 Color-Pop Wardrobe decoupling)."`
 3. **Zero Symmetry / Casual Framing**:
    - Frame subjects slightly off-center (`1°–1.5°` subtle imperfect handheld horizon tilt), with normal ceiling/floor headroom as a real parent quickly pulls out their phone.
 

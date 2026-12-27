@@ -9,8 +9,10 @@ description: Canonical 4-Wall 360° 3D spatial & Furniture-Horizon Scale-Cage ru
 Tuyệt đối KHÔNG bao giờ dùng nhầm tấm `SET_LIVING` (nhìn ra ban công) cho các cảnh mở cửa chính đón khách, và KHÔNG đặt thang máy đối diện trực tiếp cửa chính! Căn hộ 802 khóa cứng 4 tấm Concept gốc:
 1. **`SET_LIVING.png` (Trục Bắc — Phòng khách nhìn ra Ban công tầng 8)**:
    - Hậu cảnh là **cửa kính lùa ra Ban công có lan can sắt & chậu cây**.
-   - Bên **trái**: Sofa nỉ kem (`nệm 45cm, lưng 80cm`) + ghế đẩu gỗ tròn `42cm` + đệm lông cừu trắng.
-   - Bên **phải**: Kệ TV gỗ sồi thấp `54cm` + bình gốm xanh ngọc `30cm` -> vách gạch bông gió -> tủ lạnh bạc `1.78m`.
+   - Bên **trái**: Sofa nỉ kem đặt **song song tường trái, mặt quay sang phải** (`nệm 45cm, lưng 80cm`, KHÔNG đặt ngang chắn khung!). **BỎ VĨNH VIỄN tấm thảm lông cừu trắng** ở phòng khách (để sàn gỗ sồi mật ong trơn chạy thẳng từ trước ra sau khớp 100% `REF_SET_LIVING_V2.png`).
+   - Bên **phải**: Kệ TV gỗ sồi thấp `54cm` (sát góc giữa cửa kính ban công và vách bông gió) -> vách gạch bông gió -> tủ lạnh bạc `1.78m`.
+   - **Tư thế `@BoCoi` (Bố Còi)**: luôn đứng thẳng lưng, cổ thẳng đứng, vai cân bằng (TUYỆT ĐỐI cấm cổ còng/gù lưng `C-curved` / `stooped`).
+   - **Tỷ lệ thú cưng sàn cạnh người đứng (`mixed wide shots`)**: phóng to gọn **`~1.32x`** (đứng tiền cảnh `z >= -0.52`) để `@CauVang` / `@MuopCam` không bao giờ bị bé tí bên cạnh người lớn.
 2. **`SET_KITCHEN.png` (Trục Đông-Bắc — Khu Bếp Mở)**:
    - Nối liền sàn gỗ sồi với phòng khách qua vách bông gió & tủ lạnh bạc; chính giữa là bàn ăn gỗ sồi `75cm`, 4 ghế ăn `45cm`, và ghế ăn dặm vàng pastel của Cục Bột.
 3. **`SET_FOYER_ENTRANCE.png` (Trục Nam — Khu Tiền Sảnh Cửa Ra Vào Riêng Biệt)**:
@@ -51,3 +53,11 @@ Tuyệt đối KHÔNG bao giờ dùng nhầm tấm `SET_LIVING` (nhìn ra ban c�
    - Tấm bối cảnh gốc `SET_LIVING.png` (`REF_SET_LIVING_V2.png`) khóa cứng **bình gốm men rạn bụng tròn thấp, cổ ngắn** (`REF_BINH_GOM_THAP.png`, cao `~22cm`, nguyên vẹn ở `Tập 1A–1B` và **đã vỡ/để trống kệ** từ `Tập 2A..Tập 10` theo trạng thái `02b-PROP-STATE-REGRESS` — tuyệt đối KHÔNG dùng bình cổ cao hoặc hồi sinh bình đã vỡ!).
    - Ở các cảnh sàn phòng khách không tương tác trực tiếp với bình (`sh09..sh16`), CHỈ gắn `REF_SET_LIVING_V2` + chip nhân vật (không gắn riêng chip đạo cụ `REF_BINH_GOM_THAP` để tránh AI nhân bản thêm 1 chiếc bình đặt dưới sàn); ở cảnh cận trên kệ TV (`sh20`), gắn tấm `REF_SH18_SHELF_MASTER` + `REF_BINH_GOM_THAP` để khóa 1:1 kích thước mèo – kệ – bình!
 5. **Khóa 2 Chip Ở Pha Video (`STRICT START-FRAME & SCALE LOCK`)**: Khi tạo video trên Google Flow, **CHỈ đính kèm `["KF_<SID>", "VOICE_<SPEAKER>"]`** — tuyệt đối không đính kèm lại tấm `REF_<CHAR>` `16:9`!
+
+## 4. Khóa Chuẩn Phase 1 & Tự Chữa Lỗi 3D Từ Tập 7A Trở Đi (`Phase-1 Solo 2K + 3D Sanity + REF_PETS_TRIO`)
+1. **Mặc Định `--grid-mode solo` (`2K`) Cho Ảnh Phase 1**: `config/studio.config.json` (`grid_execution_mode: "solo"`) và `scripts/flow_browser_zero_token.mjs` mặc định chạy ảnh đơn `2K` để **100% cảnh đều đính kèm chip `GUIDE_<shot>` 3D riêng**, loại bỏ lỗi rơi chip 3D và lẹm viền của chế độ ghép lưới `2x2` (chạy trên tài khoản Ultra `0` credit, `auto_qc_and_reroll.py` tự nhận diện `ultra-only` khi truyền `--only-accounts acc_735`).
+2. **Tự Kiểm Tra & Chữa Lỗi Vật Lý 3D Trong `scripts/render_3d_layout.mjs` (`[3D-SANITY]`)**:
+   - **Chống nhân vật lơ lửng (`y > 0`)**: Tự hạ `y = 0` với độ cao thảm cũ `0.09m`, tự hạ `@XamDaiCa` (`0.54m`) xuống sàn `y = 0` trong các phòng không có kệ TV (`SET_NEIGHBOR`, `SET_BALCONY`, `SET_HALLWAY`, `SET_BATHROOM`), tự hạ `@CucBot` (`0.45m`) xuống sàn ngoài phòng bếp (riêng `SET_BATHROOM` khi đứng ghế bước sẽ tự dựng khối ghế bước màu vàng `0.22m` dưới chân), và vẫn giữ nguyên cảnh treo lan can có chủ đích ở `ep07b`.
+   - **Phóng gọn cả 3 thú cưng sàn (`@CauVang`, `@MuopCam`, `@XamDaiCa`) trên mọi bối cảnh**: `1.34x` (`z >= -0.50`) ở đại cảnh đông `4+` nhân vật cạnh người lớn, `1.22x` ở cảnh `2–3` nhân vật có người lớn, và `1.24x` (`z >= -0.62`) ở đại cảnh chỉ có thú cưng.
+   - **Chống che khuất vách bông gió (`SET_LIVING`)**: Kẹp `cx <= 0.44` cho người đứng phía phải (`z > -1.65`) để không bị vách gạch bông gió cắt đầu/vai.
+3. **Gộp Chip Bộ 3 Thú Cưng (`REF_PETS_TRIO.png`) Cho Cảnh Đông `4–6` Nhân Vật**: `scripts/build_pets_trio_ref.py` tạo tấm `REF_PETS_TRIO.png` (`1920x1080` nền trắng sạch, 0 chữ, tỷ lệ chuẩn `Mướp 0.86 : Vàng 1.00 : Xám 0.84`). Khi tổng chip của 1 cảnh vượt trần `6` chip của Flow và có `>= 2` thú cưng, `scripts/export_flow_dom_macros.py` tự động gộp các chip thú lẻ thành `1` chip `REF_PETS_TRIO` duy nhất để giữ đủ chip cho cả người lớn lẫn thú cưng.

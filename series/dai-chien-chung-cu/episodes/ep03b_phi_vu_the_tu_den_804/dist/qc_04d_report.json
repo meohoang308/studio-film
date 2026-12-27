@@ -1,0 +1,41 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep03b_phi_vu_the_tu_den_804",
+  "mode": "master",
+  "timestamp": "2026-12-26T04:08:43.694607+00:00",
+  "master_qc": {
+    "pass": true,
+    "masters": {
+      "episode_master_9x16.mp4": {
+        "size_mb": 60.99,
+        "resolution": "1080x1920",
+        "duration_sec": 113.47,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 110.4,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.5,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1080x1920 [SAR 1:1 DAR 9:16], 4310 kb/s, 30 fps, 30 tbr, 15360 tbn (default)",
+        "freeze_segments_ge_2_8s": [],
+        "raw_omni_rgb_delta": {
+          "R": 3.79,
+          "G": 1.72,
+          "B": 2.74
+        }
+      },
+      "episode_master_16x9.mp4": {
+        "size_mb": 35.32,
+        "resolution": "1920x1080",
+        "duration_sec": 113.47,
+        "yuv420p_clean": true,
+        "bt709": true,
+        "laplacian_sharpness_mean": 373.5,
+        "integrated_lufs": -13.9,
+        "true_peak_dbtp": -1.5,
+        "stream_info": "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 2411 kb/s, 30 fps, 30 tbr, 15360 tbn (default)"
+      }
+    },
+    "errors": []
+  },
+  "failed_shots": []
+}

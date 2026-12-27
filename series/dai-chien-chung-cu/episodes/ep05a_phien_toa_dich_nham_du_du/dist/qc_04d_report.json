@@ -1,0 +1,680 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep05a_phien_toa_dich_nham_du_du",
+  "mode": "keyframe",
+  "timestamp": "2026-12-25T06:57:23.817613+00:00",
+  "keyframe_qc": {
+    "passed": 4,
+    "total": 25,
+    "failed_shots": [
+      "ep05_sc01_sh01",
+      "ep05_sc01_sh02",
+      "ep05_sc01_sh03",
+      "ep05_sc01_sh04",
+      "ep05_sc01_sh05",
+      "ep05_sc01_sh06",
+      "ep05_sc02_sh09",
+      "ep05_sc02_sh10",
+      "ep05_sc02_sh11",
+      "ep05_sc02_sh13",
+      "ep05_sc02_sh14",
+      "ep05_sc02_sh15",
+      "ep05_sc02_sh16",
+      "ep05_sc02_sh17",
+      "ep05_sc02_sh18",
+      "ep05_sc02_sh20",
+      "ep05_sc02_sh21",
+      "ep05_sc02_sh22",
+      "ep05_sc02_sh24",
+      "ep05_sc02_sh12",
+      "ep05_sc02_sh25"
+    ],
+    "shots": [
+      {
+        "shot_id": "ep05_sc01_sh01",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=3.8% < 5.0%)",
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=112.7, R-B=56.8, V=149.0; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=112.7, R-B=56.8, V=149.0, wood_V=157.0, P05=52.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=31.4%, y_head=0.339)",
+          "[04d-HUMAN-TOO-TALL] Standing ME_VUONG exceeds SET_LIVING fridge horizon (h=27.4%, y_head=0.385)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (27.4% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 3.85,
+          "floor_hist_corr": 0.995,
+          "ceil_b_minus_r": -51.35,
+          "mean_sat": 112.7,
+          "mean_val": 149.0,
+          "black_p05": 52.0,
+          "wood_sat": 154.0,
+          "wood_val": 157.0,
+          "warmth_rb": 56.8,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.096,
+          "dog_aspect": 2.37,
+          "bo_coi_head_y_ratio": 0.339,
+          "bo_coi_h_ratio": 0.314,
+          "me_vuong_head_y_ratio": 0.385,
+          "me_vuong_h_ratio": 0.274,
+          "owl_dog_ar": 1.88
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh02",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=112.5, R-B=58.3, V=152.1; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=112.5, R-B=58.3, V=152.1, wood_V=162.0, P05=52.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=31.9%, y_head=0.339)",
+          "[04d-HUMAN-TOO-TALL] Standing ME_VUONG exceeds SET_LIVING fridge horizon (h=41.4%, y_head=0.396)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (41.4% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 8.98,
+          "floor_hist_corr": 0.991,
+          "ceil_b_minus_r": -53.65,
+          "mean_sat": 112.5,
+          "mean_val": 152.1,
+          "black_p05": 52.0,
+          "wood_sat": 155.0,
+          "wood_val": 162.0,
+          "warmth_rb": 58.3,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.099,
+          "dog_aspect": 2.83,
+          "bo_coi_head_y_ratio": 0.339,
+          "bo_coi_h_ratio": 0.319,
+          "me_vuong_head_y_ratio": 0.396,
+          "me_vuong_h_ratio": 0.414,
+          "owl_dog_ar": 1.942
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh03",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=113.3, R-B=58.4, V=151.6; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=113.3, R-B=58.4, V=151.6, wood_V=159.0, P05=50.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=35.1%, y_head=0.335)",
+          "[04d-HUMAN-TOO-TALL] Standing ME_VUONG exceeds SET_LIVING fridge horizon (h=42.9%, y_head=0.394)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (42.9% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 9.29,
+          "floor_hist_corr": 0.954,
+          "ceil_b_minus_r": -54.08,
+          "mean_sat": 113.3,
+          "mean_val": 151.6,
+          "black_p05": 50.0,
+          "wood_sat": 160.0,
+          "wood_val": 159.0,
+          "warmth_rb": 58.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.168,
+          "dog_aspect": 2.99,
+          "bo_coi_head_y_ratio": 0.335,
+          "bo_coi_h_ratio": 0.351,
+          "me_vuong_head_y_ratio": 0.394,
+          "me_vuong_h_ratio": 0.429,
+          "owl_dog_ar": 1.607
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh04",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=3.9% < 5.0%)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=116.8, R-B=61.7, V=152.9, wood_V=160.0, P05=53.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=31.2%, y_head=0.340)",
+          "[04d-HUMAN-TOO-TALL] Standing ME_VUONG exceeds SET_LIVING fridge horizon (h=25.7%, y_head=0.401)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (25.7% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 3.9,
+          "floor_hist_corr": 0.988,
+          "ceil_b_minus_r": -60.09,
+          "mean_sat": 116.8,
+          "mean_val": 152.9,
+          "black_p05": 53.0,
+          "wood_sat": 152.0,
+          "wood_val": 160.0,
+          "warmth_rb": 61.7,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.088,
+          "dog_aspect": 2.11,
+          "bo_coi_head_y_ratio": 0.34,
+          "bo_coi_h_ratio": 0.312,
+          "me_vuong_head_y_ratio": 0.401,
+          "me_vuong_h_ratio": 0.257,
+          "owl_dog_ar": 1.899
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh05",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=3.2% < 5.0%)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=116.1, R-B=60.9, V=153.1, wood_V=159.0, P05=52.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=36.2%, y_head=0.338)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (17.5% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 3.18,
+          "floor_hist_corr": 0.991,
+          "ceil_b_minus_r": -59.37,
+          "mean_sat": 116.1,
+          "mean_val": 153.1,
+          "black_p05": 52.0,
+          "wood_sat": 153.0,
+          "wood_val": 159.0,
+          "warmth_rb": 60.9,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.123,
+          "dog_aspect": 1.76,
+          "bo_coi_head_y_ratio": 0.338,
+          "bo_coi_h_ratio": 0.362,
+          "me_vuong_head_y_ratio": 0.503,
+          "me_vuong_h_ratio": 0.175,
+          "owl_dog_ar": 1.866
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh06",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=3.6% < 5.0%)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=112.2, R-B=61.7, V=156.9, wood_V=160.0, P05=56.0)",
+          "[04d-SCALE-JUMP] CAU_VANG screen height drifted in SET_LIVING (16.9% vs group median 9.8%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 3.6,
+          "floor_hist_corr": 0.955,
+          "ceil_b_minus_r": -59.39,
+          "mean_sat": 112.2,
+          "mean_val": 156.9,
+          "black_p05": 56.0,
+          "wood_sat": 146.0,
+          "wood_val": 160.0,
+          "warmth_rb": 61.7,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.169,
+          "dog_aspect": 1.69,
+          "owl_dog_ar": 1.847
+        }
+      },
+      {
+        "shot_id": "ep05_sc01_sh07",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "perch_floor_med_hue": 13.0,
+          "perch_floor_red_tile_pct": 0.4,
+          "ceil_b_minus_r": -45.18,
+          "mean_sat": 85.4,
+          "mean_val": 169.2,
+          "black_p05": 81.0,
+          "wood_sat": 142.0,
+          "wood_val": 163.0,
+          "warmth_rb": 50.5,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh08",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "ceil_b_minus_r": -62.8,
+          "mean_sat": 120.9,
+          "mean_val": 153.4,
+          "black_p05": 69.0,
+          "wood_sat": 168.0,
+          "wood_val": 147.0,
+          "warmth_rb": 66.2,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.335,
+          "dog_aspect": 1.46,
+          "owl_dog_ar": 1.895
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh09",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=103.4, R-B=57.3, V=160.6; target S>=98, R-B>=60, V<=184)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=38.6%, y_head=0.310)"
+        ],
+        "metrics": {
+          "rug_area_pct": 8.79,
+          "floor_hist_corr": 0.946,
+          "ceil_b_minus_r": -53.61,
+          "mean_sat": 103.4,
+          "mean_val": 160.6,
+          "black_p05": 60.0,
+          "wood_sat": 138.0,
+          "wood_val": 164.0,
+          "warmth_rb": 57.3,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.215,
+          "dog_aspect": 2.61,
+          "bo_coi_head_y_ratio": 0.31,
+          "bo_coi_h_ratio": 0.386,
+          "owl_dog_ar": 1.932
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh10",
+        "pass": false,
+        "errors": [
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=38.6%, y_head=0.310)"
+        ],
+        "metrics": {
+          "rug_area_pct": 7.9,
+          "floor_hist_corr": 0.948,
+          "ceil_b_minus_r": -56.71,
+          "mean_sat": 106.7,
+          "mean_val": 162.7,
+          "black_p05": 60.0,
+          "wood_sat": 143.0,
+          "wood_val": 168.0,
+          "warmth_rb": 60.3,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.215,
+          "dog_aspect": 2.61,
+          "bo_coi_head_y_ratio": 0.31,
+          "bo_coi_h_ratio": 0.386,
+          "owl_dog_ar": 1.648
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh11",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=108.8, R-B=60.4, V=160.9, wood_V=166.0, P05=57.0)",
+          "[04d-HUMAN-TOO-TALL] Standing BO_COI exceeds SET_LIVING fridge horizon (h=38.6%, y_head=0.310)"
+        ],
+        "metrics": {
+          "rug_area_pct": 8.05,
+          "floor_hist_corr": 0.916,
+          "ceil_b_minus_r": -56.62,
+          "mean_sat": 108.8,
+          "mean_val": 160.9,
+          "black_p05": 57.0,
+          "wood_sat": 145.0,
+          "wood_val": 166.0,
+          "warmth_rb": 60.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.23,
+          "dog_aspect": 2.01,
+          "bo_coi_head_y_ratio": 0.31,
+          "bo_coi_h_ratio": 0.386,
+          "owl_dog_ar": 1.919
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh12",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh11 in SET_LIVING (dS=13.8, dV=6.9, dRB=7.8)",
+          "[04d-HUMAN-SCALE-JUMP] BO_COI screen height drifted in SET_LIVING (25.6% vs group median 35.1%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 9.47,
+          "floor_hist_corr": 0.659,
+          "ceil_b_minus_r": -62.56,
+          "mean_sat": 122.6,
+          "mean_val": 154.0,
+          "black_p05": 77.0,
+          "wood_sat": 170.0,
+          "wood_val": 148.0,
+          "warmth_rb": 68.2,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.148,
+          "dog_aspect": 1.3,
+          "bo_coi_head_y_ratio": 0.435,
+          "bo_coi_h_ratio": 0.256,
+          "owl_dog_ar": 2.046
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh13",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=101.8, R-B=58.9, V=167.9; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh12 in SET_LIVING (dS=20.8, dV=13.9, dRB=9.3)"
+        ],
+        "metrics": {
+          "rug_area_pct": 26.42,
+          "floor_hist_corr": 0.833,
+          "ceil_b_minus_r": -50.02,
+          "mean_sat": 101.8,
+          "mean_val": 167.9,
+          "black_p05": 75.0,
+          "wood_sat": 160.0,
+          "wood_val": 163.0,
+          "warmth_rb": 58.9,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.281,
+          "dog_aspect": 3.35,
+          "owl_dog_ar": 2.041
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh14",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=86.8, R-B=46.4, V=160.9; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=86.8, R-B=46.4, V=160.9, wood_V=166.0, P05=48.0)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh13 in SET_LIVING (dS=15.0, dV=7.0, dRB=12.5)"
+        ],
+        "metrics": {
+          "rug_area_pct": 8.27,
+          "floor_hist_corr": 0.968,
+          "ceil_b_minus_r": -42.58,
+          "mean_sat": 86.8,
+          "mean_val": 160.9,
+          "black_p05": 48.0,
+          "wood_sat": 138.0,
+          "wood_val": 166.0,
+          "warmth_rb": 46.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.395,
+          "dog_aspect": 3.26,
+          "owl_dog_ar": 1.835
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh15",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=1.7% < 5.0%)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh14 in SET_LIVING (dS=23.0, dV=5.5, dRB=14.0)"
+        ],
+        "metrics": {
+          "rug_area_pct": 1.73,
+          "floor_hist_corr": 0.951,
+          "ceil_b_minus_r": -50.77,
+          "mean_sat": 109.8,
+          "mean_val": 155.4,
+          "black_p05": 58.0,
+          "wood_sat": 154.0,
+          "wood_val": 157.0,
+          "warmth_rb": 60.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.24,
+          "dog_aspect": 3.58,
+          "owl_dog_ar": 1.819
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh16",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=91.1, R-B=50.0, V=160.9; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=91.1, R-B=50.0, V=160.9, wood_V=165.0, P05=51.0)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh15 in SET_LIVING (dS=18.7, dV=5.5, dRB=10.4)",
+          "[04d-SCALE-JUMP] CAU_VANG screen height drifted in SET_LIVING (33.9% vs group median 23.2%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 5.25,
+          "floor_hist_corr": 0.979,
+          "ceil_b_minus_r": -39.57,
+          "mean_sat": 91.1,
+          "mean_val": 160.9,
+          "black_p05": 51.0,
+          "wood_sat": 140.0,
+          "wood_val": 165.0,
+          "warmth_rb": 50.0,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.339,
+          "dog_aspect": 2.59,
+          "owl_dog_ar": 1.813
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh17",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=2.7% < 5.0%)",
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=104.6, R-B=59.5, V=161.4; target S>=98, R-B>=60, V<=184)",
+          "[04d-HUMAN-TOO-TALL] Standing ME_VUONG exceeds SET_LIVING fridge horizon (h=41.3%, y_head=0.382)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh16 in SET_LIVING (dS=13.5, dV=0.5, dRB=9.5)",
+          "[04d-HUMAN-SCALE-JUMP] ME_VUONG screen height drifted in SET_LIVING (41.3% vs group median 34.4%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 2.73,
+          "floor_hist_corr": 0.961,
+          "ceil_b_minus_r": -54.59,
+          "mean_sat": 104.6,
+          "mean_val": 161.4,
+          "black_p05": 60.0,
+          "wood_sat": 149.0,
+          "wood_val": 171.0,
+          "warmth_rb": 59.5,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.262,
+          "dog_aspect": 2.23,
+          "me_vuong_head_y_ratio": 0.382,
+          "me_vuong_h_ratio": 0.413,
+          "owl_dog_ar": 1.978
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh18",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=2.6% < 5.0%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 2.62,
+          "floor_hist_corr": 0.971,
+          "ceil_b_minus_r": -56.63,
+          "mean_sat": 109.4,
+          "mean_val": 161.6,
+          "black_p05": 58.0,
+          "wood_sat": 155.0,
+          "wood_val": 173.0,
+          "warmth_rb": 62.3,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.262,
+          "dog_aspect": 1.88,
+          "owl_dog_ar": 1.994
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh19",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "rug_area_pct": 6.03,
+          "floor_hist_corr": 0.812,
+          "ceil_b_minus_r": -56.83,
+          "mean_sat": 104.0,
+          "mean_val": 167.5,
+          "black_p05": 99.0,
+          "wood_sat": 138.0,
+          "wood_val": 163.0,
+          "warmth_rb": 63.9,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.416,
+          "dog_aspect": 1.65,
+          "owl_dog_ar": 1.999
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh20",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=2.9% < 5.0%)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=108.5, R-B=61.4, V=161.4, wood_V=173.0, P05=56.0)"
+        ],
+        "metrics": {
+          "rug_area_pct": 2.88,
+          "floor_hist_corr": 0.976,
+          "ceil_b_minus_r": -56.41,
+          "mean_sat": 108.5,
+          "mean_val": 161.4,
+          "black_p05": 56.0,
+          "wood_sat": 154.0,
+          "wood_val": 173.0,
+          "warmth_rb": 61.4,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.264,
+          "dog_aspect": 1.68,
+          "owl_dog_ar": 1.998
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh21",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=3.4% < 5.0%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 3.4,
+          "floor_hist_corr": 0.979,
+          "ceil_b_minus_r": -49.59,
+          "mean_sat": 110.9,
+          "mean_val": 169.0,
+          "black_p05": 67.0,
+          "wood_sat": 154.0,
+          "wood_val": 170.0,
+          "warmth_rb": 63.7,
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.307,
+          "muop_aspect": 1.05,
+          "muop_specular_pct": 0.04,
+          "muop_sclera_pct": 0.03,
+          "muop_pear_ratio": 0.16,
+          "dog_bbox_h_ratio": 0.364,
+          "dog_aspect": 2.88,
+          "owl_dog_ar": 1.883
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh22",
+        "pass": false,
+        "errors": [
+          "[04d-RUG] Missing/drifted cream-white sheepskin rug on SET_LIVING floor (rug_area_pct=2.5% < 5.0%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 2.49,
+          "floor_hist_corr": 0.967,
+          "xam_fg_right_slate": 0.0,
+          "xam_fg_right_dark": 0.001,
+          "xam_fg_right_wood": 0.812,
+          "ceil_b_minus_r": -57.02,
+          "mean_sat": 111.4,
+          "mean_val": 161.9,
+          "black_p05": 61.0,
+          "wood_sat": 158.0,
+          "wood_val": 173.0,
+          "warmth_rb": 63.0,
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.156,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0,
+          "muop_pear_ratio": 0.26,
+          "dog_bbox_h_ratio": 0.262,
+          "dog_aspect": 1.94,
+          "owl_dog_ar": 2.029
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh23",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "perch_floor_med_hue": 15.0,
+          "perch_floor_red_tile_pct": 1.3,
+          "ceil_b_minus_r": -38.35,
+          "mean_sat": 88.9,
+          "mean_val": 163.1,
+          "black_p05": 47.0,
+          "wood_sat": 129.0,
+          "wood_val": 169.0,
+          "warmth_rb": 46.5,
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh24",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-FADED] Daytime room paler/whiter than Scene 3 gold band (S=96.4, R-B=48.2, V=156.4; target S>=98, R-B>=60, V<=184)",
+          "[04d-COLOR-DARK] Daytime room darker/heavier than Scene 3 gold band (S=96.4, R-B=48.2, V=156.4, wood_V=178.0, P05=37.0)",
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh22 in SET_LIVING (dS=15.0, dV=5.5, dRB=14.8)"
+        ],
+        "metrics": {
+          "rug_area_pct": 6.13,
+          "floor_hist_corr": 0.743,
+          "ceil_b_minus_r": -54.74,
+          "mean_sat": 96.4,
+          "mean_val": 156.4,
+          "black_p05": 37.0,
+          "wood_sat": 140.0,
+          "wood_val": 178.0,
+          "warmth_rb": 48.2,
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.503,
+          "dog_aspect": 3.05,
+          "owl_dog_ar": 2.124
+        }
+      },
+      {
+        "shot_id": "ep05_sc02_sh25",
+        "pass": false,
+        "errors": [
+          "[04d-COLOR-JUMP] Abrupt color shift from ep05_sc02_sh24 in SET_LIVING (dS=28.1, dV=0.3, dRB=21.8)",
+          "[04d-SCALE-JUMP] CAU_VANG screen height drifted in SET_LIVING (12.6% vs group median 23.2%)"
+        ],
+        "metrics": {
+          "rug_area_pct": 13.97,
+          "floor_hist_corr": 0.473,
+          "ceil_b_minus_r": -63.02,
+          "mean_sat": 124.5,
+          "mean_val": 156.1,
+          "black_p05": 83.0,
+          "wood_sat": 179.0,
+          "wood_val": 146.0,
+          "warmth_rb": 70.0,
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.138,
+          "muop_aspect": 1.4,
+          "muop_specular_pct": 0.74,
+          "muop_sclera_pct": 31.23,
+          "muop_pear_ratio": 0.49,
+          "dog_bbox_h_ratio": 0.126,
+          "dog_aspect": 2.81,
+          "owl_dog_ar": 1.911
+        }
+      }
+    ]
+  },
+  "failed_shots": [
+    "ep05_sc01_sh01",
+    "ep05_sc01_sh02",
+    "ep05_sc01_sh03",
+    "ep05_sc01_sh04",
+    "ep05_sc01_sh05",
+    "ep05_sc01_sh06",
+    "ep05_sc02_sh09",
+    "ep05_sc02_sh10",
+    "ep05_sc02_sh11",
+    "ep05_sc02_sh13",
+    "ep05_sc02_sh14",
+    "ep05_sc02_sh15",
+    "ep05_sc02_sh16",
+    "ep05_sc02_sh17",
+    "ep05_sc02_sh18",
+    "ep05_sc02_sh20",
+    "ep05_sc02_sh21",
+    "ep05_sc02_sh22",
+    "ep05_sc02_sh24",
+    "ep05_sc02_sh12",
+    "ep05_sc02_sh25"
+  ]
+}

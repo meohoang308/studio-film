@@ -1,0 +1,321 @@
+{
+  "series_slug": "nhat-ky-bo-bim",
+  "episode_id": "ep24_tet_duong_ca_phe_sang_mung_mot_vo_ke_hoach",
+  "visual_style_mode": "candid_live_action_smartphone",
+  "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+  "shared_skills_applied": [
+    "01a-series-twist-writer",
+    "01b-vn-seasonal-trend-and-family-comedy",
+    "01c-cinematic-scene-expander",
+    "01d-script-beat-dedup-and-spoiler-gate",
+    "02b-camera-rig-and-persistent-world-ledger",
+    "02c-clay-reference-surface-lock",
+    "02d-furniture-anchor-and-layout-lock",
+    "03-clay-cinematic-director",
+    "03b-physical-staging-ensemble-director",
+    "03c-visual-comedy-cinematography",
+    "03d-disney-acting-and-color-script",
+    "03g-stopmotion-prompt-compressor",
+    "03h-cinematic-axis-eyeline-and-match-cut",
+    "03i-bridge-ai-continuous-camera",
+    "03j-shot-reverse-shot-subgroup-staging",
+    "04b-google-flow-low-token-browser",
+    "04c-omni-credit-optimizer",
+    "04d-perceptual-continuity-and-master-qc",
+    "04e-frame0-pixel-lock-video-engine",
+    "04f-pro-video-watermark-auto-remover",
+    "05b-disney-8layer-sound-and-polish",
+    "05c-local-rvc-seedvc-timbre-and-accent-lock",
+    "06-remotion-nle-packager",
+    "06b-single-source-multiplatform-viral-exporter",
+    "07-kaizen-bug-to-skill"
+  ],
+  "series_skills_applied": [
+    "nkbb-01-viral-reels-baby-comedy-hook",
+    "nkbb-02-iphone-isp-anti-ai-photorealism",
+    "nkbb-03-handheld-camerawork-and-unscripted-baby-acting",
+    "nkbb-04-live-action-cast-and-room-continuity",
+    "nkbb-05-content-engine-and-cross-episode-dedup",
+    "nkbb-06-apartment-spatial-lore-and-layout-lock",
+    "nkbb-07-cheerful-color-pop-and-3layer-cute-comedy"
+  ],
+  "default_video_mode": "frames",
+  "total_shots": 4,
+  "use_3d_layout_guide": false,
+  "tail_chained_image_savings": 0,
+  "phase1_hybrid_summary": {
+    "planning_mode": "solo-2k-live-action",
+    "total_shots": 4,
+    "grid_count": 0,
+    "grid_covered_shots": 0,
+    "solo_count": 4,
+    "cached_skipped_count": 0,
+    "total_phase1_calls": 4,
+    "phase1_call_reduction_pct": 0.0,
+    "solo_reasons": {
+      "ep24_sc01_sh01": "candid_live_action_2k_solo",
+      "ep24_sc01_sh02": "candid_live_action_2k_solo",
+      "ep24_sc01_sh03": "candid_live_action_2k_solo",
+      "ep24_sc01_sh04": "candid_live_action_2k_solo"
+    }
+  },
+  "credit_budget_report": {
+    "total_shots": 4,
+    "flow_video_calls_needed": 4,
+    "zero_credit_video_shots_saved": 0,
+    "direct_call_reduction_pct": 0.0,
+    "weighted_credit_savings_pct": 80.2,
+    "est_credits_default_360p": 19,
+    "est_credits_hybrid_720p_wide": 39,
+    "baseline_720p_8s_credits": 96,
+    "recommended_720p_wide_shots": [
+      "ep24_sc01_sh01",
+      "ep24_sc01_sh03"
+    ],
+    "small_mouth_720p_shots": [],
+    "tier_breakdown": {
+      "OMNI_FLASH_DIALOGUE": 2,
+      "VEO_FAST_SILENT": 2,
+      "VEO_BRIDGE_FIRST_LAST": 0,
+      "REMOTION_MOTION_STILL_0CREDIT": 0,
+      "REUSE_CACHED_VIDEO_0CREDIT": 0
+    },
+    "zero_credit_motion_still_ids": [],
+    "zero_credit_cached_reuse_ids": [],
+    "combo_ab_guides_attached": 0,
+    "combo_b_bridge_shots": []
+  },
+  "phase1_grid_jobs": [],
+  "phase1_hybrid_image_jobs": [
+    {
+      "shotId": "ep24_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 9-month baby Be Dau -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Bright sunny New Year's Day morning outdoor garden-cafe outing in Hanoi (tiled patio floor, potted tropical ficus foliage 165cm and dappled sunlit street trees legible in deep 24mm smartphone focus): on the left sits handsome 27yo young dad Bo Minh (cream waffle-knit crewneck, dark shorts, canvas diaper bag looped on chair back) seated relaxed in a woven-rattan patio chair (seat 42cm) lifting a condensation-beaded Vietnamese iced milk-coffee glass above the low 68cm wooden cafe table holding a small red desk card showing '01/01', pastel wet-wipes packet, and crumpled napkin; center-right sits chubby 9-month baby Be Dau (cream bear-ear romper) strapped in the parked compact beige-grey baby stroller (seat 52cm) staring laser-focused at the coffee straw; far-right stands adorable 4yo sister Chi Kem (double round space-bun hair, peach-cream pinafore dress over white tee) beside the 100cm stroller handlebar. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left seated relaxed on the woven-rattan outdoor patio chair (seat 42cm) beside the low 68cm wooden cafe table holding a condensation-beaded iced milk-coffee glass beside a small red '01/01' New Year tabletop card): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 9-month baby Be Dau (center-right seated upright inside the parked compact beige-grey baby stroller (seat 52cm) flush beside the 68cm cafe table locking sparkling dark boba eyes straight onto the iced coffee straw): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | 4-year-old sister Chi Kem (far-right standing beside the stroller handle (100cm) wearing her peach-cream pinafore dress over white tee and double space-bun hair watching her baby brother intently): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (9-month baby Be Dau in soft cream cotton bear-ear snap-button baby romper), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: 9-month baby Be Dau): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Tight stepped-in medium-close sunny daylight handheld shot centered on chubby 9-month baby Be Dau seated in the beige-grey baby stroller beside the 68cm wooden cafe patio tabletop (rosy mochi cheeks, sparkling dark boba eyes, fine baby hair wisps, cream bear-ear cotton romper): on lower-left sits the condensation-beaded iced milk-coffee glass with straw and small red '01/01' New Year card as baby leans eagerly forward reaching both chubby hands directly toward the glass, lush green potted ficus patio leaves clear in deep 24mm focus behind. Cast appearance lock (all resting mouths naturally closed in start frame): 9-month baby Be Dau (center tight medium-close handheld frame seated in the beige-grey stroller right beside the 68cm cafe tabletop edge with the iced milk-coffee glass and red '01/01' card on lower-left): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (young dad Bo Minh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; 4-year-old sister Chi Kem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Candid stepped-in medium two-shot across the sunny garden-cafe patio matching the exact rattan chairs, 68cm cafe table with wet-wipes and red '01/01' card, and potted ficus foliage: on the left young dad Bo Minh (cream waffle-knit crewneck) lunges awkwardly out of his chair with wide startled eyes hoisting the iced coffee glass high above his shoulder out of reach; on the right 4yo sister Chi Kem (double round space-bun hair, peach-cream pinafore dress) points urgently toward the tabletop calling out to dad. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left lunging hastily half out of his rattan chair with wide flustered eyes snatching the iced coffee glass straight up above his shoulder out of baby's reach): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 4-year-old sister Chi Kem (right standing beside the stroller pointing urgently toward the cafe table with animated mini-mom warning energy): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (young dad Bo Minh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; 9-month baby Be Dau in soft cream cotton bear-ear snap-button baby romper; 4-year-old sister Chi Kem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 9-month baby Be Dau -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Medium three-person New Year's Day morning cafe payoff shot matching the exact sunny garden-cafe patio, 68cm wooden table with red '01/01' card, wet-wipes packet, and potted ficus foliage: on the left stands disheveled young dad Bo Minh holding his iced milk-coffee glass high above his head with a slipping canvas diaper bag on his forearm and a comically defeated dimpled grimace; in the center sits chubby 9-month baby Be Dau in the beige-grey stroller clapping happily with two tiny lower milk teeth; on the right stands 4yo sister Chi Kem hands on hips shaking her head with an amused mini-mom smile. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left standing awkwardly hunched beside the cafe table holding the iced coffee glass high above his head with one hand while the canvas diaper bag strap slips down his other arm, looking sheepishly exhausted at the camera): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 9-month baby Be Dau (center seated upright in the beige-grey baby stroller clapping both chubby hands happily with a radiant two-milk-teeth grin): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | 4-year-old sister Chi Kem (right putting hands on her hips shaking her head with an amused little-adult mini-mom smile looking up at dad): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase1_image_jobs": [
+    {
+      "shotId": "ep24_sc01_sh01",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh01",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": null,
+      "chips": [
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 9-month baby Be Dau -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Bright sunny New Year's Day morning outdoor garden-cafe outing in Hanoi (tiled patio floor, potted tropical ficus foliage 165cm and dappled sunlit street trees legible in deep 24mm smartphone focus): on the left sits handsome 27yo young dad Bo Minh (cream waffle-knit crewneck, dark shorts, canvas diaper bag looped on chair back) seated relaxed in a woven-rattan patio chair (seat 42cm) lifting a condensation-beaded Vietnamese iced milk-coffee glass above the low 68cm wooden cafe table holding a small red desk card showing '01/01', pastel wet-wipes packet, and crumpled napkin; center-right sits chubby 9-month baby Be Dau (cream bear-ear romper) strapped in the parked compact beige-grey baby stroller (seat 52cm) staring laser-focused at the coffee straw; far-right stands adorable 4yo sister Chi Kem (double round space-bun hair, peach-cream pinafore dress over white tee) beside the 100cm stroller handlebar. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left seated relaxed on the woven-rattan outdoor patio chair (seat 42cm) beside the low 68cm wooden cafe table holding a condensation-beaded iced milk-coffee glass beside a small red '01/01' New Year tabletop card): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 9-month baby Be Dau (center-right seated upright inside the parked compact beige-grey baby stroller (seat 52cm) flush beside the 68cm cafe table locking sparkling dark boba eyes straight onto the iced coffee straw): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | 4-year-old sister Chi Kem (far-right standing beside the stroller handle (100cm) wearing her peach-cream pinafore dress over white tee and double space-bun hair watching her baby brother intently): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh02",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh02",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BE_DAU"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (9-month baby Be Dau in soft cream cotton bear-ear snap-button baby romper), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: 9-month baby Be Dau): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Tight stepped-in medium-close sunny daylight handheld shot centered on chubby 9-month baby Be Dau seated in the beige-grey baby stroller beside the 68cm wooden cafe patio tabletop (rosy mochi cheeks, sparkling dark boba eyes, fine baby hair wisps, cream bear-ear cotton romper): on lower-left sits the condensation-beaded iced milk-coffee glass with straw and small red '01/01' New Year card as baby leans eagerly forward reaching both chubby hands directly toward the glass, lush green potted ficus patio leaves clear in deep 24mm focus behind. Cast appearance lock (all resting mouths naturally closed in start frame): 9-month baby Be Dau (center tight medium-close handheld frame seated in the beige-grey stroller right beside the 68cm cafe tabletop edge with the iced milk-coffee glass and red '01/01' card on lower-left): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh03",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh03",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (young dad Bo Minh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; 4-year-old sister Chi Kem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Candid stepped-in medium two-shot across the sunny garden-cafe patio matching the exact rattan chairs, 68cm cafe table with wet-wipes and red '01/01' card, and potted ficus foliage: on the left young dad Bo Minh (cream waffle-knit crewneck) lunges awkwardly out of his chair with wide startled eyes hoisting the iced coffee glass high above his shoulder out of reach; on the right 4yo sister Chi Kem (double round space-bun hair, peach-cream pinafore dress) points urgently toward the tabletop calling out to dad. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left lunging hastily half out of his rattan chair with wide flustered eyes snatching the iced coffee glass straight up above his shoulder out of baby's reach): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 4-year-old sister Chi Kem (right standing beside the stroller pointing urgently toward the cafe table with animated mini-mom warning energy): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    },
+    {
+      "shotId": "ep24_sc01_sh04",
+      "isGridJob": false,
+      "combo3dMode": "CANDID_LIVE_ACTION_START",
+      "outputKeyframeName": "KF_ep24_sc01_sh04",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "skip_due_to_cached_reuse": false,
+      "skip_due_to_tail_chain": false,
+      "chainSourceShotId": "ep24_sc01_sh01",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "REF_BO_MINH",
+        "REF_BE_DAU",
+        "REF_CHI_KEM"
+      ],
+      "prompt": "CONTINUITY LOCK TO @KF_ep24_sc01_sh01: preserve the exact same East Asian Vietnamese family faces, ages, proportions, locked wardrobes (young dad Bo Minh in soft cream-white cotton waffle-knit home crewneck and dark lounge shorts; 9-month baby Be Dau in soft cream cotton bear-ear snap-button baby romper; 4-year-old sister Chi Kem in soft peach-cream cotton home pinafore dress over a white short-sleeve tee, double round space-bun hair), and identical outdoor Vietnamese location lighting/landmarks/stroller gear from @KF_ep24_sc01_sh01. Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus (zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark. SPATIAL LAYOUT & SCALE LOCK (@REF_SET_OUTDOOR_CAFE_GARDEN, Left-to-Right order: young dad Bo Minh -> 9-month baby Be Dau -> 4-year-old sister Chi Kem): Left-midground: low woven-rattan outdoor patio chairs (seat 42cm, back 78cm); Center foreground: low wooden/terrazzo Vietnamese cafe table (height 68cm) holding two condensation-beaded iced milk-coffee glasses and tissue box; Right-midground: compact baby stroller (seat 52cm, handlebar 100cm) parked flush beside the table; Background: potted tropical ficus foliage and quiet Hanoi residential street trees legible in deep 24mm focus. Strict metric scale proportions: young dad Bo Minh (176cm); 9-month baby Be Dau (9-month infant, seated 44cm, standing 71cm); 4-year-old sister Chi Kem (102cm). Zero duplicate furniture, zero floating objects, preserve 180-degree spatial axis. Medium three-person New Year's Day morning cafe payoff shot matching the exact sunny garden-cafe patio, 68cm wooden table with red '01/01' card, wet-wipes packet, and potted ficus foliage: on the left stands disheveled young dad Bo Minh holding his iced milk-coffee glass high above his head with a slipping canvas diaper bag on his forearm and a comically defeated dimpled grimace; in the center sits chubby 9-month baby Be Dau in the beige-grey stroller clapping happily with two tiny lower milk teeth; on the right stands 4yo sister Chi Kem hands on hips shaking her head with an amused mini-mom smile. Cast appearance lock (all resting mouths naturally closed in start frame): young dad Bo Minh (left standing awkwardly hunched beside the cafe table holding the iced coffee glass high above his head with one hand while the canvas diaper bag strap slips down his other arm, looking sheepishly exhausted at the camera): handsome 27-year-old East Asian young dad, clean-shaven clear natural skin texture, straight nose bridge, warm affectionate double-eyelid smiling eyes with a gentle dimple, stylish natural fluffy dark layered hair, lean-fit build wearing a soft cream-white waffle-knit cotton home crewneck | 9-month baby Be Dau (center seated upright in the beige-grey baby stroller clapping both chubby hands happily with a radiant two-milk-teeth grin): irresistibly adorable chubby 9-month East Asian baby with rosy milky-fair mochi cheeks, huge sparkling dark round boba eyes with natural lashes, soft fluffy baby hair tuft, sweet tiny smile showing two tiny lower milk teeth, chubby wrist rolls, wearing a soft cream cotton bear-ear snap romper | 4-year-old sister Chi Kem (right putting hands on her hips shaking her head with an amused little-adult mini-mom smile looking up at dad): adorable 4-year-old East Asian little girl with double round space-bun hair, rosy chubby cheeks, big sparkling mischievous eyes, wearing a soft peach-cream cotton home pinafore dress over white tee. Authentic lived-in family outing gear visible in frame: canvas baby diaper bag looped over the rattan chair backrest; pastel wet-wipes packet and silicone baby snack cup next to the condensation-beaded iced coffee glass; crumpled paper napkin and keys resting beside the coffee saucer.",
+      "soloReason": "candid_live_action_2k_solo"
+    }
+  ],
+  "phase2_video_jobs": [
+    {
+      "shotId": "ep24_sc01_sh01",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_BO_MINH",
+      "affinitySpeaker": "VOICE_BO_MINH",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep24_sc01_sh01",
+        "VOICE_BO_MINH"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone outdoor family video filmed by mom standing or strolling 1.6m away: organic human walking/breathing micro-sway (~1.5% natural hand drift), tiny instinctive framing adjustment keeping the baby centered, brief 0.2s natural smartphone outdoor auto-exposure/autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY young dad Bo Minh moves and speaks — lifts his condensation-beaded Vietnamese iced milk-coffee glass casually in a calm New Year morning toast with a proud dimpled smile while setting it lightly back near the small red tabletop calendar card; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (warm proud relaxed cheerful Hanoi young father voice raising his iced coffee lightly in a calm New Year toast): \"Năm mới bố thề luôn điềm đạm nhé!\". 9-month baby Be Dau stays non-speaking with relaxed closed lips: sits upright in the baby stroller completely ignoring dad's speech, locking intense curious dark boba eyes straight onto the shiny plastic straw sticking out of the iced coffee glass on the table with relaxed closed lips. 4-year-old sister Chi Kem stays non-speaking with relaxed closed lips: stands beside the stroller resting one hand on the handlebar watching baby's eyes lock onto the coffee glass with a curious amused expression and closed lips. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone outdoor family video filmed by mom standing or strolling 1.6m away: organic human walking/breathing micro-sway (~1.5% natural hand drift), tiny instinctive framing adjustment keeping the baby centered, brief 0.2s natural smartphone outdoor auto-exposure/autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_BO_MINH (@BoMinh) moves and speaks — lifts his condensation-beaded Vietnamese iced milk-coffee glass casually in a calm New Year morning toast with a proud dimpled smile while setting it lightly back near the small red tabletop calendar card; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with warm charming 27-year-old pure Hanoi Northern Vietnamese young father voice, gentle playful medium-low pitch, clear crisp Northern Hanoi tone and consonant articulation (tròn vành rõ chữ giọng Hà Nội chuẩn) (warm proud relaxed cheerful Hanoi young father voice raising his iced coffee lightly in a calm New Year toast): \"Năm mới bố thề luôn điềm đạm nhé!\". @BeDau stays non-speaking with relaxed closed lips: sits upright in the baby stroller completely ignoring dad's speech, locking intense curious dark boba eyes straight onto the shiny plastic straw sticking out of the iced coffee glass on the table with relaxed closed lips. @ChiKem stays non-speaking with relaxed closed lips: stands beside the stroller resting one hand on the handlebar watching baby's eyes lock onto the coffee glass with a curious amused expression and closed lips. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep24_sc01_sh02",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 4,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep24_sc01_sh02"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. 9-month baby Be Dau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): stares intently at the condensation-beaded iced coffee glass and straw on the lower-left cafe tabletop with one determined baby blink; Beat 2 (1.2s-2.5s): leans his chubby torso swiftly forward in the stroller seat; Beat 3 (2.5s-4.0s): shoots both chubby hands straight forward grabbing toward the iced coffee rim and straw with focused silent baby determination. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BeDau stays non-speaking with relaxed closed lips: Beat 1 (0.0s-1.2s): stares intently at the condensation-beaded iced coffee glass and straw on the lower-left cafe tabletop with one determined baby blink; Beat 2 (1.2s-2.5s): leans his chubby torso swiftly forward in the stroller seat; Beat 3 (2.5s-4.0s): shoots both chubby hands straight forward grabbing toward the iced coffee rim and straw with focused silent baby determination. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep24_sc01_sh03",
+      "videoRenderTier": "OMNI_FLASH_DIALOGUE",
+      "useFramesMode": true,
+      "forceFramesMode": false,
+      "voiceChip": "VOICE_CHI_KEM",
+      "affinitySpeaker": "VOICE_CHI_KEM",
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "720p",
+      "recommendedGenResReason": "candid_human_lip_detail",
+      "chips": [
+        "KF_ep24_sc01_sh03",
+        "VOICE_CHI_KEM"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY 4-year-old sister Chi Kem moves and speaks — widens her bright mischievous eyes pointing straight toward baby's reaching hands beside the cafe table while calling out cheerfully to alert dad; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with adorable bright 4-year-old pure Hanoi Northern Vietnamese little girl voice, bubbly sweet child pitch, clear playful Northern Vietnamese articulation (lively animated bright 4-year-old Hanoi little girl warning voice, steady clear syllables): \"Ấy bố ơi, em vồ cốc kìa!\". young dad Bo Minh stays non-speaking with relaxed closed lips: scrambles hastily half out of his rattan chair with wide startled eyes and tightly closed lips, snatching the iced coffee glass straight up high above his head with his right hand while his left hand steadies the wobbling napkin and red card on the table. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: ONLY @VOICE_CHI_KEM (@ChiKem) moves and speaks — widens her bright mischievous eyes pointing straight toward baby's reaching hands beside the cafe table while calling out cheerfully to alert dad; speaks clearly at a comfortable unhurried pace pronouncing every syllable distinctly in strictly consistent pure Hanoi Northern Vietnamese accent (chuẩn giọng Hà Nội miền Bắc, tròn vành rõ chữ, tuyệt đối không pha giọng miền Nam) with adorable bright 4-year-old pure Hanoi Northern Vietnamese little girl voice, bubbly sweet child pitch, clear playful Northern Vietnamese articulation (lively animated bright 4-year-old Hanoi little girl warning voice, steady clear syllables): \"Ấy bố ơi, em vồ cốc kìa!\". @BoMinh stays non-speaking with relaxed closed lips: scrambles hastily half out of his rattan chair with wide startled eyes and tightly closed lips, snatching the iced coffee glass straight up high above his head with his right hand while his left hand steadies the wobbling napkin and red card on the table. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    },
+    {
+      "shotId": "ep24_sc01_sh04",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "useFramesMode": true,
+      "forceFramesMode": true,
+      "voiceChip": null,
+      "affinitySpeaker": null,
+      "skipFlowVideo": false,
+      "motionStillPreset": null,
+      "motionStillDurationSec": null,
+      "preferredModel": "omni-flash",
+      "durationBucketSec": 5,
+      "recommendedGenRes": "360p",
+      "recommendedGenResReason": "silent_360p_free_upscale",
+      "chips": [
+        "KF_ep24_sc01_sh04"
+      ],
+      "prompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. young dad Bo Minh stays non-speaking with relaxed closed lips: stands frozen holding the iced milk-coffee glass comically high above his head with one hand while his other shoulder holds a slipping canvas diaper bag, exhaling a silent sheepish chuckle with closed lips as his 3-second New Year calm vow collapses. 9-month baby Be Dau stays non-speaking with relaxed closed lips: bounces cheerfully in the stroller seat clapping his chubby hands together with a delighted two-milk-teeth baby grin completely proud of causing chaos. 4-year-old sister Chi Kem stays non-speaking with relaxed closed lips: puts both tiny hands on her hips shaking her head slowly with a comical amused little-adult grin watching dad hold his coffee overhead. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text.",
+      "rawIngredientsPrompt": "START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, ages, proportions, locked outfits, identical outdoor Vietnamese location landmarks, natural outdoor day lighting, and authentic outing gear (zero morphing, zero beauty filter). Continuous 24fps real-time handheld smartphone home video filmed by mom standing 1.5m away: subtle organic human breathing micro-sway (~1% natural hand tremor), tiny instinctive framing drift keeping the baby centered as he moves, brief 0.2s natural smartphone autofocus breath, zero robotic gimbal stabilization and zero dead-frozen tripod stillness. ACTION: Silent visual-comedy moment with zero spoken words. @BoMinh stays non-speaking with relaxed closed lips: stands frozen holding the iced milk-coffee glass comically high above his head with one hand while his other shoulder holds a slipping canvas diaper bag, exhaling a silent sheepish chuckle with closed lips as his 3-second New Year calm vow collapses. @BeDau stays non-speaking with relaxed closed lips: bounces cheerfully in the stroller seat clapping his chubby hands together with a delighted two-milk-teeth baby grin completely proud of causing chaos. @ChiKem stays non-speaking with relaxed closed lips: puts both tiny hands on her hips shaking her head slowly with a comical amused little-adult grin watching dad hold his coffee overhead. Raw unedited consumer smartphone outdoor microphone acoustics: light natural open-air breeze across the phone mic, faint distant Vietnamese park/street ambient hum, crisp close-mic outdoor Foley (stroller wheel roll, plastic cup or wrapper rustle, footsteps on pavement/grass). Strictly NO background music, NO laugh track, NO dramatic movie SFX, NO subtitles, NO on-screen text."
+    }
+  ]
+}

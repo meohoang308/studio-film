@@ -1,0 +1,489 @@
+{
+  "episode_id": "ep04b_vu_an_hop_nhung_2_cay_vang",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "asr_engine_used": "faster-whisper-small",
+  "peak_stem_vram_mb": 1238.9,
+  "peak_rvc_vram_mb": 1766.3,
+  "peak_seedvc_vram_mb": 1766.3,
+  "peak_whisper_vram_mb": 8.1,
+  "peak_total_vram_mb": 2291.5,
+  "fits_dell_7760_8gb_vram": true,
+  "under_target_budget_mb": true,
+  "elapsed_sec": 38.0,
+  "items": [
+    {
+      "shot_id": "ep04_sc03_sh31",
+      "speaker": "BA_TRON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 7.08,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.905,
+        "f0_med": 207.8,
+        "f0_swing": -15.8
+      },
+      "after": {
+        "cos_ref": 0.957,
+        "f0_med": 202.5,
+        "f0_1st": 207.8,
+        "f0_2nd": 195.1,
+        "f0_swing": -12.7
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh31_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Mẹ gom tiền bán nhãn cả năm, đánh chiếc lắc 2 cây vàng này. Mừng thôi nôi cục bột đấy.",
+        "word_overlap": 0.95,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 7.01,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh32",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 6.6,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.924,
+        "f0_med": 240.6,
+        "f0_swing": -19.2
+      },
+      "after": {
+        "cos_ref": 0.955,
+        "f0_med": 216.2,
+        "f0_1st": 216.2,
+        "f0_2nd": 205.1,
+        "f0_swing": -11.1
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh32_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Trời ơi quý quá mẹ. Vàng đang lập lỉnh 190 triệu một lượng đấy.",
+        "word_overlap": 0.71,
+        "len_ratio": 0.78,
+        "expected_words": 18,
+        "asr_words": 14,
+        "speech_start_sec": 0.11,
+        "speech_end_sec": 6.38,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.71<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh33",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 5,
+      "speech_dur_sec": 5.64,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.879,
+        "f0_med": 148.8,
+        "f0_swing": -20.9
+      },
+      "after": {
+        "cos_ref": 0.907,
+        "f0_med": 195.1,
+        "f0_1st": 207.8,
+        "f0_2nd": 181.8,
+        "f0_swing": -26.0
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh33_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Hai cây vàng quý thế này, mẹ cất kỹ hộp nhung vào ngăn kéo kệ TV cho gọn gàng mẹ.",
+        "word_overlap": 0.9,
+        "len_ratio": 0.95,
+        "expected_words": 21,
+        "asr_words": 20,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 5.48,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh34",
+      "speaker": "XAM_DAI_CA",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 4,
+      "speech_dur_sec": 6.2,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.958,
+        "f0_med": 121.2,
+        "f0_swing": 17.4
+      },
+      "after": {
+        "cos_ref": 0.993,
+        "f0_med": 154.6,
+        "f0_1st": 141.6,
+        "f0_2nd": 164.9,
+        "f0_swing": 23.4
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh34_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Một giờ sáng rồi, thằng vàng bị một chân ghế thiết kia, tao phải canh cửa ban công mới được.",
+        "word_overlap": 0.9,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.11,
+        "speech_end_sec": 6.12,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh36",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -8,
+      "speech_dur_sec": 5.88,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.15,
+      "before": {
+        "cos_ref": 0.759,
+        "f0_med": 258.1,
+        "f0_swing": 17.2
+      },
+      "after": {
+        "cos_ref": 0.918,
+        "f0_med": 161.6,
+        "f0_1st": 160.0,
+        "f0_2nd": 167.5,
+        "f0_swing": 7.5
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh36_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Kéo ngăn tổ mượn vàng thật, soi xem lông bụng mình mọc lại được phân nào chưa? Ê! Chưa tay!",
+        "word_overlap": 0.85,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.78,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh37",
+      "speaker": "MUOP_CAM",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -12,
+      "speech_dur_sec": 6.36,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.53,
+      "before": {
+        "cos_ref": 0.098,
+        "f0_med": 347.8,
+        "f0_swing": 7.4
+      },
+      "after": {
+        "cos_ref": 0.89,
+        "f0_med": 173.9,
+        "f0_1st": 170.2,
+        "f0_2nd": 183.9,
+        "f0_swing": 13.7
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh37_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Chết cha cái hộp nhung lăn tọt sâu vào gầm ghế số pha rồi. Có tiếng mở khoáng ngoài kia. Hà!",
+        "word_overlap": 0.89,
+        "len_ratio": 1.11,
+        "expected_words": 19,
+        "asr_words": 21,
+        "speech_start_sec": 0.62,
+        "speech_end_sec": 6.22,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc03_sh38",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -8,
+      "speech_dur_sec": 4.396,
+      "raw_seedvc_drift_ms": -16.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.67,
+      "before": {
+        "cos_ref": 0.475,
+        "f0_med": 301.9,
+        "f0_swing": 40.8
+      },
+      "after": {
+        "cos_ref": 0.986,
+        "f0_med": 186.0,
+        "f0_1st": 177.8,
+        "f0_2nd": 200.0,
+        "f0_swing": 22.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc03_sh38_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Hmm... Lợi ông cắn đứt dây rõ mỏm đá, tên trộm kia.",
+        "word_overlap": 0.58,
+        "len_ratio": 1.0,
+        "expected_words": 12,
+        "asr_words": 12,
+        "speech_start_sec": 0.06,
+        "speech_end_sec": 4.29,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.58<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh41",
+      "speaker": "BA_TRON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -2,
+      "speech_dur_sec": 6.32,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.69,
+      "before": {
+        "cos_ref": 0.958,
+        "f0_med": 242.4,
+        "f0_swing": -16.2
+      },
+      "after": {
+        "cos_ref": 0.971,
+        "f0_med": 213.3,
+        "f0_1st": 219.2,
+        "f0_2nd": 207.8,
+        "f0_swing": -11.4
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh41_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Trời đất ơi! Hai cây vàng biến mất rồi, sao trong hộp chỉ còn cái điều khiển bọc túi bóng?",
+        "word_overlap": 1.0,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.18,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh42",
+      "speaker": "ME_VUONG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -4,
+      "speech_dur_sec": 5.54,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.892,
+        "f0_med": 271.2,
+        "f0_swing": -26.7
+      },
+      "after": {
+        "cos_ref": 0.961,
+        "f0_med": 219.2,
+        "f0_1st": 228.6,
+        "f0_2nd": 202.5,
+        "f0_swing": -26.0
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh42_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Nhìn dưới chân ghế kia, giọ móng con vàng bị cắn rách toạc, lại còn dính sợi vài nhung đỏ.",
+        "word_overlap": 0.8,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 5.43,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh43",
+      "speaker": "BO_COI",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 3,
+      "speech_dur_sec": 6.6,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.68,
+      "before": {
+        "cos_ref": 0.96,
+        "f0_med": 166.7,
+        "f0_swing": 9.6
+      },
+      "after": {
+        "cos_ref": 0.869,
+        "f0_med": 197.5,
+        "f0_1st": 197.5,
+        "f0_2nd": 201.3,
+        "f0_swing": 3.7
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh43_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Khoan đã vợ ơi, con vàng thật thà lắm, làm sao nó biết mở hụp cháu điều khiển vào được?",
+        "word_overlap": 0.9,
+        "len_ratio": 1.0,
+        "expected_words": 20,
+        "asr_words": 20,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 6.44,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh44",
+      "speaker": "CAU_VANG",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": -7,
+      "speech_dur_sec": 6.86,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.65,
+      "before": {
+        "cos_ref": 0.693,
+        "f0_med": 285.7,
+        "f0_swing": 0.0
+      },
+      "after": {
+        "cos_ref": 0.963,
+        "f0_med": 188.2,
+        "f0_1st": 190.5,
+        "f0_2nd": 186.0,
+        "f0_swing": -4.4
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh44_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Hoàn cháu quá bà ơi, đêm qua cháu giật đứt dây đuổi tên trộm ngoài cửa đấy chứ.",
+        "word_overlap": 0.94,
+        "len_ratio": 1.0,
+        "expected_words": 18,
+        "asr_words": 18,
+        "speech_start_sec": 0.14,
+        "speech_end_sec": 6.69,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh46",
+      "speaker": "GA_NHON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 2.03,
+      "raw_seedvc_drift_ms": -10.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.64,
+      "before": {
+        "cos_ref": 0.62,
+        "f0_med": 205.1,
+        "f0_swing": 30.2
+      },
+      "after": {
+        "cos_ref": 0.936,
+        "f0_med": 197.5,
+        "f0_1st": 192.8,
+        "f0_2nd": 207.8,
+        "f0_swing": 15.0
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh46_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Nghe mất vàng, tui chạy xan.",
+        "word_overlap": 0.67,
+        "len_ratio": 1.0,
+        "expected_words": 6,
+        "asr_words": 6,
+        "speech_start_sec": 0.09,
+        "speech_end_sec": 1.89,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.67<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sc05_sh46_b",
+      "speaker": "GA_NHON",
+      "engine": "rvc_v2_40k_rmvpe",
+      "pitch_shift_semi": 6,
+      "speech_dur_sec": 6.72,
+      "raw_seedvc_drift_ms": -20.0,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.66,
+      "before": {
+        "cos_ref": 0.918,
+        "f0_med": 135.6,
+        "f0_swing": -14.0
+      },
+      "after": {
+        "cos_ref": 0.94,
+        "f0_med": 189.4,
+        "f0_1st": 200.0,
+        "f0_2nd": 177.8,
+        "f0_swing": -22.2
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\dai-chien-chung-cu\\episodes\\ep04b_vu_an_hop_nhung_2_cay_vang\\audio_tts\\ep04_sc05_sh46_b_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Chắc vàng tha trước lắc lý dấu. Còn điều khiển là bé nghịch bỏ vào.",
+        "word_overlap": 0.8,
+        "len_ratio": 1.0,
+        "expected_words": 15,
+        "asr_words": 15,
+        "speech_start_sec": 0.12,
+        "speech_end_sec": 6.64,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    }
+  ]
+}

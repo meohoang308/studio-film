@@ -19,7 +19,7 @@ import subprocess
 series = args.get("series", None)
 episode = args.get("episode", "ep01_chiec_dep_to_ong")
 provider = args.get("provider", None)
-grid_mode = args.get("grid_mode", "auto")
+grid_mode = args.get("grid_mode", "solo")
 flow_orchestrator = args.get("flow_orchestrator", "auto-reroll-04d")
 workers = args.get("workers", None)
 max_retries = args.get("max_retries", 2)

@@ -3,7 +3,7 @@
   "episode_id": "ep04b_vu_an_hop_nhung_2_cay_vang",
   "continuity_status": "CAUSAL_WORLD_STATE_PASS",
   "planning_mode": "hybrid-2x2",
-  "total_shots": 24,
+  "total_shots": 25,
   "total_grids": 2,
   "grid_covered_shots": 8,
   "solo_shot_ids": [
@@ -22,6 +22,7 @@
     "ep04_sc05_sh44",
     "ep04_sc05_sh45",
     "ep04_sc05_sh46",
+    "ep04_sc05_sh46_b",
     "ep04_sc05_sh47"
   ],
   "solo_reasons": {
@@ -38,13 +39,14 @@
     "ep04_sc05_sh45": "motion_still_0credit",
     "ep04_sc05_sh47": "motion_still_0credit",
     "ep04_sc05_sh42": "same_room_remainder_or_limit",
-    "ep04_sc05_sh46": "same_room_remainder_or_limit",
     "ep04_sc05_sh42_tr1": "same_room_remainder_or_limit",
-    "ep04_sc05_sh44": "same_room_remainder_or_limit"
+    "ep04_sc05_sh44": "same_room_remainder_or_limit",
+    "ep04_sc05_sh46": "same_room_remainder_or_limit",
+    "ep04_sc05_sh46_b": "same_room_remainder_or_limit"
   },
   "cached_reuse_shot_ids": [],
-  "estimated_phase1_calls": 18,
-  "phase1_call_reduction_pct": 25.0,
+  "estimated_phase1_calls": 19,
+  "phase1_call_reduction_pct": 24.0,
   "grids": [
     {
       "grid_id": "GRID_01",

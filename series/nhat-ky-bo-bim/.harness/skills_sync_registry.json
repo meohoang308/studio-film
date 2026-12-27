@@ -1,15 +1,20 @@
 {
   "series_slug": "nhat-ky-bo-bim",
-  "scanned_at": "2026-12-20T03:20:40.513954+00:00",
-  "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-  "shared_skills_count": 24,
-  "series_skills_count": 6,
-  "total_skills_count": 30,
+  "scanned_at": "2026-12-27T12:11:03.796324+00:00",
+  "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+  "shared_skills_count": 25,
+  "series_skills_count": 7,
+  "total_skills_count": 32,
   "shared_skills": [
     {
       "name": "01a-series-twist-writer",
       "rel_path": ".agents/skills/01a-series-twist-writer/SKILL.md",
       "sha256": "bd1ddce6d92520e4"
+    },
+    {
+      "name": "01b-vn-seasonal-trend-and-family-comedy",
+      "rel_path": ".agents/skills/01b-vn-seasonal-trend-and-family-comedy/SKILL.md",
+      "sha256": "663edb3bfc955afd"
     },
     {
       "name": "01c-cinematic-scene-expander",
@@ -74,7 +79,7 @@
     {
       "name": "03j-shot-reverse-shot-subgroup-staging",
       "rel_path": ".agents/skills/03j-shot-reverse-shot-subgroup-staging/SKILL.md",
-      "sha256": "4a3129e581c245f2"
+      "sha256": "32da80fb2bbf9e4b"
     },
     {
       "name": "04b-google-flow-low-token-browser",
@@ -89,7 +94,7 @@
     {
       "name": "04d-perceptual-continuity-and-master-qc",
       "rel_path": ".agents/skills/04d-perceptual-continuity-and-master-qc/SKILL.md",
-      "sha256": "bed6e74bb98a25d8"
+      "sha256": "e5b547d69cce5f89"
     },
     {
       "name": "04e-frame0-pixel-lock-video-engine",
@@ -99,7 +104,7 @@
     {
       "name": "04f-pro-video-watermark-auto-remover",
       "rel_path": ".agents/skills/04f-pro-video-watermark-auto-remover/SKILL.md",
-      "sha256": "d126ed62eb1b21b2"
+      "sha256": "5dee5d4c9c105276"
     },
     {
       "name": "05b-disney-8layer-sound-and-polish",
@@ -119,7 +124,7 @@
     {
       "name": "06b-single-source-multiplatform-viral-exporter",
       "rel_path": ".agents/skills/06b-single-source-multiplatform-viral-exporter/SKILL.md",
-      "sha256": "b790805d09f7e0f2"
+      "sha256": "0b531de39b6d22eb"
     },
     {
       "name": "07-kaizen-bug-to-skill",
@@ -131,38 +136,43 @@
     {
       "name": "nkbb-01-viral-reels-baby-comedy-hook",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-01-viral-reels-baby-comedy-hook/SKILL.md",
-      "sha256": "acc4997c8687c9ff"
+      "sha256": "9ee705b4b6cd1b51"
     },
     {
       "name": "nkbb-02-iphone-isp-anti-ai-photorealism",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-02-iphone-isp-anti-ai-photorealism/SKILL.md",
-      "sha256": "9aec7be1c1c720c8"
+      "sha256": "69acaf6201de77c9"
     },
     {
       "name": "nkbb-03-handheld-camerawork-and-unscripted-baby-acting",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-03-handheld-camerawork-and-unscripted-baby-acting/SKILL.md",
-      "sha256": "3310e040b2aeb193"
+      "sha256": "db0368923f6a1226"
     },
     {
       "name": "nkbb-04-live-action-cast-and-room-continuity",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-04-live-action-cast-and-room-continuity/SKILL.md",
-      "sha256": "507deeb14ab5c77d"
+      "sha256": "31145716a0baf40f"
     },
     {
       "name": "nkbb-05-content-engine-and-cross-episode-dedup",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-05-content-engine-and-cross-episode-dedup/SKILL.md",
-      "sha256": "11a37e11e08a50a9"
+      "sha256": "1af6153525ef86a4"
     },
     {
       "name": "nkbb-06-apartment-spatial-lore-and-layout-lock",
       "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-06-apartment-spatial-lore-and-layout-lock/SKILL.md",
-      "sha256": "61a7c3302f4311e7"
+      "sha256": "f216131168478a4d"
+    },
+    {
+      "name": "nkbb-07-cheerful-color-pop-and-3layer-cute-comedy",
+      "rel_path": "series/nhat-ky-bo-bim/.agents/skills/nkbb-07-cheerful-color-pop-and-3layer-cute-comedy/SKILL.md",
+      "sha256": "222182d34a073d74"
     }
   ],
   "rule_files": [
     {
       "rel_path": "AGENTS.md",
-      "sha256": "0485c59a57aed0d1"
+      "sha256": "012be13d80ea2064"
     },
     {
       "rel_path": ".agents/rules/guardrails.md",
@@ -170,18 +180,18 @@
     },
     {
       "rel_path": "series/nhat-ky-bo-bim/AGENTS.md",
-      "sha256": "2c2387c50126be92"
+      "sha256": "1650ce3a260ba8d8"
     }
   ],
-  "policy_sha": "b9835731898bec12",
+  "policy_sha": "858c28a27103eb12",
   "episodes": {
     "ep01_dong_pham_phan_boi_2h_sang": {
       "status": "SYNCED",
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep02_ba_cu_non_bat_qua_tang_bo": {
@@ -189,8 +199,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep03_nuoc_mat_ca_sau_tat_trong_1_giay": {
@@ -198,8 +208,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep04_tieu_chuan_kep_cua_ba_noi": {
@@ -207,8 +217,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep05_goi_bo_khong_thua_nghe_tieng_boc_banh": {
@@ -216,8 +226,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep06_cun_mochi_cam_chiu_lam_goi_om": {
@@ -225,8 +235,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep07_hai_bo_con_ngu_gat_dong_bo_100": {
@@ -234,8 +244,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep08_tiem_lam_dep_bat_dac_di_cua_chi_kem": {
@@ -243,8 +253,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep09_lan_dau_nem_cam_chua_rung_minh": {
@@ -252,8 +262,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep10_phi_vu_trom_banh_cua_hai_chi_em": {
@@ -261,8 +271,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep11_meo_trong_con_luoi_bieng_bi_boc_me": {
@@ -270,8 +280,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep12_thu_thach_gia_vo_di_vang_cua_me": {
@@ -279,8 +289,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep13_bo_ngao_2h_sang_ru_nham_goi": {
@@ -288,8 +298,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep14_thu_thach_guong_soi_ban_than": {
@@ -297,8 +307,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep15_camera_bat_qua_tang_bo_an_vung_banh_gao": {
@@ -306,8 +316,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep16_ai_dan_hinh_len_mat_bo": {
@@ -315,8 +325,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep17_ba_noi_len_dui_banh_cho_hai_chau": {
@@ -324,8 +334,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep18_bo_mac_ao_nguoc_cho_con_bi_chi_kem_chan_chinh": {
@@ -333,8 +343,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep19_thu_thach_chon_bo_hay_me": {
@@ -342,8 +352,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep20_thuc_don_an_dam_bo_nau_vs_me_nau": {
@@ -351,8 +361,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep21_cun_mochi_giam_sat_bo_gap_do": {
@@ -360,8 +370,8 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     },
     "ep22_bo_trum_chan_u_oa_bi_ca_nha_bo_dep": {
@@ -369,8 +379,26 @@
       "shots": 4,
       "max_consec_wide": 1,
       "non_wide_pct": 75.0,
-      "skills_catalog_sha256": "77ab70c963154a04cae397e2a5141065b42d20118100f50a8e21ad69dbf24436",
-      "updated_at": "2026-12-20T03:20:40.513954+00:00",
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
+      "issues": []
+    },
+    "ep23_dem_noel_dao_pho_ong_gia_noel_bi_boc_me": {
+      "status": "SYNCED",
+      "shots": 4,
+      "max_consec_wide": 1,
+      "non_wide_pct": 75.0,
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
+      "issues": []
+    },
+    "ep24_tet_duong_ca_phe_sang_mung_mot_vo_ke_hoach": {
+      "status": "SYNCED",
+      "shots": 4,
+      "max_consec_wide": 1,
+      "non_wide_pct": 75.0,
+      "skills_catalog_sha256": "fc44e846486bc2eaf2171594ba3556a90e0e1565d594581b2974626532e4238f",
+      "updated_at": "2026-12-27T12:11:03.796324+00:00",
       "issues": []
     }
   }

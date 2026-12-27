@@ -353,22 +353,27 @@ def color_match_and_temporal_check_sync(
     shot["artifacts"]["max_changed_pct"] = round(max_changed_pct, 2)
     shot["artifacts"]["new_white_green_px"] = int(max_new_white_green_px)
 
-    # 1. Strict Start-Frame Fidelity & Multi-Frame Global MAE Gate (frame0_mae <= 14.0 blocks Omni 1.2 from redrawing Frame 0 into giant humans or 4-legged dogs!)
-    if kf_small is not None and (frame0_mae > 14.0 or mid_mae > 48.0 or late_mae > 50.0):
+    # 1. Strict Start-Frame Fidelity & Multi-Frame Global MAE Gate (synced with 04d f0_mae_max_360p_upscaled=22.0 vs native 14.0!)
+    cfg_vphys = (load_studio_config().get("vision_physics_qc") or {})
+    f0_limit = float(cfg_vphys.get("f0_mae_max_360p_upscaled", 22.0)) if (
+        str((load_studio_config().get("providers", {}).get("video_image", {}).get("options", {}).get("google-flow-cdp", {}) or {}).get("video_generation_resolution", "")).lower() == "360p"
+    ) else float(cfg_vphys.get("f0_mae_max_native", 14.0))
+    if kf_small is not None and (frame0_mae > f0_limit or mid_mae > 48.0 or late_mae > 50.0):
         return (
             False,
-            f"[{sid}] START-FRAME REDRAW / ZOOM DRIFT DETECTED (frame0={frame0_mae:.1f} > 14.0, mid={mid_mae:.1f}, late={late_mae:.1f}) — Omni redrew composition!",
+            f"[{sid}] START-FRAME REDRAW / ZOOM DRIFT DETECTED (frame0={frame0_mae:.1f} > {f0_limit:.1f}, mid={mid_mae:.1f}, late={late_mae:.1f}) — Omni redrew composition!",
         )
 
     # 2. Deterministic Frame-0 Foreground Delta & Hallucination Gate (catches alien green/white eyes, fox ears, backpack walk-in & white angel wings!)
     if is_pet_only_locked_shot:
-        chg_limit = 26.0 if (shot.get("narrative_phase") == "true_payoff_cliffhanger" or frame0_mae <= 6.5) else 13.5
+        locked_f0_thr = 14.5 if f0_limit >= 20.0 else 6.5
+        chg_limit = 26.0 if (shot.get("narrative_phase") == "true_payoff_cliffhanger" or frame0_mae <= locked_f0_thr) else 13.5
         if max_changed_pct > chg_limit:
             return (
                 False,
                 f"[{sid}] MID-CLIP BODY INFLATION / WALK-IN DRIFT DETECTED (changed_pct={max_changed_pct:.1f}% > {chg_limit:.1f}% on locked camera)!",
             )
-        wg_limit = 260 if ("CAU_VANG" in present_codes and frame0_mae <= 6.5) else 90
+        wg_limit = 260 if ("CAU_VANG" in present_codes and frame0_mae <= locked_f0_thr) else 90
         if max_new_white_green_px > wg_limit:
             return (
                 False,

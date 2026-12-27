@@ -15,7 +15,7 @@
     "enabled_for_all_series": true,
     "causal_continuity_engine": "ai-director-world-state",
     "storyboard_grid_mode": "nano-banana-2x2-or-3x3-master-grid",
-    "grid_execution_mode": "hybrid-2x2",
+    "grid_execution_mode": "solo",
     "default_grid_layout": "2x2",
     "dense_scene_grid_layout": "3x3",
     "grid_download_resolution": "2K",
@@ -159,12 +159,12 @@
               "cdp_url": "http://127.0.0.1:9227",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-735",
               "launcher_cmd": "scripts\\open_chrome_flow_735.cmd",
-              "project_url": "https://flow.google.com/project/cf470e39-d184-4832-9565-8b599c1a40ee",
+              "project_url": "https://flow.google.com/project/3f3b3f81-c3c6-46c8-bc19-82a40eb63b05",
               "manual_only": true,
               "enabled": true,
               "project_urls": [
-                "https://flow.google.com/project/cf470e39-d184-4832-9565-8b599c1a40ee",
-                "https://flow.google.com/project/3f3b3f81-c3c6-46c8-bc19-82a40eb63b05"
+                "https://flow.google.com/project/3f3b3f81-c3c6-46c8-bc19-82a40eb63b05",
+                "https://flow.google.com/project/cf470e39-d184-4832-9565-8b599c1a40ee"
               ]
             },
             {
@@ -200,6 +200,30 @@
                 "https://flow.google.com/project/cd1707cf-28f0-4664-8330-6a7bf9586050",
                 "https://flow.google.com/project/e182f831-402a-47c9-ab09-52ed8d414ab7"
               ]
+            },
+            {
+              "id": "acc_pro4",
+              "label": "ntq.quynguyen@gmail.com (port 9230)",
+              "tier": "pro",
+              "has_video_watermark": true,
+              "cdp_url": "http://127.0.0.1:9230",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-Pro4",
+              "project_url": "https://flow.google.com/project/c0504fcd-4eed-4a39-9924-192427d96109",
+              "manual_only": true,
+              "enabled": true,
+              "expected_email": "ntq.quynguyen@gmail.com"
+            },
+            {
+              "id": "acc_pro5",
+              "label": "tq.tatquy.555@gmail.com (port 9231)",
+              "tier": "pro",
+              "has_video_watermark": true,
+              "cdp_url": "http://127.0.0.1:9231",
+              "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-Pro5",
+              "project_url": "https://flow.google.com/project/f2b00b51-d01d-4b04-aff8-d551d9ea19a4",
+              "manual_only": true,
+              "enabled": true,
+              "expected_email": "tq.tatquy.555@gmail.com"
             }
           ],
           "keyframe_model": "nano-banana-3",
