@@ -26,10 +26,12 @@ import re
 import shutil
 import subprocess
 import sys
+import wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -41,7 +43,7 @@ from scripts.export_multiplatform_viral_pack import (
     export_multiplatform_packs,
     lint_fb_reels_copy,
 )
-from scripts.media_utils import get_episode_dir, get_ffmpeg_bin, get_series_dir
+from scripts.media_utils import WORKSPACE_ROOT, get_episode_dir, get_ffmpeg_bin, get_series_dir
 
 PLATFORM_SPECS: Dict[str, Dict[str, Any]] = {
     "facebook_reels": {
@@ -84,6 +86,302 @@ def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont | ImageFon
         if Path(p).exists():
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
+
+
+def _strip_non_bmp_emojis(text: str) -> str:
+    """Strip non-BMP emojis / unsupported symbols before PIL text rendering so tofu boxes (▯) NEVER appear."""
+    cleaned = "".join(ch for ch in str(text or "") if ord(ch) <= 0xFFFF and not (0x2600 <= ord(ch) <= 0x27BF))
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
+def _is_breakout_mode(series_slug: str) -> bool:
+    cfg_p = get_series_dir(series_slug) / "series.config.json"
+    if cfg_p.exists():
+        try:
+            return bool(json.loads(cfg_p.read_text(encoding="utf-8")).get("fb_reels_breakout_mode"))
+        except Exception:
+            pass
+    return False
+
+
+def _decode_pcm_float(ffmpeg: str, media_path: Path, channels: int = 2, sr: int = 48000) -> np.ndarray:
+    """Decode any WAV/MP3/MP4 audio stream into float32 numpy array shaped (N, channels) in [-1, 1]."""
+    r = subprocess.run(
+        [
+            ffmpeg, "-hide_banner", "-loglevel", "error",
+            "-i", str(media_path), "-vn",
+            "-ac", str(channels), "-ar", str(sr),
+            "-f", "s16le", "pipe:1",
+        ],
+        capture_output=True,
+    )
+    if r.returncode != 0 or not r.stdout:
+        return np.zeros((0, channels), dtype=np.float32)
+    arr = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    n_frames = len(arr) // channels
+    if n_frames <= 0:
+        return np.zeros((0, channels), dtype=np.float32)
+    return arr[: n_frames * channels].reshape((n_frames, channels))
+
+
+def _smart_trim_candid_clip(
+    ffmpeg: str,
+    src_mp4: Path,
+    dst_mp4: Path,
+    raw_dur: float,
+    has_speech: bool,
+    is_last_shot: bool,
+) -> float:
+    """
+    Skill nkbb-08 Law 2: Trim leading/trailing dead room silence while preserving 100% raw bt709 video colors
+    (ZERO -vf color filters) so speech starts within <=0.14s and total episode lands in 13.5s-16.5s loop sweet spot.
+    """
+    t0 = 0.0
+    t1 = raw_dur
+    if has_speech:
+        pcm = _decode_pcm_float(ffmpeg, src_mp4, channels=1, sr=48000)
+        if len(pcm) >= 4800:
+            mono = pcm[:, 0]
+            win = 2400  # 50ms
+            n_bins = len(mono) // win
+            bins = mono[: n_bins * win].reshape((n_bins, win))
+            rms = np.sqrt(np.mean(bins * bins, axis=1) + 1e-12)
+            db = 20.0 * np.log10(rms)
+            peak_db = float(np.max(db))
+            thr = max(-31.5, min(-20.0, peak_db - 20.0))
+            active = np.where(db >= thr)[0]
+            if len(active) > 0:
+                first_s = float(active[0]) * 0.05
+                last_s = float(active[-1] + 1) * 0.05
+                t0 = max(0.0, min(1.15, first_s - 0.14))
+                t1 = min(raw_dur, max(t0 + 3.2, last_s + 0.34))
+            else:
+                t1 = min(raw_dur, 4.2)
+    else:
+        t0 = 0.0
+        t1 = min(raw_dur, 3.8 if is_last_shot else 3.5)
+
+    eff_dur = max(1.5, t1 - t0)
+    cmd = [
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+        "-ss", f"{t0:.3f}", "-i", str(src_mp4), "-t", f"{eff_dur:.3f}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "15",
+        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        "-movflags", "+faststart", str(dst_mp4),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Smart trim failed on {src_mp4.name}: {res.stderr}")
+    return probe_video_info(ffmpeg, dst_mp4)["duration"]
+
+
+def _extract_loudest_burst(arr: np.ndarray, sr: int, burst_sec: float, variant_idx: int = 0) -> np.ndarray:
+    """Extract an active burst slice of length burst_sec from stereo float32 audio with smooth fade edges."""
+    n_want = int(round(burst_sec * sr))
+    if len(arr) == 0 or n_want <= 0:
+        return np.zeros((0, 2), dtype=np.float32)
+    if len(arr) <= n_want:
+        seg = arr.copy()
+    else:
+        step = int(0.10 * sr)
+        best_starts: List[Tuple[float, int]] = []
+        for s in range(0, len(arr) - n_want + 1, step):
+            e = float(np.mean(arr[s : s + n_want] ** 2))
+            best_starts.append((e, s))
+        best_starts.sort(key=lambda x: x[0], reverse=True)
+        chosen_s = best_starts[0][1]
+        if variant_idx > 0:
+            for _, cand_s in best_starts[1:]:
+                if abs(cand_s - chosen_s) >= int(0.9 * sr):
+                    chosen_s = cand_s
+                    break
+        seg = arr[chosen_s : chosen_s + n_want].copy()
+    fade_n = min(len(seg) // 4, int(0.065 * sr))
+    if fade_n > 1:
+        ramp = np.linspace(0.0, 1.0, fade_n, dtype=np.float32)[:, None]
+        seg[:fade_n] *= ramp
+        seg[-fade_n:] *= ramp[::-1]
+    return seg
+
+
+def _mix_breakout_audio_bed(
+    ffmpeg: str,
+    concat_mp4: Path,
+    out_mp4: Path,
+    sb_shots: List[Dict[str, Any]],
+    clip_durations: List[float],
+    timed_lines: List[Tuple[str, str, float, float]],
+    sdir: Path,
+) -> None:
+    """
+    Skill nkbb-08 Law 2 — 3-Layer Zero Dead-Air Authentic Family Audio Mix (video untouched via -c:v copy):
+      A. Frame-0 crisp Foley transient (t=0.02s, -16 dBFS) so 0.0-0.5s never opens in silence.
+      B. Warm playful acoustic BGM bed (-22.5 dBFS RMS in silent gaps, ducked -8 dB to -30.5 dBFS on speech).
+      C. Real non-verbal baby giggle (VOICE_BE_DAU.wav) & soft puppy sniff (VOICE_CUN_MOCHI.wav) on silent shots.
+    """
+    sr = 48000
+    base = _decode_pcm_float(ffmpeg, concat_mp4, channels=2, sr=sr)
+    n_total = len(base)
+    if n_total < sr // 2:
+        shutil.copy2(concat_mp4, out_mp4)
+        return
+
+    mix = base.copy()
+
+    # Normalize spoken clip voice presence cleanly (+9..+11 dB when raw Flow dialogue sits around -28 dBFS)
+    # without boosting background hiss on silent shots -> guarantees crystal-clear +15 dB voice-over-BGM SNR!
+    cur_v = 0.0
+    for sh, dur_s in zip(sb_shots, clip_durations):
+        has_sp = any(c.get("mouth_state") == "speaking" for c in (sh.get("characters_left_to_right") or []))
+        if has_sp:
+            s0 = max(0, int(cur_v * sr))
+            s1 = min(n_total, int((cur_v + dur_s) * sr))
+            seg = mix[s0:s1]
+            if len(seg) > sr // 4:
+                seg_mono = np.mean(seg, axis=1)
+                win_v = 2400
+                nb = len(seg_mono) // win_v
+                if nb > 0:
+                    w_rms = np.sqrt(np.mean(seg_mono[: nb * win_v].reshape((nb, win_v)) ** 2, axis=1) + 1e-12)
+                    speech_rms = float(np.percentile(w_rms, 85))
+                    if 0.005 < speech_rms < 0.14:
+                        gain = min(3.5, 0.16 / speech_rms)  # target ~-16 dBFS speech RMS
+                        # Smooth 60ms edge crossfade so clip gain boundaries never click
+                        env = np.full(len(seg), gain, dtype=np.float32)
+                        ef = min(len(seg) // 6, int(0.06 * sr))
+                        if ef > 1:
+                            env[:ef] = np.linspace(1.0, gain, ef, dtype=np.float32)
+                            env[-ef:] = np.linspace(gain, 1.0, ef, dtype=np.float32)
+                        mix[s0:s1] = seg * env[:, None]
+        cur_v += dur_s
+
+    # Layer B: Warm continuous acoustic bed with smooth speech ducking
+    bgm_candidates = [
+        sdir / "assets" / "audio_bank" / "bgm" / "bed_morning_quirky.wav",
+        sdir / "assets" / "audio_bank" / "bgm" / "bgm_playful.wav",
+        WORKSPACE_ROOT / "series" / "dai-chien-chung-cu" / "assets" / "audio_bank" / "bed_morning_quirky.wav",
+        WORKSPACE_ROOT / "series" / "dai-chien-chung-cu" / "assets" / "audio_bank" / "bgm_playful.wav",
+    ]
+    bgm_path = next((p for p in bgm_candidates if p.exists()), None)
+    if bgm_path is not None:
+        bgm_raw = _decode_pcm_float(ffmpeg, bgm_path, channels=2, sr=sr)
+        if len(bgm_raw) > sr // 4:
+            rms_bgm = float(np.sqrt(np.mean(bgm_raw ** 2) + 1e-12))
+            bgm_norm = bgm_raw * (0.048 / rms_bgm)  # ~-26.4 dBFS RMS in silent gaps (+10..15 dB clarity for speech!)
+            reps = (n_total // len(bgm_norm)) + 1
+            bgm_full = np.tile(bgm_norm, (reps, 1))[:n_total].copy()
+
+            # Smooth 100ms-convolved ducking envelope across spoken windows
+            duck = np.ones(n_total, dtype=np.float32)
+            for _, _, t0, t1 in timed_lines:
+                i0 = max(0, int((t0 - 0.14) * sr))
+                i1 = min(n_total, int((t1 + 0.18) * sr))
+                duck[i0:i1] = 0.32  # -10 dB smooth duck under Hanoi dialogue -> ~-36 dBFS behind -16 dBFS voice!
+            k_len = int(0.10 * sr)
+            if k_len > 1 and n_total > k_len:
+                kernel = np.ones(k_len, dtype=np.float32) / float(k_len)
+                duck = np.convolve(duck, kernel, mode="same").astype(np.float32)
+            bgm_full *= duck[:, None]
+
+            fi = min(n_total // 6, int(0.06 * sr))
+            fo = min(n_total // 4, int(0.25 * sr))
+            if fi > 1:
+                bgm_full[:fi] *= np.linspace(0.0, 1.0, fi, dtype=np.float32)[:, None]
+            if fo > 1:
+                bgm_full[-fo:] *= np.linspace(1.0, 0.0, fo, dtype=np.float32)[:, None]
+            mix += bgm_full
+
+    # Layer A: Frame-0 tactile Foley transient at t=0.02s
+    foley_candidates = [
+        sdir / "assets" / "audio_bank" / "sfx" / "foley_snack_rustle.wav",
+        WORKSPACE_ROOT / "series" / "dai-chien-chung-cu" / "assets" / "audio_bank" / "sfx_basket_rustle.wav",
+    ]
+    foley_path = next((p for p in foley_candidates if p.exists()), None)
+    if foley_path is not None:
+        f_raw = _decode_pcm_float(ffmpeg, foley_path, channels=2, sr=sr)
+        f_burst = _extract_loudest_burst(f_raw, sr, burst_sec=0.65, variant_idx=0)
+        if len(f_burst) > 0:
+            pk = float(np.max(np.abs(f_burst)) + 1e-9)
+            f_burst = f_burst * (0.16 / pk)
+            s0 = int(0.02 * sr)
+            s1 = min(n_total, s0 + len(f_burst))
+            mix[s0:s1] += f_burst[: s1 - s0]
+
+    # Layer C: Authentic non-verbal baby giggle & puppy sniff on silent reaction/payoff shots
+    baby_wav = sdir / "assets" / "audio_bank" / "voices" / "VOICE_BE_DAU.wav"
+    pet_wav = sdir / "assets" / "audio_bank" / "voices" / "VOICE_CUN_MOCHI.wav"
+    baby_raw = _decode_pcm_float(ffmpeg, baby_wav, channels=2, sr=sr) if baby_wav.exists() else np.zeros((0, 2), dtype=np.float32)
+    pet_raw = _decode_pcm_float(ffmpeg, pet_wav, channels=2, sr=sr) if pet_wav.exists() else np.zeros((0, 2), dtype=np.float32)
+
+    cursor_s = 0.0
+    baby_variant = 0
+    for sh, dur_s in zip(sb_shots, clip_durations):
+        chars = sh.get("characters_left_to_right") or []
+        has_sp = any(c.get("mouth_state") == "speaking" for c in chars)
+        cids = {str(c.get("id") or "") for c in chars}
+        if not has_sp:
+            if "char_cun_mochi" in cids and len(pet_raw) > 0:
+                p_burst = _extract_loudest_burst(pet_raw, sr, burst_sec=0.75, variant_idx=baby_variant)
+                pk = float(np.max(np.abs(p_burst)) + 1e-9)
+                p_burst = p_burst * (0.11 / pk)
+                s0 = int((cursor_s + 0.12) * sr)
+                s1 = min(n_total, s0 + len(p_burst))
+                if s1 > s0:
+                    mix[s0:s1] += p_burst[: s1 - s0]
+            if "char_be_dau" in cids and len(baby_raw) > 0:
+                b_burst = _extract_loudest_burst(baby_raw, sr, burst_sec=1.10, variant_idx=baby_variant)
+                pk = float(np.max(np.abs(b_burst)) + 1e-9)
+                b_burst = b_burst * (0.17 / pk)
+                b_off = min(1.05, dur_s * 0.35)
+                s0 = int((cursor_s + b_off) * sr)
+                s1 = min(n_total, s0 + len(b_burst))
+                if s1 > s0:
+                    mix[s0:s1] += b_burst[: s1 - s0]
+                baby_variant += 1
+        cursor_s += dur_s
+
+    # Soft brickwall safety ceiling before 2-pass EBU R128 loudnorm
+    mix = np.tanh(mix / 0.92) * 0.92
+    pcm16 = np.clip(np.round(mix * 32767.0), -32768, 32767).astype(np.int16)
+
+    tmp_wav = out_mp4.with_name(f".tmp_breakout_mix_{out_mp4.stem}.wav")
+    with wave.open(str(tmp_wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(pcm16.tobytes())
+
+    r_mux = subprocess.run(
+        [
+            ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(concat_mp4), "-i", str(tmp_wav),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-shortest", str(out_mp4),
+        ],
+        capture_output=True, text=True,
+    )
+    tmp_wav.unlink(missing_ok=True)
+    if r_mux.returncode != 0:
+        raise RuntimeError(f"Breakout audio mux failed: {r_mux.stderr}")
+
+
+def build_subtle_brand_watermark_png(out_path: Path, text: str = "Nhật Ký Bố Bỉm") -> None:
+    """Renders a subtle translucent brand mark in top-left safe zone (borderless global reach, zero spoiler)."""
+    im = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(im)
+    f = load_font(26, bold=True)
+    clean_txt = _strip_non_bmp_emojis(text)
+    draw.text(
+        (64, 168),
+        clean_txt,
+        fill=(255, 255, 255, 168),
+        font=f,
+        stroke_width=2,
+        stroke_fill=(15, 18, 24, 145),
+    )
+    im.save(out_path, format="PNG")
 
 
 def sha256_file(path: Path) -> str:
@@ -284,7 +582,9 @@ def build_platform_caption_png(
     pad_x, pad_y = 28, 18
     max_inner_w = max(320, safe_w - pad_x * 2 - 8)
 
-    eff_lines: List[Tuple[str, Tuple[int, int, int]]] = [(t.strip(), col) for t, col in lines if t and t.strip()]
+    eff_lines: List[Tuple[str, Tuple[int, int, int]]] = [
+        (_strip_non_bmp_emojis(t), col) for t, col in lines if _strip_non_bmp_emojis(t)
+    ]
     if not eff_lines:
         im.save(out_path, format="PNG")
         return
@@ -377,6 +677,9 @@ def build_platform_caption_png(
 
 
 def build_thumbnail(src_png: Path, out_path: Path, ep_badge: str, line1: str, line2: str) -> None:
+    ep_badge = _strip_non_bmp_emojis(ep_badge)
+    line1 = _strip_non_bmp_emojis(line1)
+    line2 = _strip_non_bmp_emojis(line2)
     im = Image.open(src_png).convert("RGB").resize((1080, 1920), Image.Resampling.LANCZOS).convert("RGBA")
 
     grad = Image.new("RGBA", (1080, 1920), (0, 0, 0, 0))
@@ -626,18 +929,23 @@ def write_nkbb_post_guides(
             raise ValueError(f"[06b FB-REELS LINT FAIL] {series_slug}/{episode_id}: " + " | ".join(lint_errors))
 
         stem = f"02_BAI_DANG_FB_REELS_{ep_prefix}"
-        md = f"""# Bộ Nội Dung Đăng Facebook Reels Tập {ep_num:02d} (Chuẩn `06b` Facebook-Only)
+        breakout_note = (
+            "Không banner spoil (mở rộng tệp quốc tế) + Âm thanh 3 lớp chống khoảng lặng + Safe-Zone Meta `L56/R148/B420`"
+            if _is_breakout_mode(series_slug)
+            else "Banner Sound-Off 0–2.2s + Safe-Zone Meta `L56/R148/B420`"
+        )
+        md = f"""# Bộ Nội Dung Đăng Facebook Reels Tập {ep_num:02d} (Chuẩn `06b` + `nkbb-08` Facebook-Only)
 
-*Tập {ep_num:02d} series **Nhật Ký Bố Bỉm** — **"{title_clean}"** (`{total_sec:.0f} giây`, `1080×1920 Full HD`, `{room_vi}`, `-14 LUFS`, màu gốc nguyên bản, sạch logo `✦`).*
+*Tập {ep_num:02d} series **Nhật Ký Bố Bỉm** — **"{title_clean}"** (`{total_sec:.1f} giây`, `1080×1920 Full HD`, `{room_vi}`, `-14 LUFS`, màu gốc nguyên bản, sạch logo `✦`).*
 
 ## 0. File Tải Lên (`series/nhat-ky-bo-bim/post_package_{ep_short}/`)
-- **Video đăng Facebook Reels** *(Banner Sound-Off 0–2.2s + Safe-Zone Meta `L56/R148/B420`)*: `{ep_prefix}_FB_REELS_9x16_1080p.mp4`
+- **Video đăng Facebook Reels** *({breakout_note})*: `{ep_prefix}_FB_REELS_9x16_1080p.mp4`
 - **Bản sạch gốc không chữ (`-c:v copy` + `-14 LUFS`) + phụ đề rời:** `{ep_prefix}_CLEAN_MASTER_9x16_1080p.mp4` + `{ep_short}_subtitles_vi.srt`
 - **Ảnh bìa dọc 9:16 (Cover Reels):** `THUMBNAIL_{ep_prefix}_9x16_1080x1920.png`
 
 ---
 
-## 1. Caption Facebook Reels *(1–2 dòng `<=140c` · đúng 3 hashtag ngách · 0 URL · 0 bait)*
+## 1. Caption Facebook Reels *(1 dòng bỏ lửng gợi tò mò · 3 hashtag chuẩn · 0 URL · 0 bait)*
 
 ### Caption Đăng Chính (Copy-paste nguyên văn)
 ```text
@@ -828,6 +1136,8 @@ def main() -> None:
     ap.add_argument("--reuse-existing-platform", action="store_true", help="Reuse already-encoded target platform MP4s if present")
     ap.add_argument("--copy-only", action="store_true", help="Only refresh 06b & post copy packs + lint")
     ap.add_argument("--cleanup-legacy-single", action="store_true", help="Remove legacy *_CO_PHU_DE_* and non-target platform files")
+    ap.add_argument("--no-smart-trim", action="store_true", help="Disable nkbb-08 smart dead-air clip trimming")
+    ap.add_argument("--no-breakout-audio", action="store_true", help="Disable nkbb-08 3-layer breakout audio bed mix")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
@@ -837,6 +1147,9 @@ def main() -> None:
     dist_dir = ep_dir / "dist"
     dist_dir.mkdir(parents=True, exist_ok=True)
     active_platforms = _resolve_active_platforms(args.series, args.platforms)
+    breakout_mode = _is_breakout_mode(args.series)
+    use_smart_trim = breakout_mode and not args.no_smart_trim
+    use_breakout_audio = breakout_mode and not args.no_breakout_audio
 
     m_ep = re.match(r"^(ep\d+[a-z]?)", args.episode, flags=re.I)
     ep_short = (m_ep.group(1) if m_ep else "ep").lower()
@@ -878,13 +1191,56 @@ def main() -> None:
         infos.append(info)
         shot_lines.append((sid, line_vi))
 
-    # 1. Clean Master (`-c:v copy` raw Veo/Omni colors + `-14 LUFS` + stripped container metadata)
+    # 1. Optional nkbb-08 Smart Dead-Air Trim + Clean Master (`-c:v copy` raw Veo/Omni colors + `-14 LUFS`)
+    effective_mp4s: List[Path] = list(mp4s)
+    effective_durs: List[float] = [float(i["duration"]) for i in infos]
+    trim_dir = dist_dir / "_trimmed_clips"
+    if use_smart_trim:
+        shutil.rmtree(trim_dir, ignore_errors=True)
+        trim_dir.mkdir(exist_ok=True)
+        effective_mp4s = []
+        effective_durs = []
+        for idx_s, ((sid, line_vi), raw_p, raw_info) in enumerate(zip(shot_lines, mp4s, infos)):
+            dst_t = trim_dir / f"{sid}_trim.mp4"
+            new_dur = _smart_trim_candid_clip(
+                ffmpeg,
+                raw_p,
+                dst_t,
+                float(raw_info["duration"]),
+                has_speech=bool(line_vi),
+                is_last_shot=(idx_s == len(mp4s) - 1),
+            )
+            print(f"  ✂ [nkbb-08 smart-trim] {sid}: {raw_info['duration']:.2f}s -> {new_dur:.2f}s (speech={bool(line_vi)})")
+            effective_mp4s.append(dst_t)
+            effective_durs.append(new_dur)
+
+    # Pre-compute spoken line timings on the effective trimmed timeline
+    cursor = 0.0
+    srt_blocks: List[str] = []
+    timed_lines: List[Tuple[str, str, float, float]] = []
+    sub_idx = 1
+    first_spoken_mid = 2.0
+    lead_pad = 0.12 if use_smart_trim else 0.30
+    tail_pad = 0.25 if use_smart_trim else 0.30
+    for (sid, line_vi), dur in zip(shot_lines, effective_durs):
+        if line_vi:
+            t0 = cursor + lead_pad
+            t1 = max(t0 + 1.1, cursor + dur - tail_pad)
+            if sub_idx == 1:
+                first_spoken_mid = (t0 + t1) / 2.0
+            srt_blocks.append(f"{sub_idx}\n{format_srt_ts(t0)} --> {format_srt_ts(t1)}\n{line_vi}\n")
+            timed_lines.append((sid, line_vi, t0, t1))
+            sub_idx += 1
+        cursor += dur
+
     clean_name = f"{ep_prefix}_CLEAN_MASTER_9x16_1080p.mp4"
     clean_master = dist_dir / clean_name
     newest_raw_mtime = max(m.stat().st_mtime for m in mp4s)
     can_reuse_clean = (
         args.reuse_clean
         and not args.force
+        and not use_smart_trim
+        and not use_breakout_audio
         and clean_master.exists()
         and clean_master.stat().st_size > 1_000_000
         and clean_master.stat().st_mtime >= newest_raw_mtime
@@ -905,7 +1261,7 @@ def main() -> None:
         tmp_clean.replace(clean_master)
     else:
         concat_txt = dist_dir / "_concat_list.txt"
-        concat_txt.write_text("\n".join(f"file '{m.resolve().as_posix()}'" for m in mp4s) + "\n", encoding="utf-8")
+        concat_txt.write_text("\n".join(f"file '{m.resolve().as_posix()}'" for m in effective_mp4s) + "\n", encoding="utf-8")
         tmp_concat = dist_dir / "_tmp_concat_raw.mp4"
         r_cat = subprocess.run(
             [
@@ -918,33 +1274,28 @@ def main() -> None:
         )
         if r_cat.returncode != 0:
             raise RuntimeError(f"FFmpeg concat failed: {r_cat.stderr}")
-        meas_i, meas_tp = master_clean_video_two_pass_lufs(ffmpeg, tmp_concat, clean_master, args.episode)
+
+        master_in = tmp_concat
+        tmp_mixed = dist_dir / "_tmp_breakout_mixed.mp4"
+        if use_breakout_audio:
+            _mix_breakout_audio_bed(
+                ffmpeg, tmp_concat, tmp_mixed, sb["shots"], effective_durs, timed_lines, sdir
+            )
+            master_in = tmp_mixed
+            print("  🎵 [nkbb-08 breakout-audio] Mixed 3-layer Frame-0 Foley + ducked acoustic bed + real baby/pet accents (-c:v copy)")
+
+        meas_i, meas_tp = master_clean_video_two_pass_lufs(ffmpeg, master_in, clean_master, args.episode)
         print(f"  🎚 2-pass EBU R128 locked (-c:v copy): I={meas_i:.2f} LUFS | TP={meas_tp:.2f} dBTP")
         tmp_concat.unlink(missing_ok=True)
+        tmp_mixed.unlink(missing_ok=True)
         concat_txt.unlink(missing_ok=True)
+        shutil.rmtree(trim_dir, ignore_errors=True)
 
     shutil.copy2(clean_master, dist_dir / "episode_clean_9x16.mp4")
     shutil.copy2(clean_master, post_dir / clean_name)
     print(f"✔ Clean master ready (-c:v copy, -14 LUFS): {clean_name} ({clean_master.stat().st_size // 1024} KB)")
 
-    # 2. Export SRT & compute spoken line timings
-    cursor = 0.0
-    srt_blocks: List[str] = []
-    timed_lines: List[Tuple[str, str, float, float]] = []
-    sub_idx = 1
-    first_spoken_mid = 2.6
-    for (sid, line_vi), info in zip(shot_lines, infos):
-        dur = info["duration"]
-        if line_vi:
-            t0 = cursor + 0.30
-            t1 = max(t0 + 1.2, cursor + dur - 0.30)
-            if sub_idx == 1:
-                first_spoken_mid = (t0 + t1) / 2.0
-            srt_blocks.append(f"{sub_idx}\n{format_srt_ts(t0)} --> {format_srt_ts(t1)}\n{line_vi}\n")
-            timed_lines.append((sid, line_vi, t0, t1))
-            sub_idx += 1
-        cursor += dur
-
+    # 2. Export SRT
     srt_name = f"{ep_short}_subtitles_vi.srt"
     srt_path = dist_dir / srt_name
     srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
@@ -969,7 +1320,12 @@ def main() -> None:
         p_left = int(spec["pad_left"])
         p_right = int(spec["pad_right"])
 
-        if spec["top_hook_window"] is not None:
+        if breakout_mode and plat_key == "facebook_reels":
+            # Skill nkbb-08 Law 3: Borderless No-Spoiler Video (zero top spoiler box, zero payoff explainer)
+            wm_png = tmp_caps / f"{plat_key}_brand_wm.png"
+            build_subtle_brand_watermark_png(wm_png, text="Nhật Ký Bố Bỉm")
+            ov_list.append((wm_png, 0.0, max(0.5, cursor)))
+        elif spec["top_hook_window"] is not None:
             t_start, t_end = spec["top_hook_window"]
             hook_png = tmp_caps / f"{plat_key}_hook.png"
             if plat_key == "facebook_reels":
@@ -1008,7 +1364,7 @@ def main() -> None:
             )
             ov_list.append((c_png, t0, t1))
 
-        payoff_txt = str(meta.get("payoff_caption") or "").strip()
+        payoff_txt = "" if (breakout_mode and plat_key == "facebook_reels") else str(meta.get("payoff_caption") or "").strip()
         if payoff_txt:
             p_png = tmp_caps / f"{plat_key}_payoff.png"
             build_platform_caption_png(

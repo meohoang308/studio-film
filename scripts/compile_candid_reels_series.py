@@ -84,6 +84,10 @@ BANNED_AI_SHEEN_AND_CLAY_PATTERNS: List[Tuple[str, str]] = [
     (r"\bbug-eyed\b", "Cartoon eye-distortion trigger 'bug-eyed'"),
     (r"\bunhinged jaw\b", "Uncanny mouth-distortion trigger 'unhinged jaw'"),
     (r"\bwailing meltdown\b", "Uncanny toddler distortion trigger 'wailing meltdown'"),
+    (r"\bglamorous\b", "AI glamour trigger 'glamorous'"),
+    (r"(?<!zero\s)(?<!no\s)\bairbrushed\b", "Airbrushed skin trigger 'airbrushed'"),
+    (r"(?<!zero\s)(?<!no\s)\bbeauty filter\b", "Beauty-filter trigger 'beauty filter'"),
+    (r"\bflawless\b", "Airbrushed trigger 'flawless'"),
 ]
 
 IPHONE_ISP_BASE_NIGHT = (
@@ -96,18 +100,15 @@ IPHONE_ISP_BASE_NIGHT = (
 
 IPHONE_ISP_BASE_DAY = (
     "Raw unedited vertical 9:16 consumer smartphone home video still captured on an iPhone main 24mm f/1.8 wide-angle camera: "
-    "deep small-sensor hyperfocal sharpness keeping foreground, midground, and lived-in apartment background roughly 90% legible in focus "
-    "(zero fake DSLR background blur), bright cheerful natural apartment window daylight filling the warm-oak room cleanly with lively natural window catchlights in the children's dark eyes "
-    "and vibrant true-to-life cotton wardrobe colors, subtle natural highlight roll-off on the sheer curtain edge, "
-    "uncorrected warm-neutral Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, "
-    "zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
+    "deep small-sensor hyperfocal sharpness keeping BOTH foreground subjects and the lived-in apartment background roughly 90% legible in focus "
+    "(zero fake DSLR background blur), uneven natural apartment window daylight slightly overexposing the sheer curtain edge while indoor corners stay in flat everyday shadow, "
+    "uncorrected Rec.709 phone auto white balance, faint natural sensor grain in shadows, casual 1.2-degree imperfect handheld horizon tilt, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
 )
 
 IPHONE_ISP_OUTDOOR_DAY = (
     "Raw unedited vertical 9:16 consumer smartphone home video still captured outdoors on an iPhone main 24mm f/1.8 wide-angle camera: "
     "deep small-sensor hyperfocal sharpness keeping BOTH foreground family subjects and the real Vietnamese outdoor surroundings roughly 90% legible in focus "
-    "(zero fake DSLR background blur), bright cheerful morning daylight with lively natural eye catchlights and vibrant true-to-life family cotton wardrobe colors, "
-    "natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, "
+    "(zero fake DSLR background blur), natural uneven outdoor daylight mix of dappled tree-canopy shade and slightly clipped bright sky/pavement highlights, "
     "uncorrected Rec.709 phone auto white balance, faint natural shadow grain, casual 1.2-degree imperfect handheld horizon tilt, zero commercial color grade, zero text, zero @handle labels, zero floating name tags, zero subtitles, zero watermark."
 )
 
@@ -120,7 +121,7 @@ IPHONE_ISP_OUTDOOR_NIGHT = (
 
 CAMERA_RIG_VIDEO_DIRECTIVES: Dict[str, str] = {
     "BABY_EYE_LEVEL_HANDHELD_POV": (
-        "Continuous 24fps real-time handheld smartphone home video filmed by mom crouching at 80cm child eye-level 1.2m away: "
+        "Continuous 24fps real-time handheld smartphone home video filmed by mom crouching low at child eye-level about one step away: "
         "foreground child fills 50-60% of the vertical 9:16 frame with zero wasted upper ceiling or air-conditioner dead space, "
         "deep smartphone focus keeping foreground culprit, midground pet or sibling, and background parents clearly legible simultaneously, "
         "subtle organic human breathing micro-sway (~1% natural hand tremor), brief 0.2s natural smartphone autofocus breath, "
@@ -182,42 +183,134 @@ def _resolve_episode_wardrobe(
     episode_id: str,
 ) -> Tuple[str, Dict[str, str]]:
     """
-    Resolve nkbb-07 Cheerful Color-Pop Wardrobe decoupling (preserving REF_* face identity while
-    breaking monochrome cream-on-beige monotony on new unrendered episodes, without mutating legacy
-    already-rendered ep01..ep24 manifests).
+    Keep 100% canonical locked REF_* outfits by default so Nano Banana 3 copies real photographic
+    skin pores, facial bone structure, and REF_SET_* architecture faithfully (proven by ep16 vs ep25 v1
+    A/B audit). Only apply wardrobe overrides when `allow_wardrobe_override: true` is explicitly set.
     """
+    if not bool(raw_script.get("allow_wardrobe_override")):
+        return ("", {})
     preset = str(raw_script.get("color_palette_preset") or "").strip().lower()
     explicit_ovr: Dict[str, str] = {
         str(k): str(v).strip()
         for k, v in (raw_script.get("wardrobe_overrides") or {}).items()
         if str(v).strip()
     }
-    renders_dir = ep_dir / "renders"
-    has_existing_renders = renders_dir.exists() and any(renders_dir.glob("*_start.png"))
-
-    if preset == "none":
-        return ("none", explicit_ovr)
     if preset in CHEERFUL_WARDROBE_PALETTE_PRESETS:
         return (preset, {**CHEERFUL_WARDROBE_PALETTE_PRESETS[preset], **explicit_ovr})
-    if preset == "auto" or (not preset and not has_existing_renders):
-        m_num = re.search(r"(\d+)", episode_id or "")
-        ep_num = int(m_num.group(1)) if m_num else 0
-        chosen = CHEERFUL_PALETTE_ORDER[ep_num % len(CHEERFUL_PALETTE_ORDER)]
-        return (chosen, {**CHEERFUL_WARDROBE_PALETTE_PRESETS[chosen], **explicit_ovr})
-    return ("", explicit_ovr)
+    return (preset, explicit_ovr)
+
+
+NATURAL_CHARISMA_AND_SMILE_EXTENSIONS: Dict[str, str] = {
+    "char_bo_minh": (
+        "upright relaxed confident masculine posture, clean defined jawline, natural window-lit clear real skin texture, "
+        "warm handsome masculine smile with natural outer-eye crinkles and a single subtle cheek dimple"
+    ),
+    "char_me_linh": (
+        "pretty photogenic oval face in soft natural window daylight with clear real skin texture, "
+        "beaming with a warm friendly approachable sweet crescent-eye young-mom smile without forced dimples"
+    ),
+    "char_be_dau": (
+        "expressive natural window-lit baby Duchenne charm with crinkling sparkling dark boba eyes, "
+        "lifted rosy chubby mochi cheeks with adorable tiny baby cheek dimples inherited from dad, and sweet joyful two-milk-teeth baby grin when happy"
+    ),
+    "char_chi_kem": (
+        "expressive adorable natural window-lit cheeky crescent-eye little-girl smile with pinchable rosy cheeks, "
+        "cute small cheek dimples inherited from dad, and lively playful warmth"
+    ),
+    "char_ba_mai": (
+        "warm kind-faced grandmother charm in natural window light with affectionate crinkle-eyed crescent smile and real skin texture"
+    ),
+}
+
+_SHORTS_MENTION_RE = re.compile(r"(?<!-)\bshorts\b|quần\s*soóc|quần\s*sóc|quần\s*đùi", flags=re.IGNORECASE)
+_LONG_PANTS_MENTION_RE = re.compile(
+    r"\blong\s+pants\b|\blounge\s+pants\b|\btrousers\b|\bjeans\b|\bsweatpants\b|\bjoggers\b|quần\s*dài",
+    flags=re.IGNORECASE,
+)
+
+
+def _strip_negated_garment_clauses(text: str) -> str:
+    return re.sub(
+        r"\b(?:never|no|not|without)\s+(?:wearing\s+)?(?:long\s+pants|lounge\s+pants|trousers|jeans|sweatpants|joggers|shorts)\b",
+        "",
+        str(text or ""),
+        flags=re.IGNORECASE,
+    )
+
+
+def _resolve_episode_bottom_garments(
+    raw_script: Dict[str, Any],
+    roster_map: Dict[str, Dict[str, Any]],
+) -> Dict[str, str]:
+    """
+    Resolve per-episode bottom garments (`Đồng Nhất Quần Trong 1 Tập`) so waist-up REF_* adult cast
+    keep identical bottoms across Shot 1 and Shots 2-4 within an episode without hardcoding shorts
+    globally across all episodes.
+    """
+    resolved: Dict[str, str] = {
+        str(k): str(v).strip()
+        for k, v in (raw_script.get("episode_bottom_garments") or {}).items()
+        if str(v).strip()
+    }
+    shots = raw_script.get("shots") or []
+    present_ids = {
+        str(ch.get("id") or "")
+        for sh in shots
+        for ch in (sh.get("characters_left_to_right") or [])
+        if str(ch.get("id") or "")
+    }
+    for cid in present_ids:
+        if cid in resolved:
+            continue
+        cm = roster_map.get(cid) or {}
+        outfit_lock = str(cm.get("outfit_lock") or "")
+        m_tail = re.search(r"\band\s+([^,;]+(?:shorts|pants|trousers|jeans|joggers|skirt)[^,;]*)$", outfit_lock, flags=re.IGNORECASE)
+        if not m_tail:
+            continue
+        # Only inherit roster default bottom when the episode's own hints don't explicitly specify a different category
+        char_hints = " ".join(
+            _strip_negated_garment_clauses(f"{ch.get('position_hint') or ''} {ch.get('action_beat') or ''}")
+            for sh in shots
+            for ch in (sh.get("characters_left_to_right") or [])
+            if str(ch.get("id") or "") == cid
+        )
+        default_bottom = m_tail.group(1).strip()
+        if _SHORTS_MENTION_RE.search(default_bottom) and _LONG_PANTS_MENTION_RE.search(char_hints):
+            resolved[cid] = "casual full-length cotton home trousers"
+        elif _LONG_PANTS_MENTION_RE.search(default_bottom) and _SHORTS_MENTION_RE.search(char_hints):
+            resolved[cid] = "casual knee-length cotton home shorts"
+        else:
+            resolved[cid] = default_bottom
+    return resolved
 
 
 def _apply_wardrobe_to_char_brief(
     cm: Dict[str, Any],
     outfit_override: Optional[str],
     active_p1_chips: List[str],
+    bottom_garment: Optional[str] = None,
 ) -> Tuple[str, str]:
     """Swap only the clothing clause while locking facial features, age, hair & proportions to REF_*."""
+    cid = str(cm.get("id") or "")
+    ext = NATURAL_CHARISMA_AND_SMILE_EXTENSIONS.get(cid, "")
+    eff_bottom = str(bottom_garment or "").strip()
     if not outfit_override:
-        return (
-            cm["live_action_appearance_brief"],
-            cm.get("outfit_lock") or cm["live_action_appearance_brief"][:80],
-        )
+        base_brief = str(cm["live_action_appearance_brief"]).strip()
+        if eff_bottom and eff_bottom.lower() not in base_brief.lower():
+            base_brief = f"{base_brief} paired with {eff_bottom}"
+        brief = f"{base_brief}, {ext}" if ext else base_brief
+        raw_lock = str(cm.get("outfit_lock") or cm["live_action_appearance_brief"][:80]).strip()
+        if eff_bottom:
+            top_only = re.sub(
+                r"\s+and\s+[^,;]+(?:shorts|pants|trousers|jeans|joggers|skirt)[^,;]*$",
+                "",
+                raw_lock,
+                flags=re.IGNORECASE,
+            ).strip()
+            lock_str = f"{top_only} and {eff_bottom}" if top_only and eff_bottom.lower() not in top_only.lower() else (top_only or eff_bottom)
+        else:
+            lock_str = raw_lock
+        return (brief, lock_str)
     base = re.sub(r",\s*wearing\s+.*$", "", str(cm["live_action_appearance_brief"]), flags=re.IGNORECASE).strip()
     ref_chip = str(cm.get("flow_ref_chip") or "").strip()
     ref_note = (
@@ -225,7 +318,10 @@ def _apply_wardrobe_to_char_brief(
         if ref_chip and ref_chip in active_p1_chips
         else ""
     )
-    return (f"{base}{ref_note}, wearing {outfit_override}", outfit_override)
+    ovr_full = outfit_override
+    if eff_bottom and eff_bottom.lower() not in ovr_full.lower() and not (_SHORTS_MENTION_RE.search(ovr_full) or _LONG_PANTS_MENTION_RE.search(ovr_full)):
+        ovr_full = f"{ovr_full} and {eff_bottom}"
+    return (f"{base}{ref_note}, wearing {ovr_full}", ovr_full)
 
 BANNED_VOICE_BREAKING_TERMS: List[str] = [
     r"\bscreaming\b",
@@ -581,10 +677,10 @@ def _audit_anti_ai_and_story(
     if not compiled_shots:
         return ["No shots in raw_script.json"]
 
-    # Skill 06b / nkbb-01 single-Reel completion sweet spot & Sound-Off visual hook gate
+    # Skill 06b / nkbb-01 / nkbb-08 single-Reel completion sweet spot (supports tight 3-shot 10-14s & 4-shot 15-24s)
     total_dur = sum(int(s.get("duration_sec") or 0) for s in compiled_shots)
-    if not (12 <= total_dur <= 35):
-        errors.append(f"[06b-FB-REELS] Total duration {total_dur}s outside single-Reel sweet spot [12..35]s")
+    if not (10 <= total_dur <= 35):
+        errors.append(f"[06b-FB-REELS] Total duration {total_dur}s outside single-Reel sweet spot [10..35]s")
     first_sh = compiled_shots[0]
     if str(first_sh.get("narrative_phase") or "") != "hook_in_medias_res":
         errors.append(f"[06b-FB-REELS] Shot 1 narrative_phase must be 'hook_in_medias_res' (got '{first_sh.get('narrative_phase')}')")
@@ -603,6 +699,62 @@ def _audit_anti_ai_and_story(
     m_bait = FB_ENGAGEMENT_BAIT_RE.search(cap_vi)
     if m_bait:
         errors.append(f"[06b-FB-REELS] social_caption_vi triggers Meta engagement-bait rule: '{m_bait.group(0)}'")
+
+    # Skill nkbb-08 Breakout Gate (enforced on ep25+ so historical ep01..ep24 remain Gate-0 compatible)
+    m_ep_num = re.match(r"^ep(\d+)", str(raw_script.get("episode_id") or ""), flags=re.IGNORECASE)
+    ep_num_val = int(m_ep_num.group(1)) if m_ep_num else 0
+    if ep_num_val >= 25:
+        first_ct = str(first_sh.get("camera_shot_type") or "").upper()
+        if first_ct in ("STANDARD_WIDE", "TWO_TIER_ENSEMBLE"):
+            errors.append(
+                f"[NKBB-08-HOOK] Shot 1 camera_shot_type '{first_ct}' violates Law 1 — ep25+ must open in child-eye-level medium/close framing (MEDIUM_TWO_SHOT / OTS_LOW / REACTION_CUTAWAY)"
+            )
+        if len(cap_vi) > 95:
+            errors.append(f"[NKBB-08-NO-SPOILER] social_caption_vi too long for 1-line curiosity hook ({len(cap_vi)} > 95 chars)")
+        m_spoil = re.search(
+            r"(?i)(?:cuỗm\s+sạch|ăn\s+sạch|cướp\s+mất|bóc\s+mẽ|tố\s+giác|bán\s+đứng)",
+            cap_vi,
+        )
+        if m_spoil:
+            errors.append(
+                f"[NKBB-08-NO-SPOILER] social_caption_vi spoils the twist ('{m_spoil.group(0)}') — tease setup only and hide the ending!"
+            )
+
+        # Law 6A [NKBB-08-OCCLUSION-PHYSICS]: ban disembodied frame-edge hands holding props without torso orientation
+        edge_hand_re = re.compile(
+            r"(?i)(?:(?:far-(?:left|right)|frame)\s+edge\s+shows\b[^.;]{0,120}\b(?:fingers?|hand)\s+holding\b"
+            r"|cropped\s+(?:cleanly\s+)?off-frame[^.;]{0,120}\bonly\b[^.;]{0,80}\b(?:fingers?|hand)\s+holding\b)"
+        )
+        for sh_occ in compiled_shots:
+            occ_txt = " ".join(
+                [str(sh_occ.get("still_composition_brief") or "")]
+                + [str(c.get("position_hint") or "") for c in (sh_occ.get("characters_left_to_right") or [])]
+            )
+            if edge_hand_re.search(occ_txt):
+                errors.append(
+                    f"[NKBB-08-OCCLUSION-PHYSICS] [{sh_occ['shot_id']}] Never prompt disembodied frame-edge hands holding props "
+                    f"(causes diffusion models to invert behind-the-back hiding into forward feeding); keep torso in frame or omit redundant insert!"
+                )
+
+        # Law 6B [NKBB-08-QA-ADJACENCY]: forbid silent theft cutaway breaking direct Question (?) -> Denial adjacency
+        for idx_q in range(len(compiled_shots) - 2):
+            sh_q, sh_mid, sh_a = compiled_shots[idx_q], compiled_shots[idx_q + 1], compiled_shots[idx_q + 2]
+            q_sp = [c for c in (sh_q.get("characters_left_to_right") or []) if c.get("mouth_state") == "speaking"]
+            mid_sp = [c for c in (sh_mid.get("characters_left_to_right") or []) if c.get("mouth_state") == "speaking"]
+            a_sp = [c for c in (sh_a.get("characters_left_to_right") or []) if c.get("mouth_state") == "speaking"]
+            if len(q_sp) == 1 and "?" in str(q_sp[0].get("dialogue_vi") or "") and len(mid_sp) == 0 and len(a_sp) == 1:
+                mid_txt = " ".join(
+                    [str(sh_mid.get("still_composition_brief") or "")]
+                    + [str(c.get("action_beat") or "") for c in (sh_mid.get("characters_left_to_right") or [])]
+                )
+                a_line = str(a_sp[0].get("dialogue_vi") or "")
+                if re.search(r"(?i)\b(?:takes|steals|grabs|snatches|eats)\s+the\b", mid_txt) and re.search(
+                    r"(?i)(?:đâu\s+có|đâu\s+ăn|không\s+có|làm\s+gì\s+có|đọc\s+sách)", a_line
+                ):
+                    errors.append(
+                        f"[NKBB-08-QA-ADJACENCY] Silent shot '{sh_mid['shot_id']}' prematurely executes/spoils the theft between "
+                        f"Question ('{sh_q['shot_id']}') and Denial ('{sh_a['shot_id']}') — cut directly from Question -> Denial (3-shot tight cut)!"
+                    )
 
     s_tag = str(raw_script.get("seasonal_hashtag") or "").strip()
     if s_tag:
@@ -682,6 +834,30 @@ def _audit_anti_ai_and_story(
         errors.append(f"Silent visual-comedy shot ratio too low ({silent_count}/{len(compiled_shots)} < 25%)")
     if non_wide / max(1, len(compiled_shots)) < 0.50:
         errors.append(f"Non-wide medium/close shot ratio too low ({non_wide}/{len(compiled_shots)} < 50%)")
+
+    # Gate 2 [BOTTOM-CONTINUITY]: ensure no character mixes shorts and long pants within the same episode
+    ep_bottoms_raw = raw_script.get("episode_bottom_garments") or {}
+    char_bottom_cats: Dict[str, Dict[str, List[str]]] = {}
+    for cid, btxt in ep_bottoms_raw.items():
+        clean_b = _strip_negated_garment_clauses(str(btxt))
+        if _SHORTS_MENTION_RE.search(clean_b):
+            char_bottom_cats.setdefault(str(cid), {}).setdefault("shorts", []).append("episode_bottom_garments")
+        if _LONG_PANTS_MENTION_RE.search(clean_b):
+            char_bottom_cats.setdefault(str(cid), {}).setdefault("long_pants", []).append("episode_bottom_garments")
+    for sh in compiled_shots:
+        sid = sh["shot_id"]
+        for ch in sh.get("characters_left_to_right") or []:
+            cid = str(ch.get("id") or "")
+            hint_txt = _strip_negated_garment_clauses(f"{ch.get('position_hint') or ''} {ch.get('action_beat') or ''}")
+            if _SHORTS_MENTION_RE.search(hint_txt):
+                char_bottom_cats.setdefault(cid, {}).setdefault("shorts", []).append(sid)
+            if _LONG_PANTS_MENTION_RE.search(hint_txt):
+                char_bottom_cats.setdefault(cid, {}).setdefault("long_pants", []).append(sid)
+    for cid, cats in char_bottom_cats.items():
+        if "shorts" in cats and "long_pants" in cats:
+            errors.append(
+                f"[BOTTOM-CONTINUITY] Character '{cid}' mixes shorts ({cats['shorts']}) and long pants ({cats['long_pants']}) within the same episode!"
+            )
 
     return errors
 
@@ -1012,6 +1188,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
 
     master_sid = str(raw_script.get("master_anchor_shot_id") or raw_script["shots"][0]["shot_id"])
     resolved_palette_preset, ep_wardrobe_map = _resolve_episode_wardrobe(raw_script, ep_dir, episode_id)
+    ep_bottom_map = _resolve_episode_bottom_garments(raw_script, roster_map)
     compiled_shots: List[Dict[str, Any]] = []
     p1_jobs: List[Dict[str, Any]] = []
     p2_jobs: List[Dict[str, Any]] = []
@@ -1073,7 +1250,10 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         for ch in chars:
             cm = roster_map[ch["id"]]
             ep_outfit = str(ch.get("wardrobe_override") or ep_wardrobe_map.get(ch["id"]) or "").strip() or None
-            resolved_brief, resolved_outfit = _apply_wardrobe_to_char_brief(cm, ep_outfit, p1_chips)
+            ep_bottom = ep_bottom_map.get(ch["id"])
+            resolved_brief, resolved_outfit = _apply_wardrobe_to_char_brief(
+                cm, ep_outfit, p1_chips, bottom_garment=ep_bottom
+            )
             char_briefs.append(f"{cm['handle_pascal']} ({ch['position_hint']}): {resolved_brief}")
             outfit_lock_parts.append(f"{cm['handle_pascal']} in {resolved_outfit}")
             if ch["id"] == "char_be_dau":
@@ -1119,7 +1299,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
                 f"{continuity_prefix}{isp_base} "
                 f"{spatial_layout_clause} "
                 f"{sh['still_composition_brief']} "
-                f"Cast appearance lock (all resting mouths naturally closed in start frame): {' | '.join(char_briefs)}. "
+                f"Cast appearance lock (100% authentic real-human skin texture and natural candid expressions; non-speaking characters hold genuine relaxed smiles or calm reactions without mid-speech talking mouths): {' | '.join(char_briefs)}. "
                 f"{clutter_clause}"
             ).strip(),
             roster_map,
@@ -1172,8 +1352,8 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         tier = "OMNI_FLASH_DIALOGUE" if speaker is not None else "VEO_FAST_SILENT"
         tier_counts[tier] += 1
         est_credits_360p += dur
-        rec_gen_res = "720p" if speaker is not None else "360p"
-        est_credits_hybrid_720p += dur * (3 if rec_gen_res == "720p" else 1)
+        rec_gen_res = "720p"
+        est_credits_hybrid_720p += dur * 3
 
         # Render portrait 9:16 metric spatial layout blueprint for Gate 0 parity & visual review
         guide_path = ep_dir / "guides_3d" / f"{sid}_start_guide.png"
@@ -1229,7 +1409,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
                 "preferredModel": "omni-flash",
                 "durationBucketSec": dur,
                 "recommendedGenRes": rec_gen_res,
-                "recommendedGenResReason": "candid_human_lip_detail" if rec_gen_res == "720p" else "silent_360p_free_upscale",
+                "recommendedGenResReason": "candid_human_1080p_realism_lock",
                 "chips": [f"KF_{sid}", sp_voice_chip] if sp_voice_chip else [f"KF_{sid}"],
                 "prompt": p2_prompt,
                 "rawIngredientsPrompt": p2_prompt_ing,

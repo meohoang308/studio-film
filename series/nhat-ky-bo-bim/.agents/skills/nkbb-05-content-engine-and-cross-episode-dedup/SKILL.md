@@ -12,7 +12,7 @@ description: >-
 Every cast member MUST look **genuinely lovable, charming, and scroll-stopping at first glance** while staying **100% real-human iPhone 24mm home-camera authentic** (never waxy CGI!):
 
 1. **👶 `@BeDau` (9–10 tháng tuổi — Em Bé Trung Tâm "Nhìn Đã Thấy Cưng Xỉu")**:
-   - *Visual Appeal*: Chubby rosy milky-fair mochi cheeks, huge sparkling dark round eyes, fluffy baby hair wisps, adorable tiny milk teeth / cute pouty lips, soft pastel home cotton romper.
+   - *Visual Appeal*: Chubby rosy milky-fair mochi cheeks with adorable tiny baby cheek dimples inherited from Dad (`má lúm nhỏ di truyền giống bố`), huge sparkling dark round boba eyes catching soft natural window light, fluffy baby hair wisps, adorable tiny milk teeth / cute pouty lips, soft pastel home cotton romper.
    - *Adorable Expression Atlas (8)*:
      - `sparkling_giggle_two_teeth` (Cười tít mắt khoe 2 răng sữa cửa dưới, hai tay vỗ nhẹ phấn khích)
      - `pouty_lip_quiver_fake_cry` (Mếu môi dưới rung rung giả khóc làm nũng đòi bế — 0.2s sau tịt ngắt cười ngay)
@@ -24,8 +24,8 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `instant_snitch_chubby_point` (Mặt nghiêm túc đáng yêu giơ ngón trỏ mũm mĩm chỉ thẳng "tố giác" bố)
      - `puffy_cheeks_guilty_chew_freeze` (Hai má bánh bao phồng tròn nhai dở đứng hình khi cửa phòng vừa mở)
      - `adorable_sulky_lip_quiver_no_tears` (Mếu môi dưới rung nhẹ dỗi yêu không khóc ré, mắt long lanh tự nhiên)
-2. **👨 `@BoMinh` (27–28 tuổi — Bố Trẻ Đẹp Trai Ấm Áp)**:
-   - *Visual Appeal*: Clean-shaven handsome East Asian young dad, warm bright eyes, affectionate dimpled smile, natural layered dark hair, soft clean home cotton/waffle tee.
+2. **👨 `@BoMinh` (27–28 tuổi — Bố Trẻ Đẹp Trai Nam Tính, Điềm Đạm Ấm Áp)**:
+   - *Visual Appeal*: Clean-shaven handsome East Asian young dad in natural window daylight with clear healthy real skin texture, upright relaxed masculine posture, clean defined jawline, warm confident masculine smile with natural outer-eye crinkles and a single subtle cheek dimple, natural layered dark hair, soft cream-white waffle-knit cotton crewneck **paired with context-appropriate casual bottoms (home shorts indoors or casual trousers/jeans/joggers on cool days & outdoor outings — strictly consistent across all 4 shots within the same episode)**.
    - *Adorable Expression Atlas (6)*:
      - `melting_doting_dad_smile` (Cười tít mắt cưng chiều tan chảy khi nhìn con)
      - `cute_puppy_pleading_to_mom` (Chắp tay cười cầu hòa mắt long lanh năn nỉ vợ tha tội)
@@ -33,8 +33,8 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `comically_betrayed_pout` (Há hốc mồm dỗi yêu khi bị con quay xe mách mẹ)
      - `proud_clumsy_thumbs_up` (Giơ ngón cái tự hào ngố tàu khi bày trò dỗ con thành công)
      - `sleepy_synchronised_head_nod` (Hai bố con cùng gật gù buồn ngủ đồng bộ như bản sao)
-3. **👩 `@MeLinh` (25–26 tuổi — Mẹ Trẻ Xinh Gái, Trong Trẻo, Cute Đáng Yêu)**:
-   - *Visual Appeal*: Pretty, youthful, radiant East Asian young mom, bright crescent-smiling eyes, natural clear skin texture, sweet playful energy, pastel home knit/cotton loungewear.
+3. **👩 `@MeLinh` (25–26 tuổi — Mẹ Trẻ Xinh Gái, Thân Thiện, Dịu Dàng Đáng Yêu)**:
+   - *Visual Appeal*: Pretty, youthful, photogenic East Asian young mom naturally lit by soft window daylight with clear healthy real skin texture, beaming with a warm friendly crescent-eye smile and gentle rosy cheek lift **without forced cheek dimples** (preserves authentic `REF_ME_LINH` elegance and avoids AI-clone uniformity), affectionate playful energy, blush-cream home knit cardigan over white tee and cream claw clip.
    - *Adorable Expression Atlas (6)*:
      - `stifled_giggle_hand_over_mouth` (Che miệng nhịn cười mắt cong tít khi quay lén hai bố con)
      - `cute_fake_strict_pout_arms_crossed` (Khoanh tay hơi phồng má "giả vờ nghiêm" nhưng mắt vẫn ánh nét cười)
@@ -43,7 +43,7 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `adorable_wink_high_five_with_baby` (Nháy mắt đập tay "đồng minh" ăn ý với em bé)
      - `surprised_delighted_gasp` (Mắt tròn xoe bất ngờ thích thú trước trò lém lỉnh của con)
 4. **👧 `@ChiKem` (4 tuổi — Chị Gái Nhỏ Lém Lỉnh Đáng Yêu)**:
-   - *Visual Appeal*: Adorable 4-year-old East Asian big sister with chubby rosy cheeks, sparkling mischievous eyes, cute home dress/pajamas, loves teaming up with `@BeDau` or lecturing `@BoMinh` like a tiny copy of Mom.
+   - *Visual Appeal*: Adorable 4-year-old East Asian big sister with chubby rosy cheeks and cute small cheek dimples inherited from Dad when smiling playfully, sparkling mischievous eyes in natural window light, cute home dress/pajamas, loves teaming up with `@BeDau` or lecturing `@BoMinh` like a tiny copy of Mom.
    - *Adorable Expression Atlas (6)*:
      - `mini_mom_hands_on_hips_lecture` (Chống nạnh hất cằm "dạy đời" bố y hệt bản sao thu nhỏ của mẹ)
      - `cheeky_conspirator_giggle_cover_mouth` (Che miệng khúc khích bày trò cùng em Đậu)
@@ -54,7 +54,7 @@ Every cast member MUST look **genuinely lovable, charming, and scroll-stopping a
      - `sneaky_behind_back_snack_hide` (Nhanh tay giấu đồ ăn vặt ra sau lưng, mắt mở to giả vờ chăm chú đọc sách ngây thơ)
      - `empty_hand_shock_double_blink` (Đưa bàn tay trống không ra trước mặt chớp mắt 2 cái đứng hình đầy ngỡ ngàng siêu cưng)
 5. **👵 `@BaMai` (54–56 tuổi — Bà Ngoại / Bà Nội Phúc Hậu Xì-Tin Cưng Cháu)**:
-   - *Visual Appeal*: Youthful, warm, kind-faced modern East Asian grandmother with bright affectionate eyes, neat hair, pastel home knit/linen attire — always unconditionally sides with the grandkids over `@BoMinh`.
+   - *Visual Appeal*: Youthful, warm, kind-faced modern East Asian grandmother in natural window light with bright affectionate crinkle-eyed crescent smile and real skin texture **without forced cheek dimples**, neat hair, pastel home knit/linen attire — always unconditionally sides with the grandkids over `@BoMinh`.
    - *Adorable Expression Atlas (5)*:
      - `warm_crinkle_eye_grandma_beam` (Cười tít mắt nếp duyên âu yếm ôm cháu)
      - `mock_scolding_finger_wag_at_dad` (Giơ ngón tay mắng yêu con trai để bênh cháu)
@@ -103,7 +103,7 @@ Enforced automatically by `scripts/compile_candid_reels_series.py` before Gate 1
 
 ## 4. Seasonal (`Lễ Tết`), Weekend Outdoor Outings & Facebook Trend Integration (Bound to `01b`)
 - Always pair this content engine with Shared Skill `.agents/skills/01b-vn-seasonal-trend-and-family-comedy/SKILL.md` and `scripts/plan_vn_seasonal_and_trend_episodes.py --series nhat-ky-bo-bim`:
-  1. **Cadence Mix (`55% Indoor Everyday : 15% Weekend Outdoor Outing : 20% Lễ Tết (Indoor/Outdoor) : 10% Live FB Trend`)**: Keep the 15 everyday family archetypes as the core engine, rotate **at least `1` outdoor outing episode (`SET_OUTDOOR_*`) every `3–4` episodes** (especially weekends & holidays like `2/9`, `30/4–1/5`, `1/6`, `Trung Thu`, `Noel`, `Du xuân Tết`) to prevent indoor visual fatigue, and remix vetted Facebook VN trends passing all 4 gates (`FIT -> SAFETY -> TIMING -> STUDIO LOCK`).
+  1. **Cadence Mix (`40% Indoor Everyday : 30% Weekend Outdoor Outing : 20% Lễ Tết (Outdoor/Indoor) : 10% Live FB Trend`)**: Rotate **at least `1–2` outdoor high-contrast outing episodes (`SET_OUTDOOR_*`) every `3–4` episodes** (`35%–45%` total outdoor share — matching our channel's #1 `6.2K` outdoor hit and preventing indoor beige camouflage!), and remix vetted Facebook VN trends passing all 4 gates (`FIT -> SAFETY -> TIMING -> STUDIO LOCK`).
   2. **Indoor Locked Rooms + 4 Canonical Outdoor Outing Zones**:
      - **Indoor**: Use `REF_SET_LIVING_PLAYMAT`, `REF_SET_LIVING_NIGHT`, `REF_SET_KITCHEN_HIGHCHAIR`, `REF_SET_BEDROOM_CRIB` + strictly `1–2` portable seasonal props (`bao lì xì đỏ`, `cây thông mini 45cm`).
      - **Outdoor (`Cuối tuần` & `Lễ Tết đi chơi`)**: Use the 4 canonical outdoor zones in `apartment_unit_spec.json` (`SET_OUTDOOR_PARK_LAWN`, `SET_OUTDOOR_CAFE_GARDEN`, `SET_OUTDOOR_SUPERMARKET_CART`, `SET_OUTDOOR_FESTIVE_PROMENADE`), keeping canonical `REF_*` base outfits recognizable + light outing gear (stroller, canvas diaper bag, soft chest harness on `@ThuCungMochi`) and chaining Shots 2–4 to `KF_<master_sid>`.

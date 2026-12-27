@@ -909,13 +909,6 @@ def build_holiday_brief(
     if lint_errs:
         raise ValueError(f"[01b->06b LINT FAIL] {item['slug']}: {lint_errs}")
 
-    festive_slugs = {"noel", "tet_duong", "ong_cong_ong_tao", "tet_nguyen_dan", "quoc_khanh_2_9", "trung_thu"}
-    nkbb_palette = (
-        "festive_warm"
-        if item["slug"] in festive_slugs
-        else ("berry_butter", "sunshine_sky", "mint_peach")[sum(ord(ch) for ch in item["slug"]) % 3]
-    )
-
     brief_out = {
         "series_slug": series_slug,
         "slug": item["slug"],
@@ -925,11 +918,7 @@ def build_holiday_brief(
         "event_date": event_date.isoformat() if event_date else None,
         "environment_mode": "OUTDOOR" if is_outdoor_pick else "INDOOR",
         "recommended_room_locked": room_choice,
-        "recommended_camera_rig": (
-            "OUTDOOR_WALKING_HANDHELD_POV"
-            if is_outdoor_pick
-            else ("BABY_EYE_LEVEL_HANDHELD_POV" if is_nkbb else "MOM_HANDHELD_PHONE_POV")
-        ),
+        "recommended_camera_rig": "OUTDOOR_WALKING_HANDHELD_POV" if is_outdoor_pick else "BABY_EYE_LEVEL_HANDHELD_POV",
         "cast": spec["cast"],
         "portable_seasonal_props": spec["props"],
         "title_vi": spec["title_vi"],
@@ -942,10 +931,9 @@ def build_holiday_brief(
         "beats": spec["beats"],
     }
     if is_nkbb:
-        brief_out["recommended_color_palette_preset"] = nkbb_palette
         brief_out["visual_comedy_staging"] = (
-            "nkbb-07: 3-Layer Vertical Depth (Foreground Culprit/Prop -> Midground Mochi/BeDau Secret Zone -> "
-            "Background Amused Parents) + 50-60% Child Eye-Level Fill"
+            "nkbb-07: Locked REF_* Outfits + Colorful Everyday Props + True Multi-Scale Sitcom Cuts "
+            "(Wide -> Tight 1-2 Char Close-Up -> Tight 2-Shot -> Tight Floor Payoff) + 720p->1080p All Shots"
         )
     return brief_out
 
@@ -1030,10 +1018,9 @@ def evaluate_facebook_trend(series_slug: str, trend_text: str) -> Dict[str, Any]
     }
     if is_nkbb:
         trend_out["recommended_camera_rig"] = "BABY_EYE_LEVEL_HANDHELD_POV"
-        trend_out["recommended_color_palette_preset"] = "berry_butter"
         trend_out["visual_comedy_staging"] = (
-            "nkbb-07: 3-Layer Vertical Depth (Foreground Culprit/Prop -> Midground Mochi/BeDau Secret Zone -> "
-            "Background Amused Parents) + 50-60% Child Eye-Level Fill"
+            "nkbb-07 + nkbb-08: 0.0s Eye-Level Medium Close-Up (45-55% Fill) + Locked REF_* Outfits + "
+            "Warm Foreground Color Anchors + Zero Top Spoiler Banner + 3-Layer Breakout Audio + 720p->1080p All Shots"
         )
     return trend_out
 

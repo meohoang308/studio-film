@@ -115,29 +115,12 @@ def pick_fb_niche_hashtags(series_slug: str, sb: Dict[str, Any]) -> List[str]:
             return [base[0], base[1], valid_seasonal]
         return base
 
-    cast_ids = {
-        str(ch.get("id") or "")
-        for sh in (sb.get("shots") or [])
-        for ch in (sh.get("characters_left_to_right") or [])
-    }
+    # Skill nkbb-08: 3 hybrid brand + global-discovery hashtags (unlocks Meta cross-border baby/cute reach)
     tags: List[str] = ["#NhatKyBoBim"]
-    if "char_cun_mochi" in cast_ids:
-        tags.append("#ThuCungDangYeu")
-    elif "char_chi_kem" in cast_ids:
-        tags.append("#ChiKem")
-    elif "char_ba_mai" in cast_ids:
-        tags.append("#BaNoiCungChau")
+    if valid_seasonal and valid_seasonal.lower() not in {"#nhatkybobim", "#baby"}:
+        tags.extend([valid_seasonal, "#baby"])
     else:
-        tags.append("#BoTrongCon")
-
-    if valid_seasonal and valid_seasonal.lower() not in {t.lower() for t in tags}:
-        tags.append(valid_seasonal)
-    else:
-        fallback_pair = "#EmBeDangYeu" if "#BoTrongCon" in tags else "#BoTrongCon"
-        if fallback_pair not in tags:
-            tags.append(fallback_pair)
-        elif "#EmBeDangYeu" not in tags:
-            tags.append("#EmBeDangYeu")
+        tags.extend(["#baby", "#cute"])
 
     # Enforce strict uniqueness & banned-tag hygiene
     clean: List[str] = []
@@ -163,31 +146,27 @@ def build_fb_reels_caption(
 
     if is_bo_bim:
         raw_cap = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(sb.get("social_caption_vi") or "")))
+        # Skill nkbb-08 Law 5: 1 short curiosity-gap non-spoiler line + 3 hybrid brand/global hashtags
         line1 = _truncate_clean(raw_cap or f"{hook_banner} 😂", 110)
-
-        cast_ids = {
-            str(ch.get("id") or "")
-            for sh in (sb.get("shots") or [])
-            for ch in (sh.get("characters_left_to_right") or [])
-        }
-        archetype = str(sb.get("viral_archetype") or "").lower()
-        if "char_bo_minh" in cast_ids and ("accomplice" in archetype or "babycam" in archetype or "betrayal" in archetype):
-            line2 = "Gửi nhẹ cho ông chồng xem có thấy quen không 😅"
-        elif "char_bo_minh" in cast_ids:
-            line2 = "Ông bố nào ở nhà cũng từng đứng hình y thế này 😅"
-        elif "char_cun_mochi" in cast_ids:
-            line2 = "Nhìn mặt boss cam chịu mà vừa thương vừa buồn cười 😂"
-        else:
-            line2 = "Nhìn biểu cảm mà chỉ muốn nựng cho cái 😂"
-
-        body = f"{line1}\n{line2}" if len(line1) + 1 + len(line2) <= FB_MAX_BODY_CHARS_TARGET else line1
-        fb_caption = f"{body}\n\n{tags_line}"
+        fb_caption = f"{line1}\n\n{tags_line}"
 
         bespoke_pin = _sanitize_engagement_bait(str(pkg.get("fb_pinned_comment") or "").strip())
         if bespoke_pin:
             fb_pinned = bespoke_pin
         else:
             fb_pinned = "Các cô chú chấm pha xử lý này của nhà Đậu mấy điểm trên thang 10 đây ạ? 😂"
+
+        sub_url = "https://www.facebook.com/61597528151007/subscribenow?surface=pinned_comments"
+        try:
+            scfg_p = get_series_dir(series_slug) / "series.config.json"
+            if scfg_p.exists():
+                scfg = json.loads(scfg_p.read_text(encoding="utf-8"))
+                if str(scfg.get("facebook_subscribe_url") or "").strip():
+                    sub_url = str(scfg["facebook_subscribe_url"]).strip()
+        except Exception:
+            pass
+        if "subscribenow" not in fb_pinned.lower():
+            fb_pinned = f"{fb_pinned}\n👉 Theo dõi gia đình Bé Đậu xem tập mới mỗi ngày: {sub_url}"
         return fb_caption, fb_pinned
 
     # Claymation / general studio series (e.g. dai-chien-chung-cu)

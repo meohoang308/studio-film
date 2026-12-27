@@ -12,18 +12,18 @@ description: >-
 
 *Distilled from open-source GitHub Agent Skills: `vyralcontent/content-skills` (200K+ viral Reels/TikTok retention curves), `Jakeschincariol/master-skills` (`virality` dialogue humanizer), `sergebulaev/tiktok-skills`, and `rediumvex/viral-hooks-skill`.*
 
-## 1. The 15s–24s Viral Reel Retention Curve (4-Shot Formula)
-Never open with greetings, establishing pans, or slow explanations. Every `nhat-ky-bo-bim` Reel starts **in-medias-res** at peak domestic mischief and targets **>95% completion rate + high "sends per reach"** (spouses tagging each other):
+## 1. The 10.5s–16.5s Viral Reel Retention Curve (`3`-or-`4`-Shot Tight Formula)
+Never open with greetings, establishing pans, or slow explanations. Every `nhat-ky-bo-bim` Reel starts **in-medias-res** at peak domestic mischief and targets **>95%–130% completion/loop rate + high "sends per reach"** (spouses tagging each other). Use **3 shots (`10.5s–12.5s` trimmed: Hook/Question -> Instant Denial -> Surprise Twist Payoff)** whenever Shot 1 already shows both the mischief and the accomplice/pet threat (`nkbb-08` Law 6); add an optional middle cutaway ONLY when it introduces genuinely new escalation *without* breaking Question -> Denial adjacency or spoiling the twist early!
 
-1. **Shot 1 (`0.0s–5.0s` — Mid-Chaos Visual Hook, `0.0s–1.5s` Pattern Interrupt)**:
-   - Open directly on an absurd, instantly legible visual contrast WITHOUT needing audio to understand (e.g., Dad hiding behind the sofa at 1:15 AM eating spicy cup noodles while sliding a rice cracker to 9-month `@BeDau` as hush money).
-   - Zero title screen, zero fade-in, zero `"Chào mọi người hôm nay..."`.
-2. **Shot 2 (`5.0s–9.0s` — Silent Accomplice / Deadpan Micro-Escalation, `4s` tight cut)**:
-   - Tight handheld push/cut onto `@BeDau` holding the bribe mid-air: infant inspects the object → freezes `0.5s` → slow deadpan eye-shift noticing Mom's phone camera (`@MeLinh`).
-3. **Shot 3 (`9.0s–14.0s` — Domestic Confrontation / Guilty Freeze, `5s` 2-shot)**:
-   - `@MeLinh` steps closer holding the phone (or speaks dryly off-camera) → `@BoMinh` freezes mid-bite/mid-act and mutters a terrible 4–6 word excuse.
-4. **Shot 4 (`14.0s–20.0s` — Instant Baby Betrayal / Twist Payoff + `0.5s` Hard-Cut)**:
-   - `@BeDau` breaks the accomplice pact in 1 second with zero hesitation (drops the snack, stares deadpan, and points one chubby index finger directly at `@BoMinh`'s face — OR crawls away abandoning dad — while `@BoMinh` turns pale). Cut sharply `0.5s` after peak reaction so viewers replay immediately!
+1. **Shot 1 (`0.0s–4.5s` — Child-Eye-Level `0.9m–1.1m` Medium Close-Up Hook, `40%–55%` Face/Prop Fill)**:
+   - Open directly on an absurd, instantly legible visual contrast at crouched child eye-level (`MEDIUM_TWO_SHOT` / `BABY_EYE_LEVEL_HANDHELD_POV`, NEVER a distant 4m CCTV room wide shot!) so the cute baby/child face + vivid hero prop fill `40%–55%` of the frame with parents clearly visible in 3-layer deep `24mm` focus behind their shoulder.
+   - Zero title screen, zero fade-in, zero top spoiler banner, and immediate Frame-0 audio transient (`<= 0.14s` speech/Foley onset).
+2. **Optional Cutaway (`Silent Escalation` — OMIT on Direct Q&A 3-Shot Jokes!)**:
+   - Use ONLY if Shot 1 did not already show the accomplice/pet reaction AND Shot 1 did NOT ask a direct question answered in the next spoken shot (`[NKBB-08-QA-ADJACENCY]`). Never crop out the prop-holder's torso leaving disembodied frame-edge fingers (`[NKBB-08-OCCLUSION-PHYSICS]`).
+3. **Confrontation / Instant Denial (`3.3s–4.2s` trimmed, tight 2–3 shot)**:
+   - Follow Shot 1's direct question immediately (`0s` delay) with the culprit's hilarious deadpan/cheeky 4–6 word excuse while the twist stays unspoiled.
+4. **Climax Twist Payoff + `0.5s` Hard-Cut Loop (`3.5s–4.0s` trimmed, tight close-up)**:
+   - Instant visual punchline (empty palm + pet munching stolen snack + baby pointing beaming with 2 tiny milk teeth — OR instant snitch point). Cut sharply `0.5s` after peak reaction so viewers replay immediately!
 
 ## 2. Anti-AI Micro-Dialogue Humanizer (`Jakeschincariol/master-skills` + `sergebulaev/tiktok-skills`)
 - **Ban Theatrical AI Sentences**: Never write full 10–15 word explainer lines like `"Buddy, it is two in the morning, please go to sleep"` or `"Anh đang trốn em ăn mì tôm lúc nửa đêm đúng không?"` (sounds dubbed/scripted).
@@ -44,18 +44,18 @@ Rotate across these high-shareability premises when auto-generating daily script
 7. **Caught on Home Baby-Cam (`Bắt Quả Tang Qua Cam`)**: Wide elevated corner baby-cam catches Dad quietly stealing baby's puffed snacks while baby watches silently from the crib rails.
 8. **Grandma/Mom Double Standard (`Tiêu Chuẩn Kép`)**: Dad gets scolded for dropping 1 crumb; `@BeDau` flips an entire bowl and gets cheered — Dad stares blankly into the handheld lens.
 
-## 4. Facebook Reels ONLY Native Content, Safe-Zone & Short-Copy Engine (Bound to `06b`)
-*`nhat-ky-bo-bim` publishes **Facebook Reels ONLY** (`target_platforms: ["facebook_reels"]`). Distilled from Shared Skill `06b-single-source-multiplatform-viral-exporter`, GitHub `vyralcontent/content-skills/viral-captions-and-ctas`, `vyralcontent/content-skills/viral-instagram-reels`, and `Ootto-AI/claude-content-skills/caption-and-hashtags`.*
+## 4. Facebook Reels ONLY Native Content, Borderless Global Reach & Short-Copy Engine (Bound to `06b` + `nkbb-08`)
+*`nhat-ky-bo-bim` publishes **Facebook Reels ONLY** (`target_platforms: ["facebook_reels"]`, `fb_reels_breakout_mode: true`). Distilled from `06b`, `nkbb-08`, and live 2026-12-27 Facebook Reels breakout forensics.*
 
-1. **Content & Retention Structure (`16s–26s` Single High-Completion Reel)**:
-   - Never split `nhat-ky-bo-bim` episodes (`<= 85s`): export 1 tight loopable Reel engineered for `>= 90%` completion + replays.
-   - `0.0s–1.5s` mute-legible visual hook + crisp **`0.0s–2.2s` Sound-Off Hook Banner** (`<= 8–10` words, compact 1–2 lines, fades cleanly at `2.2s`).
-   - Drive organic **Messenger `Sends-per-Reach`** through instantly relatable spouse/family moments (zero artificial begging), ending on a `0.5s` hard-cut freeze at peak reaction (never fade to black or add slow outro logos).
-   - Export ONLY `<PREFIX>_CLEAN_MASTER_9x16_1080p.mp4` + `<PREFIX>_FB_REELS_9x16_1080p.mp4` with stripped container tags (`-map_metadata -1`) and unique SHA-256 hashes (do NOT render YouTube Shorts or TikTok bundles for `nhat-ky-bo-bim`).
+1. **Content & Retention Structure (`13.5s–16.5s` Trimmed Loopable Reel, Zero Dead-Air)**:
+   - Never split `nhat-ky-bo-bim` episodes (`<= 85s`): export 1 tight smart-trimmed Reel (`13.5s–16.5s` post-trim from 18s raw clips) with 3-layer breakout audio (Frame-0 Foley + `-22.5/-30 dB` ducked warm acoustic bed + real baby giggle payoff) engineered for `>= 90%` completion + instant replay.
+   - **Borderless No-Spoiler Frame (`nkbb-08`)**: Do NOT burn a `0.0s–2.2s` 2-line ALL-CAPS Vietnamese spoiler banner or bottom payoff explainer onto `FB_REELS_9x16_1080p.mp4` — keep the top frame clean (subtle `"Nhật Ký Bố Bỉm"` corner mark only) so viewers stay for the twist AND Meta pushes physical comedy globally across languages!
+   - Drive organic **Messenger `Sends-per-Reach`** through instantly relatable spouse/family moments, ending on a `0.5s` hard-cut freeze at peak reaction.
+   - Export ONLY `<PREFIX>_CLEAN_MASTER_9x16_1080p.mp4` + `<PREFIX>_FB_REELS_9x16_1080p.mp4` with stripped container tags (`-map_metadata -1`) and unique SHA-256 hashes.
 2. **Facebook Reels UI Safe Zone (`1080×1920`)**:
-   - **Facebook Reels** (`<PREFIX>_FB_REELS_9x16_1080p.mp4`): `paddingBottom: 420px`, `paddingLeft: 56px`, `paddingRight: 148px` (`x in [56..932]`, `y_bottom <= 1500`); `0.0s–2.2s` Sound-Off Hook Banner (`y_top = 172px`).
-3. **Facebook Reels Short-Copy, `2–3` Hashtags & Anti-Engagement-Bait Rules**:
-   - **Main FB Caption**: Strictly **`1–2` short punchy lines**, target **`<= 140` chars** (hard linter ceiling `<= 160` chars excluding hashtags) before `"... Xem thêm"`. Zero multi-paragraph recaps/spoilers.
-   - **Hashtags**: Strictly **`2–3` focused niche hashtags** (`#NhatKyBoBim` + 2 episode-relevant cast/topic tags). Ban `4+` hashtag walls and ban generic spam tags (`#ReelsVietNam`, `#Viral`, `#FYP`, `#XuHuong`, `#Shorts`, `#Trending`, `#Reels`).
-   - **Zero External URLs & Zero Engagement Bait**: Strictly `0` URLs and `0` Meta bait phrases (`điểm danh`, `like và share`, `comment ngay`, `bình luận chọn phe ngay`, `tag 3 bạn`, `thả tim nếu`).
-   - **Pinned First Comment**: Put witty open-ended conversation prompts strictly in `[Bình luận đầu tiên tự ghim]` inside `post_package_epXX/02_BAI_DANG_FB_REELS_<PREFIX>.{txt,md}`.
+   - **Facebook Reels** (`<PREFIX>_FB_REELS_9x16_1080p.mp4`): `paddingBottom: 420px`, `paddingLeft: 56px`, `paddingRight: 148px` (`x in [56..932]`, `y_bottom <= 1500`); subtle corner brand watermark at `(64, 168)` + compact 1-line spoken dialogue pills only.
+3. **Facebook Reels `1`-Line Curiosity Copy, Global-Friendly `3`-Tag Set & `1`-Tap Subscribe Funnel**:
+   - **Main FB Caption**: Strictly **`1` short non-spoiler curiosity line** (`<= 85` chars for `ep25+`, hard ceiling `<= 160` chars excluding hashtags) that stops *before* the twist! Zero plot recaps/spoilers.
+   - **Hashtags**: Strictly **`3` hybrid brand + global discovery tags** (`#NhatKyBoBim #baby #cute`, or `#NhatKyBoBim #<SeasonalTag> #baby` on holidays). Ban `4+` hashtag walls and ban generic spam tags (`#ReelsVietNam`, `#Viral`, `#FYP`, `#XuHuong`, `#Shorts`, `#Trending`, `#Reels`).
+   - **Zero External URLs & Zero Engagement Bait in Main Caption**: Strictly `0` URLs and `0` Meta bait phrases in the main caption body.
+   - **Pinned First Comment with 1-Tap Page Subscribe Link**: Put witty open-ended conversation prompt + `https://www.facebook.com/61597528151007/subscribenow?surface=pinned_comments` strictly in `[Bình luận đầu tiên tự ghim]` inside `post_package_epXX/02_BAI_DANG_FB_REELS_<PREFIX>.{txt,md}`.
