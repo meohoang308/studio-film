@@ -1,0 +1,325 @@
+{
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep07b_ruot_duoi_ban_cong_tang_8",
+  "mode": "keyframe",
+  "timestamp": "2026-12-26T02:54:05.555439+00:00",
+  "keyframe_qc": {
+    "passed": 11,
+    "total": 24,
+    "failed_shots": [
+      "ep07_sc03_sh30",
+      "ep07_sc03_sh30_tr1",
+      "ep07_sc03_sh30_rx1",
+      "ep07_sc03_sh31",
+      "ep07_sc03_sh31_tr1",
+      "ep07_sc03_sh32",
+      "ep07_sc03_sh32_rx2",
+      "ep07_sc03_sh32_rx1",
+      "ep07_sc03_sh33",
+      "ep07_sc03_sh34",
+      "ep07_sc05_sh38",
+      "ep07_sc05_sh39",
+      "ep07_sc05_sh42"
+    ],
+    "shots": [
+      {
+        "shot_id": "ep07_sc03_sh29",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh30",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.202,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.78
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh30_tr1",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.074,
+          "muop_aspect": 1.7,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh30_rx1",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.206,
+          "muop_aspect": 1.18,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.68
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh31",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.202,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.48
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh31_tr1",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh32",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.207,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.34
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh32_rx2",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.206,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.79
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh32_rx1",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.202,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.48
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh33",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.202,
+          "muop_aspect": 0.95,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.43,
+          "dog_bbox_h_ratio": 0.4,
+          "dog_aspect": 1.78,
+          "owl_dog_ar": 1.766
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh34",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.204,
+          "muop_aspect": 0.98,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.05,
+          "muop_pear_ratio": 0.25,
+          "dog_bbox_h_ratio": 0.505,
+          "dog_aspect": 2.01,
+          "owl_dog_ar": 1.765
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh34_ins1",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc03_sh35",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc04_sh36",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh37",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh38",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.126,
+          "muop_aspect": 0.63,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh38_ins1",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh39",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.125,
+          "muop_aspect": 0.63,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.0,
+          "muop_pear_ratio": 0.27,
+          "dog_bbox_h_ratio": 0.466,
+          "dog_aspect": 1.56,
+          "owl_dog_ar": 1.558
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh39_ins1",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh40",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh40_rx1",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh41",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "dog_bbox_h_ratio": 0.47,
+          "dog_aspect": 1.95,
+          "owl_dog_ar": 1.763
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh41_ins1",
+        "pass": true,
+        "errors": [],
+        "metrics": {
+          "has_sparkle_logo": false
+        }
+      },
+      {
+        "shot_id": "ep07_sc05_sh42",
+        "pass": false,
+        "errors": [
+          "[04d-MISSING-PET-REF] Shot includes MUOP_CAM but REF_MUOP_CAM was truncated from 6-chip Phase 1 manifest!"
+        ],
+        "metrics": {
+          "has_sparkle_logo": false,
+          "muop_bbox_h_ratio": 0.102,
+          "muop_aspect": 1.02,
+          "muop_specular_pct": 0.0,
+          "muop_sclera_pct": 0.03,
+          "dog_bbox_h_ratio": 0.27,
+          "dog_aspect": 1.07,
+          "owl_dog_ar": 1.88
+        }
+      }
+    ]
+  },
+  "failed_shots": [
+    "ep07_sc03_sh30",
+    "ep07_sc03_sh30_tr1",
+    "ep07_sc03_sh30_rx1",
+    "ep07_sc03_sh31",
+    "ep07_sc03_sh31_tr1",
+    "ep07_sc03_sh32",
+    "ep07_sc03_sh32_rx2",
+    "ep07_sc03_sh32_rx1",
+    "ep07_sc03_sh33",
+    "ep07_sc03_sh34",
+    "ep07_sc05_sh38",
+    "ep07_sc05_sh39",
+    "ep07_sc05_sh42"
+  ]
+}
