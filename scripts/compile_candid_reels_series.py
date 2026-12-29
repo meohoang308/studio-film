@@ -700,10 +700,10 @@ def _audit_anti_ai_and_story(
     if m_bait:
         errors.append(f"[06b-FB-REELS] social_caption_vi triggers Meta engagement-bait rule: '{m_bait.group(0)}'")
 
-    # Skill nkbb-08 Breakout Gate (enforced on ep25+ so historical ep01..ep24 remain Gate-0 compatible)
+    # Skill nkbb-08 Breakout Gate (enforced on ep25+ or explicit nkbb_08_breakout=true so untouched historical ep01..ep24 remain Gate-0 compatible)
     m_ep_num = re.match(r"^ep(\d+)", str(raw_script.get("episode_id") or ""), flags=re.IGNORECASE)
     ep_num_val = int(m_ep_num.group(1)) if m_ep_num else 0
-    if ep_num_val >= 25:
+    if ep_num_val >= 25 or bool(raw_script.get("nkbb_08_breakout")):
         first_ct = str(first_sh.get("camera_shot_type") or "").upper()
         if first_ct in ("STANDARD_WIDE", "TWO_TIER_ENSEMBLE"):
             errors.append(
@@ -720,10 +720,11 @@ def _audit_anti_ai_and_story(
                 f"[NKBB-08-NO-SPOILER] social_caption_vi spoils the twist ('{m_spoil.group(0)}') — tease setup only and hide the ending!"
             )
 
-        # Law 6A [NKBB-08-OCCLUSION-PHYSICS]: ban disembodied frame-edge hands holding props without torso orientation
+        # Law 6A [NKBB-08-OCCLUSION-PHYSICS]: ban disembodied frame-edge hands/sleeves/arms without torso orientation
         edge_hand_re = re.compile(
             r"(?i)(?:(?:far-(?:left|right)|frame)\s+edge\s+shows\b[^.;]{0,120}\b(?:fingers?|hand)\s+holding\b"
-            r"|cropped\s+(?:cleanly\s+)?off-frame[^.;]{0,120}\bonly\b[^.;]{0,80}\b(?:fingers?|hand)\s+holding\b)"
+            r"|cropped\s+(?:cleanly\s+)?off-frame[^.;]{0,120}\bonly\b[^.;]{0,80}\b(?:fingers?|hand)\s+holding\b"
+            r"|\bedge\s+of\b[^.;]{0,90}\b(?:sleeve|arm|hand|pinafore)\b[^.;]{0,90}\bvisible\s+on\s+far\s+(?:left|right)\b)"
         )
         for sh_occ in compiled_shots:
             occ_txt = " ".join(
@@ -732,9 +733,66 @@ def _audit_anti_ai_and_story(
             )
             if edge_hand_re.search(occ_txt):
                 errors.append(
-                    f"[NKBB-08-OCCLUSION-PHYSICS] [{sh_occ['shot_id']}] Never prompt disembodied frame-edge hands holding props "
-                    f"(causes diffusion models to invert behind-the-back hiding into forward feeding); keep torso in frame or omit redundant insert!"
+                    f"[NKBB-08-OCCLUSION-PHYSICS] [{sh_occ['shot_id']}] Never prompt disembodied frame-edge hands/sleeves holding props "
+                    f"(causes diffusion models to distort arm identity or invert behind-the-back hiding); keep full torso in characters_left_to_right or omit redundant insert!"
                 )
+            for c_occ in sh_occ.get("characters_left_to_right") or []:
+                if re.search(r"(?i)\bpry(?:ing)?\s+(?:at|open)\s+the\s+lid\b", str(c_occ.get("action_beat") or "")):
+                    errors.append(
+                        f"[NKBB-08-SINGLE-CAVITY-PROP] [{sh_occ['shot_id']}] Never animate 'prying at/open the lid' mid-clip "
+                        f"(causes Veo/Omni 2-compartment tin morphing); start with a single-cavity open tin and flat lid already resting on the mat!"
+                    )
+
+            # Law 6C [NKBB-08-NO-UNANCHORED-CHAR]: forbid depicting/mentioning visible off-list characters or intruding limbs
+            present_ids_occ = {str(c.get("id") or "") for c in (sh_occ.get("characters_left_to_right") or [])}
+            occ_full_txt = " ".join(
+                [str(sh_occ.get("still_composition_brief") or "")]
+                + [
+                    f"{c.get('position_hint') or ''} {c.get('action_beat') or ''}"
+                    for c in (sh_occ.get("characters_left_to_right") or [])
+                ]
+            )
+            cleaned_occ_txt = re.sub(
+                r"\([^)]*(?:cropped|outside\s+the\s+frame)[^)]*\)", "", occ_full_txt, flags=re.IGNORECASE
+            )
+            cleaned_occ_txt = re.sub(
+                r"\bmom(?:'s)?\s+(?:phone|camera|lens|standing\s+pov|handheld)\b", "", cleaned_occ_txt, flags=re.IGNORECASE
+            )
+            unanchored_char_rules = [
+                ("char_bo_minh", r"(?i)(?:@BoMinh\b|\bdad's\s+(?:hand|arm|sleeve|sock|elbow|shoulder)\b)"),
+                ("char_me_linh", r"(?i)(?:@MeLinh\b|\bmom's\s+(?:hand|arm|sleeve|elbow|shoulder)\b|\bmom\s+(?:is\s+)?peeking\b)"),
+                ("char_chi_kem", r"(?i)(?:@ChiKem\b|\bsister's\s+(?:hand|arm|sleeve|fingers|elbow|shoulder)\b)"),
+                ("char_ba_mai", r"(?i)(?:@BaMai\b|\bgrandma's\s+(?:hand|arm|sleeve|elbow|shoulder)\b)"),
+                ("char_cun_mochi", r"(?i)@ThuCungMochi\b"),
+            ]
+            for req_cid, req_rx in unanchored_char_rules:
+                if req_cid not in present_ids_occ:
+                    m_un = re.search(req_rx, cleaned_occ_txt)
+                    if m_un:
+                        errors.append(
+                            f"[NKBB-08-NO-UNANCHORED-CHAR] [{sh_occ['shot_id']}] References '{m_un.group(0)}' while '{req_cid}' "
+                            f"is absent from characters_left_to_right (causes wrong identity or disembodied limb); add '{req_cid}' or remove the mention!"
+                        )
+
+            # Law 6D [NKBB-08-BEDROOM-AXIS]: SET_BEDROOM_CRIB doorway is strictly LEFT, crib + window are RIGHT
+            if str(sh_occ.get("set_id") or "").upper() == "SET_BEDROOM_CRIB":
+                if re.search(r"(?i)\b(?:right\s+doorway|toward\s+the\s+right\s+doorway|doorway\s+on\s+(?:the\s+)?right)\b", occ_full_txt):
+                    errors.append(
+                        f"[NKBB-08-BEDROOM-AXIS] [{sh_occ['shot_id']}] SET_BEDROOM_CRIB doorway is strictly on the LEFT (crib + window are on the RIGHT)!"
+                    )
+
+            # Law 6E [NKBB-08-SINGLE-SIDE-MIRROR]: any mirror shot must lock single reflective face + solid opaque backing board
+            sb_occ_txt = str(sh_occ.get("still_composition_brief") or "")
+            if re.search(r"(?i)\bmirror\b", sb_occ_txt):
+                has_single_face = bool(
+                    re.search(r"(?i)(?:single-sided|strictly\s+one\s+reflective|one\s+single\s+front\s+reflective)", sb_occ_txt)
+                )
+                has_solid_back = bool(re.search(r"(?i)solid\s+opaque", sb_occ_txt))
+                if not (has_single_face and has_solid_back):
+                    errors.append(
+                        f"[NKBB-08-SINGLE-SIDE-MIRROR] [{sh_occ['shot_id']}] Mirror shots must explicitly specify a single-sided reflective front face "
+                        f"AND a 'solid opaque' wooden backing board so Nano Banana/Veo never renders a 2-sided or transparent mirror!"
+                    )
 
         # Law 6B [NKBB-08-QA-ADJACENCY]: forbid silent theft cutaway breaking direct Question (?) -> Denial adjacency
         for idx_q in range(len(compiled_shots) - 2):
@@ -1266,7 +1324,12 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
             else:
                 scale_notes.append(f"{cm['handle_pascal']} ({cm.get('height_cm', 165)}cm)")
 
-        clutter_items = effective_room_info.get("mandatory_lived_in_clutter", [])[:4]
+        raw_clutter = list(effective_room_info.get("mandatory_lived_in_clutter", []))
+        m_ep_c = re.match(r"^ep(\d+)", str(episode_id or ""), flags=re.IGNORECASE)
+        ep_c_num = int(m_ep_c.group(1)) if m_ep_c else 0
+        if bool(raw_script.get("exclude_stacking_rings")) or bool(raw_script.get("nkbb_08_breakout")) or ep_c_num >= 25:
+            raw_clutter = [c for c in raw_clutter if not re.search(r"(?i)stacking\s+rings|teether", str(c))]
+        clutter_items = raw_clutter[:4]
         clutter_prefix = "Authentic lived-in family outing gear visible in frame: " if is_outdoor else "Lived-in domestic details visible in frame: "
         clutter_clause = clutter_prefix + "; ".join(clutter_items) + "." if clutter_items else ""
 
@@ -1343,7 +1406,7 @@ def compile_candid_episode(series_slug: str, episode_id: str, bootstrap_pilot: b
         p2_base_head = (
             f"START-FRAME CONTINUITY LOCK: begin seamlessly from the exact Frame-0 smartphone photo keeping identical faces, "
             f"ages, proportions, locked outfits, {p2_env_desc} "
-            f"(zero morphing, zero beauty filter). {rig_directive} "
+            f"(zero morphing, zero beauty filter, strictly static floor props with zero new toys or extra objects appearing mid-shot). {rig_directive} "
         )
         p2_prompt = _sanitize_p1_non_chip_handles(f"{p2_base_head}{' '.join(action_clauses_frames)} {audio_lock}".strip(), roster_map)
         p2_prompt_ing = f"{p2_base_head}{' '.join(action_clauses_ing)} {audio_lock}".strip()

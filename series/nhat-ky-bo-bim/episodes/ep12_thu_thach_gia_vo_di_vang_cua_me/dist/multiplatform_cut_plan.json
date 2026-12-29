@@ -4,8 +4,8 @@
   "next_scheduled_review": "2027-Q1",
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep12_thu_thach_gia_vo_di_vang_cua_me",
-  "total_shots": 4,
-  "total_duration_sec": 19.0,
+  "total_shots": 3,
+  "total_duration_sec": 14.0,
   "extra_flow_credits_required": 0,
   "raw_veo_color_preserved_100pct": true,
   "safe_zones_1080x1920": {
@@ -28,7 +28,7 @@
       "top_hook_banner_sec": 1.8
     }
   },
-  "hook_banner_vi": "MẸ GIẢ VỜ XÁCH TÚI ĐI VẮNG THỬ LÒNG VÀ NỤ CƯỜI…",
+  "hook_banner_vi": "Thử Thách Giả Vờ Đi Vắng Và Nụ",
   "tiktok_search_pill_vi": "Thử Thách Giả Vờ Đi Vắng",
   "search_keywords_vi": [
     "Thử Thách Giả Vờ Đi Vắng Và Nụ Cười Tan Chảy Khi Thấy Mẹ Ló Đầu",
@@ -42,8 +42,8 @@
     "youtube_shorts": {
       "output_filename": "episode_master_9x16.mp4",
       "shot_start_idx": 0,
-      "shot_end_idx": 4,
-      "duration_sec": 19.0,
+      "shot_end_idx": 3,
+      "duration_sec": 14.0,
       "duration_status": "OK",
       "target_platform": "youtube_shorts"
     },
@@ -56,9 +56,9 @@
           "output_filename": "facebook_reels_9x16.mp4",
           "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 19.0,
-          "hook_banner_text": "MẸ GIẢ VỜ XÁCH TÚI ĐI VẮNG THỬ LÒNG VÀ NỤ CƯỜI…",
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
+          "hook_banner_text": "Thử Thách Giả Vờ Đi Vắng Và Nụ",
           "target_platform": "facebook_reels"
         }
       ]
@@ -71,8 +71,8 @@
           "output_filename": "tiktok_9x16.mp4",
           "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 19.0,
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
           "hook_banner_text": "Thử Thách Giả Vờ Đi Vắng",
           "target_platform": "tiktok"
         }
@@ -85,13 +85,19 @@
   "mastered_platform_videos": {
     "clean_master": {
       "file": "EP12_CLEAN_MASTER_9x16_1080p.mp4",
-      "sha256": "2fc90392ece706ba",
-      "bytes": 30650644
+      "sha256": "30e6af23904f8984",
+      "bytes": 15276761
     },
     "facebook_reels": {
       "file": "EP12_FB_REELS_9x16_1080p.mp4",
-      "sha256": "b6e27d58238557cf",
-      "bytes": 23435347
+      "sha256": "e60364a4d901b9c3",
+      "bytes": 13426864
     }
-  }
+  },
+  "shorts_covers_9x16": [
+    "dist/cover_9x16.png",
+    "dist/cover_B_9x16.png",
+    "dist/cover_C_9x16.png"
+  ],
+  "primary_cover_9x16": "dist/cover_9x16.png"
 }

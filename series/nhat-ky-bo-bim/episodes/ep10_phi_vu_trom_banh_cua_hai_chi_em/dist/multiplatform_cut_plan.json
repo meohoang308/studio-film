@@ -4,8 +4,8 @@
   "next_scheduled_review": "2027-Q1",
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep10_phi_vu_trom_banh_cua_hai_chi_em",
-  "total_shots": 4,
-  "total_duration_sec": 20.0,
+  "total_shots": 3,
+  "total_duration_sec": 14.0,
   "extra_flow_credits_required": 0,
   "raw_veo_color_preserved_100pct": true,
   "safe_zones_1080x1920": {
@@ -28,7 +28,7 @@
       "top_hook_banner_sec": 1.8
     }
   },
-  "hook_banner_vi": "ĐỢI BỐ NGỦ GẬT TRÊN SOFA HAI CHỊ EM LÉN KHUI…",
+  "hook_banner_vi": "Phi Vụ Đột Kích Hộp Bánh Khi Bố",
   "tiktok_search_pill_vi": "Phi Vụ Đột Kích Hộp Bánh",
   "search_keywords_vi": [
     "Phi Vụ Đột Kích Hộp Bánh Khi Bố Ngủ Quên Trên Sofa",
@@ -42,8 +42,8 @@
     "youtube_shorts": {
       "output_filename": "episode_master_9x16.mp4",
       "shot_start_idx": 0,
-      "shot_end_idx": 4,
-      "duration_sec": 20.0,
+      "shot_end_idx": 3,
+      "duration_sec": 14.0,
       "duration_status": "OK",
       "target_platform": "youtube_shorts"
     },
@@ -56,9 +56,9 @@
           "output_filename": "facebook_reels_9x16.mp4",
           "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 20.0,
-          "hook_banner_text": "ĐỢI BỐ NGỦ GẬT TRÊN SOFA HAI CHỊ EM LÉN KHUI…",
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
+          "hook_banner_text": "Phi Vụ Đột Kích Hộp Bánh Khi Bố",
           "target_platform": "facebook_reels"
         }
       ]
@@ -71,8 +71,8 @@
           "output_filename": "tiktok_9x16.mp4",
           "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 20.0,
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
           "hook_banner_text": "Phi Vụ Đột Kích Hộp Bánh",
           "target_platform": "tiktok"
         }
@@ -85,13 +85,19 @@
   "mastered_platform_videos": {
     "clean_master": {
       "file": "EP10_CLEAN_MASTER_9x16_1080p.mp4",
-      "sha256": "d37cc845757a2e8c",
-      "bytes": 33079169
+      "sha256": "cd3ec42b948fbfeb",
+      "bytes": 18444080
     },
     "facebook_reels": {
       "file": "EP10_FB_REELS_9x16_1080p.mp4",
-      "sha256": "96129ec1d6e66b59",
-      "bytes": 25010337
+      "sha256": "074acbe672b3ea58",
+      "bytes": 17697143
     }
-  }
+  },
+  "shorts_covers_9x16": [
+    "dist/cover_9x16.png",
+    "dist/cover_B_9x16.png",
+    "dist/cover_C_9x16.png"
+  ],
+  "primary_cover_9x16": "dist/cover_9x16.png"
 }

@@ -106,12 +106,16 @@
           "flow_account_pool": [
             {
               "id": "acc1",
-              "label": "saodoingoi53@gmail.com (port 9223)",
+              "label": "quytat.qt@gmail.com (port 9223)",
               "tier": "ultra",
               "has_video_watermark": false,
               "cdp_url": "http://127.0.0.1:9223",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio",
-              "project_url": "https://flow.google.com/project/1eeaf14b-c9e3-45bf-b9b8-3891c900d937",
+              "project_url": "https://flow.google.com/project/68629459-0a74-4151-acf8-52c446c95765",
+              "project_urls": [
+                "https://flow.google.com/project/68629459-0a74-4151-acf8-52c446c95765",
+                "https://flow.google.com/project/fa996a02-af5b-4dcf-8203-df800444affb"
+              ],
               "enabled": true
             },
             {
@@ -122,7 +126,11 @@
               "cdp_url": "http://127.0.0.1:9224",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-2",
               "project_url": "https://flow.google.com/u/1/project/d8537fec-7d60-488e-8066-853f348e3e1c",
-              "enabled": true
+              "enabled": true,
+              "project_urls": [
+                "https://flow.google.com/u/1/project/d8537fec-7d60-488e-8066-853f348e3e1c",
+                "https://flow.google.com/project/10eae3ff-f5a2-428a-b1ea-30992dbbcdf0"
+              ]
             },
             {
               "id": "acc3",
@@ -220,10 +228,14 @@
               "has_video_watermark": true,
               "cdp_url": "http://127.0.0.1:9231",
               "profile_dir": "%LOCALAPPDATA%\\Google\\Chrome-Flow-Studio-Pro5",
-              "project_url": "https://flow.google.com/project/f2b00b51-d01d-4b04-aff8-d551d9ea19a4",
+              "project_url": "https://flow.google.com/project/47196035-397e-488f-8a9d-efa2729b154a",
               "manual_only": true,
               "enabled": true,
-              "expected_email": "tq.tatquy.555@gmail.com"
+              "expected_email": "tq.tatquy.555@gmail.com",
+              "project_urls": [
+                "https://flow.google.com/project/47196035-397e-488f-8a9d-efa2729b154a",
+                "https://flow.google.com/project/f2b00b51-d01d-4b04-aff8-d551d9ea19a4"
+              ]
             }
           ],
           "keyframe_model": "nano-banana-3",

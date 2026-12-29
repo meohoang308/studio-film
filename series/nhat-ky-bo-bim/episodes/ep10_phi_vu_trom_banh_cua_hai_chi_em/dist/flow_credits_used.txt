@@ -3,22 +3,22 @@ BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep10_phi_vu_trom_banh_c
 ================================================================================================
 Series        : nhat-ky-bo-bim
 Tên tập       : Phi Vụ Đột Kích Hộp Bánh Khi Bố Ngủ Quên Trên Sofa
-Cập nhật lúc  : 2026-12-19T17:58:12.042Z
-Tổng số shot  : 4 shot (4 video Flow + 0 Motion-Still 0 tín dụng)
+Cập nhật lúc  : 2026-12-29T15:34:31.544Z
+Tổng số shot  : 3 shot (3 video Flow + 0 Motion-Still 0 tín dụng)
 
 1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
 ------------------------------------------------------------------------------------------------
-  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 60 tín dụng
-    • Phase 1 (Tạo ảnh Keyframe)   :   3 lượt tạo  —      0 tín dụng
-    • Phase 2 (Tạo Video lần đầu)  :   4 lượt tạo  —     60 tín dụng
-    • Phase 2 (Reroll / Tạo lại)   :   0 lượt tạo  —      0 tín dụng
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 117 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :   6 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :   7 lượt tạo  —    102 tín dụng
+    • Phase 2 (Reroll / Tạo lại)   :   1 lượt tạo  —     15 tín dụng
 
 2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
 ------------------------------------------------------------------------------------------------
-  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 96 tín dụng
+  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 72 tín dụng
   • Tiết kiệm từ 0 shot Motion-Still (0 credit)  : 0 tín dụng
-  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 36 tín dụng
-  • Tiết kiệm ròng (đã tính cả reroll QC)       : 36 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 0 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 0 tín dụng
   • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
 
 3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
@@ -27,6 +27,14 @@ Tổng số shot  : 4 shot (4 video Flow + 0 Motion-Still 0 tín dụng)
   --------------------------------------------------------------------------------------------
   acc_731        saodoingoi731@gmail.com      PRO       3    4   0         60         400 cr
       ↳ Chu kỳ cấp lại: Đặt lại lúc 21:49 vào 2 thg 1
+  acc_735        saodoingoi735@gmail.com      ULTRA     3    0   0          0      23.130 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 23:28 vào 17 thg 1
+  acc_732        saodoingoi732@gmail.com      PRO       0    1   0         12          40 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 06:08 vào 12 thg 1
+  acc3           saodoingoi73@gmail.com       PRO       0    1   1         30          20 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 23:02 vào 31 thg 12
+  acc2           quytat.ftu@gmail.com         PRO       0    1   0         15       1.035 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 00:12 vào 29 thg 1
 
 4. LỊCH SỬ PHIÊN CHẠY ĐO TRỰC TIẾP TỪ DOM FLOW
 ------------------------------------------------------------------------------------------------
@@ -34,13 +42,17 @@ Tổng số shot  : 4 shot (4 video Flow + 0 Motion-Still 0 tín dụng)
   [2026-12-19T16:00:05.049Z] acc_731 (saodoingoi731@gmail.com) | phase=images | Trước=862 -> Sau=862 | Thực trừ DOM=0 tín dụng
   [2026-12-19T16:05:19.829Z] acc_731 (saodoingoi731@gmail.com) | phase=images | Trước=862 -> Sau=862 | Thực trừ DOM=0 tín dụng
   [2026-12-19T17:58:12.042Z] acc_731 (saodoingoi731@gmail.com) | phase=videos | Trước=460 -> Sau=400 | Thực trừ DOM=60 tín dụng
+  [2026-12-29T14:32:11.404Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.130 -> Sau=23.130 | Thực trừ DOM=0 tín dụng
+  [2026-12-29T15:34:29.973Z] acc2 (quytat.ftu@gmail.com) | phase=videos | Trước=1.050 -> Sau=1.035 | Thực trừ DOM=15 tín dụng
+  [2026-12-29T15:34:30.759Z] acc3 (saodoingoi73@gmail.com) | phase=videos | Trước=50 -> Sau=20 | Thực trừ DOM=30 tín dụng
+  [2026-12-29T15:34:31.544Z] acc_732 (saodoingoi732@gmail.com) | phase=videos | Trước=52 -> Sau=40 | Thực trừ DOM=12 tín dụng
 
 5. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
 ------------------------------------------------------------------------------------------------
   STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
   --------------------------------------------------------------------------------------------
-    1  ep10_sc01_sh01       OMNI FLASH DIALOGUE  720p->1080p    5s         1        15  acc_731
-    2  ep10_sc01_sh02       VEO FAST SILENT      720p->1080p    4s         1        12  acc_731
-    3  ep10_sc01_sh03       OMNI FLASH DIALOGUE  720p->1080p    5s         1        15  acc_731
-    4  ep10_sc01_sh04       VEO FAST SILENT      720p->1080p    6s         1        18  acc_731
+    1  ep10_sc01_sh01       OMNI FLASH DIALOGUE  720p->1080p    5s         2        30  acc_731,acc_735,acc2
+    2  ep10_sc01_sh02       OMNI FLASH DIALOGUE  720p->1080p    5s     2+1rr        42  acc_731,acc_735,acc3
+    3  ep10_sc01_sh03       VEO FAST SILENT      720p->1080p    4s         2        27  acc_731,acc_735,acc_732
+    4  ep10_sc01_sh04       Veo 3.1 - Fast       720p->1080p    6s         1        18  acc_731
 ================================================================================================

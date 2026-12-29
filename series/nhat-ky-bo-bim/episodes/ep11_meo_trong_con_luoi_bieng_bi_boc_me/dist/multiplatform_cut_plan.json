@@ -4,8 +4,8 @@
   "next_scheduled_review": "2027-Q1",
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep11_meo_trong_con_luoi_bieng_bi_boc_me",
-  "total_shots": 4,
-  "total_duration_sec": 19.0,
+  "total_shots": 3,
+  "total_duration_sec": 14.0,
   "extra_flow_credits_required": 0,
   "raw_veo_color_preserved_100pct": true,
   "safe_zones_1080x1920": {
@@ -28,10 +28,10 @@
       "top_hook_banner_sec": 1.8
     }
   },
-  "hook_banner_vi": "MẸO ĐEO TẤT LƯỜI TRÔNG CON CỦA BỐ BỊ BÉ ĐẬU &…",
-  "tiktok_search_pill_vi": "Mẹo Trông Con Rảnh Tay Của Bố",
+  "hook_banner_vi": "Bố Bày Kín Đồ Chơi Để Rảnh Tay",
+  "tiktok_search_pill_vi": "Bố Bày Kín Đồ Chơi Để Rảnh",
   "search_keywords_vi": [
-    "Mẹo Trông Con Rảnh Tay Của Bố Sập Tiệm Sau Ba Giây",
+    "Bố Bày Kín Đồ Chơi Để Rảnh Tay Lướt Điện Thoại Và Cái Ôm Khiến Bố Úp Máy",
     "nhật ký bố bỉm",
     "bố trông con hài hước",
     "em bé biểu cảm dễ thương",
@@ -42,8 +42,8 @@
     "youtube_shorts": {
       "output_filename": "episode_master_9x16.mp4",
       "shot_start_idx": 0,
-      "shot_end_idx": 4,
-      "duration_sec": 19.0,
+      "shot_end_idx": 3,
+      "duration_sec": 14.0,
       "duration_status": "OK",
       "target_platform": "youtube_shorts"
     },
@@ -56,9 +56,9 @@
           "output_filename": "facebook_reels_9x16.mp4",
           "unmastered_filename": "nle_fb_reels_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 19.0,
-          "hook_banner_text": "MẸO ĐEO TẤT LƯỜI TRÔNG CON CỦA BỐ BỊ BÉ ĐẬU &…",
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
+          "hook_banner_text": "Bố Bày Kín Đồ Chơi Để Rảnh Tay",
           "target_platform": "facebook_reels"
         }
       ]
@@ -71,9 +71,9 @@
           "output_filename": "tiktok_9x16.mp4",
           "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
           "shot_start_idx": 0,
-          "shot_end_idx": 4,
-          "duration_sec": 19.0,
-          "hook_banner_text": "Mẹo Trông Con Rảnh Tay Của Bố",
+          "shot_end_idx": 3,
+          "duration_sec": 14.0,
+          "hook_banner_text": "Bố Bày Kín Đồ Chơi Để Rảnh",
           "target_platform": "tiktok"
         }
       ]
@@ -85,13 +85,19 @@
   "mastered_platform_videos": {
     "clean_master": {
       "file": "EP11_CLEAN_MASTER_9x16_1080p.mp4",
-      "sha256": "5e4863a818130c51",
-      "bytes": 38303383
+      "sha256": "93902d656e5caa6c",
+      "bytes": 18475597
     },
     "facebook_reels": {
       "file": "EP11_FB_REELS_9x16_1080p.mp4",
-      "sha256": "02f93b63cd47aed0",
-      "bytes": 31173281
+      "sha256": "5a3e90fd14b786db",
+      "bytes": 16638341
     }
-  }
+  },
+  "shorts_covers_9x16": [
+    "dist/cover_9x16.png",
+    "dist/cover_B_9x16.png",
+    "dist/cover_C_9x16.png"
+  ],
+  "primary_cover_9x16": "dist/cover_9x16.png"
 }

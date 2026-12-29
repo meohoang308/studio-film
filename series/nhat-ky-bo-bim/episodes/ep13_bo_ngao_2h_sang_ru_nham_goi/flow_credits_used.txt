@@ -3,22 +3,22 @@ BÁO CÁO THỐNG KÊ TÍN DỤNG GOOGLE FLOW — TẬP: ep13_bo_ngao_2h_sang_ru
 ================================================================================================
 Series        : nhat-ky-bo-bim
 Tên tập       : Bố Buồn Ngủ Ôm Nhầm Gối Ru Ngủ Còn Con Ngồi Trong Cũi Nhìn
-Cập nhật lúc  : 2026-12-20T01:45:52.337Z
-Tổng số shot  : 4 shot (4 video Flow + 0 Motion-Still 0 tín dụng)
+Cập nhật lúc  : 2026-12-29T16:11:28.687Z
+Tổng số shot  : 3 shot (3 video Flow + 0 Motion-Still 0 tín dụng)
 
 1. TỔNG HỢP TÍN DỤNG GOOGLE FLOW ĐÃ DÙNG
 ------------------------------------------------------------------------------------------------
-  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 57 tín dụng
-    • Phase 1 (Tạo ảnh Keyframe)   :   4 lượt tạo  —      0 tín dụng
-    • Phase 2 (Tạo Video lần đầu)  :   4 lượt tạo  —     57 tín dụng
+  ★ TỔNG TÍN DỤNG ĐÃ DÙNG          : 99 tín dụng
+    • Phase 1 (Tạo ảnh Keyframe)   :   7 lượt tạo  —      0 tín dụng
+    • Phase 2 (Tạo Video lần đầu)  :   7 lượt tạo  —     99 tín dụng
     • Phase 2 (Reroll / Tạo lại)   :   0 lượt tạo  —      0 tín dụng
 
 2. HIỆU QUẢ TIẾT KIỆM TÍN DỤNG (SKILL 04c OMNI CREDIT OPTIMIZER)
 ------------------------------------------------------------------------------------------------
-  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 96 tín dụng
+  • Chuẩn gốc chưa tối ưu (720p 8s tất cả shot) : 72 tín dụng
   • Tiết kiệm từ 0 shot Motion-Still (0 credit)  : 0 tín dụng
-  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 39 tín dụng
-  • Tiết kiệm ròng (đã tính cả reroll QC)       : 39 tín dụng
+  • Tiết kiệm thực tế (lần đầu vs chuẩn gốc)    : 0 tín dụng
+  • Tiết kiệm ròng (đã tính cả reroll QC)       : 0 tín dụng
   • Biểu phí chuẩn Google Flow: Video 360p = 1 cr/giây | Video 720p = 3 cr/giây | Upscale 1080p = 0 cr | Ảnh Ultra = 0 cr
 
 3. PHÂN BỔ THEO TÀI KHOẢN GOOGLE FLOW
@@ -27,18 +27,27 @@ Tổng số shot  : 4 shot (4 video Flow + 0 Motion-Still 0 tín dụng)
   --------------------------------------------------------------------------------------------
   acc_732        saodoingoi732@gmail.com      PRO       4    4   0         57         423 cr
       ↳ Chu kỳ cấp lại: Đặt lại lúc 06:08 vào 12 thg 1
+  acc1           quytat.qt@gmail.com          ULTRA     3    0   0          0          50 cr
+  acc_pro5       tq.tatquy.555@gmail.com      PRO       0    3   0         42          14 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 00:26 vào 1 thg 1
+  acc_735        saodoingoi735@gmail.com      ULTRA     0    0   0          0      23.130 cr
+      ↳ Chu kỳ cấp lại: Đặt lại lúc 23:28 vào 17 thg 1
 
 4. LỊCH SỬ PHIÊN CHẠY ĐO TRỰC TIẾP TỪ DOM FLOW
 ------------------------------------------------------------------------------------------------
   [2026-12-20T00:49:11.992Z] acc_732 (saodoingoi732@gmail.com) | phase=images | Trước=480 -> Sau=480 | Thực trừ DOM=0 tín dụng
   [2026-12-20T01:45:52.337Z] acc_732 (saodoingoi732@gmail.com) | phase=videos | Trước=480 -> Sau=423 | Thực trừ DOM=57 tín dụng
+  [2026-12-29T14:57:20.198Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.130 -> Sau=23.130 | Thực trừ DOM=0 tín dụng
+  [2026-12-29T15:03:12.197Z] acc_735 (saodoingoi735@gmail.com) | phase=images | Trước=23.130 -> Sau=23.130 | Thực trừ DOM=0 tín dụng
+  [2026-12-29T15:17:29.156Z] acc1 (quytat.qt@gmail.com) | phase=images | Trước=50 -> Sau=50 | Thực trừ DOM=0 tín dụng
+  [2026-12-29T16:11:28.686Z] acc_pro5 (tq.tatquy.555@gmail.com) | phase=videos | Trước=56 -> Sau=14 | Thực trừ DOM=42 tín dụng
 
 5. CHI TIẾT TÍN DỤNG THEO TỪNG SHOT
 ------------------------------------------------------------------------------------------------
   STT  Shot ID              Chế độ Render        Gen->Tải     Giây  Lượt Vid  Tín dụng  Tài khoản
   --------------------------------------------------------------------------------------------
-    1  ep13_sc01_sh01       OMNI FLASH DIALOGUE  720p->1080p    5s         1        15  acc_732
-    2  ep13_sc01_sh02       VEO FAST SILENT      720p->1080p    4s         1        12  acc_732
-    3  ep13_sc01_sh03       OMNI FLASH DIALOGUE  720p->1080p    5s         1        15  acc_732
-    4  ep13_sc01_sh04       VEO FAST SILENT      720p->1080p    5s         1        15  acc_732
+    1  ep13_sc01_sh01       OMNI FLASH DIALOGUE  720p->1080p    5s         2        30  acc_732,acc1,acc_pro5
+    2  ep13_sc01_sh02       OMNI FLASH DIALOGUE  720p->1080p    5s         2        27  acc_732,acc1,acc_pro5
+    3  ep13_sc01_sh03       VEO FAST SILENT      720p->1080p    4s         2        27  acc_732,acc1,acc_pro5
+    4  ep13_sc01_sh04       Veo 3.1 - Fast       720p->1080p    5s         1        15  acc_732
 ================================================================================================

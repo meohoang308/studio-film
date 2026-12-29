@@ -1,7 +1,7 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep13_bo_ngao_2h_sang_ru_nham_goi",
-  "updated_at": "2026-12-20T01:45:52.337Z",
+  "updated_at": "2026-12-29T16:11:28.687Z",
   "accounts": {
     "acc_732": {
       "email": "saodoingoi732@gmail.com",
@@ -9,6 +9,27 @@
       "last_seen_balance": 423,
       "reset_info": "Đặt lại lúc 06:08 vào 12 thg 1",
       "updated_at": "2026-12-20T01:45:52.337Z"
+    },
+    "acc_735": {
+      "email": "saodoingoi735@gmail.com",
+      "tier": "ULTRA",
+      "last_seen_balance": 23130,
+      "reset_info": "Đặt lại lúc 23:28 vào 17 thg 1",
+      "updated_at": "2026-12-29T15:03:12.197Z"
+    },
+    "acc1": {
+      "email": "quytat.qt@gmail.com",
+      "tier": "ULTRA",
+      "last_seen_balance": 50,
+      "reset_info": "",
+      "updated_at": "2026-12-29T15:17:29.155Z"
+    },
+    "acc_pro5": {
+      "email": "tq.tatquy.555@gmail.com",
+      "tier": "PRO",
+      "last_seen_balance": 14,
+      "reset_info": "Đặt lại lúc 00:26 vào 1 thg 1",
+      "updated_at": "2026-12-29T16:11:28.686Z"
     }
   },
   "sessions": [
@@ -31,6 +52,46 @@
       "balance_before": 480,
       "balance_after": 423,
       "dom_balance_delta": 57
+    },
+    {
+      "session_id": "sess_1798556240198_acc_735",
+      "timestamp": "2026-12-29T14:57:20.198Z",
+      "phase": "images",
+      "account_id": "acc_735",
+      "email": "saodoingoi735@gmail.com",
+      "balance_before": 23130,
+      "balance_after": 23130,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798556592197_acc_735",
+      "timestamp": "2026-12-29T15:03:12.197Z",
+      "phase": "images",
+      "account_id": "acc_735",
+      "email": "saodoingoi735@gmail.com",
+      "balance_before": 23130,
+      "balance_after": 23130,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798557449156_acc1",
+      "timestamp": "2026-12-29T15:17:29.156Z",
+      "phase": "images",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com",
+      "balance_before": 50,
+      "balance_after": 50,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798560688686_acc_pro5",
+      "timestamp": "2026-12-29T16:11:28.686Z",
+      "phase": "videos",
+      "account_id": "acc_pro5",
+      "email": "tq.tatquy.555@gmail.com",
+      "balance_before": 56,
+      "balance_after": 14,
+      "dom_balance_delta": 42
     }
   ],
   "events": [
@@ -177,6 +238,114 @@
       "is_reroll": false,
       "attempt": 1,
       "note": "worker=acc_732"
+    },
+    {
+      "event_id": "ev_1798557282420_dn01n",
+      "timestamp": "2026-12-29T15:14:42.420Z",
+      "phase": "images",
+      "shot_id": "ep13_sc01_sh01",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p1"
+    },
+    {
+      "event_id": "ev_1798557419948_sby9s",
+      "timestamp": "2026-12-29T15:16:59.948Z",
+      "phase": "images",
+      "shot_id": "ep13_sc01_sh02",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p1"
+    },
+    {
+      "event_id": "ev_1798557448378_5yc7l",
+      "timestamp": "2026-12-29T15:17:28.378Z",
+      "phase": "images",
+      "shot_id": "ep13_sc01_sh03",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p2"
+    },
+    {
+      "event_id": "ev_1798560483014_kgg7o",
+      "timestamp": "2026-12-29T16:08:03.014Z",
+      "phase": "videos",
+      "shot_id": "ep13_sc01_sh01",
+      "account_id": "acc_pro5",
+      "email": "tq.tatquy.555@gmail.com",
+      "tier": "PRO",
+      "model": "Omni 1.2 Flash",
+      "gen_res": "720p",
+      "dl_res": "1080p",
+      "duration_sec": 5,
+      "credits_used": 15,
+      "credit_source": "dom_ui",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc_pro5_p1"
+    },
+    {
+      "event_id": "ev_1798560566877_4xrhf",
+      "timestamp": "2026-12-29T16:09:26.877Z",
+      "phase": "videos",
+      "shot_id": "ep13_sc01_sh02",
+      "account_id": "acc_pro5",
+      "email": "tq.tatquy.555@gmail.com",
+      "tier": "PRO",
+      "model": "Omni 1.2 Flash",
+      "gen_res": "720p",
+      "dl_res": "1080p",
+      "duration_sec": 5,
+      "credits_used": 15,
+      "credit_source": "dom_ui",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc_pro5_p2"
+    },
+    {
+      "event_id": "ev_1798560687906_k7h9t",
+      "timestamp": "2026-12-29T16:11:27.906Z",
+      "phase": "videos",
+      "shot_id": "ep13_sc01_sh03",
+      "account_id": "acc_pro5",
+      "email": "tq.tatquy.555@gmail.com",
+      "tier": "PRO",
+      "model": "Veo 3.1 - Fast",
+      "gen_res": "720p",
+      "dl_res": "1080p",
+      "duration_sec": 4,
+      "credits_used": 12,
+      "credit_source": "dom_ui",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc_pro5_p1"
     }
   ]
 }

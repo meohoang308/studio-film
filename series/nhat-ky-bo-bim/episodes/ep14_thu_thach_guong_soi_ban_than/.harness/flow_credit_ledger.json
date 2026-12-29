@@ -1,7 +1,7 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep14_thu_thach_guong_soi_ban_than",
-  "updated_at": "2026-12-20T01:55:46.042Z",
+  "updated_at": "2026-12-29T15:24:01.841Z",
   "accounts": {
     "acc_732": {
       "email": "saodoingoi732@gmail.com",
@@ -9,6 +9,20 @@
       "last_seen_balance": 366,
       "reset_info": "Đặt lại lúc 06:08 vào 12 thg 1",
       "updated_at": "2026-12-20T01:55:46.041Z"
+    },
+    "acc_735": {
+      "email": "saodoingoi735@gmail.com",
+      "tier": "ULTRA",
+      "last_seen_balance": 23130,
+      "reset_info": "Đặt lại lúc 23:28 vào 17 thg 1",
+      "updated_at": "2026-12-29T15:04:33.937Z"
+    },
+    "acc1": {
+      "email": "quytat.qt@gmail.com",
+      "tier": "ULTRA",
+      "last_seen_balance": 50,
+      "reset_info": "",
+      "updated_at": "2026-12-29T15:24:01.841Z"
     }
   },
   "sessions": [
@@ -31,6 +45,46 @@
       "balance_before": 423,
       "balance_after": 366,
       "dom_balance_delta": 57
+    },
+    {
+      "session_id": "sess_1798556322691_acc_735",
+      "timestamp": "2026-12-29T14:58:42.691Z",
+      "phase": "images",
+      "account_id": "acc_735",
+      "email": "saodoingoi735@gmail.com",
+      "balance_before": 23130,
+      "balance_after": 23130,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798556673938_acc_735",
+      "timestamp": "2026-12-29T15:04:33.938Z",
+      "phase": "images",
+      "account_id": "acc_735",
+      "email": "saodoingoi735@gmail.com",
+      "balance_before": 23130,
+      "balance_after": 23130,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798557676810_acc1",
+      "timestamp": "2026-12-29T15:21:16.810Z",
+      "phase": "images",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com",
+      "balance_before": 50,
+      "balance_after": 50,
+      "dom_balance_delta": 0
+    },
+    {
+      "session_id": "sess_1798557841841_acc1",
+      "timestamp": "2026-12-29T15:24:01.841Z",
+      "phase": "images",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com",
+      "balance_before": 50,
+      "balance_after": 50,
+      "dom_balance_delta": 0
     }
   ],
   "events": [
@@ -177,6 +231,78 @@
       "is_reroll": false,
       "attempt": 1,
       "note": "worker=acc_732"
+    },
+    {
+      "event_id": "ev_1798557546840_lkiid",
+      "timestamp": "2026-12-29T15:19:06.840Z",
+      "phase": "images",
+      "shot_id": "ep14_sc01_sh01",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p1"
+    },
+    {
+      "event_id": "ev_1798557645952_g1edm",
+      "timestamp": "2026-12-29T15:20:45.952Z",
+      "phase": "images",
+      "shot_id": "ep14_sc01_sh02",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p1"
+    },
+    {
+      "event_id": "ev_1798557676038_54l9z",
+      "timestamp": "2026-12-29T15:21:16.038Z",
+      "phase": "images",
+      "shot_id": "ep14_sc01_sh03",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc1_p2"
+    },
+    {
+      "event_id": "ev_1798557840691_yy5pu",
+      "timestamp": "2026-12-29T15:24:00.691Z",
+      "phase": "images",
+      "shot_id": "ep14_sc01_sh02",
+      "account_id": "acc1",
+      "email": "quytat.qt@gmail.com (port 9223)",
+      "tier": "ULTRA",
+      "model": "nano-banana-3",
+      "gen_res": "2K",
+      "dl_res": "2K",
+      "duration_sec": 0,
+      "credits_used": 0,
+      "credit_source": "formula",
+      "is_reroll": true,
+      "attempt": 1,
+      "note": "worker=acc1"
     }
   ]
 }
