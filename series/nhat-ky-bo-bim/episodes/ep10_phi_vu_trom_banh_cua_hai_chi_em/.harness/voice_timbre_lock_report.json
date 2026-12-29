@@ -1,0 +1,89 @@
+{
+  "episode_id": "ep10_phi_vu_trom_banh_cua_hai_chi_em",
+  "gpu": "NVIDIA GeForce GTX 1080 Ti",
+  "asr_engine_used": "faster-whisper-small",
+  "peak_stem_vram_mb": 2930.7,
+  "peak_rvc_vram_mb": 0.0,
+  "peak_seedvc_vram_mb": 2930.7,
+  "peak_whisper_vram_mb": 8.6,
+  "peak_total_vram_mb": 2930.7,
+  "fits_dell_7760_8gb_vram": true,
+  "under_target_budget_mb": true,
+  "streaming_mode": true,
+  "items": [
+    {
+      "shot_id": "ep10_sc01_sh01",
+      "speaker": "CHI_KEM",
+      "engine": "seedvc_44k_rmvpe_f0",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 2.573,
+      "raw_seedvc_drift_ms": -7.2,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.36,
+      "before": {
+        "cos_ref": 0.735,
+        "f0_med": 307.7,
+        "f0_swing": 44.0
+      },
+      "after": {
+        "cos_ref": 0.93,
+        "f0_med": 217.7,
+        "f0_1st": 213.3,
+        "f0_2nd": 242.4,
+        "f0_swing": 29.1
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep10_phi_vu_trom_banh_cua_hai_chi_em\\audio_tts\\ep10_sc01_sh01_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Chịt. Đậu căn thường giúp chị nha.",
+        "word_overlap": 0.43,
+        "len_ratio": 1.0,
+        "expected_words": 7,
+        "asr_words": 7,
+        "speech_start_sec": 0.05,
+        "speech_end_sec": 2.53,
+        "asr_pass": false,
+        "asr_warnings": [
+          "low_word_overlap:0.43<0.72"
+        ]
+      }
+    },
+    {
+      "shot_id": "ep10_sc01_sh02",
+      "speaker": "CHI_KEM",
+      "engine": "seedvc_44k_rmvpe_f0",
+      "pitch_shift_semi": 0,
+      "speech_dur_sec": 1.573,
+      "raw_seedvc_drift_ms": -5.7,
+      "final_lip_drift_ms": 0.0,
+      "vocal_snr_db": 10.47,
+      "before": {
+        "cos_ref": 0.63,
+        "f0_med": 320.0,
+        "f0_swing": 18.0
+      },
+      "after": {
+        "cos_ref": 0.964,
+        "f0_med": 222.2,
+        "f0_1st": 209.2,
+        "f0_2nd": 222.2,
+        "f0_swing": 13.1
+      },
+      "locked_file": "F:\\VCB\\ck\\studio-film\\series\\nhat-ky-bo-bim\\episodes\\ep10_phi_vu_trom_banh_cua_hai_chi_em\\audio_tts\\ep10_sc01_sh02_vocal.mp3",
+      "before_file": null,
+      "asr": {
+        "asr_engine": "faster-whisper-small",
+        "asr_text": "Con lấy bánh ngụ em thôi ạ.",
+        "word_overlap": 0.86,
+        "len_ratio": 1.0,
+        "expected_words": 7,
+        "asr_words": 7,
+        "speech_start_sec": 0.15,
+        "speech_end_sec": 1.44,
+        "asr_pass": true,
+        "asr_warnings": []
+      }
+    }
+  ]
+}

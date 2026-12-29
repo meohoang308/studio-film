@@ -1,7 +1,7 @@
 {
   "series_slug": "nhat-ky-bo-bim",
   "episode_id": "ep14_thu_thach_guong_soi_ban_than",
-  "updated_at": "2026-12-29T15:24:01.841Z",
+  "updated_at": "2026-12-29T16:14:16.143Z",
   "accounts": {
     "acc_732": {
       "email": "saodoingoi732@gmail.com",
@@ -23,6 +23,13 @@
       "last_seen_balance": 50,
       "reset_info": "",
       "updated_at": "2026-12-29T15:24:01.841Z"
+    },
+    "acc2": {
+      "email": "quytat.ftu@gmail.com (port 9224)",
+      "tier": "PRO",
+      "last_seen_balance": null,
+      "reset_info": "",
+      "updated_at": "2026-12-29T16:14:16.143Z"
     }
   },
   "sessions": [
@@ -303,6 +310,24 @@
       "is_reroll": true,
       "attempt": 1,
       "note": "worker=acc1"
+    },
+    {
+      "event_id": "ev_1798560856143_m54xh",
+      "timestamp": "2026-12-29T16:14:16.143Z",
+      "phase": "videos",
+      "shot_id": "ep14_sc01_sh01",
+      "account_id": "acc2",
+      "email": "quytat.ftu@gmail.com (port 9224)",
+      "tier": "PRO",
+      "model": "Omni 1.2 Flash",
+      "gen_res": "720p",
+      "dl_res": "1080p",
+      "duration_sec": 5,
+      "credits_used": 15,
+      "credit_source": "dom_ui",
+      "is_reroll": false,
+      "attempt": 1,
+      "note": "worker=acc2_p1"
     }
   ]
 }
