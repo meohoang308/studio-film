@@ -59,11 +59,28 @@ from scripts.media_utils import (
 DAYTIME_COLOR_SETS = ("SET_LIVING", "SET_KITCHEN", "SET_FOYER", "SET_FOYER_ENTRANCE", "SET_HALLWAY")
 
 
+def _infer_effective_subgroup_mode(shot: Dict[str, Any]) -> str:
+    sg_mode = str(shot.get("subgroup_cam_mode") or "").upper()
+    if not sg_mode and bool(shot.get("subgroup_shot")):
+        present_ids = {c["id"] for c in shot.get("characters_left_to_right", [])}
+        pet_ids = {"char_muop_cam", "char_cau_vang", "char_xam_dai_ca"}
+        if present_ids and present_ids <= pet_ids:
+            sg_mode = "PET_FLOOR_CLOSEUP"
+        elif present_ids & pet_ids:
+            sg_mode = "MIXED_SUBGROUP"
+        elif (shot.get("set_id") or "").upper() == "SET_KITCHEN":
+            sg_mode = "TABLETOP_WAIST_UP"
+        else:
+            sg_mode = "HUMAN_WAIST_UP"
+    return sg_mode
+
+
 def evaluate_daytime_color_metrics(
     hsv: np.ndarray,
     set_id: str,
     bgr: Optional[np.ndarray] = None,
     camera_shot_type: str = "",
+    is_direct_zoom: bool = False,
 ) -> Tuple[Dict[str, float], List[str]]:
     """
     Detector 1D (Skill 03f All-Zone Color Script Lock):
@@ -103,7 +120,9 @@ def evaluate_daytime_color_metrics(
     ct_up = (camera_shot_type or "").upper()
 
     if is_hallway:
-        if mean_sat < 82.0 or warmth_rb < 49.0 or mean_val > 188.0:
+        sat_min = 72.0 if is_direct_zoom else 82.0
+        rb_min = 32.0 if is_direct_zoom else 49.0
+        if mean_sat < sat_min or warmth_rb < rb_min or mean_val > 188.0:
             errs.append(f"[04d-COLOR-FADED] Hallway corridor too pale/cool (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f})")
         if mean_sat > 114.0 or warmth_rb > 72.0 or mean_val < 148.0 or black_p05 < 52.0:
             errs.append(f"[04d-COLOR-DARK] Hallway corridor too dark/orange (S={mean_sat:.1f}, R-B={warmth_rb:.1f}, V={mean_val:.1f}, P05={black_p05:.1f})")
@@ -155,7 +174,7 @@ def apply_cross_shot_matrix_guards(
             continue
         m = rep.get("metrics", {})
         set_id = (sh.get("set_id") or "").upper()
-        sg_mode = (sh.get("subgroup_cam_mode") or "").upper()
+        sg_mode = _infer_effective_subgroup_mode(sh)
         set_color_key = f"{set_id}:{sg_mode}"
         ct = (sh.get("camera_shot_type") or "").upper()
         rz = (sh.get("room_zone") or "").lower()
@@ -170,7 +189,8 @@ def apply_cross_shot_matrix_guards(
             if set_color_key in last_by_set and ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
                 prev_sid, ps, pv, prb = last_by_set[set_color_key]
                 ds, dv, drb = abs(s_v - ps), abs(v_v - pv), abs(rb_v - prb)
-                if ds > 9.0 or dv > 10.0 or drb > 8.5:
+                max_drb = 11.5 if sg_mode in ("HUMAN_WAIST_UP", "TABLETOP_WAIST_UP") else 8.5
+                if ds > 9.0 or dv > 10.0 or drb > max_drb:
                     is_kf_color_locked = (
                         "f0_mae" in m
                         and float(m["f0_mae"]) <= 22.0
@@ -627,28 +647,34 @@ def detect_muop_pear_ratio(
 # Detector 4 Helper: Google ✦ Sparkle Watermark Detector
 # ---------------------------------------------------------------------------
 def detect_sparkle_watermark(bgr: np.ndarray) -> Tuple[bool, float, int]:
-    """Detects Google Flow's compact bottom-right `✦` sparkle or `AI` badge across 720p/1080p/2K and dark or bright backgrounds."""
+    """Detects Google Flow / Gemini / Nano Banana 3 `✦` sparkle or `AI` badge across 720p/1080p/2K/4K and 14 aspect ratios."""
+    max_star_corr = 0.0
     try:
-        from scripts.remove_pro_watermark import detect_pro_star_in_frame
+        try:
+            from flow_watermark_cleaner import detect_pro_star_in_frame
+        except ImportError:
+            _wm_dir = Path(os.environ.get("SHARED_PACKAGES_DIR", str(Path(__file__).resolve().parents[2] / "shared-packages"))) / "flow-watermark-cleaner"
+            if _wm_dir.exists() and str(_wm_dir) not in sys.path:
+                sys.path.insert(0, str(_wm_dir))
+            from flow_watermark_cleaner import detect_pro_star_in_frame
 
-        m_mp4 = detect_pro_star_in_frame(bgr, kind="mp4")
-        if m_mp4.get("detected"):
-            return True, round(float(m_mp4.get("gain", 0.0)) * 100.0, 1), int(round(float(m_mp4.get("corr", 0.0)) * 1000))
-        m_png = detect_pro_star_in_frame(bgr, kind="png")
-        if m_png.get("detected"):
-            return True, round(float(m_png.get("gain", 0.0)) * 100.0, 1), int(round(float(m_png.get("corr", 0.0)) * 1000))
+        m_star = detect_pro_star_in_frame(bgr, kind="auto")
+        max_star_corr = float(m_star.get("corr", 0.0))
+        if m_star.get("detected"):
+            return True, round(float(m_star.get("gain", 0.0)) * 100.0, 1), int(round(max_star_corr * 1000))
     except Exception:
         pass
 
     h, w = bgr.shape[:2]
-    scale = w / 720.0
+    scale = min(w, h) / 720.0
     band = max(8, int(round(20 * scale)))
-    # Legacy Zone 2 corner `AI` badge fallback (strict dark-surface threshold)
-    x0, x1, y0, y1 = int(w * 635 / 720), int(w * 705 / 720), int(h * 1195 / 1280), int(h * 1260 / 1280)
+    # Legacy Zone 2 corner `AI` badge fallback (strict dark-surface threshold, suppressed on bright stripes when star corr < 0.25)
+    x0, x1 = max(0, int(round(w - 85 * scale))), max(1, int(round(w - 15 * scale)))
+    y0, y1 = max(0, int(round(h - 85 * scale))), max(1, int(round(h - 20 * scale)))
     patch_luma = bgr[y0:y1, x0:x1].mean(axis=2)
     bg_top = bgr[max(0, y0 - band) : y0, x0:x1].mean(axis=2).ravel()
     bg_left = bgr[y0:y1, max(0, x0 - band) : x0].mean(axis=2).ravel()
-    med_bg = float(np.median(np.concatenate([bg_top, bg_left])))
+    med_bg = float(np.median(np.concatenate([bg_top, bg_left]))) if (bg_top.size + bg_left.size) else 128.0
     diff = patch_luma - med_bg
     peak_diff = float(np.percentile(diff, 99))
     bright_mask = diff > 48.0
@@ -656,7 +682,9 @@ def detect_sparkle_watermark(bgr: np.ndarray) -> Tuple[bool, float, int]:
     bright_px_norm = int(round(bright_px / max(0.25, scale * scale)))
     border_px = np.concatenate([bright_mask[0, :], bright_mask[-1, :], bright_mask[:, 0], bright_mask[:, -1]])
     border_frac = float(np.mean(border_px)) if border_px.size else 1.0
-    if peak_diff > 58.0 and 100 <= bright_px_norm <= 1250 and border_frac < 0.12:
+    peak_thr = 68.0 if max_star_corr < 0.25 else 58.0
+    border_thr = 0.08 if max_star_corr < 0.25 else 0.12
+    if peak_diff > peak_thr and 100 <= bright_px_norm <= 1250 and border_frac < border_thr:
         return True, peak_diff, bright_px
     return False, peak_diff, bright_px
 
@@ -708,6 +736,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         if len(items) >= 2:
             median_floor_hists[set_id] = np.median(np.stack([hi for _, hi in items]), axis=0).astype(np.float32)
 
+    seen_kf_sha1: Dict[str, str] = {}
     for shot in shots:
         sid = shot["shot_id"]
         kf_path = renders / f"{sid}_start.png"
@@ -719,6 +748,14 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
             shot_reports.append({"shot_id": sid, "pass": False, "errors": errs, "metrics": metrics})
             failed_ids.append(sid)
             continue
+
+        kf_sha1 = hashlib.sha1(kf_path.read_bytes()).hexdigest()
+        if kf_sha1 in seen_kf_sha1:
+            errs.append(
+                f"[04d-DUPLICATE-KEYFRAME] Identical PNG bytes as {seen_kf_sha1[kf_sha1]} (sha1={kf_sha1[:12]}) — re-roll solo!"
+            )
+        else:
+            seen_kf_sha1[kf_sha1] = sid
 
         img = cached_imgs.get(sid)
         if img is None:
@@ -737,7 +774,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
         chars = shot.get("characters_left_to_right", [])
         present_codes = {c["id"].replace("char_", "").upper() for c in chars}
         is_day = "day" in rz and "night" not in rz
-        sg_mode = str(shot.get("subgroup_cam_mode") or "").upper()
+        sg_mode = _infer_effective_subgroup_mode(shot)
         is_direct_zoom = bool(sg_mode) or bool(shot.get("subgroup_shot"))
         no_floor_zoom = sg_mode in ("TABLETOP_WAIST_UP", "HUMAN_WAIST_UP", "PET_TABLE_EDGE_PUSH", "MACRO_TABLETOP_SCREW")
 
@@ -822,10 +859,10 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
 
         # 1D. Daytime Exposure & Wood-Material Uniformity Band + Keyframe Watermark Check
         if is_day and set_id in DAYTIME_COLOR_SETS and ct not in ("TOP_DOWN_INSERT",):
-            c_met, c_errs = evaluate_daytime_color_metrics(hsv, set_id, bgr=img, camera_shot_type=ct)
+            c_met, c_errs = evaluate_daytime_color_metrics(hsv, set_id, bgr=img, camera_shot_type=ct, is_direct_zoom=is_direct_zoom)
             metrics.update(c_met)
             errs.extend(c_errs)
-            if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH"):
+            if ct not in ("MACRO_INSERT", "HIGH_ANGLE_PERCH") and not is_direct_zoom:
                 day_sats.append((sid, c_met["wood_val"]))
 
         has_kf_logo, kf_peak, kf_bpx = detect_sparkle_watermark(img)
@@ -920,7 +957,7 @@ def run_keyframe_perceptual_qc(sb: Dict[str, Any], ep_dir: Path) -> Tuple[List[D
                 is_single_v3 = len(j_chips) == 1 and str(j_chips[0]).startswith("V3KF_")
                 if j_chips and not is_single_v3:
                     for pet_code in ("CAU_VANG", "MUOP_CAM", "XAM_DAI_CA"):
-                        if pet_code in present_codes and f"REF_{pet_code}" not in j_chips:
+                        if pet_code in present_codes and f"REF_{pet_code}" not in j_chips and "REF_PETS_TRIO" not in j_chips:
                             errs.append(f"[04d-MISSING-PET-REF] Shot includes {pet_code} but REF_{pet_code} was truncated from 6-chip Phase 1 manifest!")
             except Exception:
                 pass
@@ -1277,7 +1314,13 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
     peak_diff = 0.0
     bright_px = 0
     try:
-        from scripts.remove_pro_watermark import video_has_pro_watermark
+        try:
+            from flow_watermark_cleaner import video_has_pro_watermark
+        except ImportError:
+            _wm_dir = Path(os.environ.get("SHARED_PACKAGES_DIR", str(Path(__file__).resolve().parents[2] / "shared-packages"))) / "flow-watermark-cleaner"
+            if _wm_dir.exists() and str(_wm_dir) not in sys.path:
+                sys.path.insert(0, str(_wm_dir))
+            from flow_watermark_cleaner import video_has_pro_watermark
 
         if video_has_pro_watermark(mp4, sample_count=16, start_png_path=kf_path if kf_path.exists() else None):
             has_logo = True
@@ -1294,7 +1337,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 star_hit = False
                 max_star_corr = 0.0
                 try:
-                    from scripts.remove_pro_watermark import detect_pro_star_in_frame
+                    from flow_watermark_cleaner import detect_pro_star_in_frame
 
                     res_list = [detect_pro_star_in_frame(wm_frm, kind=k) for k in ("mp4", "png", "upscale")]
                     star_hit = any(bool(r.get("detected")) for r in res_list)

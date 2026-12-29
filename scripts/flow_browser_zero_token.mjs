@@ -740,12 +740,9 @@ async function dismissOverlays(page) {
   }
 }
 
-async function checkAntiBotOrRateLimit(page) {
-  const alertText = await page.evaluate(() => {
+async function checkAntiBotOrRateLimit(page, baseUnusualCount = null) {
+  const alertText = await page.evaluate((baseCnt) => {
     const bodyTxt = (document.body?.innerText || "").toLowerCase();
-    if (bodyTxt.includes("hoạt động bất thường") || bodyTxt.includes("unusual activity")) {
-      return "Google Flow displayed 'hoạt động bất thường' rate-limit banner.";
-    }
     // Check ONLY live visible toast/snackbar/alert/dialog overlays (ignore stale historical failed cards in project scrollback!)
     const liveAlertEls = Array.from(
       document.querySelectorAll('.mat-mdc-snack-bar-container, [role="alert"], [role="alertdialog"], mat-dialog-container, .cdk-overlay-container')
@@ -759,6 +756,15 @@ async function checkAntiBotOrRateLimit(page) {
       .map((el) => el.innerText || "")
       .join(" ")
       .toLowerCase();
+    if (/hoạt động bất thường|unusual activity/i.test(liveAlertTxt)) {
+      return "Google Flow displayed live 'hoạt động bất thường' rate-limit alert.";
+    }
+    if (typeof baseCnt === "number") {
+      const curUnusual = (bodyTxt.match(/hoạt động bất thường|unusual activity/gi) || []).length;
+      if (curUnusual > baseCnt) {
+        return "Google Flow displayed NEW 'hoạt động bất thường' rate-limit card.";
+      }
+    }
     if (/không đủ tín dụng|hết tín dụng|not enough credits|out of credits|insufficient credits/i.test(liveAlertTxt)) {
       return "Google Flow account is out of credits.";
     }
@@ -779,7 +785,7 @@ async function checkAntiBotOrRateLimit(page) {
       return "Visible CAPTCHA challenge detected — stopping immediately per guardrail.";
     }
     return null;
-  });
+  }, baseUnusualCount);
   if (alertText) {
     throw new Error(`[GUARDRAIL STOP] ${alertText}`);
   }
@@ -1518,15 +1524,28 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
 function cleanProImageWatermarkIfNeeded(pngPath, isProAccount = false) {
   if (!isProAccount) return;
   try {
-    const res = spawnSync(
+    let res = spawnSync(
       "uv",
-      ["run", "python", path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"), "--image", pngPath, "--quiet"],
+      ["run", "python", "-m", "flow_watermark_cleaner", "--image", pngPath, "--quiet"],
       { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 30000 }
     );
+    if (res.status !== 0) {
+      res = spawnSync(
+        "uv",
+        ["run", "python", path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"), "--image", pngPath, "--quiet"],
+        { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 30000 }
+      );
+    }
     if (res.status === 0 && res.stdout) {
       const lastLine = String(res.stdout).trim().split(/\r?\n/).pop() || "";
-      if (lastLine.includes('"cleaned": true')) {
-        console.log(`    ✨ [04f Pro-Logo-Remover-PNG v2] Auto-cleaned newly generated Pro image ${path.basename(pngPath)}`);
+      let cleaned = false;
+      try {
+        cleaned = Boolean(JSON.parse(lastLine)?.cleaned);
+      } catch {
+        cleaned = lastLine.includes('"cleaned": true');
+      }
+      if (cleaned) {
+        console.log(`    ✨ [04f flow_watermark_cleaner] Auto-cleaned newly generated Pro image ${path.basename(pngPath)}`);
       }
     }
   } catch {}
@@ -2962,24 +2981,32 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           const endKfWmPath = jobMeta?.bridgeEndKeyframe
             ? path.join(rendersRootWm, jobMeta.bridgeEndKeyframe)
             : "";
-          const wmArgs = [
-            "run",
-            "python",
-            path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"),
+          const wmTailArgs = [
             "--video",
             destFile,
             ...(kfWmPath && fs.existsSync(kfWmPath) ? ["--start-png", kfWmPath] : []),
             ...(endKfWmPath && fs.existsSync(endKfWmPath) ? ["--end-png", endKfWmPath] : []),
             "--quiet",
           ];
-          const wmRes = spawnSync("uv", wmArgs, { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 });
+          let wmRes = spawnSync(
+            "uv",
+            ["run", "python", "-m", "flow_watermark_cleaner", ...wmTailArgs],
+            { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 }
+          );
+          if (wmRes.status !== 0) {
+            wmRes = spawnSync(
+              "uv",
+              ["run", "python", path.join(WORKSPACE_ROOT, "scripts", "remove_pro_watermark.py"), ...wmTailArgs],
+              { cwd: WORKSPACE_ROOT, encoding: "utf8", timeout: 120000 }
+            );
+          }
           if (wmRes.status === 0 && wmRes.stdout) {
             const lastLine = String(wmRes.stdout).trim().split(/\r?\n/).pop() || "";
             const wmJson = JSON.parse(lastLine);
             if (wmJson && wmJson.cleaned) {
               const zTag = Array.isArray(wmJson.zones) && wmJson.zones.length > 0 ? wmJson.zones.join("+") : "star";
               console.log(
-                `    ✨ [04f Pro-Logo-Remover v2] Auto-cleaned newly created Pro video ${path.basename(destFile)} [${zTag}] (${wmJson.frames_modified}/${wmJson.total_frames} frames, remaining=${wmJson.remaining_watermark})`
+                `    ✨ [04f flow_watermark_cleaner] Auto-cleaned newly created Pro video ${path.basename(destFile)} [${zTag}] (${wmJson.frames_modified}/${wmJson.total_frames} frames, remaining=${wmJson.remaining_watermark})`
               );
             }
           }
@@ -3052,7 +3079,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
   const seriesDir = lockOpts.seriesDir || null;
   const epDir = lockOpts.epDir || null;
 
-  const { prevAsbUrls, prevPortraitVideoCount, prevRejectCount } = await uiLock(async () => {
+  const { prevAsbUrls, prevPortraitVideoCount, prevRejectCount, prevUnusualCount } = await uiLock(async () => {
     if (sharedBrowser) {
       await page.bringToFront().catch(() => {});
       await sleep(200);
@@ -3220,9 +3247,12 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     for (const u of baseSnapshot.urls) {
       seenMediaUrls.add(u);
     }
-    const snapRejectCount = await page.evaluate(() => {
+    const { snapRejectCount, snapUnusualCount } = await page.evaluate(() => {
       const txt = document.body?.innerText || "";
-      return (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length;
+      return {
+        snapRejectCount: (txt.match(/Không thành công|violate our policies|vi phạm các chính sách|generating speech for people in uploaded videos|tạo lời nói cho mọi người trong video/gi) || []).length,
+        snapUnusualCount: (txt.match(/hoạt động bất thường|unusual activity/gi) || []).length,
+      };
     });
 
     // Guard before clicking Generate: check visible low-credit (<15) or disabled generate button
@@ -3260,6 +3290,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
       prevAsbUrls: new Set(seenMediaUrls),
       prevPortraitVideoCount: baseSnapshot.portraitVideoCount || 0,
       prevRejectCount: snapRejectCount,
+      prevUnusualCount: snapUnusualCount,
     };
   });
   await sleep(phase === "videos" ? 15000 : 3000);
@@ -3280,7 +3311,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
         await sleep(350);
       });
     }
-    await checkAntiBotOrRateLimit(page);
+    await checkAntiBotOrRateLimit(page, prevUnusualCount);
     const pollState = await page.evaluate(
       ({ knownList, baseRejects, basePortraitCount, isVid, isPortrait }) => {
         window.scrollTo(0, 0);
@@ -3365,7 +3396,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             if (img.closest(".cdk-overlay-pane") || img.closest("form")) continue;
             const r = img.getBoundingClientRect();
             if (r.height < 110) continue;
-            if (isPortrait && r.width > r.height * 1.15) continue;
+            if (isPortrait && (r.width > r.height * 1.05 || (img.naturalWidth > 0 && img.naturalHeight > 0 && img.naturalWidth >= img.naturalHeight))) continue;
             if (!known.has(base(img.src)) && img.complete && img.naturalWidth > 180) {
               return { foundSrc: img.src, rejected: false };
             }
@@ -3489,6 +3520,21 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
     }).catch(() => []);
     for (const u of postUrls) seenMediaUrls.add(u);
   });
+  if (phase === "images" && fs.existsSync(destFile)) {
+    const imgSha = crypto.createHash("sha1").update(fs.readFileSync(destFile)).digest("hex");
+    const parentDir = path.dirname(destFile);
+    const selfBase = path.basename(destFile);
+    for (const f of fs.readdirSync(parentDir)) {
+      if (!f.endsWith(".png") || f === selfBase) continue;
+      const otherSha = crypto.createHash("sha1").update(fs.readFileSync(path.join(parentDir, f))).digest("hex");
+      if (otherSha === imgSha) {
+        fs.unlinkSync(destFile);
+        throw new Error(
+          `[DUPLICATE IMAGE GUARD] Downloaded PNG matches existing ${f} (sha1=${imgSha.slice(0, 12)}) — refusing duplicate save!`
+        );
+      }
+    }
+  }
   const sizeKb = Math.round(fs.statSync(destFile).size / 1024);
   console.log(`  ✔ [${job.shotId}] Saved (${sizeKb} KB) -> ${path.relative(WORKSPACE_ROOT, destFile)}`);
 }

@@ -441,14 +441,18 @@ def build_scale_cage(
     if set_id == "SET_HALLWAY":
         if has_human and has_pet:
             return (
-                "AUTO SCALE-CAGE [CHAIR-FIT & FRIDGE-WIDTH PROPORTIONAL LOCK — DEEP LONG 8TH-FLOOR CORRIDOR, ZERO BLOATED HUMANS]: "
-                "wide deep one-point perspective modern apartment hallway (~8 meters long) with clean warm-beige porcelain tiles and recessed warm ceiling lights; "
-                "the brushed-steel elevator alcove sits FAR AWAY at the distant back end of the long corridor (NEVER adjacent to Door 802!), "
-                "while wooden apartment door '802' with white doorbell button sits in mid-corridor depth along the left wall; "
-                "NATURAL HARMONIOUS SMALL HUMAN SCALE (STRICTLY NO BLOATED GIANT HEADS): grandmother stands in mid-corridor depth occupying ONLY 24%-26% of vertical 9:16 image height "
-                "(head well below Door 802 top lintel, shoulder narrower than Door 802), while the bipedal rural puppy stands strictly ankle-high on TWO short hind legs beside her sandals (~11%-12% of frame height, top of puppy ears strictly below grandmother's knee, ZERO leash)."
+                "AUTO SCALE-CAGE [DEEP LONG 8TH-FLOOR CORRIDOR — HARMONIOUS HUMAN & KNEE-HIGH PET SCALE, ZERO HALLWAY FURNITURE]: "
+                "wide deep one-point perspective modern apartment hallway with clean unobstructed warm-beige porcelain tiles and recessed warm ceiling lights "
+                "(STRICTLY ZERO wooden chair, ZERO stool, ZERO bench, and ZERO table anywhere in the corridor!); "
+                "brushed-steel elevator alcove sits FAR AWAY at the distant back end while wooden apartment door '802' sits along the left wall; "
+                "standing adults stand in mid-corridor depth at natural compact scale (~32%-36% of vertical 9:16 frame height, top of hair/head clearly BELOW Door 802 top wooden lintel), "
+                "while the bipedal clay pet (@MuopCam / @CauVang) stands clearly in the open foreground on TWO short hind legs at full knee-to-mid-thigh height (~17%-20% of vertical 9:16 frame height, ~45%-50% of adult height — STRICTLY NEVER shrunk to tiny ankle/bug size, ZERO leash)."
             )
-        return "AUTO SCALE-CAGE [DEEP LONG CORRIDOR]: deep perspective apartment corridor with elevator far down the hall away from wooden door '802'."
+        return (
+            "AUTO SCALE-CAGE [DEEP LONG CORRIDOR — ZERO HALLWAY FURNITURE & CONSISTENT DOOR-HEIGHT HUMANS]: "
+            "deep perspective apartment corridor with clean unobstructed warm-beige porcelain floor tiles (STRICTLY ZERO wooden chair, ZERO stool, ZERO bench, or table anywhere in the hallway!), "
+            "elevator far down the hall away from wooden door '802', and standing adults keeping top of head/hair clearly BELOW Door 802 top wooden frame."
+        )
 
     if set_id in ("SET_BALCONY", "SET_SPA", "SET_NEIGHBOR", "SET_BATHROOM"):
         set_notes = {
@@ -824,13 +828,45 @@ def compile_shot_prompts(
     color_script_key = (shot.get("color_script_lighting") or "").upper()
     color_script_clause = f" {COLOR_SCRIPT_PRESETS[color_script_key]}" if color_script_key in COLOR_SCRIPT_PRESETS else ""
 
+    fg_rep_str = str(light.get("foreground_repoussoir") or "")
+    if set_id == "SET_KITCHEN" and "chair" not in fg_rep_str.lower():
+        fg_rep_clause = f" Foreground repoussoir: {fg_rep_str}."
+    elif set_id == "SET_HALLWAY":
+        fg_rep_clause = (
+            " Foreground lock: 100% empty open warm-beige ceramic corridor floor tiles across the entire bottom foreground "
+            "(STRICTLY ZERO wooden chair, ZERO stool, ZERO bench, and ZERO furniture legs anywhere in the hallway!)."
+        )
+    elif set_id == "SET_BALCONY":
+        fg_rep_clause = (
+            " Foreground lock: 100% clean unobstructed outdoor grey balcony tiles in front of the black iron railing "
+            "(STRICTLY ZERO coffee table, ZERO low table, ZERO sofa, ZERO wooden chair, ZERO pillow, and ZERO cushion on the balcony!)."
+        )
+    elif set_id == "SET_BATHROOM":
+        fg_rep_clause = (
+            " Foreground lock: 100% clean pastel-cream ceramic bathroom floor tiles beside the white porcelain toilet "
+            "(STRICTLY ZERO wooden dining table, ZERO wooden chairs, ZERO kitchen cabinets, and ZERO living-room furniture!)."
+        )
+    elif set_id == "SET_LIVING":
+        fg_rep_clause = (
+            " Foreground lock: 100% clean unobstructed bare warm honey-oak hardwood planks across the entire center and bottom foreground "
+            "(STRICTLY ZERO coffee table, ZERO low table, ZERO tea table, ZERO round wooden stool, ZERO pillow, ZERO cushion, ZERO rug, ZERO baby crib, and ZERO foreground dining table or chair legs!)."
+        )
+    else:
+        fg_rep_clause = ""
+
     lighting_clause = (
         f"Motivated practical lighting: {light['primary_source']} contrasting against {light['secondary_source']}, "
-        f"plus {light['rim_light']}. Foreground repoussoir: {light['foreground_repoussoir']}."
+        f"plus {light['rim_light']}.{fg_rep_clause}"
     )
 
-    if set_id == "SET_SPA":
-        def _sanitize_spa_floor(txt: str) -> str:
+    if set_id in ("SET_SPA", "SET_HALLWAY", "SET_BATHROOM"):
+        if set_id == "SET_SPA":
+            tile_phrase = "matte cream ceramic square spa floor tiles"
+        elif set_id == "SET_BATHROOM":
+            tile_phrase = "pastel-cream ceramic bathroom floor tiles"
+        else:
+            tile_phrase = "clean warm-beige porcelain corridor floor tiles"
+        def _sanitize_tile_floor(txt: str) -> str:
             for pat in (
                 r"medium-rich sunlit honey-oak planks",
                 r"medium-rich honey-oak floor planks",
@@ -838,11 +874,11 @@ def compile_shot_prompts(
                 r"honey-oak floor planks",
                 r"floor-plank grain",
             ):
-                txt = re.sub(pat, "matte cream ceramic square spa floor tiles", txt, flags=re.IGNORECASE)
+                txt = re.sub(pat, tile_phrase, txt, flags=re.IGNORECASE)
             return txt
-        shot_type_clause = _sanitize_spa_floor(shot_type_clause)
-        color_script_clause = _sanitize_spa_floor(color_script_clause)
-        lighting_clause = _sanitize_spa_floor(lighting_clause)
+        shot_type_clause = _sanitize_tile_floor(shot_type_clause)
+        color_script_clause = _sanitize_tile_floor(color_script_clause)
+        lighting_clause = _sanitize_tile_floor(lighting_clause)
 
     if "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
         if is_cau_in_tub:
@@ -866,10 +902,11 @@ def compile_shot_prompts(
         if is_post_vase_break
         else "TV cabinet stays strictly flush against the right wall with the celadon vase"
     )
-    if set_id == "SET_LIVING" and not subgroup_cam_mode and ("MUOP_CAM" in present_codes or "CAU_VANG" in present_codes) and (not "XAM_DAI_CA" in present_codes or has_tier3_bg):
+    if set_id == "SET_LIVING" and not subgroup_cam_mode:
         scale_cage += (
-            " UNIFIED BARE HONEY-OAK FLOOR LOCK: clean bare warm honey-oak hardwood floor planks running straight front-to-back matching @REF_SET_LIVING_V2 (STRICTLY ZERO white sheepskin rug or floor mat; beige sofa strictly parallel to LEFT wall facing RIGHT; oak TV cabinet flush at back-right between balcony glass door and terracotta breeze-block divider; "
-            f"{tv_vase_note})."
+            " STRICT CANONICAL LIVING-ROOM FLOOR LOCK: 100% clean unobstructed bare warm honey-oak hardwood planks across the entire center and foreground floor matching @REF_SET_LIVING_V2 "
+            "(STRICTLY ZERO coffee table, ZERO low table, ZERO tea table, ZERO round stool, ZERO pillow, ZERO cushion, ZERO rug, ZERO baby crib, and ZERO foreground dining table or chair legs; "
+            f"beige sofa strictly parallel to LEFT wall facing RIGHT; oak TV cabinet flush at back-right between balcony glass door and terracotta breeze-block divider; {tv_vase_note})."
         )
 
     has_human_present = any(c in HUMAN_CODES for c in present_codes)
@@ -909,7 +946,13 @@ def compile_shot_prompts(
                 "framing the razor-sharp mid-room clay cast around the oak dining table, receding deep to the tiled kitchen backsplash and warm pendant depth."
             )
         else:
-            depth_floor_lbl = "matte cream ceramic square spa floor tiles" if set_id == "SET_SPA" else "foreground floor-plank grain"
+            depth_floor_lbl = (
+                "matte cream ceramic square spa floor tiles"
+                if set_id == "SET_SPA"
+                else "clean unobstructed warm-beige porcelain corridor floor tiles (ZERO chair or furniture in bottom corners)"
+                if set_id == "SET_HALLWAY"
+                else "foreground floor-plank grain"
+            )
             depth_3layer_clause = (
                 f" 3-LAYER DIORAMA DEPTH: crisp 3-plane miniature tabletop depth from {depth_floor_lbl} "
                 "through razor-sharp mid-room clay cast to deep recessed background walls with soft practical light falloff."

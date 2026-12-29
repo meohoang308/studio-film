@@ -1,9 +1,9 @@
 ---
 name: 04f-pro-video-watermark-auto-remover
-description: Universal creation-time Google Flow Pro watermark & logo auto-remover v2.0 across all series. Triggers ONLY on newly generated videos/images rendered via Google AI Pro accounts (0-subprocess skip on Ultra, zero retroactive bulk scanning of existing videos), removing 4-point ✦ stars and Zone-2 Veo/AI badges via D4-symmetric sub-pixel closed-loop alpha unblending, *_start.png clean reference fusion, and yuv444p->yuv420p bt709 compositing.
+description: Universal creation-time Google Flow / Gemini / Nano Banana 3 Pro watermark & logo auto-remover v2.3 across all series. Triggers ONLY on newly generated videos/images rendered via Google AI Pro accounts (0-subprocess skip on Ultra, zero retroactive bulk scanning of existing videos), removing 4-point ✦ stars across all 14 Nano Banana 3 aspect ratios (1K/2K/4K) + Gemini Web + Flow 9:16/16:9 and Zone-2 Veo/AI badges via D4-symmetric multi-aspect closed-loop float32 alpha unblending, self-sanitized *_start.png/*_end.png donor fusion, and yuv444p->yuv420p bt709 compositing.
 ---
 
-# 04f — Universal Creation-Time Pro Video Watermark Auto-Remover (`v2.2`, All Series)
+# 04f — Universal Creation-Time Pro Video & Multi-Aspect Image Watermark Auto-Remover (`v2.3`, All Series)
 
 Guarantees that **every newly created video (and keyframe image) rendered on a Google AI Pro account** across **ALL studio series** (`dai-chien-chung-cu`, `nhat-ky-bo-bim`, and any future series — claymation `9:16`, candid smartphone Reels `9:16`, or landscape `16:9`) automatically gets watermark-cleaned immediately upon download, with **zero retroactive bulk scanning** of historical videos and **zero overhead** on Ultra accounts.
 
@@ -22,13 +22,16 @@ Guarantees that **every newly created video (and keyframe image) rendered on a G
      uv run python scripts/remove_pro_watermark.py --video <path_to_mp4> [--start-png <path_to_start_png>] [--end-png <path_to_end_png>]
      ```
 
-## 2. v2.2 Ultra-Thorough Removal Engine (`scripts/remove_pro_watermark.py`)
-When a newly generated Pro-account video/image is cleaned:
-1. **Aspect-Ratio-Safe Dual-Zone Detection (`9:16` Portrait & `16:9` Landscape)**:
-   - Anchors square Zone 1 (`✦` star) and rectangular Zone 2 (`"Veo"` / `"AI"` corner wordmark) from the bottom-right corner scaled strictly by `min(w, h) / 720.0` (never stretched on `16:9`).
+## 2. v2.4 Shared Core Engine (`e:\CK\shared-packages\flow-watermark-cleaner` -> `scripts/remove_pro_watermark.py`)
+The watermark removal core now lives in the shared cross-project package **`flow-watermark-cleaner`** (`e:\CK\shared-packages\flow-watermark-cleaner`, Git repo `https://github.com/meohoang308/shared-packages`), with `scripts/remove_pro_watermark.py` acting as a thin studio adapter (`--episode` / `--series` support). When a newly generated Pro-account video/image is cleaned:
+1. **Multi-Aspect / Multi-Origin Star Candidate ROI Bank & Dual-Zone Detection (`14` Nano Banana 3 Ratios `1K/2K/4K` + Gemini Web + Flow `9:16` / `16:9`)**:
+   - Evaluates canonical Flow `flow_z1` (`min(w, h) / 720.0`) FIRST, plus deduplicated Gemini Web / Nano Banana 3 discrete profiles (`gemini_48_m32` `48x48 @ margin 32px`, `gemini_96_m64` `96x96 @ margin 64px`, `gemini_192_m128` `192x192 @ margin 128px`) and `flow_area_z1` for extreme `>=2.15:1` ratios (`21:9, 4:1, 1:4, 8:1, 1:8`), with wider multi-scale sub-pixel search (`0.86..1.14`) and strict secondary zero-false-positive gates (`corr >= 0.50, raw_gain >= 0.15`).
+   - Anchors rectangular Zone 2 (`"Veo"` / `"AI"` corner wordmark) from the bottom-right corner scaled strictly by `min(w, h) / 720.0` (never stretched on `16:9`).
    - Fast sequential `cap.grab()` + `cap.retrieve()` frame sampling (`~5x` faster than random H.264 seeks).
-2. **Zone 1 (`✦` 4-Point Star) Tri-Template (`mp4`, `png`, `upscale`) + Step-Edge Reference & Mid-Clip D4 Hollow-Ring Detection**:
-   - Enforces exact 8-way dihedral `D4` symmetry across native `40x40` (`mp4`, `png`), empirical `60x60` **`1080p Đã tăng độ phân giải` flat-plateau (`upscale`)**, and signed `60x60` **`hollow_ring`** residual templates.
+2. **Zone 1 (`✦` 4-Point Star) Float32 Closed-Loop Image Solver (`PNG/JPG/WEBP`) + Tri-Template (`mp4`, `png`, `upscale`) + Step-Edge Reference & Mid-Clip D4 Hollow-Ring Detection**:
+   - Enforces exact 8-way dihedral `D4` symmetry across native `40x40` (`mp4`, `png`), empirical `60x60` **`1080p/2K Đã tăng độ phân giải` flat-plateau (`upscale`)**, and signed `60x60` **`hollow_ring`** residual templates.
+   - `clean_image_bgr_array()` / `ensure_image_watermark_cleaned()` runs a 3-pass `float32` closed-loop alpha-composition solver (`0.94` ceiling, zero `uint8` rounding drift) across `("png", "upscale", "mp4")` + 1D vertical-stripe baseline cancellation + conditional upscale seam bridge + matched-grain opaque-core (`alpha > 0.72`) polish + single-frame `2K` hollow-ring recovery (eliminating `(1275, 2464)` hollow `✦` outlines on `REF_*` / `*_start.png` plates while saving `.png`/`.jpg`/`.webp` atomically).
+   - **In-Memory Video Donor Self-Sanitization Guard**: Both `video_has_pro_watermark()` and `ensure_watermark_cleaned()` run `clean_image_bgr_array()` in memory on `start_png_path` / `end_png_path` before resizing so an uncleaned keyframe can never suppress `emp_vs_ref` detection or paste a star back onto the video!
    - Reference-assisted detection aligns clean `*_start.png` on the outer `16px` border (`lf_mae < 7.0`) so stars straddling sharp vertical edges (dark table leg / ankle vs cream tiles) lock with `corr ~ 0.89–0.90`, while `_detect_midclip_hollow_ring()` samples up to 8 timestamps (incl. `25%, 50%, 75%`) across smooth background pixels to catch any mid-clip moving-camera/shadow ring (`0/10` false positives on Ultra clips).
    - Estimates per-channel watermark highlight color `[C_B, C_G, C_R]` and runs a **3-pass in-memory closed-loop residual solver** before encoding once (`post_corr ~ 0.00`).
 3. **Zone 2 (`"Veo"` / `"AI"` Corner Wordmark) Multi-Scale Glyph Detector**:

@@ -39,7 +39,13 @@ from scripts.media_utils import (
     load_studio_config,
     update_pipeline_gate,
 )
-from scripts.remove_pro_watermark import ensure_watermark_cleaned
+_SHARED_WM_DIR = Path(
+    os.environ.get("SHARED_PACKAGES_DIR", str(Path(__file__).resolve().parents[2] / "shared-packages"))
+) / "flow-watermark-cleaner"
+if _SHARED_WM_DIR.exists() and str(_SHARED_WM_DIR) not in sys.path:
+    sys.path.insert(0, str(_SHARED_WM_DIR))
+
+from flow_watermark_cleaner import ensure_watermark_cleaned
 
 console = Console()
 

@@ -28,6 +28,113 @@ from scripts.sync_and_audit_skills import compute_skills_catalog_snapshot
 
 console = Console()
 
+
+_ABSENT_CAST_SUBORDINATE_TERMS: Dict[str, str] = {
+    "char_cau_vang": r"(?:puppy|golden\s+puppy)",
+    "char_muop_cam": r"(?:eager\s+orange\s+cat|smug\s+orange\s+cat|orange\s+(?:striped\s+)?(?:tabby\s+)?cat)",
+    "char_xam_dai_ca": r"(?:grey\s+brick\s+cat|boxy\s+grey\s+cat)",
+    "char_bo_coi": r"(?:wet-sleeved\s+lanky\s+dad|lanky\s+dad|\bdad\b)",
+    "char_me_vuong": r"(?:\bmom\b|mother)",
+    "char_ba_tron": r"(?:grandmother|grandma)",
+    "char_ga_nhon": r"(?:bandaged\s+villain|pointy-chinned\s+villain|villain)",
+    "char_cuc_bot": r"(?:giant-headed\s+toddler|toddler)",
+}
+
+
+def _sanitize_p1_absent_cast_and_repoussoir(p1_prompt: str, shot: Dict[str, Any], guide_chip: str) -> str:
+    """Prevents absent scene-summary characters and stray wooden-chair repoussoir from hallucinating extra cast/props in Phase 1."""
+    out = p1_prompt
+    set_id = (shot.get("set_id") or "").upper()
+    if set_id != "SET_KITCHEN":
+        out = re.sub(r"Foreground\s+repoussoir:\s*[^.]*\.\s*", "", out, flags=re.I)
+        out = re.sub(
+            r"(?:foreground\s+(?:left|right)\s+corner\s+framed\s+by\s+)?blurred\s+(?:dark\s+)?(?:warm-oak|wooden)\s+(?:chair|table)(?:\s+or\s+table)?\s+(?:back|leg)\s*,?\s*",
+            "",
+            out,
+            flags=re.I,
+        )
+        out = re.sub(r"warm-oak\s+chair\s+back\s*,?\s*", "", out, flags=re.I)
+
+    hallway_lock = ""
+    raw_act_for_lock = (shot.get("raw_action_detail") or "").lower()
+    if "HALLWAY" in set_id:
+        out = re.sub(r"CRITICAL\s+VASE\s+CONTINUITY:[^.]*\.\s*", "", out, flags=re.I)
+        out = re.sub(r"keeping\s+nearby\s+furniture\s+legs\s+as\s+clear\s+scale\s+reference,?\s*", "", out, flags=re.I)
+        out = re.sub(r"on\s+the\s+honey-oak\s+floor\s+beside\s+sturdy\s+wooden\s+furniture\s+legs,?\s*", "", out, flags=re.I)
+        out = re.sub(r"\s+behind\s+furniture\b", "", out, flags=re.I)
+        for pat in (
+            r"medium-rich\s+sunlit\s+honey-oak\s+planks",
+            r"medium-rich\s+honey-oak\s+floor\s+planks",
+            r"honey-oak\s+wooden\s+floor\s+planks",
+            r"honey-oak\s+floor\s+planks",
+            r"honey-oak\s+planks",
+            r"floor-plank\s+grain",
+        ):
+            out = re.sub(pat, "warm-beige porcelain corridor floor tiles", out, flags=re.I)
+        hallway_lock = (
+            "STRICT EMPTY HALLWAY FOREGROUND LOCK: 100% clean unobstructed open beige porcelain corridor floor tiles "
+            "across the entire bottom foreground — STRICTLY ZERO wooden chair, ZERO stool, ZERO bench, ZERO table, "
+            "and ZERO furniture anywhere in the hallway or bottom corners! "
+        )
+    elif set_id == "SET_BALCONY" and "tv console" not in raw_act_for_lock:
+        out = re.sub(r"CRITICAL\s+VASE\s+CONTINUITY:[^.]*\.\s*", "", out, flags=re.I)
+        hallway_lock = (
+            "STRICT EMPTY BALCONY FLOOR LOCK: clean unobstructed outdoor grey balcony tiles and black iron railing — "
+            "STRICTLY ZERO coffee table, ZERO low table, ZERO sofa, ZERO wooden table, ZERO chair, ZERO pillow, and ZERO cushion! "
+        )
+    elif set_id == "SET_BATHROOM":
+        out = re.sub(r"CRITICAL\s+VASE\s+CONTINUITY:[^.]*\.\s*", "", out, flags=re.I)
+        hallway_lock = (
+            "STRICT TILED BATHROOM LOCK: clean pastel-mint and cream tiled apartment bathroom with white porcelain toilet and sink — "
+            "STRICTLY ZERO wooden dining table, ZERO wooden chairs, ZERO kitchen cabinets, and ZERO living-room furniture! "
+        )
+    elif set_id == "SET_LIVING":
+        hallway_lock = (
+            "STRICT BARE LIVING-ROOM FLOOR LOCK: 100% clean unobstructed bare warm honey-oak floor planks across center and foreground "
+            "matching @REF_SET_LIVING_V2 — STRICTLY ZERO coffee table, ZERO low table, ZERO tea table, ZERO round stool, ZERO pillow, "
+            "ZERO cushion, ZERO rug, ZERO baby crib, and ZERO stray wooden dining table or chair legs! "
+        )
+
+    chars = shot.get("characters_left_to_right") or []
+    present_ids = {c["id"] for c in chars}
+    char_handles = ", ".join(c.get("handle_pascal", "") for c in chars)
+
+    if "char_cau_vang" not in present_ids:
+        out = re.sub(r"puppy'?s\s+beige\s+cloth\s+neck\s+pouch", "a small beige drawstring cloth amulet pouch", out, flags=re.I)
+        out = re.sub(r"puppy'?s\s+neck\s+pouch", "a small beige drawstring cloth amulet pouch", out, flags=re.I)
+
+    absent_pat_parts = [pat for cid, pat in _ABSENT_CAST_SUBORDINATE_TERMS.items() if cid not in present_ids]
+    if absent_pat_parts:
+        combined_absent = "|".join(absent_pat_parts)
+        out = re.sub(
+            rf"\s+(?:right\s+as|while|as|before)\s+[^.;!]*?(?:{combined_absent})[^.;!]*",
+            "",
+            out,
+            flags=re.I,
+        )
+
+    out = re.sub(r"\s{2,}", " ", out).strip()
+
+    if len(present_ids) == 0:
+        cast_lock = (
+            "STRICT ZERO-CHARACTER INSERT: render ZERO characters, ZERO pets, and ZERO humans in frame "
+            "(props and architecture ONLY)! "
+        )
+    elif len(present_ids) == 1:
+        cast_lock = (
+            f"STRICT SOLO 1-CHARACTER FRAME: render ONLY {char_handles} matching @{guide_chip} — "
+            "STRICTLY ZERO other pets, ZERO dog/puppy, ZERO other cats, and ZERO humans anywhere in frame! "
+        )
+    elif len(present_ids) <= 3:
+        cast_lock = (
+            f"STRICT {len(present_ids)}-CHARACTER SUB-GROUP LOCK: render ONLY {char_handles} matching @{guide_chip} — "
+            "STRICTLY ZERO extra unreferenced pets or humans! "
+        )
+    else:
+        cast_lock = ""
+
+    return hallway_lock + cast_lock + out
+
 DYNAMIC_SILENT_KWS = (
     "cockroach",
     "roach",
@@ -400,10 +507,15 @@ def export_macros(
         if "banknotes" in raw_act_low and not is_shattered_vase_shot and "REF_HERO_PROPS" not in prop_chips:
             prop_chips.append("REF_HERO_PROPS")
 
-        room_chip = f"REF_{shot['room_anchor_id'].upper()}"
+        room_chip: Optional[str] = f"REF_{shot['room_anchor_id'].upper()}"
         if room_chip == "REF_SET_LIVING" and (ep_dir.parent.parent / "flow_upload_refs" / "REF_SET_LIVING_V2.png").exists():
             room_chip = "REF_SET_LIVING_V2"
-        char_chips = [room_chip] + char_only_chips + prop_chips
+        shot_set_up = (shot.get("set_id") or "").upper()
+        if shot_set_up == "SET_BATHROOM" and room_chip == "REF_SET_KITCHEN":
+            room_chip = None
+        elif shot_set_up == "SET_BALCONY" and room_chip == "REF_SET_LIVING_V2" and "tv console" not in raw_act_low:
+            room_chip = None
+        char_chips = ([room_chip] if room_chip else []) + char_only_chips + prop_chips
         anchor_chips = shot.get("anchor_chips")
         anchor_kf_sid = shot.get("anchor_keyframe_shot_id")
         shot_type_up_pre = (shot.get("camera_shot_type") or "STANDARD_WIDE").upper()
@@ -480,8 +592,9 @@ def export_macros(
         elif auto_master_sid and auto_master_sid != sid:
             # Skill 03h Law 4: Chain Room-Master Occupied Plate (`KF_<master_sid>`) alongside prioritized character/prop REFs (slice AFTER GUIDE/room_chip dedup!)
             master_chip = f"KF_{auto_master_sid}"
-            p1_chips = [room_chip, master_chip] + [
-                c for c in (prioritized_char_chips + prop_chips) if c not in (room_chip, master_chip)
+            lead_chips = ([room_chip] if room_chip else []) + [master_chip]
+            p1_chips = lead_chips + [
+                c for c in (prioritized_char_chips + prop_chips) if c not in lead_chips
             ]
             xam_anchor_02d = (
                 f" STRICT FURNITURE-ANCHOR LOCK [02d]: keep the single low oak TV console and @XamDaiCa in the EXACT SAME deep back-right corner position as @{master_chip} "
@@ -494,7 +607,7 @@ def export_macros(
                 + f" ROOM-MASTER CONTINUITY LOCK: preserve the exact room architecture, lighting warmth, furniture scale, and character height proportions established in @{master_chip}.{xam_anchor_02d}"
             )
         else:
-            p1_chips = [room_chip] + [c for c in (prioritized_char_chips + prop_chips) if c != room_chip]
+            p1_chips = ([room_chip] if room_chip else []) + [c for c in (prioritized_char_chips + prop_chips) if c != room_chip]
             p1_prompt = shot["prompts"]["nano_banana_start_prompt"]
 
         has_3d_start = use_3d_layout_guide and (ep_dir / "guides_3d" / f"{sid}_start_guide.png").exists()
@@ -831,6 +944,7 @@ def export_macros(
                 f"and exact character height ratios shown in @{guide_chip}; re-render cleanly as a real physical stop-motion "
                 f"real hand-sculpted Aardman-style matte plasticine clay puppets with visible thumbprints and uneven matte clay facets on a physical miniature tabletop diorama set, solid matte-black bead eyes on pets; {char_handles}) with grounded contact shadows. "
             ) + p1_prompt
+            p1_prompt = _sanitize_p1_absent_cast_and_repoussoir(p1_prompt, shot, guide_chip)
 
         if not has_3d_start:
             p1_chips = p1_chips[:6]
