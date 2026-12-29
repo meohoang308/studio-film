@@ -1,0 +1,2901 @@
+{
+  "series_slug": "lop-hoc-phi-vu-ban-cuoi",
+  "episode_id": "ep09_dem_hoi_trai_bong_ma_ao_mua_trang",
+  "episode_number": 9,
+  "title_vi": "Đêm Hội Trại Bóng Ma Áo Mưa Trắng",
+  "title_en": "Campout Ghost in the White Raincoat",
+  "logline_vi": "Đêm hội trại sân trường, Thầy Giám Thị mặc áo mưa trắng đi tuần bị Đậu Ngố tưởng nhầm là 'Bóng Ma Tủ Phấn' rồi giăng sọt tre chụp gọn, làm rơi tờ điểm Sao Đỏ thật!",
+  "Previously_on_recap": [],
+  "cliffhanger": {
+    "archetype": "victory_to_trap",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_09_TO_DIEM_SAO_DO",
+    "hook_question_for_next_ep": "Sau khi úp sọt tre lên đầu Thầy Giám Thị, liệu lớp 4B có giữ nổi vị trí Hạng Nhất toàn khối ngày mai?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep09_sh03",
+    "mid_episode_reminder_shot_id": "ep09_sh16",
+    "double_twist_payoff_shot_id": "ep09_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "BÓNG MA ÁO MƯA TRẮNG!",
+      "focus_character_id": "char_thay_giam_thi",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "ÚP SỌT BẮT MA!",
+      "focus_character_id": "char_dau_ngo",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "TOANG RỒI THẦY NGHIÊM!",
+      "focus_character_id": "char_bi_xoan",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep09_sh01",
+    "ep09_sh12",
+    "ep09_sh23",
+    "ep09_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep09_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Light evening drizzle patters softly on the pastel-blue canteen awning while Bi Xoăn holds a flashlight beneath his chin.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Evening campout in the flame-tree courtyard: warm 2900K filament string lanterns glow against the 5800K indigo sky as the four kids huddle around a 42cm stone bench.",
+      "raw_motion_detail": "Light evening drizzle patters softly on the pastel-blue canteen awning while Bi Xoăn holds a flashlight beneath his chin.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Light evening drizzle patters softly on the pastel-blue canteen awning while Bi Xoăn holds a flashlight beneath his chin.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_night_crickets.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep09_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bơ Béo calmly peels a banana beside them while Châu Kính rolls her eyes behind big spectacles.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Flashlight beam uplights Bi Xoăn's giant round clay chin dramatically while Đậu Ngố clutches his stainless flask.",
+      "raw_motion_detail": "Bơ Béo calmly peels a banana beside them while Châu Kính rolls her eyes behind big spectacles.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bơ Béo calmly peels a banana beside them while Châu Kính rolls her eyes behind big spectacles.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Truyền thuyết bảo sau tám giờ có bóng ma tủ phấn lượn quanh sân!",
+          "dialogue_en_sub": "Legend says after eight, the Chalk-Closet Ghost glides through the yard!",
+          "prosody_tagged_vi": "Truyền thuyết bảo sau tám giờ có bóng ma tủ phấn lượn quanh sân!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Warm lantern reflection catches the bold red star printed on the crisp folded paper inside the poncho pocket.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Chekhov Plant macro in dark courtyard mist: a fluttering translucent white plastic raincoat hem drifts silently past the 65cm red school drum — a Red-Star score sheet peeks from its clear chest pocket!",
+      "raw_motion_detail": "Warm lantern reflection catches the bold red star printed on the crisp folded paper inside the poncho pocket.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Warm lantern reflection catches the bold red star printed on the crisp folded paper inside the poncho pocket.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "A sudden rustle of translucent plastic flutters near the dark corridor stairs behind them!",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Châu Kính taps Bi Xoăn's flashlight beam downward while adjusting her camp lantern wick.",
+      "raw_motion_detail": "A sudden rustle of translucent plastic flutters near the dark corridor stairs behind them!",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "A sudden rustle of translucent plastic flutters near the dark corridor stairs behind them!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đừng dọa Đậu nữa, làm gì có ma nào chịu đi dưới trời mưa!",
+          "dialogue_en_sub": "Quit scaring Dau — what ghost wanders out in drizzle!",
+          "prosody_tagged_vi": "Đừng dọa Đậu nữa, làm gì có ma nào chịu đi dưới trời mưa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "cool drizzle mist drifting over the 92cm railing while a solitary corridor bulb hums softly",
+        "body_micro_action": "The billowing white poncho hood hides his face completely as he descends toward the misty courtyard.",
+        "object_gaze_anchor": "eye-line locked across Second-Floor School Corridor landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_SCHOOL_CORRIDOR",
+      "room_zone": "set_school_corridor_night",
+      "room_anchor_id": "SET_SCHOOL_CORRIDOR",
+      "raw_action_detail": "Spooky backlit silhouette on the second-floor corridor: ruler-straight Thầy Giám Thị wearing a hooded white rain poncho glides silently along the 92cm railing!",
+      "raw_motion_detail": "The billowing white poncho hood hides his face completely as he descends toward the misty courtyard.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "NIGHT_CORRIDOR_GHOST_PATROL_5800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "The billowing white poncho hood hides his face completely as he descends toward the misty courtyard.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "red flame-tree leaves drifting lazily past the 92cm corridor railing in light afternoon breeze"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "2900K warm amber corridor bare bulb casting elongated clay shadows down the 8.5m tiles",
+        "secondary_source": "5800K deep indigo night sky glow pouring across the 92cm iron railing",
+        "rim_light": "sharp cool silver flashlight edge cutting across white raincoat folds",
+        "foreground_repoussoir": "soft-focus green wooden shutter slat protruding on right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_school_night_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_raincoat_rustle.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep09_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bơ Béo drops half his banana in stunned silence while Bi Xoăn's curly tuft spikes straight up.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Đậu Ngố aims his trembling flashlight straight into the mist as the white poncho flares brightly.",
+      "raw_motion_detail": "Bơ Béo drops half his banana in stunned silence while Bi Xoăn's curly tuft spikes straight up.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Bơ Béo drops half his banana in stunned silence while Bi Xoăn's curly tuft spikes straight up.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Kìa mọi người ơi, cái bóng trắng muốt không chân đang bay xuống!",
+          "dialogue_en_sub": "Look everyone, a glowing white figure with no feet is floating down!",
+          "prosody_tagged_vi": "Kìa mọi người ơi, cái bóng trắng muốt không chân đang bay xuống!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bơ Béo grabs a broomstick prop while Đậu Ngố ties kite string onto the wooden stick with earnest bravery.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Bi Xoăn sketches a lightning trap diagram in the damp courtyard dirt beside the 58cm bamboo ball basket.",
+      "raw_motion_detail": "Bơ Béo grabs a broomstick prop while Đậu Ngố ties kite string onto the wooden stick with earnest bravery.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bơ Béo grabs a broomstick prop while Đậu Ngố ties kite string onto the wooden stick with earnest bravery.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chính xác là ma tủ phấn rồi, triển khai ngay chiến dịch sọt tre!",
+          "dialogue_en_sub": "Confirmed Chalk Ghost — launch Operation Bamboo Basket immediately!",
+          "prosody_tagged_vi": "Chính xác là ma tủ phấn rồi, triển khai ngay chiến dịch sọt tre!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Before she finishes her thought, two glowing amber eyes blink sharply atop the 90cm canteen roof!",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Châu Kính squints through rain-speckled spectacles toward the distant white hooded figure.",
+      "raw_motion_detail": "Before she finishes her thought, two glowing amber eyes blink sharply atop the 90cm canteen roof!",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Before she finishes her thought, two glowing amber eyes blink sharply atop the 90cm canteen roof!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khoan đã, dáng đi thẳng đuột kia quen quen giống ai lắm!",
+          "dialogue_en_sub": "Hold on, that ruler-straight posture looks awfully familiar!",
+          "prosody_tagged_vi": "Khoan đã, dáng đi thẳng đuột kia quen quen giống ai lắm!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Mèo Phấn flicks a raindrop off one ear without making a single sound.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "High on the pastel-blue canteen awning (`90cm`), Mèo Phấn watches the entire night circus silently, round eyes reflecting the 2900K filament bulbs.",
+      "raw_motion_detail": "Mèo Phấn flicks a raindrop off one ear without making a single sound.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Mèo Phấn flicks a raindrop off one ear without making a single sound.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.0,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Clay hands double-check the string tension in crisp 12fps stop-motion teamwork.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Top-down heist rig beneath the flame tree: the 58cm bamboo ball basket balances tilted high on a broomstick linked by kite string straight to Đậu Ngố's bush hideout.",
+      "raw_motion_detail": "Clay hands double-check the string tension in crisp 12fps stop-motion teamwork.",
+      "camera_shot_type": "TOP_DOWN_INSERT",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TOP_DOWN_INSERT)",
+        "action_overlap": "Clay hands double-check the string tension in crisp 12fps stop-motion teamwork.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.75,
+          0.1
+        ],
+        "lookAt": [
+          0.0,
+          0.45,
+          -0.15
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Thầy Giám Thị steps smoothly onto the damp terracotta bricks inspecting the mysteriously propped bamboo basket.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Muffled beneath his white plastic rain hood, Thầy Giám Thị's stern baritone sounds eerily hollow in the drizzle!",
+      "raw_motion_detail": "Thầy Giám Thị steps smoothly onto the damp terracotta bricks inspecting the mysteriously propped bamboo basket.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Thầy Giám Thị steps smoothly onto the damp terracotta bricks inspecting the mysteriously propped bamboo basket.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tám giờ mười rồi mà gốc phượng vẫn có tiếng xì xào là sao nhỉ?",
+          "dialogue_en_sub": "Past eight-ten and kids are still whispering beneath the flame tree?",
+          "prosody_tagged_vi": "Tám giờ mười rồi mà gốc phượng vẫn có tiếng xì xào là sao nhỉ?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Đậu Ngố braces both little sneakers in the damp grass gripping the kite string tight.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Midpoint cliffhanger! Bi Xoăn waves his flashlight frantically from behind the 42cm stone bench as Thầy Giám Thị bends right under the tilted 58cm bamboo basket!",
+      "raw_motion_detail": "Đậu Ngố braces both little sneakers in the damp grass gripping the kite string tight.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Đậu Ngố braces both little sneakers in the damp grass gripping the kite string tight.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bóng trắng bước đúng tâm bẫy rồi, Đậu ơi giật dây ngay!",
+          "dialogue_en_sub": "The white phantom hit dead center — Dau, pull the cord now!",
+          "prosody_tagged_vi": "Bóng trắng bước đúng tâm bẫy rồi, Đậu ơi giật dây ngay!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "The wicker basket settles snugly around Thầy Giám Thị's shoulders while his knees stay hilariously ruler-straight.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "WHOOSH-THUMP! Đậu Ngố yanks the broomstick cleanly away — the 58cm woven bamboo ball basket drops straight down over the white rain poncho like a giant lampshade!",
+      "raw_motion_detail": "The wicker basket settles snugly around Thầy Giám Thị's shoulders while his knees stay hilariously ruler-straight.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "The wicker basket settles snugly around Thầy Giám Thị's shoulders while his knees stay hilariously ruler-straight.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_basket_drop.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep09_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bơ Béo celebrates holding up his leftover banana like a trophy microphone.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Bi Xoăn leaps joyfully off the stone bench pumping both chalky fists beneath the swaying camp lanterns.",
+      "raw_motion_detail": "Bơ Béo celebrates holding up his leftover banana like a trophy microphone.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bơ Béo celebrates holding up his leftover banana like a trophy microphone.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Trúng phóc rồi, hội bàn cuối vừa lập kỳ tích bắt sống ma trường!",
+          "dialogue_en_sub": "Bullseye — the back row just captured the school ghost alive!",
+          "prosody_tagged_vi": "Trúng phóc rồi, hội bàn cuối vừa lập kỳ tích bắt sống ma trường!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "All three triumphant back-row heroes freeze dead solid in mid-victory cheer!",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "A razor-sharp silver whistle blast rips straight out from beneath the wobbling bamboo basket!",
+      "raw_motion_detail": "All three triumphant back-row heroes freeze dead solid in mid-victory cheer!",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "All three triumphant back-row heroes freeze dead solid in mid-victory cheer!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Toét! Em nào dám úp cái sọt đựng bóng lên đầu tôi thế hả!",
+          "dialogue_en_sub": "Tweet! Which student dared drop a ball basket on my head!",
+          "prosody_tagged_vi": "Toét! Em nào dám úp cái sọt đựng bóng lên đầu tôi thế hả!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_whistle_trill.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep09_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "A gust of night breeze tugs the bright red-starred sheet right past the woven bamboo rim.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Mid-episode Chekhov reminder: as Thầy Giám Thị shrugs inside the white raincoat under the basket rim, the rain-crinkled Red-Star score sheet slides half-out of his chest pocket!",
+      "raw_motion_detail": "A gust of night breeze tugs the bright red-starred sheet right past the woven bamboo rim.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "A gust of night breeze tugs the bright red-starred sheet right past the woven bamboo rim.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bi Xoăn slowly lowers his flashlight beam recognizing those unmistakable dark slate discipline trousers.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Bơ Béo inches backward behind the flame-tree trunk, rice-ball face turning snowy white.",
+      "raw_motion_detail": "Bi Xoăn slowly lowers his flashlight beam recognizing those unmistakable dark slate discipline trousers.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bi Xoăn slowly lowers his flashlight beam recognizing those unmistakable dark slate discipline trousers.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ma nào mà đeo còi bạc thổi chuẩn nhịp đội thiếu niên thế Bi!",
+          "dialogue_en_sub": "What ghost blows a silver Youth Pioneer whistle in strict tempo, Bi!",
+          "prosody_tagged_vi": "Ma nào mà đeo còi bạc thổi chuẩn nhịp đội thiếu niên thế Bi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Mèo Phấn blinks slowly down from the 90cm canteen awning enjoying every second of the chaos.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Châu Kính rushes forward holding her camp lantern high while Đậu Ngố clasps his hands in mortified awe.",
+      "raw_motion_detail": "Mèo Phấn blinks slowly down from the 90cm canteen awning enjoying every second of the chaos.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Mèo Phấn blinks slowly down from the 90cm canteen awning enjoying every second of the chaos.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Thôi hỏng hẳn rồi, các cậu vừa chụp sọt trúng thầy giám thị!",
+          "dialogue_en_sub": "Complete catastrophe — you just basket-trapped the discipline teacher!",
+          "prosody_tagged_vi": "Thôi hỏng hẳn rồi, các cậu vừa chụp sọt trúng thầy giám thị!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "The bamboo basket rocks wildly left-right as Thầy Giám Thị tries to stand up cleanly.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Đậu Ngố scurries eagerly forward tugging at the bottom rim of the bamboo basket to rescue Thầy Giám Thị.",
+      "raw_motion_detail": "The bamboo basket rocks wildly left-right as Thầy Giám Thị tries to stand up cleanly.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "The bamboo basket rocks wildly left-right as Thầy Giám Thị tries to stand up cleanly.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Em xin lỗi thầy, em tưởng thầy mặc áo mưa đi dọa học sinh ạ!",
+          "dialogue_en_sub": "So sorry, sir — I thought you were the raincoat phantom!",
+          "prosody_tagged_vi": "Em xin lỗi thầy, em tưởng thầy mặc áo mưa đi dọa học sinh ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Four pairs of round clay eyes follow the drifting paper landing squarely in the yellow flashlight circle.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "High angle under the swaying warm campout bulbs: Thầy Giám Thị heaves the 58cm bamboo basket straight off his shoulders as a white paper sheet flutters downward.",
+      "raw_motion_detail": "Four pairs of round clay eyes follow the drifting paper landing squarely in the yellow flashlight circle.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Four pairs of round clay eyes follow the drifting paper landing squarely in the yellow flashlight circle.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Bi Xoăn and Bơ Béo lean in beaming stunned joy before realizing who is towering silently right above them.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Châu Kính scoops the rain-crinkled sheet off the red bricks, shining Bi Xoăn's flashlight over the bold red star.",
+      "raw_motion_detail": "Bi Xoăn and Bơ Béo lean in beaming stunned joy before realizing who is towering silently right above them.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bi Xoăn and Bơ Béo lean in beaming stunned joy before realizing who is towering silently right above them.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ kìa, tờ tổng kết Sao Đỏ rơi ra ghi lớp mình đứng đầu khối!",
+          "dialogue_en_sub": "Wait a minute — the fallen Red-Star ledger ranks our class first!",
+          "prosody_tagged_vi": "Ơ kìa, tờ tổng kết Sao Đỏ rơi ra ghi lớp mình đứng đầu khối!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "The silhouette of Thầy Giám Thị's ruler-straight shadow expands slowly across the paper in dead quiet.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "1.1s tactical dead silence: flashlight beam illuminates the crinkled score sheet reading 'HẠNG 1: LỚP 4B — 0 LỖI' while a single heavy raindrop splashes dead center on the zero.",
+      "raw_motion_detail": "The silhouette of Thầy Giám Thị's ruler-straight shadow expands slowly across the paper in dead quiet.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "The silhouette of Thầy Giám Thị's ruler-straight shadow expands slowly across the paper in dead quiet.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep09_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "All four students freeze nervously smiling beneath the glowing 2900K camp lanterns.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Impact shake! Thầy Giám Thị stands towering with his white poncho twisted sideways, silver whistle crooked over one ear, holding the bamboo basket like a trophy.",
+      "raw_motion_detail": "All four students freeze nervously smiling beneath the glowing 2900K camp lanterns.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "All four students freeze nervously smiling beneath the glowing 2900K camp lanterns.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ối giời ơi, hạng nhất toàn khối thật kìa thầy ơi!",
+          "dialogue_en_sub": "Oh wow, we genuinely made first place in the whole grade, sir!",
+          "prosody_tagged_vi": "Ối giời ơi, hạng nhất toàn khối thật kìa thầy ơi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_redstar_scoresheet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clay_thud.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep09_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+        "body_micro_action": "Red pen clicks right on the razor-sharp 0.5s cut.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_night",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "0.5s hard-cut cliffhanger: Thầy Giám Thị clicks his red grading pen sharply in the lantern light as Bi Xoăn's smile snaps into pure stone shock!",
+      "raw_motion_detail": "Red pen clicks right on the razor-sharp 0.5s cut.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Red pen clicks right on the razor-sharp 0.5s cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Trước khi các em chụp sọt lên đầu tôi thì đúng là hạng nhất đấy!",
+          "dialogue_en_sub": "Before you dropped a basket on my head, yes, you were first!",
+          "prosody_tagged_vi": "Trước khi các em chụp sọt lên đầu tôi thì đúng là hạng nhất đấy!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_campout_crickets_drizzle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_pen_scratch.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    }
+  ]
+}

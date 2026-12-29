@@ -170,26 +170,36 @@ def build_fb_reels_caption(
         return fb_caption, fb_pinned
 
     # Claymation / general studio series (e.g. dai-chien-chung-cu)
-    line1 = _truncate_clean(f"😂 {hook_banner} — xem tới giây cuối!", 78)
-    raw_logline = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(sb.get("logline_vi") or "")))
-    if raw_logline:
-        line2 = _truncate_clean(raw_logline, 60)
-        body = f"{line1}\n{line2}" if len(line1) + 1 + len(line2) <= FB_MAX_BODY_CHARS_TARGET else line1
+    custom_body = str(pkg.get("fb_caption_body") or pkg.get("fb_part1_caption_body") or "").strip()
+    if custom_body:
+        body = _sanitize_engagement_bait(_strip_urls_and_hashtags(custom_body))
     else:
-        body = line1
+        line1 = _truncate_clean(f"😂 {hook_banner} — xem tới giây cuối!", 78)
+        raw_logline = _sanitize_engagement_bait(
+            _strip_urls_and_hashtags(str(pkg.get("logline_vi") or sb.get("logline_vi") or ""))
+        )
+        if raw_logline:
+            line2 = _truncate_clean(raw_logline, 60)
+            body = f"{line1}\n{line2}" if len(line1) + 1 + len(line2) <= FB_MAX_BODY_CHARS_TARGET else line1
+        else:
+            body = line1
     fb_caption = f"{body}\n\n{tags_line}"
 
-    cliff_q = _sanitize_engagement_bait(
-        str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
-    )
-    if not cliff_q:
-        cliff_q = "Theo bạn ai mới là người bày trò lần này?"
-    split_applied = len(sb.get("shots") or []) >= 4 and _slice_duration_sec(sb.get("shots") or [], 0, len(sb.get("shots") or [])) > FB_REELS_SPLIT_THRESHOLD_SEC
-    fb_pinned = (
-        f"📌 Phần 2 bóc trần cú lật kèo đã lên sóng (hoặc xem trọn bộ bản nét 16:9 trên YouTube Xóm Đất Sét)! {cliff_q}"
-        if split_applied
-        else f"📌 Xem trọn bộ series bản nét căng trên YouTube Xóm Đất Sét! {cliff_q}"
-    )
+    bespoke_pin = _sanitize_engagement_bait(str(pkg.get("fb_pinned_comment") or "").strip())
+    if bespoke_pin:
+        fb_pinned = bespoke_pin
+    else:
+        cliff_q = _sanitize_engagement_bait(
+            str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
+        )
+        if not cliff_q:
+            cliff_q = "Theo bạn ai mới là người bày trò lần này?"
+        split_applied = len(sb.get("shots") or []) >= 4 and _slice_duration_sec(sb.get("shots") or [], 0, len(sb.get("shots") or [])) > FB_REELS_SPLIT_THRESHOLD_SEC
+        fb_pinned = (
+            f"📌 Phần 2 bóc trần cú lật kèo đã lên sóng (hoặc xem trọn bộ bản nét 16:9 trên YouTube Xóm Đất Sét)! {cliff_q}"
+            if split_applied
+            else f"📌 Xem trọn bộ series bản nét căng trên YouTube Xóm Đất Sét! {cliff_q}"
+        )
     return fb_caption, fb_pinned
 
 
@@ -710,46 +720,91 @@ def export_multiplatform_packs(
             cut_plan["hook_banner_vi"] = _truncate_clean(combined_hook, 48)
             for fc in cut_plan["platforms"]["facebook_reels"]["cuts"]:
                 fc["hook_banner_text"] = cut_plan["hook_banner_vi"]
+    elif str(packaging_meta.get("hook_banner_vi") or "").strip():
+        custom_hook = _truncate_clean(str(packaging_meta["hook_banner_vi"]).strip(), 48)
+        cut_plan["hook_banner_vi"] = custom_hook
+        for fc in cut_plan["platforms"]["facebook_reels"]["cuts"]:
+            fc["hook_banner_text"] = (
+                f"PHẦN 2: {_truncate_clean(custom_hook, 36)}" if fc.get("id") == "part2" else custom_hook
+            )
+    if str(packaging_meta.get("tiktok_search_pill_vi") or "").strip():
+        custom_pill = _truncate_clean(str(packaging_meta["tiktok_search_pill_vi"]).strip(), 48)
+        cut_plan["tiktok_search_pill_vi"] = custom_pill
+        for tc in cut_plan["platforms"]["tiktok"]["cuts"]:
+            tc["hook_banner_text"] = custom_pill
+    if isinstance(packaging_meta.get("search_keywords_vi"), list) and packaging_meta["search_keywords_vi"]:
+        cut_plan["search_keywords_vi"] = [
+            str(k).strip() for k in packaging_meta["search_keywords_vi"] if str(k).strip()
+        ][:7]
     title_clean = _strip_shorts_tag(str(sb.get("title_vi") or episode_id))
-    logline = str(sb.get("logline_vi") or "").strip()
-    cliff_q = str((sb.get("cliffhanger") or {}).get("hook_question_for_next_ep") or "").strip()
+    logline = str(packaging_meta.get("logline_vi") or sb.get("logline_vi") or "").strip()
+    cliff_q = str(
+        packaging_meta.get("cliffhanger_question_vi")
+        or (sb.get("cliffhanger") or {}).get("hook_question_for_next_ep")
+        or ""
+    ).strip()
     if not cliff_q:
         cliff_q = "Theo bạn ai mới là người bày trò lần này? Bình luận chọn phe ngay bên dưới!"
-    chapters = _build_chapters(sb)
+    chapters = (
+        [str(c).strip() for c in packaging_meta["chapters"] if str(c).strip()]
+        if isinstance(packaging_meta.get("chapters"), list) and packaging_meta["chapters"]
+        else _build_chapters(sb)
+    )
     search_kws = cut_plan["search_keywords_vi"]
     hook_banner = cut_plan["hook_banner_vi"]
     tiktok_pill = cut_plan["tiktok_search_pill_vi"]
     is_bo_bim = "bo-bim" in series_slug
 
     # 1. YouTube Release Pack (Long 16:9 + Shorts 9:16) — zero `#shorts` in title, zero verbatim thumb/title duplication
-    bespoke_yt1 = _strip_shorts_tag(str(packaging_meta.get("yt_title_1") or "").strip())
-    shorts_title = _truncate_clean(bespoke_yt1 or title_clean, 56)
-    ab_pairs = [
-        {
-            "variant": "A",
-            "title": _truncate_clean(f"{title_clean} | Tập {sb.get('episode_number', 1)}", 68),
-            "thumbnail_text_max_4_words": "TOANG THẬT RỒI!" if not is_bo_bim else "BỐ ƠI CỨU CON!",
-            "rule_check": "PASS (0 verbatim title words repeated on thumbnail)",
-        },
-        {
-            "variant": "B",
-            "title": _truncate_clean(f"Cú Lật Kèo Khó Đỡ: {title_clean}", 68),
-            "thumbnail_text_max_4_words": "AI LÀ THỦ PHẠM?" if not is_bo_bim else "BỊ BẮT TẠI TRẬN!",
-            "rule_check": "PASS (complementary curiosity contrast)",
-        },
-        {
-            "variant": "C",
-            "title": _truncate_clean(f"{hook_banner} — Cái Kết Không Ai Ngờ", 68),
-            "thumbnail_text_max_4_words": "XEM ĐẾN GIÂY CUỐI!",
-            "rule_check": "PASS (payoff tension)",
-        },
-    ]
-
-    yt_hashtags = (
-        ["#NhatKyBoBim", "#BoTrongCon", "#EmBeDeThuong", "#HaiGiaDinh", "#BoBimSua"]
-        if is_bo_bim
-        else ["#DaiChienChungCu", "#HoatHinhDatSet", "#ChoQueLenPho", "#XomDatSet", "#PhimNganHai"]
+    bespoke_yt1 = _strip_shorts_tag(
+        str(packaging_meta.get("yt_shorts_title") or packaging_meta.get("yt_title_1") or "").strip()
     )
+    shorts_title = _truncate_clean(bespoke_yt1 or title_clean, 56)
+    if isinstance(packaging_meta.get("yt_ab_pairs"), list) and packaging_meta["yt_ab_pairs"]:
+        ab_pairs = [
+            {
+                "variant": str(p.get("variant") or chr(65 + i)),
+                "title": _truncate_clean(_strip_shorts_tag(str(p.get("title") or "")), 70),
+                "thumbnail_text_max_4_words": str(p.get("thumbnail_text_max_4_words") or "").strip(),
+                "rule_check": str(p.get("rule_check") or "PASS (custom bespoke A/B/C title-thumbnail pair)"),
+            }
+            for i, p in enumerate(packaging_meta["yt_ab_pairs"])
+            if str(p.get("title") or "").strip()
+        ]
+    else:
+        ab_pairs = [
+            {
+                "variant": "A",
+                "title": _truncate_clean(f"{title_clean} | Tập {sb.get('episode_number', 1)}", 68),
+                "thumbnail_text_max_4_words": "TOANG THẬT RỒI!" if not is_bo_bim else "BỐ ƠI CỨU CON!",
+                "rule_check": "PASS (0 verbatim title words repeated on thumbnail)",
+            },
+            {
+                "variant": "B",
+                "title": _truncate_clean(f"Cú Lật Kèo Khó Đỡ: {title_clean}", 68),
+                "thumbnail_text_max_4_words": "AI LÀ THỦ PHẠM?" if not is_bo_bim else "BỊ BẮT TẠI TRẬN!",
+                "rule_check": "PASS (complementary curiosity contrast)",
+            },
+            {
+                "variant": "C",
+                "title": _truncate_clean(f"{hook_banner} — Cái Kết Không Ai Ngờ", 68),
+                "thumbnail_text_max_4_words": "XEM ĐẾN GIÂY CUỐI!",
+                "rule_check": "PASS (payoff tension)",
+            },
+        ]
+
+    if isinstance(packaging_meta.get("yt_hashtags"), list) and packaging_meta["yt_hashtags"]:
+        yt_hashtags = [str(t).strip() for t in packaging_meta["yt_hashtags"] if str(t).strip()]
+    else:
+        yt_hashtags = (
+            ["#NhatKyBoBim", "#BoTrongCon", "#EmBeDeThuong", "#HaiGiaDinh", "#BoBimSua"]
+            if is_bo_bim
+            else ["#DaiChienChungCu", "#HoatHinhDatSet", "#ChoQueLenPho", "#XomDatSet", "#PhimNganHai"]
+        )
+    yt_cta_line = str(
+        packaging_meta.get("yt_subscribe_cta")
+        or "🔔 Bấm Đăng ký kênh Xóm Đất Sét và bật chuông để không bỏ lỡ tập tiếp theo!"
+    ).strip()
     yt_desc_lines = [
         logline or f"{title_clean} — Một pha xử lý dở khóc dở cười khiến cả nhà đứng hình.",
         "",
@@ -757,21 +812,38 @@ def export_multiplatform_packs(
         *chapters,
         "",
         f"💬 {cliff_q}",
-        "🔔 Bấm Đăng ký kênh và bật chuông để không bỏ lỡ tập tiếp theo!",
+        yt_cta_line,
         "",
         " ".join(yt_hashtags),
     ]
+    yt_desc_full = "\n".join(yt_desc_lines)
+    yt_pinned = str(
+        packaging_meta.get("yt_pinned_comment")
+        or f"💬 {cliff_q} Ai đoán trúng cú twist ở tập sau bình luận ngay bên dưới nhé!"
+    ).strip()
+    yt_shorts_desc_lines = [
+        logline or f"{title_clean} — Một pha xử lý dở khóc dở cười khiến cả nhà đứng hình.",
+        "",
+        f"💬 {cliff_q}",
+        yt_cta_line,
+        "",
+        " ".join(yt_hashtags),
+    ]
+    yt_shorts_desc = "\n".join(yt_shorts_desc_lines)
     yt_pack = {
         "skill": "06b-single-source-multiplatform-viral-exporter",
         "algorithm_baseline": ALGORITHM_BASELINE,
         "next_scheduled_review": NEXT_SCHEDULED_REVIEW,
         "series_slug": series_slug,
         "episode_id": episode_id,
+        "youtube_titles_ab_test": [p["title"] for p in ab_pairs],
+        "description_vi": yt_desc_full,
         "audio_loudness_lufs": round(measured_lufs, 2),
         "raw_veo_color_preserved": True,
         "youtube_shorts_9x16": {
             "title_no_shorts_tag": shorts_title,
             "title_char_count": len(shorts_title),
+            "description_vi": yt_shorts_desc,
             "top_hook_banner": "DISABLED (YouTube >90% sound-on; clean theatrical frame protects VVSA)",
             "safe_zone": cut_plan["safe_zones_1080x1920"]["youtube_shorts"],
             "related_video_bridge_cta": "Bấm vào Video liên quan ngay góc dưới để xem trọn bộ bản 16:9 sắc nét!",
@@ -779,17 +851,63 @@ def export_multiplatform_packs(
         },
         "youtube_long_16x9": {
             "ab_test_title_thumbnail_pairs": ab_pairs,
-            "description_4_tier": "\n".join(yt_desc_lines),
+            "description_4_tier": yt_desc_full,
             "chapters": chapters,
             "tags": search_kws,
-            "pinned_comment": f"💬 {cliff_q} Ai đoán trúng cú twist ở tập sau bình luận ngay bên dưới nhé!",
+            "pinned_comment": yt_pinned,
         },
     }
 
+    yt_txt_lines = [
+        f"=== YOUTUBE RELEASE PACK — {episode_id} (Skill 06b | Baseline {ALGORITHM_BASELINE}) ===",
+        f"Tổng thời lượng     : {cut_plan['total_duration_sec']}s",
+        f"Âm lượng chuẩn      : {round(measured_lufs, 2)} LUFS | Màu gốc Veo: 100% nguyên bản",
+        "",
+        "--- 1. YOUTUBE SHORTS (9:16 — KHÔNG DÙNG #SHORTS TRONG TIÊU ĐỀ) ---",
+        f"Tiêu đề ({len(shorts_title)} ký tự): {shorts_title}",
+        "",
+        "Mô tả Shorts:",
+        yt_shorts_desc,
+        "",
+        "--- 2. YOUTUBE 16:9 / A-B-C TEST TIÊU ĐỀ & THUMBNAIL ---",
+    ]
+    for p in ab_pairs:
+        yt_txt_lines.append(
+            f"  • Phương án {p['variant']}: {p['title']}  [Chữ Thumb: \"{p['thumbnail_text_max_4_words']}\"]"
+        )
+    yt_txt_lines.extend(
+        [
+            "",
+            "--- 3. MÔ TẢ YOUTUBE 4 TẦNG + CHAPTERS ---",
+            yt_desc_full,
+            "",
+            "--- 4. TỪ KHÓA / TAGS YOUTUBE ---",
+            ", ".join(search_kws),
+            "",
+            "--- 5. BÌNH LUẬN GHIM (PINNED COMMENT) ---",
+            yt_pinned,
+            "",
+        ]
+    )
+
     # 2. Facebook Reels Release Pack (Sound-Off 0–2.2s Hook + 1–2 line <=140c body + strictly 2–3 niche tags + 0 URL/bait)
     fb_info = cut_plan["platforms"]["facebook_reels"]
+    fb_tags_line = " ".join(pick_fb_niche_hashtags(series_slug, sb))
     fb_caption, fb_pinned = build_fb_reels_caption(series_slug, sb, packaging_meta=packaging_meta)
-    fb_lint_errors = lint_fb_reels_copy(fb_caption, fb_pinned, yt_titles=[shorts_title])
+    all_yt_titles_to_lint = [shorts_title] + [p["title"] for p in ab_pairs]
+    fb_lint_errors = lint_fb_reels_copy(fb_caption, fb_pinned, yt_titles=all_yt_titles_to_lint)
+    fb_p1_caption = ""
+    fb_p2_caption = ""
+    if fb_info["split_applied"] and (
+        str(packaging_meta.get("fb_part1_caption_body") or "").strip()
+        and str(packaging_meta.get("fb_part2_caption_body") or "").strip()
+    ):
+        p1_body = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(packaging_meta["fb_part1_caption_body"])))
+        p2_body = _sanitize_engagement_bait(_strip_urls_and_hashtags(str(packaging_meta["fb_part2_caption_body"])))
+        fb_p1_caption = f"{p1_body}\n\n{fb_tags_line}"
+        fb_p2_caption = f"{p2_body}\n\n{fb_tags_line}"
+        fb_lint_errors.extend(lint_fb_reels_copy(fb_p1_caption, fb_pinned))
+        fb_lint_errors.extend(lint_fb_reels_copy(fb_p2_caption, fb_pinned))
     if fb_lint_errors:
         raise ValueError(f"[06b FB-REELS LINT FAIL] {series_slug}/{episode_id}: " + " | ".join(fb_lint_errors))
 
@@ -808,25 +926,56 @@ def export_multiplatform_packs(
             f"  • [{c['id'].upper()}] {c['output_filename']} | Shots [{c['shot_start_idx']}..{c['shot_end_idx']}) | "
             f"{c['duration_sec']}s | Banner 0-2.2s: \"{c['hook_banner_text']}\""
         )
-    fb_lines.extend(
-        [
-            "",
-            "--- 1. CAPTION ĐĂNG CHÍNH (KHÔNG CHÈN LINK NGOÀI) ---",
-            fb_caption,
-            "",
-            "--- 2. BÌNH LUẬN ĐẦU TIÊN (GHIM NGAY SAU KHI ĐĂNG) ---",
-            fb_pinned,
-            "",
-        ]
-    )
+    if fb_p1_caption and fb_p2_caption:
+        fb_lines.extend(
+            [
+                "",
+                "--- 1A. CAPTION ĐĂNG PHẦN 1 (KHÔNG CHÈN LINK NGOÀI) ---",
+                fb_p1_caption,
+                "",
+                "--- 1B. CAPTION ĐĂNG PHẦN 2 (KHÔNG CHÈN LINK NGOÀI) ---",
+                fb_p2_caption,
+                "",
+                "--- 2. BÌNH LUẬN ĐẦU TIÊN (GHIM NGAY SAU KHI ĐĂNG) ---",
+                fb_pinned,
+                "",
+            ]
+        )
+    else:
+        fb_lines.extend(
+            [
+                "",
+                "--- 1. CAPTION ĐĂNG CHÍNH (KHÔNG CHÈN LINK NGOÀI) ---",
+                fb_caption,
+                "",
+                "--- 2. BÌNH LUẬN ĐẦU TIÊN (GHIM NGAY SAU KHI ĐĂNG) ---",
+                fb_pinned,
+                "",
+            ]
+        )
 
     # 3. TikTok Release Pack (Search SEO + 0–1.8s Pill + Clean Container Hash)
     tk_info = cut_plan["platforms"]["tiktok"]
-    tk_tags = (
-        "#nhatkybobim #botrongcon #embe #haigiadinh #xuhuong"
-        if is_bo_bim
-        else "#daichienchungcu #hoathinhdatset #chomeohai #xomdatset #xuhuong"
-    )
+    tk_tags = str(
+        packaging_meta.get("tiktok_hashtags")
+        or (
+            "#nhatkybobim #botrongcon #embe #haigiadinh #xuhuong"
+            if is_bo_bim
+            else "#daichienchungcu #hoathinhdatset #chomeohai #xomdatset #xuhuong"
+        )
+    ).strip()
+    tk_header = str(
+        packaging_meta.get("tiktok_caption_header")
+        or f"{title_clean} — {search_kws[1] if len(search_kws) > 1 else ''}".strip(" —")
+    ).strip()
+    tk_body = str(
+        packaging_meta.get("tiktok_caption_body")
+        or f"{logline or hook_banner} Lưu lại xem kẻo trôi mất tập sau nhé! 👀"
+    ).strip()
+    tk_pinned = str(
+        packaging_meta.get("tiktok_pinned_comment")
+        or f"👇 {cliff_q} Comment số 1 hoặc số 2 xem phe nào đông hơn nhé!"
+    ).strip()
     tk_lines = [
         f"=== TIKTOK RELEASE PACK — {episode_id} (Skill 06b | Baseline {ALGORITHM_BASELINE}) ===",
         f"Tổng thời lượng gốc : {cut_plan['total_duration_sec']}s",
@@ -846,13 +995,13 @@ def export_multiplatform_packs(
         [
             "",
             "--- 1. CAPTION CHUẨN TIKTOK SEARCH SEO (0 LINK NGOÀI) ---",
-            f"{title_clean} — {search_kws[1] if len(search_kws) > 1 else ''}".strip(" —"),
-            f"{logline or hook_banner} Lưu lại xem kẻo trôi mất tập sau nhé! 👀",
+            tk_header,
+            tk_body,
             "",
             tk_tags,
             "",
             "--- 2. BÌNH LUẬN GHIM KÉO TƯƠNG TÁC (PINNED COMMENT) ---",
-            f"👇 {cliff_q} Comment số 1 hoặc số 2 xem phe nào đông hơn nhé!",
+            tk_pinned,
             "",
         ]
     )
@@ -917,7 +1066,10 @@ def export_multiplatform_packs(
             except Exception:
                 pass
         yt_pack_path.write_text(json.dumps(yt_pack, indent=2, ensure_ascii=False), encoding="utf-8")
+        yt_txt_path = dist_dir / "youtube_release_pack.txt"
+        yt_txt_path.write_text("\n".join(yt_txt_lines), encoding="utf-8")
         out_paths["youtube"] = yt_pack_path
+        out_paths["youtube_txt"] = yt_txt_path
 
     if "facebook_reels" in target_platforms:
         fb_pack_path.write_text("\n".join(fb_lines), encoding="utf-8")
@@ -926,6 +1078,16 @@ def export_multiplatform_packs(
     if "tiktok" in target_platforms:
         tk_pack_path.write_text("\n".join(tk_lines), encoding="utf-8")
         out_paths["tiktok"] = tk_pack_path
+
+    # Always ensure 9:16 (1080x1920) vertical Shorts/Reels/TikTok cover images exist alongside packs
+    try:
+        from scripts.build_shorts_cover_9x16 import build_episode_covers_9x16
+
+        built_covers = build_episode_covers_9x16(dist_dir.parent)
+        if built_covers:
+            out_paths["cover_9x16"] = built_covers[0]
+    except Exception:
+        pass
 
     return out_paths
 

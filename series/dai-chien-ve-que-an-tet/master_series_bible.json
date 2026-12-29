@@ -1,0 +1,1055 @@
+{
+  "series_config": {
+    "series_slug": "dai-chien-ve-que-an-tet",
+    "title_vi": "Đại Chiến Về Quê Ăn Tết: Khi Mèo Phố Về Làng",
+    "title_en": "Lunar New Year Village Wars: When the City Cat Hits the Countryside",
+    "genre": "3D Matte-Clay Deadpan Northern Vietnamese Rural Tết Mystery-Comedy",
+    "visual_style": "Handcrafted Aardman/Laika Matte-Clay Vinyl Miniature",
+    "season_number": 2,
+    "planned_episodes": 10,
+    "target_episode_duration_sec": [
+      135,
+      165
+    ],
+    "providers_override": {}
+  },
+  "franchise_engine": {
+    "core_friction_vi": "Đảo ngược vị thế Thành thị vs. Thôn quê: Thái tử Mèo Phố Mướp Cam sĩ diện sợ bùn, khói củi và ngỗng bị hạ bệ ngay sân gạch đỏ, trong khi Cậu Vàng trở thành Idol thôn quê được cả nhà Ông Nội lẫn bá chủ 52cm Ngỗng Sư Tử nể trọng.",
+    "arena_summary_vi": "4 bối cảnh quê Bắc Bộ khóa cứng tỷ lệ: Sân gạch đỏ nhà ba gian (bậc thềm 35cm, chum tương 65cm, bàn trà tre 52cm ngang đầu Ngỗng Sư Tử), Gian giữa sập gụ 48cm & bàn thờ 125cm, Gian bếp củi (ghế đẩu 28cm, nồi bánh chưng 50cm), và Ngõ tre cổng làng rêu phong 230cm.",
+    "season_mystery_vi": "Âm mưu từ 27 Tết đến Mùng 3 của Gã Nhọn (giả danh nhà đầu tư đào bonsai 4.0) nhằm ép mua rẻ cây đào thế phượng hoàng và tráo phong bao lì xì chứa 1 chỉ vàng của Ông Nội — dẫn tới cú lật kép ở chiếc bánh chưng gấc buộc lạt đỏ.",
+    "channel_hook_vi": "Kế thừa trọn vẹn dàn 8 nhân vật đất sét lì từ Mùa 1 (Chung Cư 802) + bổ sung 2 biểu tượng quê mới (Ông Nội áo the nâu & Ngỗng Sư Tử 52cm không thoại) và khép lại bằng stinger kéo Ngỗng Sư Tử về lại 802."
+  },
+  "characters": [
+    {
+      "id": "char_muop_cam",
+      "canonical_code": "MUOP_CAM",
+      "handle_pascal": "@MuopCam",
+      "flow_voice_ingredient": "VOICE_MUOP_CAM",
+      "name_vi": "Mướp Cam (Thái Tử Mèo Phố Mất Ngai)",
+      "height_cm": 30,
+      "default_dummy_hex": "#FF6D00",
+      "gender": "male",
+      "gemini_voice_name": "Puck",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 210.0,
+      "immutable_vocal_anchor": "playful young Northern Vietnamese male cartoon voice, bright medium-high pitch, crisp energetic articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of an inverted-pear-shaped orange striped tabby cat standing upright on two ultra-short 2cm stubby legs, STRICT 1:3 HEAD-TO-BELLY RATIO (tiny round tangerine head 3x narrower than massive spherical orange striped pumpkin belly), subtle visible fingerprints, uneven matte clay facets, flat airplane-wing ears, tiny solid matte-black bead eyes strictly without white sclera, wearing a tiny matte red velvet Tet vest layered over his canonical matte lime-green baby bib (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "short_silhouette_vi": "Mèo quả lê tỉ lệ 1:3 đứng 2 chân, gile nhung đỏ Tết khoác ngoài yếm xanh cốm",
+      "comic_flaw_vi": "Sĩ diện phố ngút trời nhưng sợ bùn gạch, khói củi và khiếp vía Ngỗng Sư Tử 52cm",
+      "sheet_png": "assets/characters/sheets/MUOP_CAM.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "evil_grin",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_cau_vang",
+      "canonical_code": "CAU_VANG",
+      "handle_pascal": "@CauVang",
+      "flow_voice_ingredient": "VOICE_CAU_VANG",
+      "name_vi": "Cậu Vàng (Idol Thôn Quê Củ Lạc)",
+      "height_cm": 38,
+      "default_dummy_hex": "#FFD600",
+      "gender": "male",
+      "gemini_voice_name": "Fenrir",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 165.0,
+      "immutable_vocal_anchor": "honest young Northern rural Vietnamese male voice, warm medium resonant pitch, clear steady articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a peanut-shaped golden-yellow Vietnamese rural puppy always standing upright on two hind legs with NO leash, subtle visible fingerprints, uneven matte clay facets, matte dry ochre-yellow pigment, short stubby square snout, one prominent white lower snaggletooth, thick black clay eyebrows, floppy left ear and upright right ear, shrunken red knitted wool vest exposing belly button, and beige cloth neck amulet pouch (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "short_silhouette_vi": "Chó quê củ lạc đứng 2 chân, áo len đỏ cộc hở rốn, túi bùa kem cổ, 1 răng nanh",
+      "comic_flaw_vi": "Thật thà nắm luật làng, khen chân chất nhưng hay khiến Mướp Cam tự nghẹn họng",
+      "sheet_png": "assets/characters/sheets/CAU_VANG.png",
+      "expression_atlas": [
+        "warm_happy",
+        "shock_meme",
+        "panic_sweat",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_xam_dai_ca",
+      "canonical_code": "XAM_DAI_CA",
+      "handle_pascal": "@XamDaiCa",
+      "flow_voice_ingredient": "VOICE_XAM_DAI_CA",
+      "name_vi": "Xám Đại Ca (Thám Tử Viên Gạch)",
+      "height_cm": 28,
+      "default_dummy_hex": "#00E5FF",
+      "gender": "male",
+      "gemini_voice_name": "Charon",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 125.0,
+      "immutable_vocal_anchor": "calm mature Northern Vietnamese baritone voice, steady low-medium resonant pitch, dry unhurried articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine boxy brick-shaped blue-grey British Shorthair clay cat WITH TWO SHORT CHUBBY BLUE-GREY 3-TOED CLAY ARMS on his chest sides (NEVER armless!), 4 short chunky bottom feet, half-closed eyelids, tiny round matte-black sunglasses pushed up flat on forehead leaving eyes unobstructed, perched calmly on soy jars or porch beams",
+      "short_silhouette_vi": "Mèo Anh hình viên gạch có 2 tay ngắn mập, kính râm đẩy trán, hay đậu chum tương 65cm",
+      "comic_flaw_vi": "Lạnh lùng chấm điểm phũ phàng, chỉ buông 1 câu trầm nhưng bóc trúng tim đen",
+      "sheet_png": "assets/characters/sheets/XAM_DAI_CA.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "frozen_stone",
+        "shock_meme"
+      ]
+    },
+    {
+      "id": "char_ba_tron",
+      "canonical_code": "BA_TRON",
+      "handle_pascal": "@BaTron",
+      "flow_voice_ingredient": "VOICE_BA_TRON",
+      "name_vi": "Bà Tròn (Bà Nội Quả Hồ Lô)",
+      "height_cm": 152,
+      "default_dummy_hex": "#CE93D8",
+      "gender": "female",
+      "gemini_voice_name": "Kore",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 185.0,
+      "immutable_vocal_anchor": "warm loving 70-year-old Northern Vietnamese grandmother voice, gentle mellow female pitch, clear affectionate articulation",
+      "clay_surface_brief": "short plump gourd-shaped Vietnamese grandmother hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet with subtle visible fingerprints, matte dry pigment, black beauty mole near right lip, Northern black velvet hair coil, lavender traditional buttoned shirt, and bulging brown cloth crossbody bag (strictly ZERO smooth CGI sheen)",
+      "short_silhouette_vi": "Bà nội dáng hồ lô tròn ấm áp, khăn vấn nhung đen, áo bà ba tím hoa cà, túi vải nâu",
+      "comic_flaw_vi": "Cao thủ gói bánh chưng gấc tay trần, thương con cháu kiểu cổ điển cực khéo",
+      "sheet_png": "assets/characters/sheets/BA_TRON.png",
+      "expression_atlas": [
+        "warm_happy",
+        "shock_meme",
+        "panic_sweat"
+      ]
+    },
+    {
+      "id": "char_me_vuong",
+      "canonical_code": "ME_VUONG",
+      "handle_pascal": "@MeVuong",
+      "flow_voice_ingredient": "VOICE_ME_VUONG",
+      "name_vi": "Mẹ Vuông (Mẹ Bỉm 4.0 Thước Góc Vuông)",
+      "height_cm": 160,
+      "default_dummy_hex": "#FF007F",
+      "gender": "female",
+      "gemini_voice_name": "Zephyr",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 225.0,
+      "immutable_vocal_anchor": "crisp modern young Hanoi mother Vietnamese voice, clear bright female pitch, brisk decisive articulation",
+      "clay_surface_brief": "compact geometric A-line triangle-bodied young Vietnamese mom hand-sculpted chalky matte plasticine stop-motion puppet with subtle fingerprints, giant spherical matte-black garlic hair bun with diagonal pink plastic comb, pastel-pink kitchen apron, often gripping a translucent 90-degree plastic square ruler for geometric banh chung wrapping",
+      "short_silhouette_vi": "Mẹ trẻ dáng tam giác, búi tóc củ tỏi cài lược hồng, tạp dề hồng + thước góc vuông 90 độ",
+      "comic_flaw_vi": "Ám ảnh chuẩn hóa 4.0 từng milimét lá dong, dễ bốc hỏa khi Bố Còi bày trò giấu lỗi",
+      "sheet_png": "assets/characters/sheets/ME_VUONG.png",
+      "expression_atlas": [
+        "warm_happy",
+        "smug_side_eye",
+        "panic_sweat",
+        "shock_meme"
+      ]
+    },
+    {
+      "id": "char_bo_coi",
+      "canonical_code": "BO_COI",
+      "handle_pascal": "@BoCoi",
+      "flow_voice_ingredient": "VOICE_BO_COI",
+      "name_vi": "Bố Còi (Ông Bố Que Diêm Canh Bếp)",
+      "height_cm": 178,
+      "default_dummy_hex": "#4FC3F7",
+      "gender": "male",
+      "gemini_voice_name": "Orus",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 155.0,
+      "immutable_vocal_anchor": "gentle young Hanoi father Vietnamese voice, light medium pitch, polite conversational articulation",
+      "clay_surface_brief": "tall slim upright straight-backed dad (straight vertical neck and level shoulders, strictly NO hunched neck or stooped back) hand-sculpted chalky matte plasticine stop-motion puppet with tiny egg-shaped head, oversized round matte-black glasses, and clean sky-blue duck-emblem T-shirt (rolled sleeves near hearth)",
+      "short_silhouette_vi": "Bố cao gầy thẳng lưng hình que diêm, kính tròn to, áo phông xanh da trời hình vịt",
+      "comic_flaw_vi": "Ham thể hiện bản lĩnh quê trước Ông Nội nhưng toàn ngủ gật cháy áo & vá lỗi vụng",
+      "sheet_png": "assets/characters/sheets/BO_COI.png",
+      "expression_atlas": [
+        "panic_sweat",
+        "warm_happy",
+        "frozen_stone",
+        "shock_meme"
+      ]
+    },
+    {
+      "id": "char_cuc_bot",
+      "canonical_code": "CUC_BOT",
+      "handle_pascal": "@CucBot",
+      "flow_voice_ingredient": "VOICE_CUC_BOT",
+      "name_vi": "Cục Bột (Em Bé Tóc Dấu Hỏi)",
+      "height_cm": 72,
+      "default_dummy_hex": "#FFEE58",
+      "gender": "male",
+      "gemini_voice_name": "Leda",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 285.0,
+      "immutable_vocal_anchor": "adorable tiny cartoon chibi toddler Vietnamese voice, ultra-sweet soft bell-like high pitch, cheerful baby-talk articulation",
+      "clay_surface_brief": "giant-round-headed 14-month toddler hand-sculpted chalky matte plasticine stop-motion puppet with single question-mark black hair curl on crown, wearing a cheerful padded matte-yellow Tet vest over his duckling onesie",
+      "short_silhouette_vi": "Em bé đầu tròn xoe, một lọn tóc dấu hỏi, áo gile chần bông Tết màu vàng",
+      "comic_flaw_vi": "Ngây thơ vô số tội, chuyên chỉ tay bóc trần mọi pha giấu giếm của Bố Còi & Mướp Cam",
+      "sheet_png": "assets/characters/sheets/CUC_BOT.png",
+      "expression_atlas": [
+        "warm_happy",
+        "shock_meme"
+      ]
+    },
+    {
+      "id": "char_ga_nhon",
+      "canonical_code": "GA_NHON",
+      "handle_pascal": "@GaNhon",
+      "flow_voice_ingredient": "VOICE_GA_NHON",
+      "name_vi": "Gã Nhọn (Giả Danh Nhà Đầu Tư Đào Bonsai)",
+      "height_cm": 172,
+      "default_dummy_hex": "#AB47BC",
+      "gender": "male",
+      "gemini_voice_name": "Algenib",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 190.0,
+      "immutable_vocal_anchor": "flashy middle-aged Northern Vietnamese male voice, sharp bright medium-high pitch, slick theatrical articulation",
+      "clay_surface_brief": "inverted-triangle villain hand-sculpted chalky matte plasticine stop-motion puppet with broad V-taper shoulders, pointy chin, spiky durian matte-black hair, chunky matte-gold chain, matte-purple flashy blazer layered over coin-dot shirt, and dark round sunglasses",
+      "short_silhouette_vi": "Phản diện tam giác ngược tóc gai sầu riêng, vest tím chấm đồng tiền, xích vàng & kính râm",
+      "comic_flaw_vi": "Phông bạt giả danh nhà đầu tư đào 4.0 săn cây đào cổ & 1 chỉ vàng nhưng toàn tự dính bẫy",
+      "sheet_png": "assets/characters/sheets/GA_NHON.png",
+      "expression_atlas": [
+        "evil_grin",
+        "smug_side_eye",
+        "panic_sweat",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_ong_noi",
+      "canonical_code": "ONG_NOI",
+      "handle_pascal": "@OngNoi",
+      "flow_voice_ingredient": "VOICE_ONG_NOI",
+      "name_vi": "Ông Nội (Ông Đồ Thư Pháp Về Hưu)",
+      "height_cm": 164,
+      "default_dummy_hex": "#8D6E63",
+      "gender": "male",
+      "gemini_voice_name": "Schedar",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 118.0,
+      "immutable_vocal_anchor": "calm wise 72-year-old Northern rural Vietnamese grandfather voice, steady warm baritone pitch, unhurried dry-humored articulation",
+      "clay_surface_brief": "retired village calligraphy teacher hand-sculpted chalky matte plasticine stop-motion puppet with sturdy rectangular chest, thin wispy sculpted white clay goatee, matte warm-brown silk traditional Vietnamese ao the tunic with knotted cloth frogs, and tiny round wire-rimmed spectacles (strictly ZERO glossy CGI sheen)",
+      "short_silhouette_vi": "Ông đồ hưu ngực vuông vững chãi, râu dê trắng mảnh, áo the nâu đất sét, kính gọng tròn",
+      "comic_flaw_vi": "Trầm tĩnh ít nói nhưng thâm thúy bậc thầy, cài bẫy chữ Tâm dạy Gã Nhọn một bài học nhớ đời",
+      "sheet_png": "assets/characters/sheets/ONG_NOI.png",
+      "expression_atlas": [
+        "warm_happy",
+        "smug_side_eye",
+        "frozen_stone",
+        "shock_meme"
+      ]
+    },
+    {
+      "id": "char_ngong_su_tu",
+      "canonical_code": "NGONG_SU_TU",
+      "handle_pascal": "@NgongSuTu",
+      "flow_voice_ingredient": "SFX_HONK_ONLY",
+      "name_vi": "Ngỗng Sư Tử (Bá Chủ Sân Gạch 52cm — Không Thoại)",
+      "height_cm": 52,
+      "default_dummy_hex": "#ECEFF1",
+      "gender": "male",
+      "gemini_voice_name": "NON_SPEAKING_SFX_ONLY",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 140.0,
+      "immutable_vocal_anchor": "STRICTLY NON-SPEAKING CHARACTER — mouth stays closed_silent in every shot, communicates ONLY via goose honk SFX, brass neck bell clinks, winged T-pose intimidation, and deadpan chest bumps",
+      "clay_surface_brief": "towering 52cm bossy grey-white Lion-Head Guardian Goose hand-sculpted chalky matte plasticine stop-motion puppet with stout barrel feathered clay torso, proud curved white neck matching the 52cm bamboo tea table height, prominent sculpted matte-orange rounded forehead knob, wide flat matte-orange bill kept firmly closed, tiny tarnished brass bell tied on a matte red cloth neck ribbon, wide flappable grey-white clay wings, and orange webbed feet (strictly ZERO CGI gloss)",
+      "short_silhouette_vi": "Ngỗng sư tử xám-trắng cao 52cm ngang bàn trà tre, u trán cam nổi, chuông đồng cổ, CẤM THOẠI",
+      "comic_flaw_vi": "Trùm sân gạch cực cục súc với mèo phố & kẻ gian, nhưng cực lễ phép với Ông Nội & Cậu Vàng",
+      "sheet_png": "assets/characters/sheets/NGONG_SU_TU.png",
+      "expression_atlas": [
+        "frozen_stone",
+        "smug_side_eye",
+        "shock_meme"
+      ]
+    }
+  ],
+  "sets": {
+    "SET_COURTYARD_TET": {
+      "label_vi": "Sân Gạch Đỏ Nhà Ba Gian Ngày Tết",
+      "label_en": "Northern Rural Red-Brick Tet Courtyard",
+      "scale_landmarks_vi": "Bậc thềm 35cm, chum tương 65cm, bàn trà tre 52cm (= Ngỗng Sư Tử 52cm), cây đào cổ 175cm",
+      "lighting_note_vi": "Nắng hanh đông 3800K xiên mái ngói + ánh trời xuân 5600K & đèn lồng đỏ 3000K",
+      "color_script_day": "TET_COURTYARD_WINTER_SUN_3800K",
+      "color_script_night": "TET_LANTERN_GLOW_3000K_NIGHT_5600K",
+      "env_pressure_day": "crisp Northern winter breeze rustling pink peach blossoms over matte red courtyard bricks",
+      "env_pressure_night": "cool lunar-eve courtyard chill under glowing crimson veranda paper lanterns",
+      "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns",
+      "ambience_day": "amb_rural_tet_courtyard_day.wav",
+      "ambience_night": "amb_rural_tet_courtyard_night.wav",
+      "lighting_day": {
+        "primary_source": "3800K warm low Northern winter sunlight slanting across terracotta courtyard bricks",
+        "secondary_source": "5600K crisp misty spring skylight bouncing off tiled eaves and lime walls",
+        "rim_light": "soft warm golden rim separating chalky matte-clay puppets from red brick mortar",
+        "foreground_repoussoir": "out-of-focus pink clay peach twig occupying 10% of upper-left frame edge"
+      },
+      "lighting_night": {
+        "primary_source": "3000K warm red paper porch lanterns casting crimson-amber pools on porch step",
+        "secondary_source": "5800K cool midnight moonlight washing over the 65cm ceramic soy jars",
+        "rim_light": "delicate amber-blue split rim outlining matte plasticine edges in courtyard shadows",
+        "foreground_repoussoir": "blurred corner of terracotta soy jar occupying 11% of right foreground edge"
+      }
+    },
+    "SET_ANCESTRAL_HALL": {
+      "label_vi": "Gian Giữa Nhà Ba Gian — Sập Gụ & Bàn Thờ Tết",
+      "label_en": "Traditional 3-Bay Ancestral Hall (Sap Gu & Altar)",
+      "scale_landmarks_vi": "Sập gụ chạm khắc 48cm, bàn thư pháp 76cm, bàn thờ ngũ quả 125cm, cửa bức bàn 210cm",
+      "lighting_note_vi": "Đèn chùm vàng ấm 3000K + ánh nến bàn thờ đối lập gió lạnh 5600K qua cửa bức bàn",
+      "color_script_day": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "color_script_night": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "env_pressure_day": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+      "env_pressure_night": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+      "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors",
+      "ambience_day": "amb_ancestral_hall_warm_tet.wav",
+      "ambience_night": "amb_giao_thua_midnight_hall.wav",
+      "lighting_day": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "lighting_night": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      }
+    },
+    "SET_WOODFIRE_KITCHEN": {
+      "label_vi": "Gian Bếp Củi Nồi Bánh Chưng Quê",
+      "label_en": "Rural Woodfire Kitchen & Banh Chung Cauldron",
+      "scale_landmarks_vi": "Ghế đẩu gỗ 28cm, mẹt gói bánh 42cm, nồi bánh chưng gang 50cm (mép 70cm), chum mật mía 65cm",
+      "lighting_note_vi": "Lửa than hồng 2400K dưới đáy nồi gang đối lập ánh trăng/sáng cửa sổ nan gỗ 5800K",
+      "color_script_day": "WOODFIRE_STEAM_WARM_3200K",
+      "color_script_night": "HEARTH_EMBER_2400K_MOON_5800K",
+      "env_pressure_day": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+      "env_pressure_night": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+      "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids",
+      "ambience_day": "amb_woodfire_kitchen_bubble.wav",
+      "ambience_night": "amb_woodfire_night_crackle.wav",
+      "lighting_day": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "lighting_night": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      }
+    },
+    "SET_VILLAGE_GATE": {
+      "label_vi": "Ngõ Tre Làng Cổ & Cổng Gạch Rêu Phong",
+      "label_en": "Mossy Brick Village Gate & Bamboo Alley",
+      "scale_landmarks_vi": "Mép gạch ranh bùn 35cm, xe rùa thùng sắt 68cm, lũy tre xanh 180cm, cổng làng rêu 230cm",
+      "lighting_note_vi": "Nắng hanh sáng 4000K xuyên kẽ lá tre kết hợp bóng mát rêu phong 5600K dưới vòm cổng",
+      "color_script_day": "VILLAGE_BAMBOO_LANE_4000K",
+      "color_script_night": "VILLAGE_GATE_MOONLIT_5800K",
+      "env_pressure_day": "gusty Northern Tet wind rattling arched green bamboo stalks along the 2.4m brick lane",
+      "env_pressure_night": "quiet mist hugging the 230cm mossy terracotta village archway under silver moon",
+      "living_bg": "dappled matte-clay bamboo leaves swaying overhead along weathered mossy brick walls",
+      "ambience_day": "amb_village_bamboo_alley_wind.wav",
+      "ambience_night": "amb_village_gate_night_crickets.wav",
+      "lighting_day": {
+        "primary_source": "4000K bright winter morning sun dapple-filtering through overhanging green bamboo",
+        "secondary_source": "5600K cool open-sky bounce inside the 230cm mossy terracotta brick gate arch",
+        "rim_light": "clean sunlit clay rim popping characters against shaded mossy village walls",
+        "foreground_repoussoir": "blurred green bamboo leaves occupying 10% of upper-right corner"
+      },
+      "lighting_night": {
+        "primary_source": "3000K dim warm lantern hanging beside weathered calligraphy gate pillar",
+        "secondary_source": "5800K cool pale moonlight illuminating herringbone red-brick lane",
+        "rim_light": "cool silver-blue rim sculpting silhouettes emerging from village archway",
+        "foreground_repoussoir": "blurred mossy brick pillar edge occupying 11% of left foreground"
+      }
+    }
+  },
+  "hero_props": [
+    {
+      "prop_id": "PROP_BRASS_GOOSE_BELL",
+      "name_vi": "Chuông đồng ruy-băng đỏ cổ Ngỗng Sư Tử",
+      "dummy_hex": "#D4AF37",
+      "size_cm": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "clay_brief": "tiny tarnished matte-brass clay bell looped on a frayed crimson cloth neck ribbon"
+    },
+    {
+      "prop_id": "PROP_SQUARE_RULER_90DEG",
+      "name_vi": "Thước góc vuông 90 độ 4.0 của Mẹ Vuông",
+      "dummy_hex": "#00BFA5",
+      "size_cm": [
+        24.0,
+        18.0,
+        1.0
+      ],
+      "clay_brief": "translucent teal-edged plastic 90-degree drafting triangle ruler dusted with rice flour"
+    },
+    {
+      "prop_id": "PROP_FOOTBALL_BANH_CHUNG",
+      "name_vi": "Bánh chưng độn thịt ba chỉ hình quả bóng bầu dục",
+      "dummy_hex": "#4CAF50",
+      "size_cm": [
+        26.0,
+        17.0,
+        16.0
+      ],
+      "clay_brief": "hilariously bulging football-shaped green dong-leaf banh chung strained by bamboo ties"
+    },
+    {
+      "prop_id": "PROP_MOLASSES_JAR",
+      "name_vi": "Chum mật mía gốm nâu có vệt chảy dính giày",
+      "dummy_hex": "#6D4C41",
+      "size_cm": [
+        44.0,
+        65.0,
+        44.0
+      ],
+      "clay_brief": "65cm glazed brown stoneware molasses jar with a sticky dark amber treacle drip down the rim"
+    },
+    {
+      "prop_id": "PROP_PHOENIX_PEACH_BRANCH",
+      "name_vi": "Cành đào cổ thế phượng hoàng dán cơm nguội",
+      "dummy_hex": "#F48FB1",
+      "size_cm": [
+        55.0,
+        28.0,
+        14.0
+      ],
+      "clay_brief": "gnarled ancient peach branch covered in pink matte-clay blossoms patched with white sticky cold rice"
+    },
+    {
+      "prop_id": "PROP_PLASTIC_BANANA_5K",
+      "name_vi": "Quả chuối nhựa đồ chơi 5 nghìn dán tem giá",
+      "dummy_hex": "#FFEB3B",
+      "size_cm": [
+        18.0,
+        6.0,
+        5.0
+      ],
+      "clay_brief": "overly bright toy plastic yellow banana with a curling white 5000d paper price tag underneath"
+    },
+    {
+      "prop_id": "PROP_GOLD_LIXI_ENVELOPE",
+      "name_vi": "Phong bao lì xì chữ Phúc nổi niêm sáp đỏ (chứa 1 chỉ vàng / chữ Tâm)",
+      "dummy_hex": "#D50000",
+      "size_cm": [
+        9.0,
+        17.0,
+        1.0
+      ],
+      "clay_brief": "crimson embossed Phuc red lucky envelope sealed with a tiny raised scarlet wax drop on the flap"
+    },
+    {
+      "prop_id": "PROP_POCKET_FLASHLIGHT",
+      "name_vi": "Đèn pin bỏ túi của Bố Còi",
+      "dummy_hex": "#90A4AE",
+      "size_cm": [
+        14.0,
+        4.0,
+        4.0
+      ],
+      "clay_brief": "chunky matte-silver hand-sculpted pocket flashlight casting a warm yellow searchlight cone"
+    },
+    {
+      "prop_id": "PROP_FAKE_COUSIN_DUMMY",
+      "name_vi": "Hình nộm 'Em Họ Rởm' bằng bìa các-tông đeo khẩu trang",
+      "dummy_hex": "#BCAAA4",
+      "size_cm": [
+        45.0,
+        155.0,
+        15.0
+      ],
+      "clay_brief": "wobbly painted cardboard cutout wearing a hoodie, surgical mask, and dark glasses dragged by Ga Nhon"
+    },
+    {
+      "prop_id": "PROP_CHILI_TEACUP",
+      "name_vi": "Chén trà mơ men ngọc nổi hạt ớt hiểm",
+      "dummy_hex": "#80CBC4",
+      "size_cm": [
+        7.0,
+        6.0,
+        7.0
+      ],
+      "clay_brief": "traditional celadon ceramic teacup with warm amber apricot tea and one bright red chili seed near rim"
+    },
+    {
+      "prop_id": "PROP_VILLAGE_WHEELBARROW",
+      "name_vi": "Xe rùa thùng sắt rượt đuổi ngõ tre",
+      "dummy_hex": "#546E7A",
+      "size_m_note": "68cm height",
+      "size_cm": [
+        65.0,
+        68.0,
+        135.0
+      ],
+      "clay_brief": "rustic matte steel-tub village wheelbarrow with single rubber clay wheel and wooden handles"
+    },
+    {
+      "prop_id": "PROP_GAC_BANH_CHUNG_RED_STRING",
+      "name_vi": "Bánh chưng gấc buộc lạt đỏ gia truyền của Bà Tròn",
+      "dummy_hex": "#C62828",
+      "size_cm": [
+        20.0,
+        20.0,
+        8.0
+      ],
+      "clay_brief": "hand-wrapped square dong-leaf gac banh chung tied neatly with vivid crimson dyed bamboo strips"
+    }
+  ],
+  "clues": [
+    {
+      "clue_id": "CLUE_01_BRASS_BELL",
+      "prop_id": "PROP_BRASS_GOOSE_BELL",
+      "description": "Chuông đồng nhỏ trên ruy-băng đỏ của Ngỗng Sư Tử rơi lăn vào gầm chum tương 65cm báo hiệu kẻ lạ ngoài cổng.",
+      "dummy_hex": "#D4AF37",
+      "size_cm": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep01_thai_tu_meo_pho_dung_ngong_su_tu",
+          "shot_id": "ep01_sh03",
+          "visual_or_line_note": "Cận cảnh chuông đồng leng keng lỏng móc trên cổ Ngỗng Sư Tử đứng ngang bàn trà 52cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep01_thai_tu_meo_pho_dung_ngong_su_tu",
+          "shot_id": "ep01_sh15",
+          "visual_or_line_note": "Ngỗng Sư Tử húc chân bàn trà khiến chuông đồng tuột lăn nhẹ vào bóng chum tương 65cm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep01_thai_tu_meo_pho_dung_ngong_su_tu",
+          "shot_id": "ep01_sh23",
+          "visual_or_line_note": "Ngỗng phát hiện mất chuông, liếc gầm chum thấy bóng mũi giày tím Gã Nhọn ngoài cổng liền nổi trận honk!"
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_02_RULER_PORK_CAKE",
+      "prop_id": "PROP_SQUARE_RULER_90DEG",
+      "description": "Thước góc vuông 90 độ của Mẹ Vuông bị gãy góc kẹt vào chiếc bánh chưng độn thịt ba chỉ hình bóng bầu dục.",
+      "dummy_hex": "#00BFA5",
+      "size_cm": [
+        24.0,
+        18.0,
+        1.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+          "shot_id": "ep02_sh03",
+          "visual_or_line_note": "Thước góc vuông 90 độ đặt cạnh bát thịt ba chỉ và bó lạt đỏ gói bánh gấc trên mẹt 42cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+          "shot_id": "ep02_sh15",
+          "visual_or_line_note": "Mảnh góc thước nhựa thò ra từ nếp lá dong chiếc bánh phình tròn như quả bóng bầu dục."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+          "shot_id": "ep02_sh23",
+          "visual_or_line_note": "Bánh bóng bầu dục lăn về bếp than, Cậu Vàng cứu kịp còn Cục Bột giơ mẩu thước gãy bóc phốt Mướp Cam."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_03_MOLASSES_SHOEPRINT",
+      "prop_id": "PROP_MOLASSES_JAR",
+      "description": "Vệt mật mía chảy từ chum 65cm dính lên đế giày tím ngoài bậu cửa sổ bếp củi lật tẩy Gã Nhọn.",
+      "dummy_hex": "#6D4C41",
+      "size_cm": [
+        44.0,
+        65.0,
+        44.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep03_dem_canh_noi_banh_bong_ma_bep_cui",
+          "shot_id": "ep03_sh03",
+          "visual_or_line_note": "Giọt mật mía đặc sệt rỉ dọc miệng chum 65cm sát khung cửa sổ nan gỗ dưới ánh trăng 5800K."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep03_dem_canh_noi_banh_bong_ma_bep_cui",
+          "shot_id": "ep03_sh15",
+          "visual_or_line_note": "Bàn tay đeo găng lỡ quệt chum mật mía làm dính vệt nâu lên mũi giày tím ngoài cửa."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep03_dem_canh_noi_banh_bong_ma_bep_cui",
+          "shot_id": "ep03_sh23",
+          "visual_or_line_note": "Ngỗng Sư Tử xua kẻ trộm chạy toán loạn để lại dấu giày dính mật mía hướng thẳng ra chậu đào cổ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_04_COLD_RICE_SPLINT",
+      "prop_id": "PROP_PHOENIX_PEACH_BRANCH",
+      "description": "Mướp Cam dùng cơm nguội nếp dán tạm cành đào cổ gãy khiến Gã Nhọn vừa chạm tay đã mang tiếng phá cây.",
+      "dummy_hex": "#F48FB1",
+      "size_cm": [
+        55.0,
+        28.0,
+        14.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep04_cay_dao_the_phuong_hoang_gay_canh",
+          "shot_id": "ep04_sh03",
+          "visual_or_line_note": "Cành đào thế phượng hoàng trĩu nụ đặt gần bát cơm nếp nguội dẻo trên bậc thềm 35cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep04_cay_dao_the_phuong_hoang_gay_canh",
+          "shot_id": "ep04_sh15",
+          "visual_or_line_note": "Hạt cơm nguội trắng dẻo rỉ qua lớp ruy-băng đỏ quấn vết gãy trên cành đào phượng hoàng."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep04_cay_dao_the_phuong_hoang_gay_canh",
+          "shot_id": "ep04_sh23",
+          "visual_or_line_note": "Gã Nhọn chê cây rồi gõ nhẹ làm cành đào rơi gọn vào tay mình ngay trước mắt Ông Nội & Ngỗng Sư Tử."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_05_PLASTIC_BANANA_TAG",
+      "prop_id": "PROP_PLASTIC_BANANA_5K",
+      "description": "Tem giá 5.000đ dưới bụng quả chuối nhựa đồ chơi Bố Còi tráo lên mâm ngũ quả bong ra trước hơi hương ấm.",
+      "dummy_hex": "#FFEB3B",
+      "size_cm": [
+        18.0,
+        6.0,
+        5.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep05_mam_ngu_qua_va_chuoi_nhua_5_nghin",
+          "shot_id": "ep05_sh03",
+          "visual_or_line_note": "Quả chuối nhựa vàng bóng có mác 5.000đ nằm trong giỏ đồ chơi của Cục Bột cạnh sập gụ 48cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep05_mam_ngu_qua_va_chuoi_nhua_5_nghin",
+          "shot_id": "ep05_sh15",
+          "visual_or_line_note": "Hơi khói hương làm mép tem giấy 5.000đ cong lên lộ ra dưới nải chuối trên bàn thờ 125cm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep05_mam_ngu_qua_va_chuoi_nhua_5_nghin",
+          "shot_id": "ep05_sh23",
+          "visual_or_line_note": "Cục Bột reo to đòi chuối đồ chơi khiến quả nhựa bật rơi lanh canh xuống khay đồng trước mặt cả họ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_06_WAX_SEAL_PHUC_ENVELOPE",
+      "prop_id": "PROP_GOLD_LIXI_ENVELOPE",
+      "description": "Chấm sáp đỏ niêm phong trên phong bao chữ Phúc nổi trộn lẫn trong 50 phong bao lì xì Giao Thừa.",
+      "dummy_hex": "#D50000",
+      "size_cm": [
+        9.0,
+        17.0,
+        1.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+          "shot_id": "ep06_sh03",
+          "visual_or_line_note": "Ông Nội nhỏ chấm sáp đỏ lên mép phong bao chữ Phúc nổi ánh vàng tại bàn thư pháp 76cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+          "shot_id": "ep06_sh15",
+          "visual_or_line_note": "Sau cú hất khay của Mướp Cam, phong bao niêm sáp đỏ trượt êm vào gầm chân sập gụ 48cm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+          "shot_id": "ep06_sh23",
+          "visual_or_line_note": "Ông Nội nhấc phong bao trên cùng nhẹ bẫng, cả đội thú nhận ra phong bao niêm sáp đã thất lạc."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_07_UV_TORCH_WATERMARK",
+      "prop_id": "PROP_POCKET_FLASHLIGHT",
+      "description": "Đèn pin bỏ túi của Bố Còi soi bóng vật cứng trong gầm sập gụ và chiếu xuyên tay áo hình nộm em họ rởm.",
+      "dummy_hex": "#90A4AE",
+      "size_cm": [
+        14.0,
+        4.0,
+        4.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep07_chien_dich_soi_li_xi_sang_mung_1",
+          "shot_id": "ep07_sh03",
+          "visual_or_line_note": "Đèn pin vỏ bạc nằm cạnh chân sập gụ 48cm ngay lúc Gã Nhọn kéo hình nộm em họ rởm vào sân."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep07_chien_dich_soi_li_xi_sang_mung_1",
+          "shot_id": "ep07_sh15",
+          "visual_or_line_note": "Tia đèn pin xuyên khe sập gụ chiếu lộ tay áo rỗng bằng bìa các-tông của hình nộm em họ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep07_chien_dich_soi_li_xi_sang_mung_1",
+          "shot_id": "ep07_sh23",
+          "visual_or_line_note": "Ngỗng Sư Tử đội gầm sập gụ honk hất tung Gã Nhọn đè bẹp dúm hình nộm bìa em họ rởm."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_08_CHILI_BRINE_CUP",
+      "prop_id": "PROP_CHILI_TEACUP",
+      "description": "Một hạt ớt hiểm đỏ nổi sát vành chén trà men ngọc giúp Cậu Vàng & Xám Đại Ca xoay khay phản đòn.",
+      "dummy_hex": "#80CBC4",
+      "size_cm": [
+        7.0,
+        6.0,
+        7.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep08_khach_quy_chuc_tet_chen_tra_ngam_ot",
+          "shot_id": "ep08_sh03",
+          "visual_or_line_note": "Gã Nhọn nhỏ nước ớt vào chén trà mơ làm một hạt ớt đỏ nổi rõ bên vành men ngọc."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep08_khach_quy_chuc_tet_chen_tra_ngam_ot",
+          "shot_id": "ep08_sh15",
+          "visual_or_line_note": "Cậu Vàng & Mướp Cam dùng đũa tre nhẹ nhàng xoay tròn khay trà 180 độ dưới bàn 52cm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep08_khach_quy_chuc_tet_chen_tra_ngam_ot",
+          "shot_id": "ep08_sh23",
+          "visual_or_line_note": "Gã Nhọn nốc cạn chén trà cay xé miệng phun thẳng vào tờ hợp đồng mua đào cổ của chính mình."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_09_BAMBOO_CART_BELL",
+      "prop_id": "PROP_VILLAGE_WHEELBARROW",
+      "description": "Tua rua đỏ phong bao mắc vào nan bánh xe đẩy của Gã Nhọn dẫn màn rượt đuổi xe rùa tới cửa ải Ngỗng Sư Tử.",
+      "dummy_hex": "#546E7A",
+      "size_cm": [
+        65.0,
+        68.0,
+        135.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep09_cuoc_dua_xe_rua_ngo_tre_doat_bao_do",
+          "shot_id": "ep09_sh03",
+          "visual_or_line_note": "Sợi tua rua đỏ của phong bao niêm sáp vướng chặt nan bánh xe đẩy làng khi Gã Nhọn bỏ chạy."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep09_cuoc_dua_xe_rua_ngo_tre_doat_bao_do",
+          "shot_id": "ep09_sh15",
+          "visual_or_line_note": "Sợi tua rua bật đứt gõ vang chiếc chuông đồng cột ở trụ cổng làng 230cm đánh thức Ngỗng Sư Tử."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep09_cuoc_dua_xe_rua_ngo_tre_doat_bao_do",
+          "shot_id": "ep09_sh23",
+          "visual_or_line_note": "Ngỗng Sư Tử dang cánh chặn kín vòm cổng làng khiến xe đẩy Gã Nhọn lật nhào bên mép gạch 35cm."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_10_GAC_BANH_CHUNG_TAM",
+      "prop_id": "PROP_GAC_BANH_CHUNG_RED_STRING",
+      "description": "Chiếc bánh chưng gấc buộc lạt đỏ của Bà Tròn từ Tập 2 mới là nơi giấu hộp 1 chỉ vàng thật, còn phong bao Gã Nhọn cướp chỉ có chữ 'Tâm'.",
+      "dummy_hex": "#C62828",
+      "size_cm": [
+        20.0,
+        20.0,
+        8.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+          "shot_id": "ep02_sh20",
+          "visual_or_line_note": "Ông Nội khen chiếc bánh chưng gấc buộc lạt đỏ vuông vức nhất mâm mà Bà Tròn gói riêng."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep10_co_tet_doan_vien_bi_mat_banh_chung_gac",
+          "shot_id": "ep10_sh03",
+          "visual_or_line_note": "Chiếc bánh chưng gấc buộc lạt đỏ nằm trang trọng bên nghiên mực của Ông Nội trong mâm cỗ Mùng 3."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep10_co_tet_doan_vien_bi_mat_banh_chung_gac",
+          "shot_id": "ep10_sh23",
+          "visual_or_line_note": "Gã Nhọn xé phong bao chỉ thấy chữ 'Tâm', 1 chỉ vàng nằm trong bánh gấc tặng Mẹ Vuông & Bà Tròn, còn Ngỗng nhảy cốp xe lên 802!"
+        }
+      ]
+    }
+  ],
+  "relationship_arcs": [
+    {
+      "pair": [
+        "MUOP_CAM",
+        "NGONG_SU_TU"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": -8,
+          "state": "Mướp Cam chê sân gạch bị Ngỗng Sư Tử 52cm dồn lên bậc thềm 35cm."
+        },
+        {
+          "episode": "ep07",
+          "score": -2,
+          "state": "Bất đắc dĩ phối hợp soi đèn pin dưới gầm sập gụ 48cm chống Gã Nhọn."
+        },
+        {
+          "episode": "ep10",
+          "score": 3,
+          "state": "Vừa mừng thoát sân gạch thì Ngỗng nhảy cốp xe đòi lên Chung Cư 802 ở chung!"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "MUOP_CAM",
+        "CAU_VANG"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": -5,
+          "state": "Đảo ngược vị thế: Mướp Cam mất ngai phố, Cậu Vàng làm Idol thôn quê."
+        },
+        {
+          "episode": "ep04",
+          "score": 2,
+          "state": "Cậu Vàng hết lòng cứu Mướp Cam dán cành đào cổ bằng cơm nguội."
+        },
+        {
+          "episode": "ep08",
+          "score": 7,
+          "state": "Bộ đôi ăn ý xoay khay trà ớt phản đòn Gã Nhọn ngay trên bàn trà 52cm."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ME_VUONG",
+        "BA_TRON"
+      ],
+      "progression": [
+        {
+          "episode": "ep02",
+          "score": -3,
+          "state": "Mẹ chồng – nàng dâu so tài gói bánh chưng: thước vuông 90 độ đấu tay trần."
+        },
+        {
+          "episode": "ep05",
+          "score": 4,
+          "state": "Đồng lòng bắt quả tang pha tráo chuối nhựa 5 nghìn của Bố Còi."
+        },
+        {
+          "episode": "ep10",
+          "score": 10,
+          "state": "Hòa giải trọn vẹn khi cùng mở chiếc bánh chưng gấc lạt đỏ chứa 1 chỉ vàng."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ONG_NOI",
+        "GA_NHON"
+      ],
+      "progression": [
+        {
+          "episode": "ep04",
+          "score": -4,
+          "state": "Gã Nhọn giả danh nhà đầu tư đào bonsai ép giá cây đào phượng hoàng."
+        },
+        {
+          "episode": "ep08",
+          "score": -8,
+          "state": "Gã Nhọn pha ớt vào trà mơ định ép ký giấy nhưng tự nốc trọn chén cay."
+        },
+        {
+          "episode": "ep10",
+          "score": -10,
+          "state": "Ông Nội dạy Gã Nhọn bài học sâu cay bằng phong bao chữ 'Tâm'."
+        }
+      ]
+    }
+  ],
+  "episodes_index": [
+    {
+      "episode_number": 1,
+      "episode_id": "ep01_thai_tu_meo_pho_dung_ngong_su_tu",
+      "predicament": "Rocks the Boat — Outsider City Cat vs. 52cm Village Courtyard Boss",
+      "title_vi": "Thái Tử Mèo Phố Đụng Ngỗng Sư Tử",
+      "title_en": "City Cat Prince Meets the Lion-Head Goose",
+      "logline_vi": "Chiều 27 Tết về quê Ông Nội, Mướp Cam chê sân gạch đỏ bùn đất rồi đụng độ bá chủ sân 52cm Ngỗng Sư Tử; chuông đồng rớt lăn vào gầm chum tương 65cm báo hiệu bóng giày lạ ngoài cổng làng.",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep01_sh12",
+      "cliffhanger_hook_vi": "Gã Nhọn đang rình cây đào cổ ngoài cổng làng định bày trò gì ngày 28 Tết?"
+    },
+    {
+      "episode_number": 2,
+      "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+      "predicament": "Surefire Scheme — 90-Degree 4.0 Ruler vs. Grandma's Freehand Banh Chung",
+      "title_vi": "Thảm Họa Gói Bánh Chưng Vuông 4.0",
+      "title_en": "The 4.0 Square-Ruler Banh Chung Disaster",
+      "logline_vi": "Sáng 28 Tết gói bánh chưng, Mẹ Vuông mang thước góc vuông 90 độ đọ tay trần của Bà Tròn; Mướp Cam lén nhét gấp ba thịt ba chỉ tạo ra chiếc bánh hình quả bóng bầu dục lăn thẳng về bếp than!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep02_sh12",
+      "cliffhanger_hook_vi": "Đêm nay Bố Còi canh nồi bánh chưng củi liệu có chạm trán bóng kính râm ngoài cửa sổ?"
+    },
+    {
+      "episode_number": 3,
+      "episode_id": "ep03_dem_canh_noi_banh_bong_ma_bep_cui",
+      "predicament": "Trapped in a Space — Midnight Woodfire Watch & Molasses Window Shadow",
+      "title_vi": "Đêm Canh Nồi Bánh: Bóng Ma Bếp Củi",
+      "title_en": "Midnight Cauldron Watch: The Woodfire Ghost",
+      "logline_vi": "Đêm 28 Tết canh nồi bánh chưng 50cm, Bố Còi ngủ gật cháy xém tay áo; bộ ba thú cưng phát hiện bóng kính râm rình chum mật mía 65cm ngoài cửa sổ — chính là Gã Nhọn để lại dấu giày tím!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep03_sh12",
+      "cliffhanger_hook_vi": "Dấu giày mật mía dẫn thẳng tới chậu đào cổ — sáng 29 Tết Gã Nhọn sẽ giở chiêu gì?"
+    },
+    {
+      "episode_number": 4,
+      "episode_id": "ep04_cay_dao_the_phuong_hoang_gay_canh",
+      "predicament": "Big Lie — Snapped Phoenix Peach Branch Patched with Sticky Cold Rice",
+      "title_vi": "Cây Đào Thế Phượng Hoàng Gãy Cành",
+      "title_en": "The Snapped Phoenix Peach Branch Cover-Up",
+      "logline_vi": "Sáng 29 Tết, Gã Nhọn giả danh nhà đầu tư đào bonsai ép giá cây đào cổ của Ông Nội; Mướp Cam đuổi ong vò vẽ làm gãy phăng cành phượng hoàng rồi lấy cơm nguội dán tạm gây cú lật cười ra nước mắt!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep04_sh12",
+      "cliffhanger_hook_vi": "Gã Nhọn mất mặt vụ cành đào gãy, chiều 30 Tết mâm ngũ quả bàn thờ có yên ổn không?"
+    },
+    {
+      "episode_number": 5,
+      "episode_id": "ep05_mam_ngu_qua_va_chuoi_nhua_5_nghin",
+      "predicament": "Rock and a Hard Place — Swapping a 5k Plastic Toy Banana onto the Tet Altar",
+      "title_vi": "Mâm Ngũ Quả Và Quả Chuối Nhựa 5 Nghìn",
+      "title_en": "The Five-Fruit Altar & The Five-Thousand-Dong Plastic Banana",
+      "logline_vi": "Chiều 30 Tết bày mâm ngũ quả, Cục Bột lỡ tay bẻ gãy một quả chuối xanh; Bố Còi cuống quá nhét quả chuối nhựa đồ chơi 5 nghìn lên bàn thờ đúng lúc các cụ họ hàng và Mẹ Vuông bước vào gian giữa!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep05_sh12",
+      "cliffhanger_hook_vi": "Tối Giao Thừa sắp đến, 50 phong bao lì xì chứa 1 chỉ vàng của Ông Nội có an toàn không?"
+    },
+    {
+      "episode_number": 6,
+      "episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+      "predicament": "Misunderstanding / Swap Chaos — 50 Identical Red Envelopes Scrambled on the Sap Gu",
+      "title_vi": "Vụ Án 50 Phong Bao Lì Xì Chỉ Vàng",
+      "title_en": "The Case of 50 Scrambled Lucky Envelopes",
+      "logline_vi": "Đêm Giao Thừa, Ông Nội niêm sáp đỏ 1 chỉ vàng vào phong bao chữ Phúc nổi; Mướp Cam vồ dải ruy-băng làm tung 50 phong bao đỏ giống hệt nhau khắp sập gụ 48cm ngay trước mắt Gã Nhọn rình ngoài khe cửa!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep06_sh12",
+      "cliffhanger_hook_vi": "Gã Nhọn vác cần câu tre rình gầm sập gụ — sáng Mùng 1 cả đội thú làm sao tìm lại phong bao?"
+    },
+    {
+      "episode_number": 7,
+      "episode_id": "ep07_chien_dich_soi_li_xi_sang_mung_1",
+      "predicament": "Time Bomb — Fake Cardboard Cousin vs. Under-Sap-Gu Flashlight Inspection",
+      "title_vi": "Chiến Dịch Soi Lì Xì Sáng Mùng Một",
+      "title_en": "Operation New Year Flashlight Sweep",
+      "logline_vi": "Sáng Mùng 1, Gã Nhọn kéo theo hình nộm 'em họ rởm' đeo khẩu trang sang câu phong bao chỉ vàng; bộ ba thú cưng cùng Ngỗng Sư Tử 52cm mở chiến dịch soi đèn pin gầm sập gụ 48cm!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep07_sh12",
+      "cliffhanger_hook_vi": "Lộ tẩy hình nộm em họ rởm, trưa Mùng 1 Gã Nhọn định giở trò bẩn gì với ấm trà mơ?"
+    },
+    {
+      "episode_number": 8,
+      "episode_id": "ep08_khach_quy_chuc_tet_chen_tra_ngam_ot",
+      "predicament": "Big Secret / Counter-Trap — Chili-Spiked Apricot Tea Spun 180 Degrees Back",
+      "title_vi": "Khách Quý Chúc Tết: Chén Trà Ngâm Ớt",
+      "title_en": "Honored New Year Guest: The Chili-Brine Tea Trap",
+      "logline_vi": "Trưa Mùng 1, Gã Nhọn lén nhỏ nước ớt vào chén trà mơ của Ông Nội để gây sặc rồi ép ký hợp đồng mua cây đào cổ; Cậu Vàng & Xám Đại Ca phát hiện hạt ớt đỏ, xoay khay sơn mài phản đòn chí mạng!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep08_sh12",
+      "cliffhanger_hook_vi": "Gió bấc cuốn phong bao niêm sáp bay trúng xe đẩy Gã Nhọn — màn rượt đuổi ngõ tre bắt đầu!"
+    },
+    {
+      "episode_number": 9,
+      "episode_id": "ep09_cuoc_dua_xe_rua_ngo_tre_doat_bao_do",
+      "predicament": "Heist / Chase — Bamboo Alley Wheelbarrow Pursuit & Goose Blockade",
+      "title_vi": "Cuộc Đua Xe Rùa Ngõ Tre Đoạt Bao Đỏ",
+      "title_en": "Bamboo Alley Wheelbarrow Chase for the Red Envelope",
+      "logline_vi": "Sáng Mùng 2, gió bấc thổi phong bao niêm sáp rơi trúng xe đẩy của Gã Nhọn; Bố Còi đẩy xe rùa 68cm chở bộ ba thú rượt đuổi nghẹt thở dọc ngõ tre 2.4m tới cửa ải cánh trắng của Ngỗng Sư Tử!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep09_sh12",
+      "cliffhanger_hook_vi": "Gã Nhọn ôm phong bao đỏ chạy thoát — vì sao Ông Nội lại mỉm cười bảo cứ để hắn mở ra xem?"
+    },
+    {
+      "episode_number": 10,
+      "episode_id": "ep10_co_tet_doan_vien_bi_mat_banh_chung_gac",
+      "predicament": "Season Finale Double-Reversal — Calligraphy 'Tam' vs. Red-String Gac Cake Gold + Car Trunk Stinger",
+      "title_vi": "Cỗ Tết Đoàn Viên & Bí Mật Bánh Chưng Gấc",
+      "title_en": "Reunion Feast & The Red-String Gac Cake Secret",
+      "logline_vi": "Mùng 3 hóa vàng, Gã Nhọn hả hê xé phong bao cướp được chỉ thấy tờ chữ 'Tâm' của Ông Nội, còn 1 chỉ vàng nằm trọn trong bánh chưng gấc buộc lạt đỏ tặng Mẹ Vuông & Bà Tròn; cú chốt 0.5s: Ngỗng Sư Tử nhảy tót vào cốp xe đòi lên Chung Cư 802 ở cùng!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep10_sh12",
+      "cliffhanger_hook_vi": "Mùa 3 Chung Cư 802: Khi Ngỗng Sư Tử 52cm dọn lên tầng 8 ở cùng Mướp Cam chuyện gì sẽ xảy ra?"
+    }
+  ]
+}

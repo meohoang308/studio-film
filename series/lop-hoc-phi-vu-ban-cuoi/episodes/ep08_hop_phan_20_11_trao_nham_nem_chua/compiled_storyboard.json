@@ -1,0 +1,2975 @@
+{
+  "series_slug": "lop-hoc-phi-vu-ban-cuoi",
+  "episode_id": "ep08_hop_phan_20_11_trao_nham_nem_chua",
+  "episode_number": 8,
+  "title_vi": "Hộp Phấn Hai Mươi Tháng Mười Một Tráo Nhầm Nem Chua",
+  "title_en": "The Teachers' Day Chalk & Nem Chua Swap",
+  "logline_vi": "Lớp 4B góp tiền tặng Cô Thảo hộp phấn không bụi kèm thiệp 20/11 bọc giấy báo dây đỏ, nhưng Bơ Béo để gói nem chua rán giống hệt ngay bên cạnh khiến hai gói tráo nhầm trên bàn cô!",
+  "Previously_on_recap": [],
+  "cliffhanger": {
+    "archetype": "interrupted_audio_bomb",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_08_GOI_BAO_NEM_CHUA",
+    "hook_question_for_next_ep": "Liệu Bơ Béo có kịp súc miệng sạch bụi phấn trước khi cả lớp liên hoan nem chua cùng Cô Thảo?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep08_sh03",
+    "mid_episode_reminder_shot_id": "ep08_sh16",
+    "double_twist_payoff_shot_id": "ep08_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "TRÁO NHẦM QUÀ 20/11!",
+      "focus_character_id": "char_bo_beo",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "BƠ BÉO CẮN NHẦM PHẤN!",
+      "focus_character_id": "char_co_thao",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "CÔ THẢO CƯỜI NGẤT!",
+      "focus_character_id": "char_bi_xoan",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep08_sh01",
+    "ep08_sh12",
+    "ep08_sh23",
+    "ep08_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep08_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Châu Kính ties a neat red string bow over vintage newspaper wrapping as Đậu Ngố adjusts handmade paper roses.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Festive 20/11 morning in Class 4B: paper stars hang above the blackboard while the students wrap their Teachers' Day gift at the 62cm back desk.",
+      "raw_motion_detail": "Châu Kính ties a neat red string bow over vintage newspaper wrapping as Đậu Ngố adjusts handmade paper roses.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Châu Kính ties a neat red string bow over vintage newspaper wrapping as Đậu Ngố adjusts handmade paper roses.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bi Xoăn nods importantly while Bơ Béo hurries in from the courtyard holding a steaming identical package.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Châu Kính beams proudly beside the wrapped rectangular gift parcel on the wooden desk.",
+      "raw_motion_detail": "Bi Xoăn nods importantly while Bơ Béo hurries in from the courtyard holding a steaming identical package.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bi Xoăn nods importantly while Bơ Béo hurries in from the courtyard holding a steaming identical package.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hộp phấn không bụi với tấm thiệp cả lớp ký nằm gọn trong gói này!",
+          "dialogue_en_sub": "Dustless chalk and our whole class card are packed neatly inside!",
+          "prosody_tagged_vi": "Hộp phấn không bụi với tấm thiệp cả lớp ký nằm gọn trong gói này!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Both twin grey-cream newspaper rectangles sit side-by-side indistinguishable save for a faint curl of savory steam.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Chekhov Plant macro on the 62cm wooden desk: Bơ Béo sets his newspaper-wrapped, red-twine parcel of hot fried nem chua right beside the identical 20/11 chalk gift!",
+      "raw_motion_detail": "Both twin grey-cream newspaper rectangles sit side-by-side indistinguishable save for a faint curl of savory steam.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Both twin grey-cream newspaper rectangles sit side-by-side indistinguishable save for a faint curl of savory steam.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bi Xoăn barely glances down, too busy straightening his crooked red pioneer scarf.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Bơ Béo rubs his chubby clay palms happily, rosy cheeks glowing at his recess feast.",
+      "raw_motion_detail": "Bi Xoăn barely glances down, too busy straightening his crooked red pioneer scarf.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bi Xoăn barely glances down, too busy straightening his crooked red pioneer scarf.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Căng tin mới rán mẻ nem nóng hổi, tớ để nhờ góc bàn tí nhé!",
+          "dialogue_en_sub": "Fresh hot fried nem from the canteen — parking it right here!",
+          "prosody_tagged_vi": "Căng tin mới rán mẻ nem nóng hổi, tớ để nhờ góc bàn tí nhé!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Neither student notices left parcel becoming right parcel as they straighten the paper roses.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Silent swap! Đậu Ngố sets his clay flower jar down clumsily, bumping the 62cm desk so the two identical newspaper parcels slide and spin 180 degrees!",
+      "raw_motion_detail": "Neither student notices left parcel becoming right parcel as they straighten the paper roses.",
+      "camera_shot_type": "TOP_DOWN_INSERT",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TOP_DOWN_INSERT)",
+        "action_overlap": "Neither student notices left parcel becoming right parcel as they straighten the paper roses.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.75,
+          0.1
+        ],
+        "lookAt": [
+          0.0,
+          0.45,
+          -0.15
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Mèo Phấn tracks the warm fried-snack parcel gliding straight onto the 76cm teacher desk with wide silent eyes.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "From the 85cm green-shuttered windowsill, Mèo Phấn sniffs the warm savory nem chua parcel as Bi Xoăn confidently scoops it up and marches to the podium!",
+      "raw_motion_detail": "Mèo Phấn tracks the warm fried-snack parcel gliding straight onto the 76cm teacher desk with wide silent eyes.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Mèo Phấn tracks the warm fried-snack parcel gliding straight onto the 76cm teacher desk with wide silent eyes.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            -0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Châu Kính claps cheerfully as footsteps echo along the sunlit 8.5m corridor outside.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Bi Xoăn salutes proudly beside the 20cm podium while Bơ Béo scoops the remaining cold parcel into his back cubby.",
+      "raw_motion_detail": "Châu Kính claps cheerfully as footsteps echo along the sunlit 8.5m corridor outside.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Châu Kính claps cheerfully as footsteps echo along the sunlit 8.5m corridor outside.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Xong xuôi, quà tặng đặt trang trọng ngay giữa bàn giáo viên!",
+          "dialogue_en_sub": "All set — the gift sits proudly right center on Teacher's desk!",
+          "prosody_tagged_vi": "Xong xuôi, quà tặng đặt trang trọng ngay giữa bàn giáo viên!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "distant recess chatter echoing down the 8.5m tiled hallway as green window shutters creak",
+        "body_micro_action": "Warm 5400K morning light rims her neat hair bun and red ballpoint pen as Class 4B stands in unison.",
+        "object_gaze_anchor": "eye-line locked across Second-Floor School Corridor landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_SCHOOL_CORRIDOR",
+      "room_zone": "set_school_corridor_day",
+      "room_anchor_id": "SET_SCHOOL_CORRIDOR",
+      "raw_action_detail": "Cô Thảo enters the golden morning doorway in her crispest pastel-pink áo dài carrying a bouquet of yellow chrysanthemums.",
+      "raw_motion_detail": "Warm 5400K morning light rims her neat hair bun and red ballpoint pen as Class 4B stands in unison.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "CORRIDOR_SUNBEAM_STARE_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Warm 5400K morning light rims her neat hair bun and red ballpoint pen as Class 4B stands in unison.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "red flame-tree leaves drifting lazily past the 92cm corridor railing in light afternoon breeze"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "5600K bright courtyard bounce light raking across the 92cm green iron corridor railing",
+        "secondary_source": "3400K warm cream-yellow limewash wall bounce illuminating the '4B' enamel classroom door plaque",
+        "rim_light": "dramatic backlit stair-landing silhouette rim behind approaching discipline footsteps",
+        "foreground_repoussoir": "blurred green-painted corridor pillar and edge of Class 4B wooden door frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_school_corridor_day.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Cô Thảo glows with genuine affection, lifting the newspaper-wrapped parcel off the 76cm desk.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "The entire class bows in proud harmony while Đậu Ngố trots up presenting a miniature handmade paper rose.",
+      "raw_motion_detail": "Cô Thảo glows with genuine affection, lifting the newspaper-wrapped parcel off the 76cm desk.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Cô Thảo glows with genuine affection, lifting the newspaper-wrapped parcel off the 76cm desk.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nhân ngày nhà giáo, lớp bốn B kính chúc cô luôn vui khỏe ạ!",
+          "dialogue_en_sub": "Happy Teachers' Day — Class 4B wishes you endless joy and health!",
+          "prosody_tagged_vi": "Nhân ngày nhà giáo, lớp bốn B kính chúc cô luôn vui khỏe ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "A faint garlicky fried-snack aroma curls upward right past Châu Kính's round spectacles.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Cô Thảo blinks gently, cupping both delicate hands beneath the curiously warm newspaper rectangle.",
+      "raw_motion_detail": "A faint garlicky fried-snack aroma curls upward right past Châu Kính's round spectacles.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "A faint garlicky fried-snack aroma curls upward right past Châu Kính's round spectacles.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cảm ơn các con... ơ, sao hộp phấn hôm nay nóng hầm hập thế nhỉ?",
+          "dialogue_en_sub": "Thank you, dears... wait, why is this chalk box piping hot?",
+          "prosody_tagged_vi": "Cảm ơn các con... ơ, sao hộp phấn hôm nay nóng hầm hập thế nhỉ?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bơ Béo is already reaching eagerly beneath the 62cm desk, untying his red twine silently.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Bi Xoăn freezes bolt-upright, curly tuft springing skyward in instant catastrophic realization!",
+      "raw_motion_detail": "Bơ Béo is already reaching eagerly beneath the 62cm desk, untying his red twine silently.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bơ Béo is already reaching eagerly beneath the 62cm desk, untying his red twine silently.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hỏng bét rồi Bơ ơi, trên kia nóng thì gói trong cặp cậu là gì!",
+          "dialogue_en_sub": "Disaster, Bo — if hers is hot, what is inside your cubby!",
+          "prosody_tagged_vi": "Hỏng bét rồi Bơ ơi, trên kia nóng thì gói trong cặp cậu là gì!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bi Xoăn lunges sideways in sheer double-front panic, stuck between stopping Cô Thảo and saving Bơ Béo!",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Midpoint cliffhanger! Cô Thảo pulls the red string loop at the podium while Bơ Béo lifts a white chalk stick blindly toward his hungry mouth under row four!",
+      "raw_motion_detail": "Bi Xoăn lunges sideways in sheer double-front panic, stuck between stopping Cô Thảo and saving Bơ Béo!",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bi Xoăn lunges sideways in sheer double-front panic, stuck between stopping Cô Thảo and saving Bơ Béo!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cô mở quà ra xem ngay đi cho cả lớp cùng ngắm với ạ!",
+          "dialogue_en_sub": "Unwrap it right now, Teacher, so the whole class can admire!",
+          "prosody_tagged_vi": "Cô mở quà ra xem ngay đi cho cả lớp cùng ngắm với ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Cô Thảo tilts her head with velvet amusement, fingers pausing right on the red string knot.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Bi Xoăn waves both chalky palms frantically across the classroom trying to stall the unwrapping.",
+      "raw_motion_detail": "Cô Thảo tilts her head with velvet amusement, fingers pausing right on the red string knot.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cô Thảo tilts her head with velvet amusement, fingers pausing right on the red string knot.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khoan mở cô ơi, món này phải để nguội mới thơm lâu ạ!",
+          "dialogue_en_sub": "Wait before opening, ma'am — it smells nicer after cooling down!",
+          "prosody_tagged_vi": "Khoan mở cô ơi, món này phải để nguội mới thơm lâu ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bi Xoăn sinks 5cm behind his 62cm wooden desk clutching his giant round forehead.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Đậu Ngố chirps earnestly with beaming helpfulness, completely dismantling Bi Xoăn's cover story.",
+      "raw_motion_detail": "Bi Xoăn sinks 5cm behind his 62cm wooden desk clutching his giant round forehead.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bi Xoăn sinks 5cm behind his 62cm wooden desk clutching his giant round forehead.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Không đâu cô, món đó ăn lúc còn nóng giòn mới ngon nhất!",
+          "dialogue_en_sub": "No ma'am, that dish tastes crispest while it is still hot!",
+          "prosody_tagged_vi": "Không đâu cô, món đó ăn lúc còn nóng giòn mới ngon nhất!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bi Xoăn tries to grab Bơ Béo's elbow but his stool catches the chair leg!",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Under the 62cm desk without looking down, Bơ Béo squints lazily while pinching a crisp stick of dustless white chalk.",
+      "raw_motion_detail": "Bi Xoăn tries to grab Bơ Béo's elbow but his stool catches the chair leg!",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Bi Xoăn tries to grab Bơ Béo's elbow but his stool catches the chair leg!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Quái lạ, nem chua rán hôm nay sao vỏ trắng tinh lại khô thế?",
+          "dialogue_en_sub": "Weird, why is today's fried nem pure white and super dry?",
+          "prosody_tagged_vi": "Quái lạ, nem chua rán hôm nay sao vỏ trắng tinh lại khô thế?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Tiny white chalk powder coats his fingertips as he lifts it steadily upward.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Mid-episode Chekhov reminder: macro inside the dim wooden desk cubby — Bơ Béo's chubby fingers hold a pristine white cylinder of dustless classroom chalk stamped 'PHẤN KHÔNG BỤI'!",
+      "raw_motion_detail": "Tiny white chalk powder coats his fingertips as he lifts it steadily upward.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Tiny white chalk powder coats his fingertips as he lifts it steadily upward.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Mèo Phấn hops silently from the 85cm sill onto the front desk edge, eyes glittering at the warm aroma.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Châu Kính leans over the 76cm desk sniffing twice as Cô Thảo gently parts the newspaper folds.",
+      "raw_motion_detail": "Mèo Phấn hops silently from the 85cm sill onto the front desk edge, eyes glittering at the warm aroma.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Mèo Phấn hops silently from the 85cm sill onto the front desk edge, eyes glittering at the warm aroma.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hộp phấn làm gì có mùi tỏi phi thơm phức thế này nhỉ?",
+          "dialogue_en_sub": "Why on earth would chalk smell like crispy fried garlic?",
+          "prosody_tagged_vi": "Hộp phấn làm gì có mùi tỏi phi thơm phức thế này nhỉ?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Bơ Béo freezes mid-chew, cheeks puffed wide as twin events collide across the classroom.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Bi Xoăn lunges sideways across the back desk just half a second too late!",
+      "raw_motion_detail": "Bơ Béo freezes mid-chew, cheeks puffed wide as twin events collide across the classroom.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bơ Béo freezes mid-chew, cheeks puffed wide as twin events collide across the classroom.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nhả ra ngay Bơ ơi, trong tay cậu là cục viết bảng đấy!",
+          "dialogue_en_sub": "Spit it out, Bo — that is blackboard chalk in your hand!",
+          "prosody_tagged_vi": "Nhả ra ngay Bơ ơi, trong tay cậu là cục viết bảng đấy!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Delicate warm steam spirals upward right past Mèo Phấn's twitching triangular nose.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "High angle over the 76cm teacher desk: Cô Thảo peels back the final vintage newspaper layer exposing golden sizzling fried nem chua and green cucumber slices.",
+      "raw_motion_detail": "Delicate warm steam spirals upward right past Mèo Phấn's twitching triangular nose.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Delicate warm steam spirals upward right past Mèo Phấn's twitching triangular nose.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Đậu Ngố offers his stainless water flask politely with wide concerned eyes.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Low angle at the back row: Bơ Béo holds the bitten chalk stick in total slow-motion realization as chalk crumbs dust his rosy cheeks.",
+      "raw_motion_detail": "Đậu Ngố offers his stainless water flask politely with wide concerned eyes.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Đậu Ngố offers his stainless water flask politely with wide concerned eyes.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Cô Thảo pauses one beat looking from the steaming snack straight back to Bơ Béo's chalk-dusted lips.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Châu Kính slaps both hands onto her oversized spectacles in comic disbelief.",
+      "raw_motion_detail": "Cô Thảo pauses one beat looking from the steaming snack straight back to Bơ Béo's chalk-dusted lips.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cô Thảo pauses one beat looking from the steaming snack straight back to Bơ Béo's chalk-dusted lips.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ôi giời ơi, cả hộp nem chua rán nằm chễm chệ trên bục!",
+          "dialogue_en_sub": "Goodness me, a whole box of fried nem sits right on the podium!",
+          "prosody_tagged_vi": "Ôi giời ơi, cả hộp nem chua rán nằm chễm chệ trên bục!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep08_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "White chalk puff hovers neatly in the 5400K sunbeam like a miniature comic dragon breath.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "1.1s tactical dead silence: close macro on Bơ Béo's round cheeks puffed like a clay chipmunk — then one gentle silent exhale sends a miniature white chalk cloud drifting out!",
+      "raw_motion_detail": "White chalk puff hovers neatly in the 5400K sunbeam like a miniature comic dragon breath.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "White chalk puff hovers neatly in the 5400K sunbeam like a miniature comic dragon breath.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": [
+          {
+            "file": "sfx_puff_chalk.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep08_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Even Châu Kính giggles wiping her spectacles while Đậu Ngố pours water from his flask for Bơ Béo.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "Impact shake! The entire classroom bursts into warm roaring laughter as Cô Thảo laughs holding her tummy on the 20cm podium!",
+      "raw_motion_detail": "Even Châu Kính giggles wiping her spectacles while Đậu Ngố pours water from his flask for Bơ Béo.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Even Châu Kính giggles wiping her spectacles while Đậu Ngố pours water from his flask for Bơ Béo.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khụ khụ... phấn không bụi mà sao nuốt vào hơi khô cổ cô ạ!",
+          "dialogue_en_sub": "Cough cough... dustless chalk sure tastes awfully dry, Teacher!",
+          "prosody_tagged_vi": "Khụ khụ... phấn không bụi mà sao nuốt vào hơi khô cổ cô ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clay_thud.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep08_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+        "body_micro_action": "Warm laughter peaks right as Mèo Phấn's paw freezes 1cm from the nem chua on the hard cut.",
+        "object_gaze_anchor": "eye-line locked across Class 4B Primary Classroom landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_CLASSROOM_4B",
+      "room_zone": "set_classroom_4b_day",
+      "room_anchor_id": "SET_CLASSROOM_4B",
+      "raw_action_detail": "0.5s hard-cut cliffhanger: Cô Thảo holds out a cheerful bamboo toothpick toward Bơ Béo while Mèo Phấn sneaks a paw near the cucumber slice!",
+      "raw_motion_detail": "Warm laughter peaks right as Mèo Phấn's paw freezes 1cm from the nem chua on the hard cut.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Warm laughter peaks right as Mèo Phấn's paw freezes 1cm from the nem chua on the hard cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_co_thao",
+          "handle_pascal": "@CoThao",
+          "dummy_hex": "#F06292",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nào lên đây chấm tương ớt với cô, ăn phấn thế khô lắm Bơ ơi!",
+          "dialogue_en_sub": "Come dip some chili sauce with me — chalk is way too dry, Bo!",
+          "prosody_tagged_vi": "Nào lên đây chấm tương ớt với cô, ăn phấn thế khô lắm Bơ ơi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "serene matte smile holds steady while right thumb taps red pen pinned neatly inside hair bun"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_identical_newspaper_parcels"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_primary_classroom_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    }
+  ]
+}

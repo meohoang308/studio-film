@@ -1,0 +1,38 @@
+{
+  "banned_phrases": [
+    "ôi chúa ơi",
+    "anh đang đùa tôi đấy à",
+    "chết tiệt thật",
+    "bình tĩnh nào anh bạn",
+    "không thể tin nổi",
+    "chúng ta cần nói chuyện"
+  ],
+  "banned_southern_dialect_triggers": [
+    "\\bmá ơi\\b",
+    "\\btía ơi\\b",
+    "\\bủa\\b",
+    "\\bnghen\\b",
+    "\\bhông\\b",
+    "\\bdữ vậy\\b",
+    "\\bdữ thần\\b",
+    "\\bbả\\b",
+    "\\bổng\\b",
+    "\\btui\\b",
+    "\\btụi bây\\b",
+    "\\bchời ơi\\b",
+    "\\bbộ tưởng\\b",
+    "\\bmập địch\\b",
+    "\\bcoi kìa\\b",
+    "\\bcho mà coi\\b"
+  ],
+  "banned_logic_and_kinship_antipatterns": [
+    {
+      "pattern": "cãi nhau chơi",
+      "reason": "Aimless prank anti-pattern: every scheme MUST state a concrete character want/gain."
+    },
+    {
+      "pattern": "mèo phấn nói",
+      "reason": "MEO_PHAN is strictly a non-speaking classroom mascot cat."
+    }
+  ]
+}

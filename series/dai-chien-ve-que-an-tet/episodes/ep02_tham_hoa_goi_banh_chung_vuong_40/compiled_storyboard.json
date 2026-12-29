@@ -1,0 +1,3063 @@
+{
+  "series_slug": "dai-chien-ve-que-an-tet",
+  "episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+  "episode_number": 2,
+  "title_vi": "Thảm Họa Gói Bánh Chưng Vuông 4.0",
+  "title_en": "The 4.0 Square-Ruler Banh Chung Disaster",
+  "logline_vi": "Sáng 28 Tết gói bánh chưng, Mẹ Vuông mang thước góc vuông 90 độ đọ tay trần của Bà Tròn; Mướp Cam lén nhét gấp ba thịt ba chỉ tạo ra chiếc bánh hình quả bóng bầu dục lăn thẳng về bếp than!",
+  "Previously_on_recap": [
+    {
+      "source_episode_id": "ep01_thai_tu_meo_pho_dung_ngong_su_tu",
+      "shot_id": "ep01_sh23",
+      "clue_id": "CLUE_01_BRASS_BELL",
+      "duration_sec": 1.6,
+      "caption_vi": "Tập trước: Mướp Cam thề phục thù ở nồi bánh chưng ngày 28 Tết!"
+    }
+  ],
+  "cliffhanger": {
+    "archetype": "silent_prop_reveal",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_02_RULER_PORK_CAKE",
+    "hook_question_for_next_ep": "Đêm nay Bố Còi canh nồi bánh chưng củi liệu có chạm trán bóng kính râm ngoài cửa sổ?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep02_sh03",
+    "mid_episode_reminder_shot_id": "ep02_sh15",
+    "double_twist_payoff_shot_id": "ep02_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "GÓI BÁNH CHƯNG BẰNG THƯỚC 90 ĐỘ!",
+      "focus_character_id": "char_me_vuong",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "MƯỚP CAM NHÉT THỊT THÀNH BÓNG BẦU DỤC!",
+      "focus_character_id": "char_muop_cam",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "BÀ NỘI ĐẤU MẸ BỈM 4.0!",
+      "focus_character_id": "char_ba_tron",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep02_sh01",
+    "ep02_sh12",
+    "ep02_sh23",
+    "ep02_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep02_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Steam whispers gently from the kettle as Me Vuong whips a gleaming 90-degree drafting triangle onto the dong leaves like a samurai sword.",
+        "object_gaze_anchor": "Me Vuong's 90-degree plastic triangle gleaming sharply against rustic green dong leaves"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent sunlit woodfire kitchen table: woven mat at 42cm holds green dong leaves, white rice, yellow mung beans, and marbled clay pork belly beside the 28cm wooden stool.",
+      "raw_motion_detail": "Steam whispers gently from the kettle as Me Vuong whips a gleaming 90-degree drafting triangle onto the dong leaves like a samurai sword.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Steam whispers gently from the kettle as Me Vuong whips a gleaming 90-degree drafting triangle onto the dong leaves like a samurai sword.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_ruler_snap.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep02_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Me Vuong aligns every leaf crease with crisp robotic precision while beaming confidently at Ba Tron.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Me Vuong adjusts her diagonal pink comb and taps the plastic square ruler briskly across the folded leaf corners.",
+      "raw_motion_detail": "Me Vuong aligns every leaf crease with crisp robotic precision while beaming confidently at Ba Tron.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Me Vuong aligns every leaf crease with crisp robotic precision while beaming confidently at Ba Tron.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Năm nay gói chuẩn góc vuông chín mươi độ, lệch nửa ly con sửa.",
+          "dialogue_en_sub": "This year every corner hits ninety degrees sharp; half a millimeter off and I redo it.",
+          "prosody_tagged_vi": "Năm nay gói chuẩn góc vuông chín mươi độ, lệch nửa ly con sửa.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Muop Cam's tiny bead eyes gleam over the mat edge as one orange paw twitches toward the pork bowl.",
+        "object_gaze_anchor": "90-degree ruler edge next to thick pork belly cubes and vivid red bamboo ties"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent Chekhov plant macro: translucent 90-degree ruler rests right beside the overflowing bowl of fatty marbled pork belly and a bundle of crimson dyed bamboo ties for gac cakes.",
+      "raw_motion_detail": "Muop Cam's tiny bead eyes gleam over the mat edge as one orange paw twitches toward the pork bowl.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Muop Cam's tiny bead eyes gleam over the mat edge as one orange paw twitches toward the pork bowl.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG",
+        "PROP_GAC_BANH_CHUNG_RED_STRING"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Ba Tron scoops glutinous rice tinted bright gac-red and drops it straight into the center of the leaf fold.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Ba Tron smiles warmly without any mold, creasing two dong leaves effortlessly with rhythmic veteran hands.",
+      "raw_motion_detail": "Ba Tron scoops glutinous rice tinted bright gac-red and drops it straight into the center of the leaf fold.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ba Tron scoops glutinous rice tinted bright gac-red and drops it straight into the center of the leaf fold.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Gói bánh cần tay mềm lòng ấm, thước nhựa gặp nếp lại kẹt đấy con.",
+          "dialogue_en_sub": "Good cakes take soft hands and warm hearts; plastic rulers jam up in sticky rice.",
+          "prosody_tagged_vi": "Gói bánh cần tay mềm lòng ấm, thước nhựa gặp nếp lại kẹt đấy con.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GAC_BANH_CHUNG_RED_STRING"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Muop Cam waves one stubby paw across his snout and leans conspiratorially toward Cau Vang.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Standing beside the 28cm low stool, Muop Cam coughs dramatically at a faint wisp of hearth woodsmoke while eying the pork bowl.",
+      "raw_motion_detail": "Muop Cam waves one stubby paw across his snout and leans conspiratorially toward Cau Vang.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Muop Cam waves one stubby paw across his snout and leans conspiratorially toward Cau Vang.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khói bếp ám hết áo nhung, tớ phải tự độn miếng thịt thật dày.",
+          "dialogue_en_sub": "This hearth smoke ruins my velvet vest, so I deserve triple pork belly inside.",
+          "prosody_tagged_vi": "Khói bếp ám hết áo nhung, tớ phải tự độn miếng thịt thật dày.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Xam Dai Ca pushes tiny shades flat on his forehead and blinks calmly at the impending disaster.",
+        "object_gaze_anchor": "Muop Cam sneaking toward Me Vuong's unattended square wooden mold"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent perch from the 28cm kitchen stool corner: Xam Dai Ca sits matching the exact 28cm stool height watching Muop Cam crawl behind Me Vuong's wooden cake frame.",
+      "raw_motion_detail": "Xam Dai Ca pushes tiny shades flat on his forehead and blinks calmly at the impending disaster.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Xam Dai Ca pushes tiny shades flat on his forehead and blinks calmly at the impending disaster.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Bo Coi pushes his oversized round glasses up while toddler Cuc Bot pats a sticky grain of rice onto his knee.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Straight-backed Bo Coi crouches carefully near the mat holding a kitchen timer phone, acting as Me Vuong's official quality inspector.",
+      "raw_motion_detail": "Bo Coi pushes his oversized round glasses up while toddler Cuc Bot pats a sticky grain of rice onto his knee.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bo Coi pushes his oversized round glasses up while toddler Cuc Bot pats a sticky grain of rice onto his knee.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hết ba phút rồi vợ ơi, khuôn công nghệ phải nhanh hơn mẹ chứ.",
+          "dialogue_en_sub": "Three minutes up honey, the tech mold has to beat Mom's speed.",
+          "prosody_tagged_vi": "Hết ba phút rồi vợ ơi, khuôn công nghệ phải nhanh hơn mẹ chứ.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_cuc_bot",
+          "handle_pascal": "@CucBot",
+          "dummy_hex": "#FFEE58",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "question-mark black hair curl bounces gently while chubby clay finger points straight at the secret"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Me Vuong points briskly at the phone while her 90-degree ruler slides halfway into the open rice mold.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Me Vuong turns away for two seconds to check Bo Coi's stopwatch screen, leaving her dong-leaf mold wide open.",
+      "raw_motion_detail": "Me Vuong points briskly at the phone while her 90-degree ruler slides halfway into the open rice mold.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Me Vuong points briskly at the phone while her 90-degree ruler slides halfway into the open rice mold.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Anh cầm chắc đồng hồ đi, đừng rung tay hỏng kỷ lục của em.",
+          "dialogue_en_sub": "Hold that timer steady, don't shake and ruin my wrapping record.",
+          "prosody_tagged_vi": "Anh cầm chắc đồng hồ đi, đừng rung tay hỏng kỷ lục của em.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Sticky white glutinous rice clings to Muop Cam's whiskers as Cau Vang's floppy ear flops in pure silent dismay.",
+        "object_gaze_anchor": "Muop Cam stuffing triple clay pork chunks into Me Vuong's open square mold"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent slapstick theft: Cau Vang tugs anxiously at Muop Cam's red velvet vest hem while Muop Cam's chubby orange paw deftly shovels three massive extra cubes of marbled clay pork straight into Me Vuong's unattended dong-leaf mold.",
+      "raw_motion_detail": "Sticky white glutinous rice clings to Muop Cam's whiskers as Cau Vang's floppy ear flops in pure silent dismay.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Sticky white glutinous rice clings to Muop Cam's whiskers as Cau Vang's floppy ear flops in pure silent dismay.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clay_thump.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep02_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Muop Cam grins mischievously with flour smudges dotting his round tangerine cheeks.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Muop Cam shoves a fifth massive clay pork block into the leaf funnel and slaps two extra scoops of rice on top.",
+      "raw_motion_detail": "Muop Cam grins mischievously with flour smudges dotting his round tangerine cheeks.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Muop Cam grins mischievously with flour smudges dotting his round tangerine cheeks.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bánh nhiều nhân ăn mới sướng, vuông hay tròn luộc lên cũng thế.",
+          "dialogue_en_sub": "Extra filling tastes way better; square or round, boiling fixes everything.",
+          "prosody_tagged_vi": "Bánh nhiều nhân ăn mới sướng, vuông hay tròn luộc lên cũng thế.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Cuc Bot's yellow Tet vest bounces as he mimics a big round ball with both tiny clay arms.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Cuc Bot giggles pointing at the swelling green leaf bundle wobbling inside Me Vuong's wooden mold.",
+      "raw_motion_detail": "Cuc Bot's yellow Tet vest bounces as he mimics a big round ball with both tiny clay arms.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cuc Bot's yellow Tet vest bounces as he mimics a big round ball with both tiny clay arms.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cuc_bot",
+          "handle_pascal": "@CucBot",
+          "dummy_hex": "#FFEE58",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mẹ ơi, bánh nhà mình sao phồng to như quả dưa hấu thế!",
+          "dialogue_en_sub": "Mommy look, why is our square cake puffing up like a giant watermelon!",
+          "prosody_tagged_vi": "Mẹ ơi, bánh nhà mình sao phồng to như quả dưa hấu thế!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "question-mark black hair curl bounces gently while chubby clay finger points straight at the secret"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Two bamboo tie strips snap with a comical twang as the football cake rocks menacingly on the mat.",
+        "object_gaze_anchor": "bloated rugby-ball-shaped banh chung bulging wide past Me Vuong's square mold"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "MIDPOINT SILENT MINI-CLIFFHANGER: Me Vuong lifts the wooden mold straight up — and the overstuffed dong-leaf cake springs outward into a huge bloated clay football!",
+      "raw_motion_detail": "Two bamboo tie strips snap with a comical twang as the football cake rocks menacingly on the mat.",
+      "camera_shot_type": "TOP_DOWN_INSERT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TOP_DOWN_INSERT)",
+        "action_overlap": "Two bamboo tie strips snap with a comical twang as the football cake rocks menacingly on the mat.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.75,
+          0.1
+        ],
+        "lookAt": [
+          0.0,
+          0.45,
+          -0.15
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_bamboo_snap.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep02_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Pink comb tilts forward slightly as Me Vuong blinks twice in disbelief at her 4.0 engineering collapse.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Me Vuong freezes holding the empty square frame in midair while staring down at the giant egg-shaped cake.",
+      "raw_motion_detail": "Pink comb tilts forward slightly as Me Vuong blinks twice in disbelief at her 4.0 engineering collapse.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Pink comb tilts forward slightly as Me Vuong blinks twice in disbelief at her 4.0 engineering collapse.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Quái lạ, rõ ràng em đo đủ cạnh mà sao ra hình bầu dục?",
+          "dialogue_en_sub": "That's impossible, I measured every side so how did it turn into a football?",
+          "prosody_tagged_vi": "Quái lạ, rõ ràng em đo đủ cạnh mà sao ra hình bầu dục?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Ba Tron slides her neat red-string cake next to the wobbling football cake for brutal visual contrast.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Ba Tron chuckles gently while tying the final crimson bamboo strip around her crisp square gac cake.",
+      "raw_motion_detail": "Ba Tron slides her neat red-string cake next to the wobbling football cake for brutal visual contrast.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ba Tron slides her neat red-string cake next to the wobbling football cake for brutal visual contrast.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chắc khuôn bốn chấm không gặp ông chuột cam nào gửi thêm thịt rồi.",
+          "dialogue_en_sub": "Looks like your modern mold got a sneaky pork delivery from an orange helper.",
+          "prosody_tagged_vi": "Chắc khuôn bốn chấm không gặp ông chuột cam nào gửi thêm thịt rồi.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GAC_BANH_CHUNG_RED_STRING",
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "White glutinous rice flour puffs gently off the broken ruler tip while Muop Cam's paw inches backward.",
+        "object_gaze_anchor": "broken teal 90-degree ruler shard sticking out from the bloated banh chung seam"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent Chekhov mid-reminder: tight macro shows the snapped teal plastic corner of Me Vuong's 90-degree ruler jutting out between two strained green dong leaves!",
+      "raw_motion_detail": "White glutinous rice flour puffs gently off the broken ruler tip while Muop Cam's paw inches backward.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "White glutinous rice flour puffs gently off the broken ruler tip while Muop Cam's paw inches backward.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG",
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Bo Coi pulls the bamboo knot tight — accidentally tying his own sky-blue shirt cuff straight onto the cake!",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Eager to save his wife's pride, Bo Coi kneels upright wrapping extra bamboo strips furiously around the bulging cake.",
+      "raw_motion_detail": "Bo Coi pulls the bamboo knot tight — accidentally tying his own sky-blue shirt cuff straight onto the cake!",
+      "camera_shot_type": "STANDARD_WIDE",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (STANDARD_WIDE)",
+        "action_overlap": "Bo Coi pulls the bamboo knot tight — accidentally tying his own sky-blue shirt cuff straight onto the cake!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.15,
+          1.05,
+          2.4
+        ],
+        "lookAt": [
+          0.0,
+          0.68,
+          -0.6
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Để anh siết thêm hai lạt là vuông đét ngay, đừng lo!",
+          "dialogue_en_sub": "Let me cinch two extra strips and it'll look crisp and square, no worries!",
+          "prosody_tagged_vi": "Để anh siết thêm hai lạt là vuông đét ngay, đừng lo!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Xam Dai Ca gives one unhurried half-lid blink before issuing his dry culinary review.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "From his 28cm stool throne, Xam Dai Ca eyes Bo Coi's trapped sleeve tied straight to the football cake.",
+      "raw_motion_detail": "Xam Dai Ca gives one unhurried half-lid blink before issuing his dry culinary review.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Xam Dai Ca gives one unhurried half-lid blink before issuing his dry culinary review.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bánh này khỏi cần nồi, đem ra sân đá giao hữu đầu xuân luôn.",
+          "dialogue_en_sub": "Skip the boiling pot, just kick that thing onto the yard for a spring scrimmage.",
+          "prosody_tagged_vi": "Bánh này khỏi cần nồi, đem ra sân đá giao hữu đầu xuân luôn.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Rice flour dust floats across 3200K kitchen light as Muop Cam backs softly toward the glutinous flour bowl.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent 3-character clay freeze: Bo Coi lifts his arm and the entire football cake swings upward attached to his cuff while Me Vuong turns stone-pale.",
+      "raw_motion_detail": "Rice flour dust floats across 3200K kitchen light as Muop Cam backs softly toward the glutinous flour bowl.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Rice flour dust floats across 3200K kitchen light as Muop Cam backs softly toward the glutinous flour bowl.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_wood_creak.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep02_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Ong Noi examines both cakes with serene amusement behind his round spectacles.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Ong Noi steps calmly into the woodfire kitchen doorway holding a pair of glowing bamboo tongs beside the 50cm cast-iron pot.",
+      "raw_motion_detail": "Ong Noi examines both cakes with serene amusement behind his round spectacles.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Ong Noi examines both cakes with serene amusement behind his round spectacles.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nồi gang sôi rồi, xếp bánh vào luộc kẻo tối muộn các con.",
+          "dialogue_en_sub": "The cast-iron pot is ready, stack the cakes in before evening hits.",
+          "prosody_tagged_vi": "Nồi gang sôi rồi, xếp bánh vào luộc kẻo tối muộn các con.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Ong Noi taps the red string fondly with a subtle knowing smile hinting at a future family surprise.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Ong Noi gently lifts Ba Tron's crisp square gac banh chung tied with bright crimson bamboo strips (Season Chekhov Touch #1!).",
+      "raw_motion_detail": "Ong Noi taps the red string fondly with a subtle knowing smile hinting at a future family surprise.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ong Noi taps the red string fondly with a subtle knowing smile hinting at a future family surprise.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chiếc bánh gấc buộc lạt đỏ này của bà để riêng phần đặc biệt nhé.",
+          "dialogue_en_sub": "Keep your red-string gac cake set aside for a very special gift later.",
+          "prosody_tagged_vi": "Chiếc bánh gấc buộc lạt đỏ này của bà để riêng phần đặc biệt nhé.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GAC_BANH_CHUNG_RED_STRING"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Muop Cam tries grabbing the rolling bundle while boasting prematurely about his meat stash.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Bo Coi snips the bamboo tie off his sleeve with kitchen scissors — freeing the taut football cake right on the slanted mat edge!",
+      "raw_motion_detail": "Muop Cam tries grabbing the rolling bundle while boasting prematurely about his meat stash.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Muop Cam tries grabbing the rolling bundle while boasting prematurely about his meat stash.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cắt lạt xong rồi, chiếc bánh siêu thịt của tớ vẫn an toàn!",
+          "dialogue_en_sub": "Tie's cut loose, my mega-pork champion cake is still totally safe!",
+          "prosody_tagged_vi": "Cắt lạt xong rồi, chiếc bánh siêu thịt của tớ vẫn an toàn!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Zero BGM; red ember light glints on the green dong leaves rolling inches from the blazing firewood.",
+        "object_gaze_anchor": "rolling football cake heading dead-center into glowing charcoal embers under 50cm pot"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "TACTICAL 1.1s DEAD SILENCE: released tension launches the football banh chung rolling straight down the brick floor toward the glowing 2400K open hearth embers!",
+      "raw_motion_detail": "Zero BGM; red ember light glints on the green dong leaves rolling inches from the blazing firewood.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Zero BGM; red ember light glints on the green dong leaves rolling inches from the blazing firewood.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep02_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Camera jolts at 0.8s in a matte-white clay flour cloud as Cau Vang proudly holds up the rescued giant cake.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "IMPACT PAYOFF: Cau Vang dives heroically scooping the runaway football cake right off the hearth lip while Muop Cam skids face-first into the white rice flour tray!",
+      "raw_motion_detail": "Camera jolts at 0.8s in a matte-white clay flour cloud as Cau Vang proudly holds up the rescued giant cake.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Camera jolts at 0.8s in a matte-white clay flour cloud as Cau Vang proudly holds up the rescued giant cake.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bắt được rồi anh Mướp, suýt nữa thành bánh chưng nướng than!",
+          "dialogue_en_sub": "Caught it bro, one more inch and we'd have charcoal-grilled cake!",
+          "prosody_tagged_vi": "Bắt được rồi anh Mướp, suýt nữa thành bánh chưng nướng than!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FOOTBALL_BANH_CHUNG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clay_thump.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep02_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant dong-leaf steam rising from the 50cm cast-iron pot on brick tripod",
+        "body_micro_action": "Me Vuong's pink comb twitches sharply as Cuc Bot beams holding the damning teal plastic triangle.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_day",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "0.5s HARD-CUT CLIFFHANGER: white flour-dusted Muop Cam freezes wide-eyed as Cuc Bot holds up Me Vuong's broken 90-degree ruler shard pulled right off the cake!",
+      "raw_motion_detail": "Me Vuong's pink comb twitches sharply as Cuc Bot beams holding the damning teal plastic triangle.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "WOODFIRE_STEAM_WARM_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Me Vuong's pink comb twitches sharply as Cuc Bot beams holding the damning teal plastic triangle.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm woodfire glow flickering under the 50cm cast-iron banh chung cauldron",
+        "secondary_source": "5400K cool diffused daylight pouring through wooden slatted kitchen window",
+        "rim_light": "warm orange ember rim separating matte clay figures from soot-patinated brick wall",
+        "foreground_repoussoir": "blurred stack of green clay dong leaves occupying 11% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cuc_bot",
+          "handle_pascal": "@CucBot",
+          "dummy_hex": "#FFEE58",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mẹ ơi, thước vuông của mẹ trốn trong bụng bánh mèo cam này!",
+          "dialogue_en_sub": "Mommy look, your square ruler was hiding inside orange kitty's cake!",
+          "prosody_tagged_vi": "Mẹ ơi, thước vuông của mẹ trốn trong bụng bánh mèo cam này!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "question-mark black hair curl bounces gently while chubby clay finger points straight at the secret"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_SQUARE_RULER_90DEG"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_kitchen_bubble.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    }
+  ]
+}

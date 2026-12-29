@@ -1,0 +1,2924 @@
+{
+  "series_slug": "lop-hoc-phi-vu-ban-cuoi",
+  "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+  "episode_number": 4,
+  "title_vi": "Cần Câu Nam Châm Tủ Kính Phòng Bảo Vệ",
+  "title_en": "Magnet-Rod Heist at the Guard Office",
+  "logline_vi": "Giờ ra chơi, hội bàn cuối chế cần câu nam châm thò qua cửa sổ 85cm phòng bảo vệ cứu con quay gỗ, nhưng lại câu trúng nguyên chùm chìa khóa đồng của Bác Hùng ngay lúc Thầy Giám Thị bước tới!",
+  "Previously_on_recap": [],
+  "cliffhanger": {
+    "archetype": "interrupted_audio_bomb",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_04_CHIA_KHOA_DONG",
+    "hook_question_for_next_ep": "Liệu câu khai thật thà của Đậu Ngố có cứu hội bàn cuối khỏi bản kiểm điểm của Thầy Giám Thị?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep04_sh03",
+    "mid_episode_reminder_shot_id": "ep04_sh16",
+    "double_twist_payoff_shot_id": "ep04_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "CẦN CÂU NAM CHÂM!",
+      "focus_character_id": "char_bi_xoan",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "CÂU NHẦM CHÌA KHÓA!",
+      "focus_character_id": "char_thay_giam_thi",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "THẦY GIÁM THỊ ĐỨNG SAU!",
+      "focus_character_id": "char_bac_bao_ve",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep04_sh01",
+    "ep04_sh12",
+    "ep04_sh23",
+    "ep04_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep04_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "All three kids crouch below the 85cm sill like miniature clay commandos scouting a vault.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Recess outside the Guard Office: Bi Xoăn presses his giant round cheek flat against the 85cm barred green window gazing inside at the 135cm brass-locked glass cabinet.",
+      "raw_motion_detail": "All three kids crouch below the 85cm sill like miniature clay commandos scouting a vault.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "All three kids crouch below the 85cm sill like miniature clay commandos scouting a vault.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_confiscated_clay_cabinet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn's curly tuft pokes between the iron bars while Bơ Béo unzips his 18-pocket engineering satchel.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Through the green window bars, Bi Xoăn points longingly toward the 135cm cabinet locked with a shiny brass padlock.",
+      "raw_motion_detail": "Bi Xoăn's curly tuft pokes between the iron bars while Bơ Béo unzips his 18-pocket engineering satchel.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bi Xoăn's curly tuft pokes between the iron bars while Bơ Béo unzips his 18-pocket engineering satchel.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Con quay gỗ vô địch của tớ nằm ngay ngăn trên tủ kính kìa!",
+          "dialogue_en_sub": "My champion wooden spinning top sits right on the top glass shelf!",
+          "prosody_tagged_vi": "Con quay gỗ vô địch của tớ nằm ngay ngăn trên tủ kính kìa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_confiscated_clay_cabinet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Sunlight flickers off both the horseshoe magnet and the brass key ring just 60cm apart.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Chekhov Plant macro: Bơ Béo knots a red horseshoe magnet to white kite string on a bamboo ruler; inside on the 78cm guard desk, Bác Bảo Vệ's 8-key brass ring glints brightly.",
+      "raw_motion_detail": "Sunlight flickers off both the horseshoe magnet and the brass key ring just 60cm apart.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Sunlight flickers off both the horseshoe magnet and the brass key ring just 60cm apart.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Mèo Phấn cracks one half-closed eye silently as shadows move outside the 85cm window.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Inside the 135cm glass cabinet, Bi Xoăn's wooden spinning top and tiny clay models glint behind glass while Mèo Phấn naps curled atop the 78cm desk beside the thermos.",
+      "raw_motion_detail": "Mèo Phấn cracks one half-closed eye silently as shadows move outside the 85cm window.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Mèo Phấn cracks one half-closed eye silently as shadows move outside the 85cm window.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_confiscated_clay_cabinet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "cicada-warm courtyard breeze shaking flame-tree petals near the 65cm red school drum",
+        "body_micro_action": "Bác Bảo Vệ sets his brass keys absent-mindedly on the indoor desk before striding into the courtyard.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_day",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Bác Bảo Vệ steps past the 65cm red drum carrying a green watering can, handlebar mustache twitching warmly.",
+      "raw_motion_detail": "Bác Bảo Vệ sets his brass keys absent-mindedly on the indoor desk before striding into the courtyard.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "FLAME_TREE_RECESS_SUN_5200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bác Bảo Vệ sets his brass keys absent-mindedly on the indoor desk before striding into the courtyard.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5500K dappled golden schoolyard sunlight filtered through matte red-and-green clay flame-tree canopy",
+        "secondary_source": "3300K warm bounce off red terracotta yard bricks and pastel-blue canteen awning",
+        "rim_light": "crisp sunlit clay rim tracing the 65cm red school drum and students' pioneer scarves",
+        "foreground_repoussoir": "softly blurred flame-tree clay blossom cluster and concrete bench corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nắng gắt quá, bác ra tưới gốc phượng rồi quay vào ngay.",
+          "dialogue_en_sub": "Blazing sun today — I will water the flame tree and come right back.",
+          "prosody_tagged_vi": "Nắng gắt quá, bác ra tưới gốc phượng rồi quay vào ngay.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_schoolyard_recess.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn's chalky hands steer the ruler shaft like a miniature sniper scope.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bi Xoăn slides the bamboo fishing pole stealthily through the 85cm green shutter slat.",
+      "raw_motion_detail": "Bi Xoăn's chalky hands steer the ruler shaft like a miniature sniper scope.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bi Xoăn's chalky hands steer the ruler shaft like a miniature sniper scope.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bác Hùng đi rồi, Đậu đứng canh cổng còn Bơ thả dây nhé!",
+          "dialogue_en_sub": "Uncle Hung left — Dau watch the gate while Bo lowers the line!",
+          "prosody_tagged_vi": "Bác Hùng đi rồi, Đậu đứng canh cổng còn Bơ thả dây nhé!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bơ Béo grips the kite spool with chubby steadiness as the horseshoe magnet swings slowly indoors.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "High angle over the 85cm sill showing Bơ Béo spotting the hanging magnet like an artillery observer.",
+      "raw_motion_detail": "Bơ Béo grips the kite spool with chubby steadiness as the horseshoe magnet swings slowly indoors.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Bơ Béo grips the kite spool with chubby steadiness as the horseshoe magnet swings slowly indoors.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đầu đinh con quay bằng sắt, thả lệch sang phải hai phân nữa!",
+          "dialogue_en_sub": "The spinning top has an iron tip — drift two centimeters right!",
+          "prosody_tagged_vi": "Đầu đinh con quay bằng sắt, thả lệch sang phải hai phân nữa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Mèo Phấn shifts silently onto its haunches, pupils dilating wide before swatting the kite string sideways.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Silent sabotage! Inside on the 78cm guard desk, Mèo Phấn spots the dangling white kite string swaying past its nose — irresistible cat toy!",
+      "raw_motion_detail": "Mèo Phấn shifts silently onto its haunches, pupils dilating wide before swatting the kite string sideways.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Mèo Phấn shifts silently onto its haunches, pupils dilating wide before swatting the kite string sideways.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_cat_paw_swipe.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "cicada-warm courtyard breeze shaking flame-tree petals near the 65cm red school drum",
+        "body_micro_action": "Đậu Ngố grips his stainless flask tightly, blinking furiously to remember Bi Xoăn's secrecy rule.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_day",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Châu Kính walks past the 90cm canteen counter holding a ruler, peering suspiciously at Đậu Ngố.",
+      "raw_motion_detail": "Đậu Ngố grips his stainless flask tightly, blinking furiously to remember Bi Xoăn's secrecy rule.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "FLAME_TREE_RECESS_SUN_5200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Đậu Ngố grips his stainless flask tightly, blinking furiously to remember Bi Xoăn's secrecy rule.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5500K dappled golden schoolyard sunlight filtered through matte red-and-green clay flame-tree canopy",
+        "secondary_source": "3300K warm bounce off red terracotta yard bricks and pastel-blue canteen awning",
+        "rim_light": "crisp sunlit clay rim tracing the 65cm red school drum and students' pioneer scarves",
+        "foreground_repoussoir": "softly blurred flame-tree clay blossom cluster and concrete bench corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đậu đứng gác cạnh chậu hoa làm cái gì mà lấm lét thế?",
+          "dialogue_en_sub": "Dau, why are you standing guard by the flowerpot looking shifty?",
+          "prosody_tagged_vi": "Đậu đứng gác cạnh chậu hoa làm cái gì mà lấm lét thế?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_schoolyard_recess.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "cicada-warm courtyard breeze shaking flame-tree petals near the 65cm red school drum",
+        "body_micro_action": "Châu Kính's round spectacles glint with instant detective suspicion at that suspiciously specific denial.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_day",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Đậu Ngố flashes an overly stiff honest grin while pointing frantically away from the guard booth.",
+      "raw_motion_detail": "Châu Kính's round spectacles glint with instant detective suspicion at that suspiciously specific denial.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "FLAME_TREE_RECESS_SUN_5200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Châu Kính's round spectacles glint with instant detective suspicion at that suspiciously specific denial.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5500K dappled golden schoolyard sunlight filtered through matte red-and-green clay flame-tree canopy",
+        "secondary_source": "3300K warm bounce off red terracotta yard bricks and pastel-blue canteen awning",
+        "rim_light": "crisp sunlit clay rim tracing the 65cm red school drum and students' pioneer scarves",
+        "foreground_repoussoir": "softly blurred flame-tree clay blossom cluster and concrete bench corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tớ ngắm kiến leo cây phượng thôi, không có ai câu đồ đâu!",
+          "dialogue_en_sub": "Just watching ants climb the tree — nobody is fishing for stuff!",
+          "prosody_tagged_vi": "Tớ ngắm kiến leo cây phượng thôi, không có ai câu đồ đâu!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_chau_kinh",
+          "handle_pascal": "@ChauKinh",
+          "dummy_hex": "#42A5F5",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "two clay fingers nudge oversized round spectacles up nose bridge with crisp disapproving double blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_schoolyard_recess.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "distant recess chatter echoing down the 8.5m tiled hallway as green window shutters creak",
+        "body_micro_action": "Thầy Giám Thị checks his watch while Bác Bảo Vệ pats his empty uniform belt clip curiously.",
+        "object_gaze_anchor": "eye-line locked across Second-Floor School Corridor landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_SCHOOL_CORRIDOR",
+      "room_zone": "set_school_corridor_day",
+      "room_anchor_id": "SET_SCHOOL_CORRIDOR",
+      "raw_action_detail": "Along the sunlit courtyard walkway, Thầy Giám Thị joins Bác Bảo Vệ striding directly back toward the Guard Office window.",
+      "raw_motion_detail": "Thầy Giám Thị checks his watch while Bác Bảo Vệ pats his empty uniform belt clip curiously.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "CORRIDOR_SUNBEAM_STARE_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Thầy Giám Thị checks his watch while Bác Bảo Vệ pats his empty uniform belt clip curiously.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "red flame-tree leaves drifting lazily past the 92cm corridor railing in light afternoon breeze"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "5600K bright courtyard bounce light raking across the 92cm green iron corridor railing",
+        "secondary_source": "3400K warm cream-yellow limewash wall bounce illuminating the '4B' enamel classroom door plaque",
+        "rim_light": "dramatic backlit stair-landing silhouette rim behind approaching discipline footsteps",
+        "foreground_repoussoir": "blurred green-painted corridor pillar and edge of Class 4B wooden door frame"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_school_corridor_day.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_footsteps_hall.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "The bamboo ruler bends under heavy metallic weight as Bơ Béo cranks the string skyward.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Inside, Mèo Phấn's swat slammed the horseshoe magnet dead onto Bác Bảo Vệ's heavy brass key ring! Bi Xoăn cheers blindly outside.",
+      "raw_motion_detail": "The bamboo ruler bends under heavy metallic weight as Bơ Béo cranks the string skyward.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "The bamboo ruler bends under heavy metallic weight as Bơ Béo cranks the string skyward.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cạch một phát dính chắc rồi, kéo mạnh lên nào Bơ ơi!",
+          "dialogue_en_sub": "Clink — solid metallic bite! Reel it up fast, Bo!",
+          "prosody_tagged_vi": "Cạch một phát dính chắc rồi, kéo mạnh lên nào Bơ ơi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_brass_keys_jingle.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bơ Béo yanks the kite string hand-over-hand while Bi Xoăn grins smugly assuming it's a huge victory.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bơ Béo braces both short feet against the yellow wall below the 85cm sill, puffing red cheeks.",
+      "raw_motion_detail": "Bơ Béo yanks the kite string hand-over-hand while Bi Xoăn grins smugly assuming it's a huge victory.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bơ Béo yanks the kite string hand-over-hand while Bi Xoăn grins smugly assuming it's a huge victory.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Sao con quay gỗ hôm nay nặng chịch như cục tạ sắt thế?",
+          "dialogue_en_sub": "Why does a wooden spinning top weigh like a cast-iron dumbbell?",
+          "prosody_tagged_vi": "Sao con quay gỗ hôm nay nặng chịch như cục tạ sắt thế?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Chalky fingers flourish victoriously as shiny brass hardware emerges past the window bars.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bi Xoăn celebrates prematurely, lifting the bamboo pole high out of the green shutter gap.",
+      "raw_motion_detail": "Chalky fingers flourish victoriously as shiny brass hardware emerges past the window bars.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Chalky fingers flourish victoriously as shiny brass hardware emerges past the window bars.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chắc dính kèm thêm túi bi ve rồi, phi vụ đại thắng!",
+          "dialogue_en_sub": "Must have snagged a marble bag too — total heist victory!",
+          "prosody_tagged_vi": "Chắc dính kèm thêm túi bi ve rồi, phi vụ đại thắng!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "cicada-warm courtyard breeze shaking flame-tree petals near the 65cm red school drum",
+        "body_micro_action": "Thầy Giám Thị narrows his eyes, pivoting toward a faint metallic jingle near the 85cm barred window.",
+        "object_gaze_anchor": "eye-line locked across Flame-Tree Schoolyard & Canteen landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "room_zone": "set_canteen_courtyard_day",
+      "room_anchor_id": "SET_CANTEEN_COURTYARD",
+      "raw_action_detail": "Bác Bảo Vệ halts three meters from the Guard Office, patting both blue uniform pockets in bewilderment.",
+      "raw_motion_detail": "Thầy Giám Thị narrows his eyes, pivoting toward a faint metallic jingle near the 85cm barred window.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "FLAME_TREE_RECESS_SUN_5200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Thầy Giám Thị narrows his eyes, pivoting toward a faint metallic jingle near the 85cm barred window.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "5500K dappled golden schoolyard sunlight filtered through matte red-and-green clay flame-tree canopy",
+        "secondary_source": "3300K warm bounce off red terracotta yard bricks and pastel-blue canteen awning",
+        "rim_light": "crisp sunlit clay rim tracing the 65cm red school drum and students' pioneer scarves",
+        "foreground_repoussoir": "softly blurred flame-tree clay blossom cluster and concrete bench corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Quái lạ, chùm chìa khóa đồng tôi vừa cài thắt lưng đâu mất rồi?",
+          "dialogue_en_sub": "Strange, where did the brass keys clipped to my belt go?",
+          "prosody_tagged_vi": "Quái lạ, chùm chìa khóa đồng tôi vừa cài thắt lưng đâu mất rồi?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        },
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_schoolyard_recess.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "The brass keys rotate slowly in golden 5400K light, clinking softly like miniature wind chimes.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Mid-episode Chekhov reminder: extreme macro at the bamboo pole tip — zero spinning top, just all eight gleaming brass guard keys clinging stubbornly to the red horseshoe magnet!",
+      "raw_motion_detail": "The brass keys rotate slowly in golden 5400K light, clinking softly like miniature wind chimes.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "The brass keys rotate slowly in golden 5400K light, clinking softly like miniature wind chimes.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn gulps audibly as a tall ruler-straight shadow blankets both boys from behind.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bơ Béo's eyes climb vertically toward the dangling brass keys, mouth shrinking into a tiny clay dot.",
+      "raw_motion_detail": "Bi Xoăn gulps audibly as a tall ruler-straight shadow blankets both boys from behind.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bi Xoăn gulps audibly as a tall ruler-straight shadow blankets both boys from behind.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đừng nhìn lên trên Bi ơi... hình như ta câu nhầm kho báu!",
+          "dialogue_en_sub": "Do not look up, Bi... I think we hooked the wrong treasure!",
+          "prosody_tagged_vi": "Đừng nhìn lên trên Bi ơi... hình như ta câu nhầm kho báu!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn freezes rigidly, holding the bamboo pole straight vertical like an innocent flag bearer.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Thầy Giám Thị towers at 174cm directly behind Bi Xoăn, clipboard tucked neatly under one arm.",
+      "raw_motion_detail": "Bi Xoăn freezes rigidly, holding the bamboo pole straight vertical like an innocent flag bearer.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bi Xoăn freezes rigidly, holding the bamboo pole straight vertical like an innocent flag bearer.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hai em đứng dưới cửa phòng bảo vệ cầm sào trúc làm gì đấy?",
+          "dialogue_en_sub": "What are you two doing beneath the guard window with a bamboo pole?",
+          "prosody_tagged_vi": "Hai em đứng dưới cửa phòng bảo vệ cầm sào trúc làm gì đấy?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn tilts the bamboo rod gently trying to swing the jingling keys out of sight — making them drift closer instead!",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bi Xoăn flashes his most angelic smile while sweat droplets glisten across his giant clay forehead.",
+      "raw_motion_detail": "Bi Xoăn tilts the bamboo rod gently trying to swing the jingling keys out of sight — making them drift closer instead!",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bi Xoăn tilts the bamboo rod gently trying to swing the jingling keys out of sight — making them drift closer instead!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Dạ bọn em đang đo hướng gió sân trường cho bài khoa học ạ!",
+          "dialogue_en_sub": "Sir, we are measuring schoolyard wind direction for science class!",
+          "prosody_tagged_vi": "Dạ bọn em đang đo hướng gió sân trường cho bài khoa học ạ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bơ Béo squeezes his eyes shut while Mèo Phấn watches serenely from inside the 85cm sill.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "Bác Bảo Vệ strokes his thick handlebar mustache with twinkling grandpa amusement, peering upward.",
+      "raw_motion_detail": "Bơ Béo squeezes his eyes shut while Mèo Phấn watches serenely from inside the 85cm sill.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bơ Béo squeezes his eyes shut while Mèo Phấn watches serenely from inside the 85cm sill.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ồ, gió hôm nay thổi kêu leng keng giống tiếng đồng thế nhỉ?",
+          "dialogue_en_sub": "Well now, does today's breeze always jingle like solid brass?",
+          "prosody_tagged_vi": "Ồ, gió hôm nay thổi kêu leng keng giống tiếng đồng thế nhỉ?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Thầy Giám Thị calmly raises one open palm beneath the wobbling magnet without blinking once.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "High angle from the green awning: the swinging kite string arcs right in front of Thầy Giám Thị's stern rectangular nose.",
+      "raw_motion_detail": "Thầy Giám Thị calmly raises one open palm beneath the wobbling magnet without blinking once.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Thầy Giám Thị calmly raises one open palm beneath the wobbling magnet without blinking once.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_meo_phan",
+          "handle_pascal": "@MeoPhan",
+          "dummy_hex": "#FFA726",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly sealed silent cat mouth, heavy eyelids execute one slow condescending blink and flick chalky paw"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "One final golden glint catches the last millimeter of magnetic grip before gravity wins.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "1.1s tactical dead silence: extreme macro of the 8 brass guard keys slipping millimeter by millimeter off the red horseshoe magnet directly above Thầy Giám Thị's waiting palm.",
+      "raw_motion_detail": "One final golden glint catches the last millimeter of magnetic grip before gravity wins.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "One final golden glint catches the last millimeter of magnetic grip before gravity wins.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep04_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Thầy Giám Thị curls his fingers around the brass ring while Bác Bảo Vệ chuckles into his mustache.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "CLANK-JINGLE! Impact shake as the brass key ring drops squarely into Thầy Giám Thị's open palm; Bi Xoăn and Bơ Béo petrify into clay pillars!",
+      "raw_motion_detail": "Thầy Giám Thị curls his fingers around the brass ring while Bác Bảo Vệ chuckles into his mustache.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Thầy Giám Thị curls his fingers around the brass ring while Bác Bảo Vệ chuckles into his mustache.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khoa học lớp bốn bây giờ hút được cả khóa tủ bảo vệ cơ à!",
+          "dialogue_en_sub": "Fourth-grade science pulls guard-cabinet keys straight through windows now!",
+          "prosody_tagged_vi": "Khoa học lớp bốn bây giờ hút được cả khóa tủ bảo vệ cơ à!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bac_bao_ve",
+          "handle_pascal": "@BacBaoVe",
+          "dummy_hex": "#26C6DA",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "handlebar clay mustache twitches gently while calloused thumb checks brass belt key ring"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        },
+        {
+          "id": "char_bo_beo",
+          "handle_pascal": "@BoBeo",
+          "dummy_hex": "#FFCA28",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "plump clay shoulders settle calmly while fingers discreetly pat his 18-pocket snack satchel buckle"
+        },
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_brass_keyring_magnet"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_brass_keys_jingle.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep04_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+        "body_micro_action": "Bi Xoăn clutches his curly head mid-drop right on the sharp 0.5s cut.",
+        "object_gaze_anchor": "eye-line locked across School Guard Office & Confiscated Cabinet landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_GUARD_OFFICE",
+      "room_zone": "set_guard_office_day",
+      "room_anchor_id": "SET_GUARD_OFFICE",
+      "raw_action_detail": "0.5s hard-cut cliffhanger: Đậu Ngố runs up bowing earnestly, cheerfully confessing the entire original heist right as Bi Xoăn collapses!",
+      "raw_motion_detail": "Bi Xoăn clutches his curly head mid-drop right on the sharp 0.5s cut.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GUARD_CABINET_BRASS_3400K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bi Xoăn clutches his curly head mid-drop right on the sharp 0.5s cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_dau_ngo",
+          "handle_pascal": "@DauNgo",
+          "dummy_hex": "#66BB6A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Thưa thầy, bọn em chỉ câu hộ đồ chơi chứ đâu lấy khóa!",
+          "dialogue_en_sub": "Sir, we were only fishing out a toy, never the keys!",
+          "prosody_tagged_vi": "Thưa thầy, bọn em chỉ câu hộ đồ chơi chứ đâu lấy khóa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mushroom bob tilts earnestly 12 degrees while hands clasp scratched stainless flask strap politely"
+        },
+        {
+          "id": "char_thay_giam_thi",
+          "handle_pascal": "@ThayGiamThi",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "ruler-straight spine locks motionless while silver neck whistle glints under sharp narrowed brow"
+        },
+        {
+          "id": "char_bi_xoan",
+          "handle_pascal": "@BiXoan",
+          "dummy_hex": "#FF7043",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "chalk-dusted fingertips drum desk rim twice while springy hair tuft bounces and eyes dart 0.5s left-right"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_vn_guard_office_clock.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    }
+  ]
+}

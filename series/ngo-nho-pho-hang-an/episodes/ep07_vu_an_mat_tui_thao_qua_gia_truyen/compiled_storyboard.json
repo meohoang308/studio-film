@@ -1,0 +1,3081 @@
+{
+  "series_slug": "ngo-nho-pho-hang-an",
+  "episode_id": "ep07_vu_an_mat_tui_thao_qua_gia_truyen",
+  "episode_number": 7,
+  "title_vi": "Vụ Án Mất Túi Thảo Quả Gia Truyền",
+  "title_en": "Case of the Stolen Heirloom Cardamom Pouch",
+  "logline_vi": "Túi vải gấm đỏ 7 vị thảo quả biến mất khỏi rương gỗ ngay trước giờ giám khảo quận đến chấm; Mèo Mực bị vu oan vì dính đầy bột quế trên ria trước khi chỉ ra chiếc cúc áo xanh mòng két!",
+  "Previously_on_recap": [
+    {
+      "source_episode_id": "ep06_hoi_thi_am_thuc_to_36_hu_muoi_ot",
+      "shot_id": "sh24",
+      "clue_id": "CLUE_06_POMADE_GREASE_JAR",
+      "duration_sec": 1.6,
+      "caption_vi": "Tập trước: Giữa lúc cả ngõ bắt Gã Bóng Mỡ, rương gia vị nhà Bà Cốm bị đột nhập!"
+    }
+  ],
+  "cliffhanger": {
+    "archetype": "victory_to_trap",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_07_RED_CARDAMOM_POUCH",
+    "hook_question_for_next_ep": "Liên minh Ngõ 36 đã thành lập, làm sao đột nhập kho của Gã Bóng Mỡ lấy lại túi thảo quả trước sáng mai?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "sh03",
+    "mid_episode_reminder_shot_id": "sh14",
+    "double_twist_payoff_shot_id": "sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "MẤT TÚI THẢO QUẢ!",
+      "focus_character_id": "char_meo_muc",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "MÈO MỰC BỊ ĐỔ OAN!",
+      "focus_character_id": "char_ba_com",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "LIÊN MINH NGÕ 36!",
+      "focus_character_id": "char_tit_beo",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "sh01",
+    "sh12",
+    "sh23",
+    "sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Bà Cốm throws open the heirloom wooden spice chest and freezes with trembling clay hands over the empty cavity",
+        "object_gaze_anchor": "hollow wooden spice chest missing its signature crimson brocade pouch"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Sáu giờ sáng gấp rút trước giờ đoàn quận về chấm điểm, Bà Cốm mở phắt nắp rương gỗ trên kệ 115cm và chết lặng khi thấy bên trong trống trơn.",
+      "raw_motion_detail": "Bà Cốm throws open the heirloom wooden spice chest and freezes with trembling clay hands over the empty cavity",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Bà Cốm throws open the heirloom wooden spice chest and freezes with trembling clay hands over the empty cavity",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_brocade_pouch"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_chest_creak.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Bà Cốm grips the wooden chest rim glancing wildly across the twin 75cm pots",
+        "object_gaze_anchor": "eye-line locked across Ba Com Traditional Pho Kitchen Stall landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Bà Cốm ôm ngực đánh rơi muôi đồng lanh canh xuống bệ bếp, giọng hốt hoảng tột độ.",
+      "raw_motion_detail": "Bà Cốm grips the wooden chest rim glancing wildly across the twin 75cm pots",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bà Cốm grips the wooden chest rim glancing wildly across the twin 75cm pots",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mất tiêu túi vải gấm bảy vị thảo quả rồi, còn hai tiếng nữa thôi!",
+          "dialogue_en_sub": "My seven-spice cardamom pouch is gone—only two hours left!",
+          "prosody_tagged_vi": "Mất tiêu túi vải gấm bảy vị thảo quả rồi, còn hai tiếng nữa thôi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "close-up of warm brown cinnamon-anise powder scattered across the chest lip with tiny paw smudges trailing downward",
+        "object_gaze_anchor": "powdery brown cinnamon dust leading away from the open spice chest"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Cận cảnh mép rương gỗ phủ một lớp bột quế hồi nâu mịn cùng những dấu bàn chân nhỏ xíu chạy dọc xuống sàn bếp.",
+      "raw_motion_detail": "close-up of warm brown cinnamon-anise powder scattered across the chest lip with tiny paw smudges trailing downward",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "close-up of warm brown cinnamon-anise powder scattered across the chest lip with tiny paw smudges trailing downward",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_brocade_pouch"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Na Chanh tastes the simmering broth carefully and shakes her twin hair buns grimly",
+        "object_gaze_anchor": "eye-line locked across Ba Com Traditional Pho Kitchen Stall landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Na Chanh vội vã nếm một thìa nước dùng từ nồi 75cm rồi nhăn mặt lo lắng.",
+      "raw_motion_detail": "Na Chanh tastes the simmering broth carefully and shakes her twin hair buns grimly",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Na Chanh tastes the simmering broth carefully and shakes her twin hair buns grimly",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Thiếu túi thảo quả, nồi nước dùng nhạt như nước luộc rau cô ơi!",
+          "dialogue_en_sub": "Without the cardamom pouch, the broth tastes plain as boiled greens!",
+          "prosody_tagged_vi": "Thiếu túi thảo quả, nồi nước dùng nhạt như nước luộc rau cô ơi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_pho_bowl_classic"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Bà Loa Phường stretches her yellow steel measuring tape across the stall entrance like crime-scene tape",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Bà Loa Phường kéo băng dây thước vàng phong tỏa ngay cửa bếp phở, còn Tít Béo chạy sang hỏi thăm.",
+      "raw_motion_detail": "Bà Loa Phường stretches her yellow steel measuring tape across the stall entrance like crime-scene tape",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bà Loa Phường stretches her yellow steel measuring tape across the stall entrance like crime-scene tape",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Phong tỏa hiện trường ngay, không ai được bước qua vạch thước vàng!",
+          "dialogue_en_sub": "Lock down the crime scene—nobody crosses my yellow tape!",
+          "prosody_tagged_vi": "Phong tỏa hiện trường ngay, không ai được bước qua vạch thước vàng!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        },
+        {
+          "id": "char_ong_phap_su",
+          "handle_pascal": "@OngPhapSu",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "wire mustache quivers 0.5s before tapping his fountain pen calmly against the black scorebook"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_megaphone_bt",
+        "prop_scorebook_black"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Ông Pháp Sư checks his pocket watch solemnly while eyeing the cooling steam plumes",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Ông Pháp Sư nhìn đồng hồ quả quýt, gõ nhẹ lên bìa sổ đen nhắc thời gian đang đếm ngược.",
+      "raw_motion_detail": "Ông Pháp Sư checks his pocket watch solemnly while eyeing the cooling steam plumes",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ông Pháp Sư checks his pocket watch solemnly while eyeing the cooling steam plumes",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_phap_su",
+          "handle_pascal": "@OngPhapSu",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đúng tám giờ giám khảo quận tới, mất cốt gia truyền là hỏng.",
+          "dialogue_en_sub": "District judge arrives at eight sharp—no heirloom spice, no chance.",
+          "prosody_tagged_vi": "Đúng tám giờ giám khảo quận tới, mất cốt gia truyền là hỏng.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "wire mustache quivers 0.5s before tapping his fountain pen calmly against the black scorebook"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_scorebook_black"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Cún Bơ follows the brown cinnamon trail step by step on 3cm legs right toward a solitary red stool",
+        "object_gaze_anchor": "powdery brown footprints ending abruptly beneath a 28cm red stool"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Cún Bơ cúi sát mũi lần theo vệt bột quế nâu chạy thẳng từ chân bếp ra chiếc ghế nhựa đỏ 28cm giữa ngõ.",
+      "raw_motion_detail": "Cún Bơ follows the brown cinnamon trail step by step on 3cm legs right toward a solitary red stool",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Cún Bơ follows the brown cinnamon trail step by step on 3cm legs right toward a solitary red stool",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        },
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sniff_trail.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Cún Bơ gasps pointing his stubby paw at Mèo Mực's cinnamon-coated whiskers and dusty white apron",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Cún Bơ dừng phắt trước mặt Mèo Mực đang ngồi chễm chệ trên ghế đỏ với bộ ria và tạp dề phủ đầy bột quế nâu.",
+      "raw_motion_detail": "Cún Bơ gasps pointing his stubby paw at Mèo Mực's cinnamon-coated whiskers and dusty white apron",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cún Bơ gasps pointing his stubby paw at Mèo Mực's cinnamon-coated whiskers and dusty white apron",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ôi trời ơi, dấu bột quế dẫn thẳng tới ria của Mèo Mực!",
+          "dialogue_en_sub": "Oh my—the cinnamon trail ends right on Meo Muc's whiskers!",
+          "prosody_tagged_vi": "Ôi trời ơi, dấu bột quế dẫn thẳng tới ria của Mèo Mực!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Mèo Mực sneezes dramatically erupting a mini brown cinnamon cloud straight across Bà Loa Phường's visor",
+        "object_gaze_anchor": "billowing clay spice powder floating off Mèo Mực's guilty-looking paper chef hat"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Mèo Mực chưa kịp giải thích thì hắt xì một cái thật to, thổi tung đám bụi quế thơm lừng ra khắp mặt Bà Loa Phường!",
+      "raw_motion_detail": "Mèo Mực sneezes dramatically erupting a mini brown cinnamon cloud straight across Bà Loa Phường's visor",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Mèo Mực sneezes dramatically erupting a mini brown cinnamon cloud straight across Bà Loa Phường's visor",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_cat_sneeze.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Bà Loa Phường dusts cinnamon off her nose pointing accusingly at Mèo Mực with her megaphone",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Bà Loa Phường giơ loa đỏ chĩa thẳng vào chú mèo đen đang đứng ngơ ngác trên ghế 28cm.",
+      "raw_motion_detail": "Bà Loa Phường dusts cinnamon off her nose pointing accusingly at Mèo Mực with her megaphone",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bà Loa Phường dusts cinnamon off her nose pointing accusingly at Mèo Mực with her megaphone",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Rõ mười mươi rồi, chính Mèo Mực lén nghịch làm mất túi thuốc phở!",
+          "dialogue_en_sub": "Open and shut—Meo Muc clearly pilfered the spice pouch!",
+          "prosody_tagged_vi": "Rõ mười mươi rồi, chính Mèo Mực lén nghịch làm mất túi thuốc phở!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_megaphone_bt"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Mèo Mực crosses his dusty paws glaring indignantly back at the neighborhood warden",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Mèo Mực khoanh hai chân trước bực bội, đôi mắt đen nheo sắc lẹm đáp trả cực gắt.",
+      "raw_motion_detail": "Mèo Mực crosses his dusty paws glaring indignantly back at the neighborhood warden",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Mèo Mực crosses his dusty paws glaring indignantly back at the neighborhood warden",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tôi ăn thịt gầu chứ có gặm quế khô đâu mà bác vu oan!",
+          "dialogue_en_sub": "I eat brisket, not dry cinnamon bark—stop framing me!",
+          "prosody_tagged_vi": "Tôi ăn thịt gầu chứ có gặm quế khô đâu mà bác vu oan!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Mèo Mực leaps off the 28cm stool tugging Bà Cốm's checkered apron urgently back toward the spice chest",
+        "object_gaze_anchor": "Mèo Mực frantically pointing everyone toward a tiny hidden snag on the chest latch"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Cú máy câm chốt giữa tập: Mèo Mực nhảy phắt khỏi ghế nhựa đỏ, lao thẳng vào bếp kéo gấu tạp dề Bà Cốm chỉ lên góc rương gỗ trong khi đồng hồ tích tắc trôi!",
+      "raw_motion_detail": "Mèo Mực leaps off the 28cm stool tugging Bà Cốm's checkered apron urgently back toward the spice chest",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Mèo Mực leaps off the 28cm stool tugging Bà Cốm's checkered apron urgently back toward the spice chest",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clock_tick_urgent.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Bà Cốm shields Mèo Mực gently wiping cinnamon off his tilted paper chef hat with firm trust",
+        "object_gaze_anchor": "eye-line locked across Ba Com Traditional Pho Kitchen Stall landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Bà Cốm ôm Mèo Mực vào lòng gạt tay Bà Loa Phường, kiên quyết tin tưởng bếp phó trung thành của mình.",
+      "raw_motion_detail": "Bà Cốm shields Mèo Mực gently wiping cinnamon off his tilted paper chef hat with firm trust",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bà Cốm shields Mèo Mực gently wiping cinnamon off his tilted paper chef hat with firm trust",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mèo Mực trông bếp mười năm nay, nó dính bụi vì đuổi kẻ trộm!",
+          "dialogue_en_sub": "Meo Muc's guarded this stove ten years—he fought the thief!",
+          "prosody_tagged_vi": "Mèo Mực trông bếp mười năm nay, nó dính bụi vì đuổi kẻ trộm!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "macro of a torn matte-teal waistcoat button dangling by snapped thread on the wooden spice-chest brass latch",
+        "object_gaze_anchor": "unmistakable teal coat button matching Gã Bóng Mỡ's franchise uniform"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Cận cảnh chốt khóa đồng trên rương gỗ: Mèo Mực dùng móng trắng khều ra một chiếc cúc áo sơ mi xanh mòng két vừa bị cào đứt chỉ lủng lẳng!",
+      "raw_motion_detail": "macro of a torn matte-teal waistcoat button dangling by snapped thread on the wooden spice-chest brass latch",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "macro of a torn matte-teal waistcoat button dangling by snapped thread on the wooden spice-chest brass latch",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_brocade_pouch"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_button_clink.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Tít Béo holds the teal clay button beside his orange glasses connecting every clue immediately",
+        "object_gaze_anchor": "eye-line locked across Ba Com Traditional Pho Kitchen Stall landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Tít Béo cầm chiếc cúc áo xanh mòng két soi dưới bóng đèn 3200K rồi đập bàn phấn khích.",
+      "raw_motion_detail": "Tít Béo holds the teal clay button beside his orange glasses connecting every clue immediately",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Tít Béo holds the teal clay button beside his orange glasses connecting every clue immediately",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cúc áo ghi-lê Gã Bóng Mỡ, lúc nãy hắn giả thua để đánh lạc hướng!",
+          "dialogue_en_sub": "Ga Bong Mo's vest button—his stool crash was a distraction!",
+          "prosody_tagged_vi": "Cúc áo ghi-lê Gã Bóng Mỡ, lúc nãy hắn giả thua để đánh lạc hướng!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+        "body_micro_action": "Mèo Mực puffs his tuxedo chest smugly flicking remaining cinnamon dust off his whiskers",
+        "object_gaze_anchor": "eye-line locked across Ba Com Traditional Pho Kitchen Stall landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_PHO_STALL_KITCHEN",
+      "room_zone": "set_pho_stall_kitchen_day",
+      "room_anchor_id": "SET_PHO_STALL_KITCHEN",
+      "raw_action_detail": "Mèo Mực ưỡn ngực chỉnh lại chiếc mũ giấy nghiêng, liếc sang Bà Loa Phường ra vẻ đòi lời xin lỗi.",
+      "raw_motion_detail": "Mèo Mực puffs his tuxedo chest smugly flicking remaining cinnamon dust off his whiskers",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Mèo Mực puffs his tuxedo chest smugly flicking remaining cinnamon dust off his whiskers",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tôi giằng lại túi gấm bị văng bột quế đấy, oan thị Kính chưa?",
+          "dialogue_en_sub": "Got dusted wrestling the pouch back—apology accepted yet?",
+          "prosody_tagged_vi": "Tôi giằng lại túi gấm bị văng bột quế đấy, oan thị Kính chưa?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_pho_broth_simmer.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "sunlit brick bottleneck separating quiet Alley 36 from loud main-street franchise traffic",
+        "body_micro_action": "Cún Bơ sniffs the archway breeze tracking warm toasted cardamom straight toward the neon franchise opposite",
+        "object_gaze_anchor": "eye-line locked across Ba Loa Phuong 82cm Candy Cabinet & Alley 36 Archway landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GROCERY_CORNER",
+      "room_zone": "set_grocery_corner_day",
+      "room_anchor_id": "SET_GROCERY_CORNER",
+      "raw_action_detail": "Chạy vọt ra vòm gạch đầu ngõ, Cún Bơ ngửi căng gió mặt phố rồi nhảy cẫng chỉ thẳng sang quán phở sáng đèn bên kia đường.",
+      "raw_motion_detail": "Cún Bơ sniffs the archway breeze tracking warm toasted cardamom straight toward the neon franchise opposite",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GROCERY_ARCH_SUNLIT_4600K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cún Bơ sniffs the archway breeze tracking warm toasted cardamom straight toward the neon franchise opposite",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny Ward 36 red pennant fluttering gently from the brick arch iron hook"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4600K main-street daylight pouring through the weathered red-brick Alley 36 archway",
+        "secondary_source": "3600K warm shop bulb glowing inside the 82cm glass candy cabinet filled with clay jars",
+        "rim_light": "crisp sunlit archway rim outlining silhouettes stepping in from the main street",
+        "foreground_repoussoir": "blurred hanging plastic bags of dried clay snacks on upper-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mùi thảo quả rang thơm lừng bay thẳng sang cửa kho Bóng Mỡ!",
+          "dialogue_en_sub": "Roasted cardamom scent leads straight to Bong Mo's backroom!",
+          "prosody_tagged_vi": "Mùi thảo quả rang thơm lừng bay thẳng sang cửa kho Bóng Mỡ!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_grocery_arch_street.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "sunlit brick bottleneck separating quiet Alley 36 from loud main-street franchise traffic",
+        "body_micro_action": "Bà Loa Phường sheepishly bows to Mèo Mực before snapping her yellow tape with fierce neighborhood solidarity",
+        "object_gaze_anchor": "eye-line locked across Ba Loa Phuong 82cm Candy Cabinet & Alley 36 Archway landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_GROCERY_CORNER",
+      "room_zone": "set_grocery_corner_day",
+      "room_anchor_id": "SET_GROCERY_CORNER",
+      "raw_action_detail": "Bà Loa Phường ngượng chín mặt cúi đầu xin lỗi Mèo Mực rồi đập tay ủng hộ cả ngõ đi đòi công bằng.",
+      "raw_motion_detail": "Bà Loa Phường sheepishly bows to Mèo Mực before snapping her yellow tape with fierce neighborhood solidarity",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GROCERY_ARCH_SUNLIT_4600K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Bà Loa Phường sheepishly bows to Mèo Mực before snapping her yellow tape with fierce neighborhood solidarity",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny Ward 36 red pennant fluttering gently from the brick arch iron hook"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4600K main-street daylight pouring through the weathered red-brick Alley 36 archway",
+        "secondary_source": "3600K warm shop bulb glowing inside the 82cm glass candy cabinet filled with clay jars",
+        "rim_light": "crisp sunlit archway rim outlining silhouettes stepping in from the main street",
+        "foreground_repoussoir": "blurred hanging plastic bags of dried clay snacks on upper-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_loa_phuong",
+          "handle_pascal": "@BaLoaPhuong",
+          "dummy_hex": "#7E57C2",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Xin lỗi Mèo Mực nhé, vụ này cả Tổ 36 ủng hộ đòi lại túi gấm!",
+          "dialogue_en_sub": "Sorry Meo Muc—all of Ward 36 backs getting that pouch home!",
+          "prosody_tagged_vi": "Xin lỗi Mèo Mực nhé, vụ này cả Tổ 36 ủng hộ đòi lại túi gấm!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "yellow tape measure snaps shut with a sharp wrist flick before hoisting the red megaphone"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_megaphone_bt"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_grocery_arch_street.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Tít Béo crosses the yellow curb peacefully extending a steady clay handshake to his longtime rival",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Tít Béo bước hẳn sang bên phía ghế đỏ, chìa bàn tay ra trước mặt Bà Cốm với vẻ nghiêm túc chưa từng thấy.",
+      "raw_motion_detail": "Tít Béo crosses the yellow curb peacefully extending a steady clay handshake to his longtime rival",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Tít Béo crosses the yellow curb peacefully extending a steady clay handshake to his longtime rival",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hôm nay tạm đình chiến vạch vàng, cháu dẫn đội đi lấy lại túi!",
+          "dialogue_en_sub": "Truce on the yellow line today—I'll lead the rescue crew!",
+          "prosody_tagged_vi": "Hôm nay tạm đình chiến vạch vàng, cháu dẫn đội đi lấy lại túi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Na Chanh grins holding up white ice-delivery ponchos beside the yellow snack cart's rolling cooler",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Na Chanh giơ ngay chiếc áo mưa trắng và thùng đá rỗng sau xe trà chanh nảy ra kế cải trang.",
+      "raw_motion_detail": "Na Chanh grins holding up white ice-delivery ponchos beside the yellow snack cart's rolling cooler",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Na Chanh grins holding up white ice-delivery ponchos beside the yellow snack cart's rolling cooler",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tối nay quán hắn nhận đá viên, đội mình đóng giả giao hàng vào!",
+          "dialogue_en_sub": "He gets ice delivery tonight—we go in disguised as ice crew!",
+          "prosody_tagged_vi": "Tối nay quán hắn nhận đá viên, đội mình đóng giả giao hàng vào!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Cún Bơ fist-bumps Mèo Mực's white sock paw while his tiny bamboo propeller spins into battle mode",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Cún Bơ đội chặt mũ bảo hiểm vàng, chạm chân trước với Mèo Mực thành bộ đôi đặc nhiệm Ngõ 36.",
+      "raw_motion_detail": "Cún Bơ fist-bumps Mèo Mực's white sock paw while his tiny bamboo propeller spins into battle mode",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Cún Bơ fist-bumps Mèo Mực's white sock paw while his tiny bamboo propeller spins into battle mode",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đội đặc nhiệm Ngõ 36 sẵn sàng, quyết không để thoát hàng giả!",
+          "dialogue_en_sub": "Alley 36 task force ready—zero mercy for fake broth crooks!",
+          "prosody_tagged_vi": "Đội đặc nhiệm Ngõ 36 sẵn sàng, quyết không để thoát hàng giả!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "1.1s dead silence as all five Alley 36 heroes line up along the yellow curb staring fiercely toward main street",
+        "object_gaze_anchor": "unified silhouettes reflected in the distant neon glow of Gã Bóng Mỡ's franchise"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "Khoảng lặng chết 1.1 giây: Cả năm thành viên Ngõ 36 đứng thành hàng ngang bên vạch sơn vàng, ánh mắt đồng loạt hướng qua cổng vòm sang ánh đèn xanh quán đối thủ.",
+      "raw_motion_detail": "1.1s dead silence as all five Alley 36 heroes line up along the yellow curb staring fiercely toward main street",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "1.1s dead silence as all five Alley 36 heroes line up along the yellow curb staring fiercely toward main street",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.38,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+        "body_micro_action": "Bà Cốm stamps her heavy brass ladle firmly onto Tít Béo's 90cm yellow cart sealing the historic Alley 36 pact",
+        "object_gaze_anchor": "eye-line locked across Alley 36 Central 3.2m Faceoff Lane landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_ALLEY_FACEOFF",
+      "room_zone": "set_alley_faceoff_day",
+      "room_anchor_id": "SET_ALLEY_FACEOFF",
+      "raw_action_detail": "BỐP! Bà Cốm gõ mạnh muôi đồng xuống mặt xe gỗ vàng của Tít Béo đóng dấu liên minh lịch sử của Ngõ 36!",
+      "raw_motion_detail": "Bà Cốm stamps her heavy brass ladle firmly onto Tít Béo's 90cm yellow cart sealing the historic Alley 36 pact",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "HANOI_ALLEY_MORNING_4200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bà Cốm stamps her heavy brass ladle firmly onto Tít Béo's 90cm yellow cart sealing the historic Alley 36 pact",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_com",
+          "handle_pascal": "@BaCom",
+          "dummy_hex": "#D84315",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tối nay cả ngõ xuất quân, lấy lại danh dự phở gia truyền!",
+          "dialogue_en_sub": "Tonight our alley rides out to reclaim heirloom pho honor!",
+          "prosody_tagged_vi": "Tối nay cả ngõ xuất quân, lấy lại danh dự phở gia truyền!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "eyes dart 0.5s across the yellow paint line before gripping her brass ladle with a crisp chin tilt"
+        },
+        {
+          "id": "char_tit_beo",
+          "handle_pascal": "@TitBeo",
+          "dummy_hex": "#29B6F6",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "orange glasses slide 2mm down nose before a bouncy shoulder bob and smug clay eyebrow raise"
+        },
+        {
+          "id": "char_na_chanh",
+          "handle_pascal": "@NaChanh",
+          "dummy_hex": "#EC407A",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "deadpan double blink while casually tilting her smartphone camera lens toward the chaos"
+        },
+        {
+          "id": "char_meo_muc",
+          "handle_pascal": "@MeoMuc",
+          "dummy_hex": "#37474F",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "long clay whiskers twitch twice like radar antennas before one white-socked paw taps the stool"
+        },
+        {
+          "id": "char_cun_bo",
+          "handle_pascal": "@CunBo",
+          "dummy_hex": "#FFB300",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "mini bamboo helmet propeller spins two quick clicks while tiny 3cm legs bounce eagerly in place"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_hanoi_alley_morning.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_brass_clang_heroic.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "shadowy archway threshold pulsing with distant franchise neon and hushed footsteps",
+        "body_micro_action": "across the main street window silhouette, Gã Bóng Mỡ laughs triumphantly dangling the stolen red cardamom pouch over his steel safe",
+        "object_gaze_anchor": "stolen crimson brocade pouch swaying ominously atop Gã Bóng Mỡ's locked safe"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_GROCERY_CORNER",
+      "room_zone": "set_grocery_corner_night",
+      "room_anchor_id": "SET_GROCERY_CORNER",
+      "raw_action_detail": "Cắt cứng 0.5 giây: Phía bên kia khung cửa sổ sáng đèn đầu phố, bóng Gã Bóng Mỡ cười ngặt nghẽo treo lủng lẳng chiếc túi vải gấm đỏ ngay trên nóc két sắt!",
+      "raw_motion_detail": "across the main street window silhouette, Gã Bóng Mỡ laughs triumphantly dangling the stolen red cardamom pouch over his steel safe",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "GROCERY_ARCH_TEAL_NIGHT_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "across the main street window silhouette, Gã Bóng Mỡ laughs triumphantly dangling the stolen red cardamom pouch over his steel safe",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "tiny Ward 36 red pennant fluttering gently from the brick arch iron hook"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "3200K warm grocery porch bulb casting shadows over the 82cm glass cabinet",
+        "secondary_source": "5600K distant teal streetlamp glow from Gã Bóng Mỡ's franchise across the avenue",
+        "rim_light": "cool teal main-street backlight silhouetting schemers at the brick threshold",
+        "foreground_repoussoir": "blurred metal chain link hanging at upper-right archway edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_bong_mo",
+          "handle_pascal": "@GaBongMo",
+          "dummy_hex": "#26A69A",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sly narrow side-eye while smoothing one matte ridge of his pomade hair crest"
+        }
+      ],
+      "active_prop_ids": [
+        "prop_red_brocade_pouch"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_main_street_distant_night.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_playful_clay",
+          "file": "bed_morning_quirky.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    }
+  ]
+}

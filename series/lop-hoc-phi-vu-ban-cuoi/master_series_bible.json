@@ -1,0 +1,1061 @@
+{
+  "series_config": {
+    "series_slug": "lop-hoc-phi-vu-ban-cuoi",
+    "title_vi": "Lớp Học Đất Sét: Phi Vụ Bàn Cuối",
+    "title_en": "Clay Class 4B: Back-Row Heists",
+    "genre": "3D Matte-Clay Vietnamese Primary-School Heist-Comedy",
+    "visual_style": "Handcrafted Aardman/Laika Matte-Clay Stop-Motion Miniature",
+    "season_number": 1,
+    "planned_episodes": 10,
+    "target_episode_duration_sec": [
+      140,
+      175
+    ],
+    "providers_override": {}
+  },
+  "franchise_engine": {
+    "core_friction_vi": "Bộ ba bàn cuối lớp 4B (Bi Xoăn – Bơ Béo – Đậu Ngố) biến mọi sự cố học đường nhỏ xíu (mất sổ đầu bài, quầy xoài muối tôm gầm bàn, bài 3 điểm, ghế gãy chốt, trống ra chơi sớm) thành điệp vụ Mission Impossible cỡ tiểu học, đối đầu trực diện với lớp trưởng Châu Kính, radar soi gầm bàn của Cô Thảo, và kỷ luật sắt của Thầy Giám Thị.",
+    "arena_summary_vi": "4 bối cảnh tiểu học Hà Nội tường vàng chớp xanh khóa cứng tỉ lệ: Phòng học Lớp 4B (bục giảng 20cm, bàn hai ngăn 62cm, ghế 36cm khóa trần Mèo Phấn 27cm, bệ cửa sổ 85cm), Hành lang tầng 2, Sân trường gốc phượng & Căng-tin (trống trường đỏ 65cm), và Phòng bảo vệ (tủ kính tang vật khóa đồng 135cm).",
+    "season_mystery_vi": "Ai đã lén dùng quỹ Lợn Đất Kế Hoạch Nhỏ và cất giấu tang vật bàn cuối trong tủ kính khóa đồng 135cm của phòng bảo vệ? Mọi manh mối hội tụ vào buổi Họp Phụ Huynh sinh tử Tập 10.",
+    "channel_hook_vi": "Nhịp hài học đường Hà Nội trong trẻo, giàu cảm xúc thầy trò – bạn bè, chuẩn cấu trúc 24 cú máy tách Part 1/2 tại Shot 12 và cắt cứng 0.5s cuối tập cho hệ sinh thái @XomDatSet."
+  },
+  "characters": [
+    {
+      "id": "char_bi_xoan",
+      "canonical_code": "BI_XOAN",
+      "handle_pascal": "@BiXoan",
+      "flow_voice_ingredient": "VOICE_BI_XOAN",
+      "name_vi": "Bi Xoăn (Quân Sư Bàn Cuối)",
+      "height_cm": 118,
+      "default_dummy_hex": "#FF7043",
+      "gender": "male",
+      "gemini_voice_name": "Puck",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 235.0,
+      "immutable_vocal_anchor": "clever mischievous 10-year-old Hanoi schoolboy voice, lively bright medium pitch, crisp confident articulation",
+      "short_silhouette_vi": "Đầu tròn gấp đôi thân, chỏm tóc xoăn lò xo, khăn quàng đỏ buộc lệch",
+      "comic_flaw_vi": "Vẽ sơ đồ tác chiến bằng phấn cực kỳ bài bản nhưng luôn quên tính đúng bước cuối cùng",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a Vietnamese 4th-grade boy with giant round head twice torso width, springy curly black clay hair tuft on crown, crooked crimson pioneer scarf over crumpled white cotton school shirt and navy shorts, chalk-dusted fingertips, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/BI_XOAN.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "evil_grin",
+        "frozen_stone",
+        "warm_happy"
+      ]
+    },
+    {
+      "id": "char_bo_beo",
+      "canonical_code": "BO_BEO",
+      "handle_pascal": "@BoBeo",
+      "flow_voice_ingredient": "VOICE_BO_BEO",
+      "name_vi": "Bơ Béo (Hậu Cần Quà Vặt Ngăn Bàn)",
+      "height_cm": 120,
+      "default_dummy_hex": "#FFCA28",
+      "gender": "male",
+      "gemini_voice_name": "Fenrir",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 195.0,
+      "immutable_vocal_anchor": "cheerful chubby 10-year-old Hanoi schoolboy voice, warm rounded medium pitch, calm steady articulation",
+      "short_silhouette_vi": "Dáng cơm nắm tròn lẳn, cặp vuông 18 ngăn nhồi xoài xanh – bánh tráng – ô mai",
+      "comic_flaw_vi": "Điềm tĩnh giữa kiểm tra đột xuất nhưng sụp đổ ngay khi quà vặt bị tịch thu",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a plump rice-ball-shaped Vietnamese 4th-grade boy wearing a bursting 18-pocket square ochre satchel stuffed with green mango tubs, rice paper, and dried plums, white school shirt stretched snugly over round belly, red pioneer scarf, rosy matte clay cheeks, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/BO_BEO.png",
+      "expression_atlas": [
+        "warm_happy",
+        "panic_sweat",
+        "shock_meme",
+        "frozen_stone",
+        "smug_side_eye"
+      ]
+    },
+    {
+      "id": "char_chau_kinh",
+      "canonical_code": "CHAU_KINH",
+      "handle_pascal": "@ChauKinh",
+      "flow_voice_ingredient": "VOICE_CHAU_KINH",
+      "name_vi": "Châu Kính (Lớp Trưởng Bàn Đầu)",
+      "height_cm": 116,
+      "default_dummy_hex": "#42A5F5",
+      "gender": "female",
+      "gemini_voice_name": "Zephyr",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 250.0,
+      "immutable_vocal_anchor": "crisp diligent 10-year-old Hanoi schoolgirl voice, clear bright female pitch, brisk articulate monitor cadence",
+      "short_silhouette_vi": "Hai bím tóc vuông, kính tròn gọng đen siêu to, ôm Sổ Đầu Bài xanh như bí mật quốc gia",
+      "comic_flaw_vi": "Soi từng chấm trừ điểm nghiêm khắc nhưng lại yếu lòng bí mật trước sticker mèo đất sét",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a tidy Vietnamese 4th-grade class monitor girl with symmetrical twin boxy black clay braids, oversized round matte-black spectacles, pressed white blouse, neatly knotted red pioneer scarf, hugging the Blue Class Logbook to her chest, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/CHAU_KINH.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "frozen_stone",
+        "warm_happy",
+        "panic_sweat"
+      ]
+    },
+    {
+      "id": "char_dau_ngo",
+      "canonical_code": "DAU_NGO",
+      "handle_pascal": "@DauNgo",
+      "flow_voice_ingredient": "VOICE_DAU_NGO",
+      "name_vi": "Đậu Ngố (Học Sinh Quê Chuyển Trường)",
+      "height_cm": 115,
+      "default_dummy_hex": "#66BB6A",
+      "gender": "male",
+      "gemini_voice_name": "Leda",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 220.0,
+      "immutable_vocal_anchor": "earnest polite 10-year-old Northern rural Vietnamese schoolboy voice, gentle clear medium pitch, unhurried sincere articulation",
+      "short_silhouette_vi": "Tóc đầu nấm tròn đều, đeo chéo bình nước inox cũ, đôi mắt ngây thơ",
+      "comic_flaw_vi": "Thật thà tuyệt đối, vô tình khai sạch mọi phi vụ che giấu ngay trước mặt thầy cô",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a petite earnest Vietnamese rural transfer boy with symmetrical mushroom-bob matte-black clay hair, wide innocent black bead eyes, slightly oversized faded white school shirt, red pioneer scarf, wearing a scratched crossbody stainless water flask on a woven cloth strap, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/DAU_NGO.png",
+      "expression_atlas": [
+        "warm_happy",
+        "shock_meme",
+        "frozen_stone",
+        "panic_sweat"
+      ]
+    },
+    {
+      "id": "char_co_thao",
+      "canonical_code": "CO_THAO",
+      "handle_pascal": "@CoThao",
+      "flow_voice_ingredient": "VOICE_CO_THAO",
+      "name_vi": "Cô Thảo (Chủ Nhiệm Lớp 4B)",
+      "height_cm": 162,
+      "default_dummy_hex": "#F06292",
+      "gender": "female",
+      "gemini_voice_name": "Kore",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 210.0,
+      "immutable_vocal_anchor": "warm velvety 28-year-old Hanoi female schoolteacher voice, gentle composed pitch, measured affectionate articulation",
+      "short_silhouette_vi": "Áo dài hồng phấn thanh lịch, búi tóc gọn cài bút bi đỏ, dáng đứng chuẩn mực",
+      "comic_flaw_vi": "Giọng Hà Nội êm như tơ nhưng sở hữu radar soi ngăn bàn và tài ném phấn bách phát bách trúng",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a graceful Vietnamese female primary-school homeroom teacher in a matte pastel-pink traditional ao dai with white trousers, neat black hair bun pinned with a red plastic ballpoint pen, serene warm face with knowing raised eyebrow, holding white chalk stick, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/CO_THAO.png",
+      "expression_atlas": [
+        "warm_happy",
+        "smug_side_eye",
+        "shock_meme",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_bac_bao_ve",
+      "canonical_code": "BAC_BAO_VE",
+      "handle_pascal": "@BacBaoVe",
+      "flow_voice_ingredient": "VOICE_BAC_BAO_VE",
+      "name_vi": "Bác Hùng Bảo Vệ (Thủ Kho Trống Trường)",
+      "height_cm": 168,
+      "default_dummy_hex": "#26C6DA",
+      "gender": "male",
+      "gemini_voice_name": "Charon",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 128.0,
+      "immutable_vocal_anchor": "warm sturdy 62-year-old Northern Vietnamese grandpa guard voice, deep steady baritone pitch, unhurried resonant articulation",
+      "short_silhouette_vi": "Ria mép chữ bát, đồng phục bảo vệ xanh da trời, chùm chìa khóa đồng leng keng bên hông",
+      "comic_flaw_vi": "Ngoài mặt nghiêm lạnh nhưng bên trong mềm lòng kiểu ông ngoại thương cháu",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a sturdy older Vietnamese school guard with thick grey-black handlebar mustache, matte sky-blue uniform shirt, dark navy trousers, peaked guard cap, jingling brass key ring clipped to belt, warm crinkly eyes beneath stern brows, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/BAC_BAO_VE.png",
+      "expression_atlas": [
+        "frozen_stone",
+        "warm_happy",
+        "shock_meme",
+        "smug_side_eye"
+      ]
+    },
+    {
+      "id": "char_thay_giam_thi",
+      "canonical_code": "THAY_GIAM_THI",
+      "handle_pascal": "@ThayGiamThi",
+      "flow_voice_ingredient": "VOICE_THAY_GIAM_THI",
+      "name_vi": "Thầy Nghiêm Giám Thị (Trùm Sao Đỏ)",
+      "height_cm": 174,
+      "default_dummy_hex": "#7E57C2",
+      "gender": "male",
+      "gemini_voice_name": "Orus",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 145.0,
+      "immutable_vocal_anchor": "strict crisp 38-year-old Hanoi male discipline teacher voice, firm authoritative baritone pitch, clipped formal articulation",
+      "short_silhouette_vi": "Dáng thẳng tắp như cây thước kẻ, còi bạc đeo cổ, kẹp sổ trừ điểm Sao Đỏ",
+      "comic_flaw_vi": "Trùm cuối giờ kiểm tra đầu buổi nhưng cực dễ bị đánh lừa bởi vẻ ngoài ngồi nghiêm trang",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a tall ruler-straight Vietnamese school discipline teacher with rectangular jaw, crisp tucked pale-grey shirt and dark slate trousers, matte-silver neck whistle on black lanyard, holding Red-Star deduction clipboard, sharp level eyebrows, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/THAY_GIAM_THI.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "frozen_stone",
+        "shock_meme",
+        "panic_sweat",
+        "evil_grin"
+      ]
+    },
+    {
+      "id": "char_meo_phan",
+      "canonical_code": "MEO_PHAN",
+      "handle_pascal": "@MeoPhan",
+      "flow_voice_ingredient": "VOICE_MEO_PHAN",
+      "name_vi": "Mèo Phấn (Cán Bộ Bắt Chuột Khối 4)",
+      "height_cm": 27,
+      "default_dummy_hex": "#FFA726",
+      "gender": "male",
+      "gemini_voice_name": "Achernar",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 260.0,
+      "immutable_vocal_anchor": "strictly non-speaking silent calico mascot cat, zero spoken words, expressive slow blinks and soft clay paw foley only",
+      "short_silhouette_vi": "Mèo tam thể mũm mĩm đeo thẻ nhựa 'Cán Bộ Bắt Chuột Khối 4', hay ngủ trên bệ cửa sổ 85cm",
+      "comic_flaw_vi": "TUYỆT ĐỐI KHÔNG NÓI — chuyên đánh cắp tang vật bàn cuối bằng cái chớp mắt chậm và cú vẩy chân",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a chubby calico classroom mascot cat with matte white, terracotta-orange, and charcoal patches, tiny plastic collar tag stamped 'Khoi 4 Mouse Officer', chalk-dusted round paws, large matte-black bead eyes with sleepy half-closed eyelids, strictly sealed silent cat mouth, subtle visible fingerprints and uneven matte clay facets (strictly ZERO smooth Pixar 3D CGI polish, ZERO glossy vinyl sheen)",
+      "sheet_png": "assets/characters/sheets/MEO_PHAN.png",
+      "expression_atlas": [
+        "frozen_stone",
+        "smug_side_eye",
+        "shock_meme",
+        "warm_happy"
+      ]
+    }
+  ],
+  "sets": {
+    "SET_CLASSROOM_4B": {
+      "label_vi": "Phòng Học Lớp 4B (Bục 20cm, Bàn 62cm, Ghế 36cm, Cửa Sổ 85cm)",
+      "label_en": "Class 4B Primary Classroom",
+      "scale_landmarks_vi": "Bục giảng gỗ 20cm, bàn hai ngăn 62cm, ghế gỗ 36cm (khóa trần Mèo Phấn 27cm), bệ cửa sổ chớp xanh 85cm, bàn giáo viên 76cm",
+      "lighting_note_vi": "Nắng sớm 5400K xiên qua cửa chớp xanh lá + đèn trần lớp học 3200K ấm, bụi phấn bay lơ lửng",
+      "lighting_day": {
+        "primary_source": "5400K warm morning Hanoi sunlight streaming diagonally through 85cm green-shuttered classroom windows",
+        "secondary_source": "3200K warm tungsten classroom ceiling globe lamp casting soft honey glow over wooden desks",
+        "rim_light": "chalky warm window rim separating matte plasticine silhouettes from cream limewash walls",
+        "foreground_repoussoir": "blurred corner of a 62cm wooden student desk edge and chalk tray occupying 10% lower frame"
+      },
+      "lighting_night": {
+        "primary_source": "3000K warm overhead classroom pendant casting focused pool across desks",
+        "secondary_source": "5800K cool indigo moonlight filtering through green-shuttered 85cm window slats",
+        "rim_light": "crisp pale blue moonlight edge along clay shoulders and curly hair tuft",
+        "foreground_repoussoir": "out-of-focus wooden 36cm chair backrest on foreground corner"
+      },
+      "color_script_day": "SUNLIT_CHALK_CLASSROOM_3800K",
+      "color_script_night": "INDIGO_CLASSROOM_AFTERHOURS_3100K",
+      "env_pressure_day": "fine white chalk dust drifting through diagonal 5400K louver sunbeams across warm wooden 62cm desks",
+      "env_pressure_night": "cool evening breeze rattling green wooden window latches over quiet shadowed 62cm desks",
+      "living_bg": "tiny chalk motes floating through green-shuttered window beams while paper wall calendar corners flutter softly",
+      "ambience_day": "amb_vn_primary_classroom_morning.wav",
+      "ambience_night": "amb_vn_school_quiet_evening.wav"
+    },
+    "SET_SCHOOL_CORRIDOR": {
+      "label_vi": "Hành Lang Tầng 2 Lớp 4B (Cửa 210cm, Lan Can 92cm, Bảng Sao Đỏ)",
+      "label_en": "Second-Floor School Corridor",
+      "scale_landmarks_vi": "Hành lang gạch hoa dài 8.5m, cửa gỗ 210cm biển '4B', cửa sổ chớp xanh 85cm, lan can sắt 92cm, bảng Sao Đỏ 130cm",
+      "lighting_note_vi": "Nắng hành lang 5600K chiếu ngược từ cầu thang tạo bóng đổ dài + ánh phản tường vôi vàng 3400K",
+      "lighting_day": {
+        "primary_source": "5600K bright courtyard bounce light raking across the 92cm green iron corridor railing",
+        "secondary_source": "3400K warm cream-yellow limewash wall bounce illuminating the '4B' enamel classroom door plaque",
+        "rim_light": "dramatic backlit stair-landing silhouette rim behind approaching discipline footsteps",
+        "foreground_repoussoir": "blurred green-painted corridor pillar and edge of Class 4B wooden door frame"
+      },
+      "lighting_night": {
+        "primary_source": "2900K warm amber corridor bare bulb casting elongated clay shadows down the 8.5m tiles",
+        "secondary_source": "5800K deep indigo night sky glow pouring across the 92cm iron railing",
+        "rim_light": "sharp cool silver flashlight edge cutting across white raincoat folds",
+        "foreground_repoussoir": "soft-focus green wooden shutter slat protruding on right foreground"
+      },
+      "color_script_day": "CORRIDOR_SUNBEAM_STARE_4200K",
+      "color_script_night": "NIGHT_CORRIDOR_GHOST_PATROL_5800K",
+      "env_pressure_day": "distant recess chatter echoing down the 8.5m tiled hallway as green window shutters creak",
+      "env_pressure_night": "cool drizzle mist drifting over the 92cm railing while a solitary corridor bulb hums softly",
+      "living_bg": "red flame-tree leaves drifting lazily past the 92cm corridor railing in light afternoon breeze",
+      "ambience_day": "amb_vn_school_corridor_day.wav",
+      "ambience_night": "amb_vn_school_night_drizzle.wav"
+    },
+    "SET_CANTEEN_COURTYARD": {
+      "label_vi": "Sân Trường Gốc Phượng & Căng-Tin (Trống Đỏ 65cm, Quầy 90cm)",
+      "label_en": "Flame-Tree Schoolyard & Canteen",
+      "scale_landmarks_vi": "Trống trường gỗ sơn đỏ 65cm, ghế đá 42cm, sọt tre đựng bóng 58cm, quầy căng-tin mái tôn xanh 90cm",
+      "lighting_note_vi": "Nắng sân phượng 5500K loang qua tán lá đỏ; đêm hội trại (Tập 09) đèn dây tóc 2900K ấm tương phản nền trời chàm 5800K",
+      "lighting_day": {
+        "primary_source": "5500K dappled golden schoolyard sunlight filtered through matte red-and-green clay flame-tree canopy",
+        "secondary_source": "3300K warm bounce off red terracotta yard bricks and pastel-blue canteen awning",
+        "rim_light": "crisp sunlit clay rim tracing the 65cm red school drum and students' pioneer scarves",
+        "foreground_repoussoir": "softly blurred flame-tree clay blossom cluster and concrete bench corner"
+      },
+      "lighting_night": {
+        "primary_source": "2900K warm festive campout filament string lanterns strung beneath the flame-tree branches",
+        "secondary_source": "5800K misty navy-indigo evening sky enveloping the 65cm red drum and canteen awning",
+        "rim_light": "narrow bright flashlight beam slicing diagonally through evening drizzle onto clay faces",
+        "foreground_repoussoir": "blurred woven rim of the 58cm bamboo ball basket on foreground edge"
+      },
+      "color_script_day": "FLAME_TREE_RECESS_SUN_5200K",
+      "color_script_night": "CAMPOUT_LANTERN_MYSTERY_2900K",
+      "env_pressure_day": "cicada-warm courtyard breeze shaking flame-tree petals near the 65cm red school drum",
+      "env_pressure_night": "evening campout lantern sway and light drizzle pattering on the pastel-blue tin canteen roof",
+      "living_bg": "tiny clay red flame-tree petals spiraling slowly onto terracotta courtyard tiles",
+      "ambience_day": "amb_vn_schoolyard_recess.wav",
+      "ambience_night": "amb_vn_campout_crickets_drizzle.wav"
+    },
+    "SET_GUARD_OFFICE": {
+      "label_vi": "Phòng Bảo Vệ Cạnh Cổng (Tủ Kính Khóa Đồng 135cm, Cửa Sổ 85cm)",
+      "label_en": "School Guard Office & Confiscated Cabinet",
+      "scale_landmarks_vi": "Tủ kính tang vật khóa đồng 135cm, bàn trực bảo vệ 78cm, cửa sổ song sắt chớp xanh 85cm, ghế đẩu gỗ 36cm",
+      "lighting_note_vi": "Đèn bàn bảo vệ 3200K phản chiếu khóa đồng tủ kính 135cm kết hợp nắng xiên 5400K qua song sắt cửa sổ 85cm",
+      "lighting_day": {
+        "primary_source": "3200K warm desk lamp glow glinting off brass cabinet padlock and jingling key board",
+        "secondary_source": "5400K cool daylight bars slicing through the 85cm iron-barred green window",
+        "rim_light": "soft warm glass-cabinet reflection rim separating matte clay faces and brass hardware",
+        "foreground_repoussoir": "out-of-focus green iron window bar and hanging bamboo magnet rod line"
+      },
+      "lighting_night": {
+        "primary_source": "2800K warm amber guard desk lamp illuminating brass keys and glass shelves",
+        "secondary_source": "5800K deep blue school-gate security light outside the 85cm barred window",
+        "rim_light": "crisp warm tungsten rim across Bác Bảo Vệ's handlebar mustache and glass cabinet lock",
+        "foreground_repoussoir": "blurred corner of red Rang Dong thermos flask on foreground left"
+      },
+      "color_script_day": "GUARD_CABINET_BRASS_3400K",
+      "color_script_night": "GUARD_OFFICE_LATE_WATCH_2900K",
+      "env_pressure_day": "dust motes spinning in narrow 5400K sunbeams crossing the 135cm brass-locked glass cabinet",
+      "env_pressure_night": "quiet ticking of Bác Bảo Vệ's silver pocket watch echoing inside the cozy lamp-lit booth",
+      "living_bg": "brass key ring swaying gently on its wall hook as courtyard breeze slips past the 85cm window",
+      "ambience_day": "amb_vn_guard_office_clock.wav",
+      "ambience_night": "amb_vn_guard_office_night_clock.wav"
+    }
+  },
+  "hero_props": [
+    {
+      "prop_id": "prop_blue_logbook",
+      "name_vi": "Sổ Đầu Bài Xanh Lớp 4B",
+      "name_en": "Class 4B Blue Logbook",
+      "size_cm": [
+        28.0,
+        21.0,
+        2.0
+      ],
+      "dummy_hex": "#1E88E5",
+      "set_id": "SET_CLASSROOM_4B",
+      "clay_surface_brief": "matte cobalt-blue vinyl-covered Vietnamese school logbook with white 'SỔ ĐẦU BÀI 4B' label and faint white chalk cat paw smudge"
+    },
+    {
+      "prop_id": "prop_mango_shrimp_tub",
+      "name_vi": "Hộp Xoài Xanh Muối Tôm Tây Ninh",
+      "name_en": "Green Mango & Shrimp-Salt Tub",
+      "size_cm": [
+        16.0,
+        12.0,
+        10.0
+      ],
+      "dummy_hex": "#8BC34A",
+      "set_id": "SET_CLASSROOM_4B",
+      "clay_surface_brief": "translucent matte clay snack tub packed with crisp green mango wedges coated in vivid terracotta-red shrimp salt with a half-loose snap lid"
+    },
+    {
+      "prop_id": "prop_3pt_math_paper",
+      "name_vi": "Bài Kiểm Tra Hình Học 3 Điểm & Thước Kẻ",
+      "name_en": "3/10 Geometry Test & Tracing Ruler",
+      "size_cm": [
+        24.0,
+        17.0,
+        1.0
+      ],
+      "dummy_hex": "#EF5350",
+      "set_id": "SET_CLASSROOM_4B",
+      "clay_surface_brief": "creased lined school test sheet stamped with bold red '3 điểm' circle beside a clear plastic ruler and neat blue calligraphy 'Bố Của Bạn Bi (Ký Hộ)'"
+    },
+    {
+      "prop_id": "prop_brass_keyring_magnet",
+      "name_vi": "Cần Câu Nam Châm & Chùm Chìa Khóa Đồng",
+      "name_en": "DIY Magnet Fishing Rod & Brass Key Ring",
+      "size_cm": [
+        45.0,
+        12.0,
+        6.0
+      ],
+      "dummy_hex": "#FFB300",
+      "set_id": "SET_GUARD_OFFICE",
+      "clay_surface_brief": "bamboo school ruler tied with white kite string to a red-tipped horseshoe magnet lifting an 8-key antique matte-brass guard ring"
+    },
+    {
+      "prop_id": "prop_loose_chair_dowel",
+      "set_id": "SET_CLASSROOM_4B",
+      "name_vi": "Chốt Gỗ Ghế Học Sinh Bị Gãy",
+      "name_en": "Snapped Wooden Chair Dowel Pin",
+      "size_cm": [
+        8.0,
+        2.0,
+        2.0
+      ],
+      "dummy_hex": "#A1887F",
+      "clay_surface_brief": "small splintered matte tan clay wooden peg snapped cleanly out of the 36cm back-row student chair joint"
+    },
+    {
+      "prop_id": "prop_red_piggy_bank",
+      "set_id": "SET_CLASSROOM_4B",
+      "name_vi": "Lợn Đất Kế Hoạch Nhỏ Màu Đỏ & Giấy Tạm Ứng",
+      "name_en": "Red Kế Hoạch Nhỏ Piggy Bank & Chalk IOU Slip",
+      "size_cm": [
+        22.0,
+        16.0,
+        15.0
+      ],
+      "dummy_hex": "#E53935",
+      "clay_surface_brief": "plump glossy-free matte crimson terracotta clay piggy bank with painted gold floral curl, rattling pebbles inside, and a folded paper slip taped underneath"
+    },
+    {
+      "prop_id": "prop_drumstick_dried_fish",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "name_vi": "Dùi Trống Trường Quẹt Mùi Cá Khô",
+      "name_en": "Fish-Scented Red School Drumstick",
+      "size_cm": [
+        34.0,
+        6.0,
+        6.0
+      ],
+      "dummy_hex": "#D84315",
+      "clay_surface_brief": "turned matte wooden school drumstick dangling beside the 65cm red drum with a tiny glinting dried-fish flake dabbed on its rounded mallet head"
+    },
+    {
+      "prop_id": "prop_identical_newspaper_parcels",
+      "set_id": "SET_CLASSROOM_4B",
+      "name_vi": "Cặp Gói Giấy Báo Buộc Dây Đỏ (Phấn 20/11 & Nem Chua)",
+      "name_en": "Twin Newspaper Parcels (20/11 Chalk & Fried Nem Chua)",
+      "size_cm": [
+        18.0,
+        11.0,
+        7.0
+      ],
+      "dummy_hex": "#BCAAA4",
+      "clay_surface_brief": "two nearly identical vintage cream-grey newspaper rectangles tied with red string — one hiding dustless white chalk sticks, the other steaming crispy nem chua"
+    },
+    {
+      "prop_id": "prop_redstar_scoresheet",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "name_vi": "Tờ Tổng Kết Điểm Sao Đỏ Khối 4",
+      "name_en": "Grade-4 Red-Star Emulation Score Sheet",
+      "size_cm": [
+        26.0,
+        19.0,
+        1.0
+      ],
+      "dummy_hex": "#FDD835",
+      "clay_surface_brief": "rain-crinkled cream emulation ledger sheet bearing a big red five-point star stamp and 'HẠNG 1: LỚP 4B — 0 LỖI' next to a white plastic raincoat hem"
+    },
+    {
+      "prop_id": "prop_confiscated_clay_cabinet",
+      "set_id": "SET_GUARD_OFFICE",
+      "name_vi": "Tủ Kính Tang Vật Khóa Đồng 135cm & Cặp Mới Đậu Ngố",
+      "name_en": "135cm Confiscated Cabinet Display & New Schoolbag",
+      "size_cm": [
+        105.0,
+        135.0,
+        44.0
+      ],
+      "dummy_hex": "#26A69A",
+      "clay_surface_brief": "135cm vintage wooden-framed glass cabinet unlocked with brass padlock showcasing wooden spinning top, handmade clay miniature models, and a crisp navy new satchel with frog keychain"
+    }
+  ],
+  "clues": [
+    {
+      "clue_id": "CLUE_01_SO_DAU_BAI",
+      "prop_id": "prop_blue_logbook",
+      "description": "Sổ Đầu Bài xanh lớp 4B dính dấu chân mèo trắng bụi phấn, mất tích 5 phút trước giờ kiểm tra đầu buổi.",
+      "dummy_hex": "#1E88E5",
+      "size_cm": [
+        28.0,
+        21.0,
+        2.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep01_mat_tich_so_dau_bai_15_phut_truy_bai",
+          "shot_id": "ep01_sh03",
+          "visual_or_line_note": "Cận cảnh dấu chân mèo dính bụi phấn chạy dọc lối đi từ bàn Châu Kính xuống gầm bục giảng 20cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep01_mat_tich_so_dau_bai_15_phut_truy_bai",
+          "shot_id": "ep01_sh16",
+          "visual_or_line_note": "Chóp đuôi tam thể của Mèo Phấn lấp ló ngay mép khe hở gầm bục giảng 20cm khi Bi Xoăn nộp sổ giả."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep01_mat_tich_so_dau_bai_15_phut_truy_bai",
+          "shot_id": "ep01_sh23",
+          "visual_or_line_note": "Mèo Phấn ung dung lôi Sổ Đầu Bài thật từ gầm bục giảng ra làm đệm ngủ giữa ánh mắt chết lặng của cả lớp."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_02_HU_MUOI_TOM",
+      "prop_id": "prop_mango_shrimp_tub",
+      "description": "Hộp xoài xanh muối tôm Tây Ninh nắp bật hờ làm cả lớp nuốt nước bọt giữa giờ Tập viết.",
+      "dummy_hex": "#8BC34A",
+      "size_cm": [
+        16.0,
+        12.0,
+        10.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep02_phi_vu_xoai_dam_muoi_tom_ngan_ban_cuoi",
+          "shot_id": "ep02_sh03",
+          "visual_or_line_note": "Nắp hộp xoài muối tôm cài hờ rung nhẹ trong ngăn bàn 62cm tỏa mùi chua cay nồng nàn."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep02_phi_vu_xoai_dam_muoi_tom_ngan_ban_cuoi",
+          "shot_id": "ep02_sh16",
+          "visual_or_line_note": "Trong pha chuyền chân dưới gầm bàn, nắp hộp bật hé ngay cạnh bình nước inox của Đậu Ngố."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep02_phi_vu_xoai_dam_muoi_tom_ngan_ban_cuoi",
+          "shot_id": "ep02_sh23",
+          "visual_or_line_note": "Sau khi tịch thu lên bàn giáo viên, chính Cô Thảo cắn thử một miếng xoài giòn rụm vang khắp lớp im phăng phắc."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_03_THUOC_KE_KY_TEN",
+      "prop_id": "prop_3pt_math_paper",
+      "description": "Tờ bài kiểm tra hình học 3 điểm và cây thước nhựa Đậu Ngố dùng để nắn nót ký hộ siêu thật thà.",
+      "dummy_hex": "#EF5350",
+      "size_cm": [
+        24.0,
+        17.0,
+        1.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep03_bai_kiem_tra_3_diem_chu_ky_ky_ho",
+          "shot_id": "ep03_sh03",
+          "visual_or_line_note": "Bi Xoăn đặt thước kẻ nhựa căn thẳng chữ ký mẫu của bố bên cạnh con số 3 đỏ chót."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep03_bai_kiem_tra_3_diem_chu_ky_ky_ho",
+          "shot_id": "ep03_sh16",
+          "visual_or_line_note": "Mực xanh nắn nót còn ướt ở góc dưới tờ giấy kiểm tra trước khi Bi Xoăn kịp liếc đọc lại."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep03_bai_kiem_tra_3_diem_chu_ky_ky_ho",
+          "shot_id": "ep03_sh23",
+          "visual_or_line_note": "Cô Thảo giơ tờ bài lên sáng rõ dòng chữ đẹp như in: 'Bố Của Bạn Bi (Ký Hộ - Đậu Ngố)'."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_04_CHIA_KHOA_DONG",
+      "prop_id": "prop_brass_keyring_magnet",
+      "description": "Cần câu nam châm tự chế thò qua cửa sổ 85cm phòng bảo vệ câu nhầm nguyên chùm chìa khóa đồng.",
+      "dummy_hex": "#FFB300",
+      "size_cm": [
+        45.0,
+        12.0,
+        6.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+          "shot_id": "ep04_sh03",
+          "visual_or_line_note": "Bơ Béo buộc nam châm móng ngựa vào thước tre và dây diều, phía trong chùm chìa khóa đồng lấp lánh trên bàn 78cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+          "shot_id": "ep04_sh16",
+          "visual_or_line_note": "Nam châm hút trọn chùm 8 chìa khóa đồng kéo lên sát khe cửa sổ song sắt 85cm thay vì con quay gỗ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+          "shot_id": "ep04_sh23",
+          "visual_or_line_note": "Chùm chìa khóa trượt khỏi nam châm rơi thẳng vào lòng bàn tay Thầy Giám Thị đang đứng ngay bên cửa sổ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_05_CHOT_GHE_GO",
+      "prop_id": "prop_loose_chair_dowel",
+      "description": "Chốt gỗ ghế 36cm gãy đôi buộc Bơ Béo đứng tấn vô hình 10 phút giữa giờ dự giờ mẫu.",
+      "dummy_hex": "#A1887F",
+      "size_cm": [
+        8.0,
+        2.0,
+        2.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep05_chiec_ghe_gay_chot_gio_du_gio_mau",
+          "shot_id": "ep05_sh03",
+          "visual_or_line_note": "Chốt gỗ dưới gầm ghế 36cm nứt gãy đôi rơi nhẹ xuống gạch hoa ngay lúc Thầy Giám Thị ngồi dự giờ."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep05_chiec_ghe_gay_chot_gio_du_gio_mau",
+          "shot_id": "ep05_sh16",
+          "visual_or_line_note": "Mảnh chốt gãy lăn chạm đúng chân Mèo Phấn bên cạnh cây thước chèn tạm của Bi Xoăn."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep05_chiec_ghe_gay_chot_gio_du_gio_mau",
+          "shot_id": "ep05_sh23",
+          "visual_or_line_note": "Mèo Phấn gạt thước chèn đúng khoảnh khắc Thầy Giám Thị vỗ vai khen Bơ Béo làm ghế gập phẳng như bánh đa."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_06_GIAY_GHIM_LON_DAT",
+      "prop_id": "prop_red_piggy_bank",
+      "description": "Lợn đất Kế Hoạch Nhỏ kêu lộc cộc tiếng sỏi kèm tờ giấy tạm ứng viết phấn giấu dưới băng dính bụng lợn.",
+      "dummy_hex": "#E53935",
+      "size_cm": [
+        22.0,
+        16.0,
+        15.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep06_bi_mat_lon_dat_ke_hoach_nho_keu_loc_coc",
+          "shot_id": "ep06_sh03",
+          "visual_or_line_note": "Châu Kính lắc Lợn Đất đỏ nghe tiếng sỏi lộc cộc, mép giấy gấp nhỏ thò ra dưới lớp băng dính bụng lợn."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep06_bi_mat_lon_dat_ke_hoach_nho_keu_loc_coc",
+          "shot_id": "ep06_sh16",
+          "visual_or_line_note": "Mèo Phấn khều rách miếng băng dính bụng lợn trên bàn phòng bảo vệ làm rơi tờ giấy viết bằng phấn trắng."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep06_bi_mat_lon_dat_ke_hoach_nho_keu_loc_coc",
+          "shot_id": "ep06_sh23",
+          "visual_or_line_note": "Hóa ra Bác Hùng và Cô Thảo gộp thêm lương mua chiếc cặp mới chống nước tặng Đậu Ngố cất trong tủ kính."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_07_DUI_TRONG_CA_KHO",
+      "prop_id": "prop_drumstick_dried_fish",
+      "description": "Đầu dùi trống trường quẹt mùi cá khô dụ Mèo Phấn vồ trúng trống đỏ 65cm sớm đúng 3 phút.",
+      "dummy_hex": "#D84315",
+      "size_cm": [
+        34.0,
+        6.0,
+        6.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep07_tieng_trong_ra_choi_som_3_phut",
+          "shot_id": "ep07_sh03",
+          "visual_or_line_note": "Từ cửa sổ 85cm nhìn xuống sân, dùi trống gỗ lủng lẳng cạnh trống đỏ 65cm ngay tầm mắt Mèo Phấn."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep07_tieng_trong_ra_choi_som_3_phut",
+          "shot_id": "ep07_sh16",
+          "visual_or_line_note": "Mèo Phấn hạ thấp mông rình vồ đầu dùi trống dính vụn cá khô trong lúc Bác Hùng quay lưng lên dây đồng hồ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep07_tieng_trong_ra_choi_som_3_phut",
+          "shot_id": "ep07_sh23",
+          "visual_or_line_note": "Mèo Phấn vồ trúng dùi trống đánh 'TÙNG TÙNG TÙNG' sớm 3 phút làm cả trường ùa ra sân giữa cơn ngơ ngác của Bác Hùng."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_08_GOI_BAO_NEM_CHUA",
+      "prop_id": "prop_identical_newspaper_parcels",
+      "description": "Hai gói giấy báo buộc dây đỏ giống hệt nhau tráo lẫn hộp phấn 20/11 tặng Cô Thảo với nem chua rán của Bơ Béo.",
+      "dummy_hex": "#BCAAA4",
+      "size_cm": [
+        18.0,
+        11.0,
+        7.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep08_hop_phan_20_11_trao_nham_nem_chua",
+          "shot_id": "ep08_sh03",
+          "visual_or_line_note": "Hai gói giấy báo buộc dây đỏ y hệt nhau đặt song song trên bàn cuối 62cm cạnh lọ hoa giấy."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep08_hop_phan_20_11_trao_nham_nem_chua",
+          "shot_id": "ep08_sh16",
+          "visual_or_line_note": "Bơ Béo lén hé góc gói báo dưới gầm bàn, khựng lại trước thỏi hình trụ trắng tinh thơm mùi bụi phấn."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep08_hop_phan_20_11_trao_nham_nem_chua",
+          "shot_id": "ep08_sh23",
+          "visual_or_line_note": "Cô Thảo mở ra đĩa nem chua rán bốc khói trên bục giảng đúng lúc Bơ Béo cắn phì khói trắng từ viên phấn không bụi."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_09_TO_DIEM_SAO_DO",
+      "prop_id": "prop_redstar_scoresheet",
+      "description": "Tờ tổng kết điểm Sao Đỏ rơi từ túi áo mưa trắng chứng minh lớp 4B vốn đang dẫn đầu toàn khối.",
+      "dummy_hex": "#FDD835",
+      "size_cm": [
+        26.0,
+        19.0,
+        1.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep09_dem_hoi_trai_bong_ma_ao_mua_trang",
+          "shot_id": "ep09_sh03",
+          "visual_or_line_note": "Mép tờ giấy có dấu Sao Đỏ thò ra khỏi túi áo mưa trắng lướt qua trống trường 65cm trong đêm hội trại."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep09_dem_hoi_trai_bong_ma_ao_mua_trang",
+          "shot_id": "ep09_sh16",
+          "visual_or_line_note": "Gió đêm thổi tờ bảng điểm nhô nửa tờ ngay lúc bóng áo mưa bước vào tầm chụp của sọt tre 58cm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep09_dem_hoi_trai_bong_ma_ao_mua_trang",
+          "shot_id": "ep09_sh23",
+          "visual_or_line_note": "Tờ bảng điểm rơi xuống luồng đèn pin ghi rõ lớp 4B hạng nhất — ngay trước khi Thầy Giám Thị đội sọt tre vùng dậy!"
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_10_TU_KINH_DAT_SET",
+      "prop_id": "prop_confiscated_clay_cabinet",
+      "description": "Tủ kính tang vật khóa đồng 135cm lưu giữ toàn bộ mô hình đất sét bàn cuối và quà tặng cho Đậu Ngố suốt mùa 1.",
+      "dummy_hex": "#26A69A",
+      "size_cm": [
+        105.0,
+        135.0,
+        44.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+          "shot_id": "ep04_sh04",
+          "visual_or_line_note": "Con quay gỗ và mô hình đất sét bàn cuối nằm lấp lánh sau lớp cửa tủ kính khóa đồng 135cm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep06_bi_mat_lon_dat_ke_hoach_nho_keu_loc_coc",
+          "shot_id": "ep06_sh22",
+          "visual_or_line_note": "Ngăn dưới tủ kính 135cm cất chiếc cặp sách mới chống nước có móc khóa ếch tặng Đậu Ngố."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep10_hop_phu_huynh_sinh_tu_chuyen_len_ban_dau",
+          "shot_id": "ep10_sh23",
+          "visual_or_line_note": "Cô Thảo và Bác Hùng mở tủ kính trưng bày sáng tạo giúp 4B giành Cờ Nhất Khối, trước khi Thầy Giám Thị dời cả tổ lên bàn đầu!"
+        }
+      ]
+    }
+  ],
+  "relationship_arcs": [
+    {
+      "pair": [
+        "BI_XOAN",
+        "CHAU_KINH"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": -3,
+          "state": "Chiến tranh lạnh bàn đầu – bàn cuối vì nghi án mất Sổ Đầu Bài."
+        },
+        {
+          "episode": "ep05",
+          "score": 0,
+          "state": "Châu Kính bất ngờ trầm trồ trước màn đứng tấn giữ thể diện lớp của nhóm bàn cuối."
+        },
+        {
+          "episode": "ep06",
+          "score": 2,
+          "state": "Cùng liên minh điều tra Lợn Đất Kế Hoạch Nhỏ trong phòng bảo vệ."
+        },
+        {
+          "episode": "ep10",
+          "score": 5,
+          "state": "Châu Kính dán sticker mèo đất sét khen ngợi nhóm bàn cuối — trước khi hả hê thấy cả ba lên ngồi cạnh mình!"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "BO_BEO",
+        "CO_THAO"
+      ],
+      "progression": [
+        {
+          "episode": "ep02",
+          "score": -1,
+          "state": "Mèo vờn chuột quanh quầy xoài xanh muối tôm dưới ngăn bàn 62cm."
+        },
+        {
+          "episode": "ep07",
+          "score": 1,
+          "state": "Cô Thảo thương cậu học trò quên bảng cửu chương 7 nhưng vẫn nghiêm khắc nhắc học."
+        },
+        {
+          "episode": "ep08",
+          "score": 4,
+          "state": "Cú tráo hộp phấn 20/11 với nem chua rán trở thành kỷ niệm ấm áp cười ra nước mắt của cả lớp."
+        },
+        {
+          "episode": "ep10",
+          "score": 5,
+          "state": "Cô Thảo trưng bày hộp đồ ăn gọn gàng của Bơ Béo trước toàn thể phụ huynh."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "DAU_NGO",
+        "BI_XOAN"
+      ],
+      "progression": [
+        {
+          "episode": "ep03",
+          "score": -2,
+          "state": "Chữ ký 'Ký Hộ' siêu thật thà của Đậu Ngố làm kế hoạch 3 điểm của Bi Xoăn nổ tung."
+        },
+        {
+          "episode": "ep04",
+          "score": 0,
+          "state": "Bi Xoăn vẫn kéo Đậu Ngố làm trinh sát gác cổng dù cậu hay khai sạch sự thật."
+        },
+        {
+          "episode": "ep06",
+          "score": 4,
+          "state": "Bi Xoăn xung phong tìm lại công bằng cho chiếc cặp mới của Đậu Ngố."
+        },
+        {
+          "episode": "ep10",
+          "score": 5,
+          "state": "Bộ đôi bất đắc dĩ cùng chết lặng khi nhận lệnh chuyển thẳng lên bàn đầu."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "BAC_BAO_VE",
+        "BO_BEO"
+      ],
+      "progression": [
+        {
+          "episode": "ep04",
+          "score": -2,
+          "state": "Bơ Béo góp sức câu nhầm nguyên chùm chìa khóa đồng phòng bảo vệ."
+        },
+        {
+          "episode": "ep06",
+          "score": 4,
+          "state": "Bơ Béo cảm động phát hiện Bác Hùng lặng lẽ góp lương mua cặp mới cho bạn Đậu Ngố."
+        },
+        {
+          "episode": "ep07",
+          "score": 2,
+          "state": "Bác Hùng ngơ ngác trước cú đánh trống sớm 3 phút nhưng vẫn bật cười tha lỗi cho lũ trẻ."
+        },
+        {
+          "episode": "ep10",
+          "score": 5,
+          "state": "Bác Hùng đích thân mở tủ kính 135cm bảo vệ thành tích của lớp 4B."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "THAY_GIAM_THI",
+        "MEO_PHAN"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": -1,
+          "state": "Mèo Phấn phá vỡ kỷ luật 15 phút đầu giờ bằng chiếc đệm Sổ Đầu Bài."
+        },
+        {
+          "episode": "ep07",
+          "score": -3,
+          "state": "Thầy Giám Thị tóm sống Mèo Phấn dính mùi cá khô bên trống trường 65cm."
+        },
+        {
+          "episode": "ep09",
+          "score": -2,
+          "state": "Mèo Phấn rọi mắt trên nóc căng-tin góp phần khiến Thầy Nghiêm bị úp sọt tre."
+        },
+        {
+          "episode": "ep10",
+          "score": 2,
+          "state": "Mèo Phấn được gắn sao vàng danh dự rồi nghiễm nhiên chiếm luôn bàn cuối của Bi Xoăn!"
+        }
+      ]
+    }
+  ],
+  "episodes_index": [
+    {
+      "episode_number": 1,
+      "episode_id": "ep01_mat_tich_so_dau_bai_15_phut_truy_bai",
+      "predicament": "Rocks the Boat / Missing Item",
+      "title_vi": "Mất Tích Sổ Đầu Bài Giờ Truy Bài 15 Phút",
+      "title_en": "The Vanishing Class Logbook",
+      "logline_vi": "Còn 5 phút tới giờ kiểm tra của Thầy Giám Thị, Sổ Đầu Bài xanh bỗng biến mất khỏi bàn đầu; Bi Xoăn nghi Châu Kính gài bẫy bàn cuối, nào ngờ thủ phạm đang nằm ngủ dưới gầm bục giảng 20cm!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep01_sh12",
+      "cliffhanger_hook_vi": "Liệu vết mực đỏ Mèo Phấn quẹt vào cột bàn cuối có khiến cả tổ mất suất ra chơi tuần này?"
+    },
+    {
+      "episode_number": 2,
+      "episode_id": "ep02_phi_vu_xoai_dam_muoi_tom_ngan_ban_cuoi",
+      "predicament": "Surefire Scheme",
+      "title_vi": "Phi Vụ Xoài Dầm Muối Tôm Ngăn Bàn Cuối",
+      "title_en": "Operation Under-Desk Mango Bar",
+      "logline_vi": "Giữa giờ Tập viết, Bơ Béo mở quầy xoài xanh muối tôm Tây Ninh bí mật dưới ngăn bàn 62cm; mùi chua cay bay lên bục giảng khiến Cô Thảo nuốt nước bọt giữa câu giảng!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep02_sh12",
+      "cliffhanger_hook_vi": "Liệu Bơ Béo có kịp nhập thêm hộp xoài mới để nộp cho Cô Thảo vào giờ ra chơi không?"
+    },
+    {
+      "episode_number": 3,
+      "episode_id": "ep03_bai_kiem_tra_3_diem_chu_ky_ky_ho",
+      "predicament": "Big Lie / Forgery Escalation",
+      "title_vi": "Bài Kiểm Tra Ba Điểm Và Chữ Ký Ký Hộ",
+      "title_en": "The Three-Point Test & Honest Forgery",
+      "logline_vi": "Bi Xoăn bị 3 điểm hình học nên năn nỉ Đậu Ngố dùng thước kẻ đồ chữ ký của bố; nào ngờ cậu bạn siêu thật thà nắn nót ký nguyên dòng 'Bố Của Bạn Bi (Ký Hộ)'!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep03_sh12",
+      "cliffhanger_hook_vi": "Cuộc uống trà chiều nay giữa bố Bi Xoăn và bố Đậu Ngố trên phòng giáo viên sẽ kết thúc ra sao?"
+    },
+    {
+      "episode_number": 4,
+      "episode_id": "ep04_can_cau_nam_cham_tu_kinh_bao_ve",
+      "predicament": "Secret Heist",
+      "title_vi": "Cần Câu Nam Châm Tủ Kính Phòng Bảo Vệ",
+      "title_en": "Magnet-Rod Heist at the Guard Office",
+      "logline_vi": "Giờ ra chơi, hội bàn cuối chế cần câu nam châm thò qua cửa sổ 85cm phòng bảo vệ cứu con quay gỗ, nhưng lại câu trúng nguyên chùm chìa khóa đồng của Bác Hùng ngay lúc Thầy Giám Thị bước tới!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep04_sh12",
+      "cliffhanger_hook_vi": "Liệu câu khai thật thà của Đậu Ngố có cứu hội bàn cuối khỏi bản kiểm điểm của Thầy Giám Thị?"
+    },
+    {
+      "episode_number": 5,
+      "episode_id": "ep05_chiec_ghe_gay_chot_gio_du_gio_mau",
+      "predicament": "Trapped in a Space / High-Pressure Inspection",
+      "title_vi": "Chiếc Ghế Gãy Chốt Giờ Dự Giờ Mẫu",
+      "title_en": "The Broken Chair Kung-Fu Inspection",
+      "logline_vi": "Đúng tiết dự giờ mẫu toàn trường, chốt gỗ ghế 36cm bàn cuối gãy đôi khiến Bơ Béo phải đứng tấn vô hình suốt 10 phút trong khi Thầy Giám Thị tấm tắc khen tư thế gương mẫu!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep05_sh12",
+      "cliffhanger_hook_vi": "Liệu cú xoạc chân bất đắc dĩ của Bơ Béo có khiến tiết dự giờ mẫu biến thành tiết thể dục huyền thoại?"
+    },
+    {
+      "episode_number": 6,
+      "episode_id": "ep06_bi_mat_lon_dat_ke_hoach_nho_keu_loc_coc",
+      "predicament": "Misunderstanding / Front-Row Tribunal",
+      "title_vi": "Bí Mật Lợn Đất Kế Hoạch Nhỏ Kêu Lộc Cộc",
+      "title_en": "Trial of the Rattling Clay Piggy Bank",
+      "logline_vi": "Lợn Đất Kế Hoạch Nhỏ bỗng nhẹ bẫng và kêu lộc cộc tiếng sỏi; Châu Kính mở phiên tòa bàn đầu thẩm vấn hội bàn cuối, nào ngờ lần ra tờ giấy tạm ứng ấm lòng của Bác Hùng và Cô Thảo!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep06_sh12",
+      "cliffhanger_hook_vi": "Nếu Bác Hùng chỉ tạm ứng tiền, thì kẻ nào đã nhét ba viên sỏi vào bụng Lợn Đất đỏ?"
+    },
+    {
+      "episode_number": 7,
+      "episode_id": "ep07_tieng_trong_ra_choi_som_3_phut",
+      "predicament": "Time Bomb / Countdown Rescue",
+      "title_vi": "Tiếng Trống Ra Chơi Sớm Ba Phút",
+      "title_en": "The Three-Minute-Early School Drum",
+      "logline_vi": "Để cứu Bơ Béo thoát màn kiểm tra miệng bảng cửu chương 7 trên bảng, Bi Xoăn quẹt mùi cá khô lên dùi trống dụ Mèo Phấn vồ trúng trống đỏ 65cm sớm đúng 3 phút!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep07_sh12",
+      "cliffhanger_hook_vi": "Khi Thầy Giám Thị tóm Mèo Phấn dính mùi cá khô bên cạnh chiếc giày của Bi Xoăn, quân sư sẽ giải trình kiểu gì?"
+    },
+    {
+      "episode_number": 8,
+      "episode_id": "ep08_hop_phan_20_11_trao_nham_nem_chua",
+      "predicament": "Rock and a Hard Place / Identical Parcel Swap",
+      "title_vi": "Hộp Phấn Hai Mươi Tháng Mười Một Tráo Nhầm Nem Chua",
+      "title_en": "The Teachers' Day Chalk & Nem Chua Swap",
+      "logline_vi": "Lớp 4B góp tiền tặng Cô Thảo hộp phấn không bụi kèm thiệp 20/11 bọc giấy báo dây đỏ, nhưng Bơ Béo để gói nem chua rán giống hệt ngay bên cạnh khiến hai gói tráo nhầm trên bàn cô!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep08_sh12",
+      "cliffhanger_hook_vi": "Liệu Bơ Béo có kịp súc miệng sạch bụi phấn trước khi cả lớp liên hoan nem chua cùng Cô Thảo?"
+    },
+    {
+      "episode_number": 9,
+      "episode_id": "ep09_dem_hoi_trai_bong_ma_ao_mua_trang",
+      "predicament": "Night Chase / Mistaken Identity Trap",
+      "title_vi": "Đêm Hội Trại Bóng Ma Áo Mưa Trắng",
+      "title_en": "Campout Ghost in the White Raincoat",
+      "logline_vi": "Đêm hội trại sân trường, Thầy Giám Thị mặc áo mưa trắng đi tuần bị Đậu Ngố tưởng nhầm là 'Bóng Ma Tủ Phấn' rồi giăng sọt tre chụp gọn, làm rơi tờ điểm Sao Đỏ thật!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep09_sh12",
+      "cliffhanger_hook_vi": "Sau khi úp sọt tre lên đầu Thầy Giám Thị, liệu lớp 4B có giữ nổi vị trí Hạng Nhất toàn khối ngày mai?"
+    },
+    {
+      "episode_number": 10,
+      "episode_id": "ep10_hop_phu_huynh_sinh_tu_chuyen_len_ban_dau",
+      "predicament": "Season Finale Double-Reversal + Season-2 Status Reset",
+      "title_vi": "Họp Phụ Huynh Sinh Tử Và Lệnh Chuyển Lên Bàn Đầu",
+      "title_en": "Judgment Day & The Front-Row Promotion",
+      "logline_vi": "Chủ nhật Họp Phụ Huynh, hội bàn cuối run bần bật khi Cô Thảo và Bác Hùng mở tủ kính 135cm — nào ngờ hóa ra triển lãm mô hình sáng tạo giúp 4B giành Cờ Nhất Khối, trước cú chốt kinh hoàng của Thầy Giám Thị!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "ep10_sh12",
+      "cliffhanger_hook_vi": "Mùa 2: Ngồi ngay bàn đầu sát bục giảng 20cm dưới mắt Cô Thảo, hội bàn cuối sẽ bày mưu gì tiếp theo?"
+    }
+  ]
+}

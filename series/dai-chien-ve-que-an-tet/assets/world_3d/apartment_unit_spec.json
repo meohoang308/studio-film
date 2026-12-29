@@ -1,0 +1,238 @@
+{
+  "unit_id": "vqat_rural_tet_4set_compound",
+  "dimensions_m": {
+    "width": 12.0,
+    "depth": 10.0,
+    "height": 3.2
+  },
+  "floor_tile_size_m": 0.3,
+  "sets": [
+    "SET_COURTYARD_TET",
+    "SET_ANCESTRAL_HALL",
+    "SET_WOODFIRE_KITCHEN",
+    "SET_VILLAGE_GATE"
+  ],
+  "furniture": [
+    {
+      "id": "bac_them_gach_35cm",
+      "set_id": "SET_COURTYARD_TET",
+      "label": "Bậc thềm gạch đỏ 35cm (trần khóa chiều cao Mướp Cam 30cm & Xám Đại Ca 28cm)",
+      "size_m": [
+        4.2,
+        0.35,
+        0.85
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -1.75
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#A84A38"
+    },
+    {
+      "id": "chum_tuong_ban_65cm",
+      "set_id": "SET_COURTYARD_TET",
+      "label": "Dãy 3 chum tương gốm 65cm (đài quan sát Xám Đại Ca & nơi lăn chuông đồng)",
+      "size_m": [
+        1.45,
+        0.65,
+        0.5
+      ],
+      "pos_3d": [
+        -1.85,
+        0.0,
+        -1.1
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#7D4E32"
+    },
+    {
+      "id": "ban_tra_tre_52cm",
+      "set_id": "SET_COURTYARD_TET",
+      "label": "Bàn trà tre sân gạch cao đúng 52cm (khóa ngang tầm đỉnh u trán Ngỗng Sư Tử 52cm)",
+      "size_m": [
+        1.05,
+        0.52,
+        0.68
+      ],
+      "pos_3d": [
+        0.25,
+        0.0,
+        -0.7
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#C8A464"
+    },
+    {
+      "id": "cay_dao_the_phuong_hoang",
+      "set_id": "SET_COURTYARD_TET",
+      "label": "Cây đào cổ thế phượng hoàng chậu gốm rồng (tán 175cm)",
+      "size_m": [
+        1.1,
+        1.75,
+        0.9
+      ],
+      "pos_3d": [
+        1.75,
+        0.0,
+        -1.35
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#E88AA4"
+    },
+    {
+      "id": "sap_gu_tu_che_48cm",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "label": "Sập gụ chạm khắc cao 48cm (thú nhỏ dưới mép 48cm, Ngỗng Sư Tử 52cm nhô mỏ qua mép)",
+      "size_m": [
+        2.2,
+        0.48,
+        1.6
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -0.85
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#4A2C20"
+    },
+    {
+      "id": "ban_tho_gia_tien_125cm",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "label": "Bàn thờ gia tiên sơn son thếp vàng 125cm đặt mâm ngũ quả",
+      "size_m": [
+        1.85,
+        1.25,
+        0.72
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -2.35
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#7E2B1E"
+    },
+    {
+      "id": "ban_thu_phap_ong_noi_76cm",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "label": "Bàn thư pháp gỗ gụ 76cm của Ông Nội (nghiên mực, bút lông, sáp niêm phong)",
+      "size_m": [
+        1.15,
+        0.76,
+        0.6
+      ],
+      "pos_3d": [
+        1.65,
+        0.0,
+        -1.25
+      ],
+      "rotation_deg_y": 270,
+      "color_hex": "#5E3A26"
+    },
+    {
+      "id": "ghe_dau_bep_cui_28cm",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "label": "Ghế đẩu gỗ bếp củi siêu thấp 28cm (mốc khóa Xám Đại Ca 28cm & Mướp Cam 30cm)",
+      "size_m": [
+        0.34,
+        0.28,
+        0.24
+      ],
+      "pos_3d": [
+        -0.95,
+        0.0,
+        -0.6
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#7A5538"
+    },
+    {
+      "id": "noi_banh_chung_50cm",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "label": "Nồi bánh chưng gang đúc 50cm đặt trên kiềng gạch 20cm (tổng mép 70cm)",
+      "size_m": [
+        0.68,
+        0.5,
+        0.68
+      ],
+      "pos_3d": [
+        0.0,
+        0.2,
+        -1.15
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#4A4D52"
+    },
+    {
+      "id": "chum_mat_mia_65cm",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "label": "Chum mật mía gốm 65cm dưới cửa sổ nan gỗ sau bếp",
+      "size_m": [
+        0.46,
+        0.65,
+        0.46
+      ],
+      "pos_3d": [
+        1.35,
+        0.0,
+        -1.7
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#5C351E"
+    },
+    {
+      "id": "cot_moc_ngo_tre_35cm",
+      "set_id": "SET_VILLAGE_GATE",
+      "label": "Mép gạch ranh bùn ngõ tre cao 35cm (lối gạch xương cá rộng 2.4m)",
+      "size_m": [
+        0.35,
+        0.35,
+        4.8
+      ],
+      "pos_3d": [
+        -1.25,
+        0.0,
+        -0.8
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#9E5340"
+    },
+    {
+      "id": "xe_rua_lang_68cm",
+      "set_id": "SET_VILLAGE_GATE",
+      "label": "Xe rùa thùng sắt rỉ nhẹ cao 68cm dùng cho màn rượt đuổi ngõ tre",
+      "size_m": [
+        0.65,
+        0.68,
+        1.35
+      ],
+      "pos_3d": [
+        0.4,
+        0.0,
+        -0.55
+      ],
+      "rotation_deg_y": 15,
+      "color_hex": "#5A7385"
+    },
+    {
+      "id": "cong_lang_gach_reu_230cm",
+      "set_id": "SET_VILLAGE_GATE",
+      "label": "Cổng làng gạch rêu phong mái ngói cong cao 230cm",
+      "size_m": [
+        2.8,
+        2.3,
+        0.65
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -2.6
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#8D5642"
+    }
+  ]
+}

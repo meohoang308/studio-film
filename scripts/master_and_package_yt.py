@@ -142,14 +142,22 @@ def master_video_loudnorm_sync(
 
 def build_youtube_metadata_pack(sb: Dict[str, Any], measured_lufs: float, dist_dir: Path) -> Path:
     # Remotion EpisodeMaster starts directly at shots[0] (does not prepend Previously_on_recap)
+    pkg_meta_path = dist_dir.parent / "packaging_meta.json"
+    packaging_meta: Dict[str, Any] = {}
+    if pkg_meta_path.exists():
+        try:
+            packaging_meta = json.loads(pkg_meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            packaging_meta = {}
+
     cursor = 0.0
     chapters = []
     seen_phases = set()
     phase_titles = {
-        "cold_open": "Biến căng đầu giờ sáng",
-        "escalation": "Điều tra hiện trường tầng 8",
+        "cold_open": "Mở màn biến căng",
+        "escalation": "Tình tiết leo thang",
         "false_bottom_twist": "Cú lật kèo tầng 1",
-        "true_payoff_cliffhanger": "Sự thật động trời & Kết mở",
+        "true_payoff_cliffhanger": "Sự thật bất ngờ & Kết mở",
     }
 
     for shot in sb["shots"]:
@@ -164,18 +172,34 @@ def build_youtube_metadata_pack(sb: Dict[str, Any], measured_lufs: float, dist_d
     if chapters and not chapters[0].startswith("00:00"):
         chapters.insert(0, "00:00 Mở đầu")
 
+    if isinstance(packaging_meta.get("chapters"), list) and packaging_meta["chapters"]:
+        chapters = [str(c).strip() for c in packaging_meta["chapters"] if str(c).strip()]
+
+    logline_vi = str(packaging_meta.get("logline_vi") or sb.get("logline_vi") or "").strip()
+    custom_ab = packaging_meta.get("yt_ab_pairs")
+    if isinstance(custom_ab, list) and custom_ab:
+        yt_titles = [str(item.get("title") or "").strip() for item in custom_ab if str(item.get("title") or "").strip()]
+    else:
+        yt_titles = [
+            f"{sb['title_vi']} | Đại Chiến Chung Cư (Hoạt Hình Đất Sét 3D)",
+            f"Cú Lật Kèo Khó Đỡ Tại Căn 802! | {sb['title_vi']}",
+        ]
+
+    yt_hashtags = packaging_meta.get("yt_hashtags")
+    if isinstance(yt_hashtags, list) and yt_hashtags:
+        hashtags_line = " ".join(str(t).strip() for t in yt_hashtags if str(t).strip())
+    else:
+        hashtags_line = "#DaiChienChungCu #HoatHinhDatSet #ChoQueLenPho #XomDatSet #PhimNganHai"
+
     pack = {
         "series_slug": sb["series_slug"],
         "episode_id": sb["episode_id"],
-        "youtube_titles_ab_test": [
-            f"{sb['title_vi']} | Đại Chiến Chung Cư Tập {sb['episode_number']} (Hoạt Hình Đất Sét 3D)",
-            f"Cả Tầng 8 Náo Loạn Vì Một Chiếc Dép?! | {sb['title_vi']} - Tập {sb['episode_number']}",
-        ],
+        "youtube_titles_ab_test": yt_titles,
         "description_vi": (
-            f"{sb['logline_vi']}\n\n"
+            f"{logline_vi}\n\n"
             f"📌 Phân đoạn trong tập:\n" + "\n".join(chapters) + "\n\n"
-            f"❓ Câu hỏi bỏ ngỏ sang Tập {sb['episode_number'] + 1}: {sb['cliffhanger']['hook_question_for_next_ep']}\n"
-            f"#DaiChienChungCu #HoatHinh3D #ClaymationVN #HaiChungCu"
+            f"❓ Câu hỏi bỏ ngỏ: {sb['cliffhanger']['hook_question_for_next_ep']}\n"
+            f"{hashtags_line}"
         ),
         "thumbnails_test_and_compare": [
             f"dist/thumb_{t['variant_id']}.png" for t in sb.get("thumbnail_variants", [])

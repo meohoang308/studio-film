@@ -1,0 +1,114 @@
+{
+  "skill": "06b-single-source-multiplatform-viral-exporter",
+  "algorithm_baseline": "2026-Q4",
+  "next_scheduled_review": "2027-Q1",
+  "series_slug": "dai-chien-chung-cu",
+  "episode_id": "ep01a_khach_que_bam_chuong_802",
+  "total_shots": 27,
+  "total_duration_sec": 149.43,
+  "extra_flow_credits_required": 0,
+  "raw_veo_color_preserved_100pct": true,
+  "safe_zones_1080x1920": {
+    "youtube_shorts": {
+      "paddingBottom": 292,
+      "paddingLeft": 64,
+      "paddingRight": 104,
+      "top_hook_banner": false
+    },
+    "facebook_reels": {
+      "paddingBottom": 420,
+      "paddingLeft": 56,
+      "paddingRight": 148,
+      "top_hook_banner_sec": 2.2
+    },
+    "tiktok": {
+      "paddingBottom": 404,
+      "paddingLeft": 52,
+      "paddingRight": 156,
+      "top_hook_banner_sec": 1.8
+    }
+  },
+  "hook_banner_vi": "Chó Quê Đụng Thái Tử Mèo",
+  "tiktok_search_pill_vi": "Chó Quê Đụng Thái Tử Mèo",
+  "search_keywords_vi": [
+    "đại chiến chung cư tập 1a",
+    "chó quê lên phố",
+    "hoạt hình đất sét hài",
+    "mèo mướp cam cậu vàng xám đại ca",
+    "khách quê bấm chuông nhà 802",
+    "xóm đất sét",
+    "phim hoạt hình ngắn hài việt nam"
+  ],
+  "platforms": {
+    "youtube_shorts": {
+      "output_filename": "episode_master_9x16.mp4",
+      "shot_start_idx": 0,
+      "shot_end_idx": 27,
+      "duration_sec": 149.43,
+      "duration_status": "OK",
+      "target_platform": "youtube_shorts"
+    },
+    "facebook_reels": {
+      "split_applied": true,
+      "split_threshold_sec": 85.0,
+      "cuts": [
+        {
+          "id": "part1",
+          "output_filename": "facebook_reels_part1_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_part1_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 12,
+          "duration_sec": 72.03,
+          "hook_banner_text": "Chó Quê Đụng Thái Tử Mèo",
+          "target_platform": "facebook_reels"
+        },
+        {
+          "id": "part2",
+          "output_filename": "facebook_reels_part2_9x16.mp4",
+          "unmastered_filename": "nle_fb_reels_part2_unmastered_9x16.mp4",
+          "shot_start_idx": 12,
+          "shot_end_idx": 27,
+          "duration_sec": 77.4,
+          "hook_banner_text": "PHẦN 2: Chó Quê Đụng Thái Tử Mèo",
+          "target_platform": "facebook_reels"
+        }
+      ]
+    },
+    "tiktok": {
+      "hook_cut_included": true,
+      "cuts": [
+        {
+          "id": "full",
+          "output_filename": "tiktok_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 27,
+          "duration_sec": 149.43,
+          "hook_banner_text": "Chó Quê Đụng Thái Tử Mèo",
+          "target_platform": "tiktok"
+        },
+        {
+          "id": "hook_cut",
+          "output_filename": "tiktok_hook_cut_9x16.mp4",
+          "unmastered_filename": "nle_tiktok_hook_cut_unmastered_9x16.mp4",
+          "shot_start_idx": 0,
+          "shot_end_idx": 12,
+          "duration_sec": 72.03,
+          "hook_banner_text": "Chó Quê Đụng Thái Tử Mèo",
+          "target_platform": "tiktok"
+        }
+      ]
+    }
+  },
+  "target_platforms": [
+    "youtube_shorts",
+    "facebook_reels",
+    "tiktok"
+  ],
+  "shorts_covers_9x16": [
+    "dist/cover_9x16.png",
+    "dist/cover_B_9x16.png",
+    "dist/cover_C_9x16.png"
+  ],
+  "primary_cover_9x16": "dist/cover_9x16.png"
+}

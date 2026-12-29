@@ -1,0 +1,3020 @@
+{
+  "series_slug": "dai-chien-ve-que-an-tet",
+  "episode_id": "ep07_chien_dich_soi_li_xi_sang_mung_1",
+  "episode_number": 7,
+  "title_vi": "Chiến Dịch Soi Lì Xì Sáng Mùng Một",
+  "title_en": "Operation New Year Flashlight Sweep",
+  "logline_vi": "Sáng Mùng 1, Gã Nhọn kéo theo hình nộm 'em họ rởm' đeo khẩu trang sang câu phong bao chỉ vàng; bộ ba thú cưng cùng Ngỗng Sư Tử 52cm mở chiến dịch soi đèn pin gầm sập gụ 48cm!",
+  "Previously_on_recap": [
+    {
+      "source_episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+      "shot_id": "ep06_sh24",
+      "clue_id": "CLUE_06_WAX_SEAL_PHUC_ENVELOPE",
+      "duration_sec": 1.6,
+      "caption_vi": "Tập trước: Phong bao niêm sáp lọt gầm sập gụ, Gã Nhọn tính kế câu trộm sáng Mùng 1!"
+    }
+  ],
+  "cliffhanger": {
+    "archetype": "victory_to_trap",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_07_UV_TORCH_WATERMARK",
+    "hook_question_for_next_ep": "Lộ tẩy hình nộm em họ rởm, trưa Mùng 1 Gã Nhọn định giở trò bẩn gì với ấm trà mơ?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep07_sh03",
+    "mid_episode_reminder_shot_id": "ep07_sh15",
+    "double_twist_payoff_shot_id": "ep07_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "SOI ĐÈN PIN GẦM SẬP GỤ SĂN VÀNG!",
+      "focus_character_id": "char_ngong_su_tu",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "GÃ NHỌN KÉO EM HỌ BÌA CÁC-TÔNG!",
+      "focus_character_id": "char_ga_nhon",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "NGỖNG 52CM ĐỘI GẦM HẤT VĂNG TRỘM!",
+      "focus_character_id": "char_muop_cam",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep07_sh01",
+    "ep07_sh12",
+    "ep07_sh23",
+    "ep07_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep07_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crisp Northern winter breeze rustling pink peach blossoms over matte red courtyard bricks",
+        "body_micro_action": "Cardboard cutout wobbles precariously on hidden caster wheels as Me Vuong blinks in utter bewilderment.",
+        "object_gaze_anchor": "wobbly flat cardboard fake cousin propped beside flashy Ga Nhon"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_COURTYARD_TET",
+      "room_zone": "set_courtyard_tet_day",
+      "room_anchor_id": "SET_COURTYARD_TET",
+      "raw_action_detail": "Silent bright Mung 1 morning: Ga Nhon struts across the terracotta courtyard wheeling a hilariously stiff painted cardboard 'cousin' wearing a hoodie, surgical mask, and dark glasses!",
+      "raw_motion_detail": "Cardboard cutout wobbles precariously on hidden caster wheels as Me Vuong blinks in utter bewilderment.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "TET_COURTYARD_WINTER_SUN_3800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Cardboard cutout wobbles precariously on hidden caster wheels as Me Vuong blinks in utter bewilderment.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "3800K warm low Northern winter sunlight slanting across terracotta courtyard bricks",
+        "secondary_source": "5600K crisp misty spring skylight bouncing off tiled eaves and lime walls",
+        "rim_light": "soft warm golden rim separating chalky matte-clay puppets from red brick mortar",
+        "foreground_repoussoir": "out-of-focus pink clay peach twig occupying 10% of upper-left frame edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_rural_tet_courtyard_day.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_wheel_squeak.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep07_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ga Nhon pats the cardboard shoulder briskly making a hollow paper thump.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Inside the ancestral hall, Ga Nhon props the cardboard cousin beside the 48cm mahogany sap gu and launches into a brazen sales pitch.",
+      "raw_motion_detail": "Ga Nhon pats the cardboard shoulder briskly making a hollow paper thump.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon pats the cardboard shoulder briskly making a hollow paper thump.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Em họ cháu mới đau họng nên ít nói, cụ cho rút lì xì trước nhé!",
+          "dialogue_en_sub": "My shy cousin lost his voice so he stays quiet; let him draw lucky money first!",
+          "prosody_tagged_vi": "Em họ cháu mới đau họng nên ít nói, cụ cho rút lì xì trước nhé!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "A tiny beam reflects off the silver torch lens as Xam Dai Ca's paw slides quietly into frame.",
+        "object_gaze_anchor": "silver pocket flashlight resting at the entrance to the dark under-sap-gu cavity"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent Chekhov plant macro: Bo Coi's chunky matte-silver pocket flashlight lies beside the carved wooden foot of the 48cm sap gu, right across from the dark floor cavity.",
+      "raw_motion_detail": "A tiny beam reflects off the silver torch lens as Xam Dai Ca's paw slides quietly into frame.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "A tiny beam reflects off the silver torch lens as Xam Dai Ca's paw slides quietly into frame.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Me Vuong nudges Bo Coi's elbow with crisp Hanoi skepticism.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Me Vuong narrows her eyes behind her garlic hair bun, studying the suspiciously paper-thin 'cousin' propping against the pillar.",
+      "raw_motion_detail": "Me Vuong nudges Bo Coi's elbow with crisp Hanoi skepticism.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Me Vuong nudges Bo Coi's elbow with crisp Hanoi skepticism.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ kìa anh, sao người em họ kia mỏng dính như bìa tủ lạnh thế?",
+          "dialogue_en_sub": "Hold on honey, why is that cousin as flat as a refrigerator shipping box?",
+          "prosody_tagged_vi": "Ơ kìa anh, sao người em họ kia mỏng dính như bìa tủ lạnh thế?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ga Nhon grins sweating slightly beneath his durian-spiky hairline.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ga Nhon swiftly steps sideways to mask the thin cardboard profile while sliding his own sneaker toward the under-bed skirt.",
+      "raw_motion_detail": "Ga Nhon grins sweating slightly beneath his durian-spiky hairline.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon grins sweating slightly beneath his durian-spiky hairline.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cháu nó ăn kiêng giảm cân đón Tết đấy mợ, mợ đừng nhìn nghiêng!",
+          "dialogue_en_sub": "He's on a strict pre-Tet diet ma'am, please don't judge from the side angle!",
+          "prosody_tagged_vi": "Cháu nó ăn kiêng giảm cân đón Tết đấy mợ, mợ đừng nhìn nghiêng!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ngong Su Tu ducks his proud orange forehead knob smoothly under the carved mahogany rail.",
+        "object_gaze_anchor": "four-animal task force sneaking into the shadowed cave beneath the 48cm sap gu"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent covert dive: while adults talk above, Xam Dai Ca grabs the silver flashlight and leads Cau Vang, Muop Cam, and crouched 52cm Ngong Su Tu silently beneath the 48cm sap gu!",
+      "raw_motion_detail": "Ngong Su Tu ducks his proud orange forehead knob smoothly under the carved mahogany rail.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Ngong Su Tu ducks his proud orange forehead knob smoothly under the carved mahogany rail.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ngong Su Tu stares intently down the yellow beam with closed bill ready for combat.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Beneath the dark 48cm sap gu beam, Xam Dai Ca flicks ON Bo Coi's pocket flashlight slicing golden light across scattered dust bunnies and red envelopes.",
+      "raw_motion_detail": "Ngong Su Tu stares intently down the yellow beam with closed bill ready for combat.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Ngong Su Tu stares intently down the yellow beam with closed bill ready for combat.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bật đèn soi ngang giấy, tờ nào có bóng thỏi vuông là tóm ngay.",
+          "dialogue_en_sub": "Shine the beam straight through the paper; spot the solid bar shadow and grab it.",
+          "prosody_tagged_vi": "Bật đèn soi ngang giấy, tờ nào có bóng thỏi vuông là tóm ngay.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Muop Cam clamps both stubby orange paws over his nose while Cau Vang's eyes widen in silent alarm.",
+        "object_gaze_anchor": "cobweb dust speck tickling Muop Cam's whiskers under the dark sap gu"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent dusty sneeze tease: crouched beneath the dark 48cm mahogany planks, fine cobweb dust drifts straight onto Muop Cam's tangerine nose — making his tiny cheeks puff huge right before a suppressed micro-twitch!",
+      "raw_motion_detail": "Muop Cam clamps both stubby orange paws over his nose while Cau Vang's eyes widen in silent alarm.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Muop Cam clamps both stubby orange paws over his nose while Cau Vang's eyes widen in silent alarm.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ngong Su Tu's brass neck bell stays frozen midair as he cranes silently toward a red corner in the shadows.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Cau Vang gently pinches Muop Cam's tiny nose shut while Ngong Su Tu glares a silent warning at the orange cat.",
+      "raw_motion_detail": "Ngong Su Tu's brass neck bell stays frozen midair as he cranes silently toward a red corner in the shadows.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ngong Su Tu's brass neck bell stays frozen midair as he cranes silently toward a red corner in the shadows.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nín thở chút anh Mướp, cụ Ngỗng vừa thấy chấm sáp đỏ phía góc kìa!",
+          "dialogue_en_sub": "Hold your breath bro, Elder Goose just spotted the red wax dot in the corner!",
+          "prosody_tagged_vi": "Nín thở chút anh Mướp, cụ Ngỗng vừa thấy chấm sáp đỏ phía góc kìa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ga Nhon keeps chattering fast trying to keep Ong Noi's eyes glued to the tray above.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Above on the red brick floor, Ga Nhon slyly extends a hidden bamboo wire through the fake cousin's coat sleeve toward the sập gụ edge.",
+      "raw_motion_detail": "Ga Nhon keeps chattering fast trying to keep Ong Noi's eyes glued to the tray above.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon keeps chattering fast trying to keep Ong Noi's eyes glued to the tray above.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cụ mời trà đi ạ, để em họ cháu tự cúi xuống nhặt đồng xu rơi.",
+          "dialogue_en_sub": "Sip your tea sir, let my shy cousin bend down to pick up a dropped coin.",
+          "prosody_tagged_vi": "Cụ mời trà đi ạ, để em họ cháu tự cúi xuống nhặt đồng xu rơi.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ong Noi shares one amused calm blink with Ba Tron over his round spectacles.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ong Noi calmly sips warm tea watching Ga Nhon's clumsy cardboard puppet lean sideways at a 45-degree tilt.",
+      "raw_motion_detail": "Ong Noi shares one amused calm blink with Ba Tron over his round spectacles.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ong Noi shares one amused calm blink with Ba Tron over his round spectacles.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Em họ cậu khớp xương cứng cáp ghê, cúi người không cong đầu gối luôn.",
+          "dialogue_en_sub": "Your cousin has remarkably stiff joints, bends forty-five degrees without flexing a knee.",
+          "prosody_tagged_vi": "Em họ cậu khớp xương cứng cáp ghê, cúi người không cong đầu gối luôn.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Golden light halo frames the wax-sealed envelope while metal hook wire glints ominously beside it.",
+        "object_gaze_anchor": "flashlight X-ray shadow inside wax-sealed envelope right next to Ga Nhon's hook"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "MIDPOINT SILENT MINI-CLIFFHANGER: under the dark sap gu, the flashlight beam hits ONE crimson envelope — lighting up a crisp rectangular dark silhouette inside right as Ga Nhon's bamboo hook sneaks inches away!",
+      "raw_motion_detail": "Golden light halo frames the wax-sealed envelope while metal hook wire glints ominously beside it.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Golden light halo frames the wax-sealed envelope while metal hook wire glints ominously beside it.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT",
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep07_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Bo Coi leans forward confused seeing a weird golden light shining UP from between the wooden bed slats!",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ga Nhon feels his hook snag an envelope and grins widely, tipping the cardboard cousin's stiff arm toward the open floor.",
+      "raw_motion_detail": "Bo Coi leans forward confused seeing a weird golden light shining UP from between the wooden bed slats!",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bo Coi leans forward confused seeing a weird golden light shining UP from between the wooden bed slats!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Trúng rồi nhé, lộc đầu năm tự tìm về tay người có tầm nhìn!",
+          "dialogue_en_sub": "Jackpot baby! New Year fortune flows straight to men of true vision!",
+          "prosody_tagged_vi": "Trúng rồi nhé, lộc đầu năm tự tìm về tay người có tầm nhìn!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Bo Coi pushes his round glasses closer in genuine comedy shock.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Bo Coi points down at the glowing golden spotlight beam piercing upward right through the cardboard cousin's hollow jacket!",
+      "raw_motion_detail": "Bo Coi pushes his round glasses closer in genuine comedy shock.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bo Coi pushes his round glasses closer in genuine comedy shock.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ vợ ơi, sao đèn pin nhà mình chiếu xuyên thủng bụng ông em họ thế?",
+          "dialogue_en_sub": "Wait honey, why is our flashlight shining straight through that cousin's stomach?",
+          "prosody_tagged_vi": "Ơ vợ ơi, sao đèn pin nhà mình chiếu xuyên thủng bụng ông em họ thế?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT",
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Dust motes swirl inside the hollow cardboard frame while a piece of scotch tape peels loose.",
+        "object_gaze_anchor": "flashlight beam illuminating hollow corrugated cardboard backing inside the hoodie"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent Chekhov mid-reminder: upward beam from Bo Coi's flashlight exposes the corrugated brown cardboard ribcage and empty coat sleeve behind the fake cousin's hoodie!",
+      "raw_motion_detail": "Dust motes swirl inside the hollow cardboard frame while a piece of scotch tape peels loose.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Dust motes swirl inside the hollow cardboard frame while a piece of scotch tape peels loose.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_POCKET_FLASHLIGHT",
+        "PROP_FAKE_COUSIN_DUMMY"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Muop Cam tumbles backward off his heels as envelopes scatter right past Ga Nhon's purple loafers.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Beneath the sap gu, Muop Cam's dust allergy finally detonates — unleashing a massive clay sneeze that blows three envelopes shooting straight out across the red bricks!",
+      "raw_motion_detail": "Muop Cam tumbles backward off his heels as envelopes scatter right past Ga Nhon's purple loafers.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Muop Cam tumbles backward off his heels as envelopes scatter right past Ga Nhon's purple loafers.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hắt xì! Bụi cổ bay hết vào mũi tớ rồi, cứu lấy phong bao mau!",
+          "dialogue_en_sub": "Achoo! Antique dust got right up my nose, grab those sliding envelopes fast!",
+          "prosody_tagged_vi": "Hắt xì! Bụi cổ bay hết vào mũi tớ rồi, cứu lấy phong bao mau!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_cat_sneeze.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep07_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Cuc Bot waves excitedly watching Ga Nhon drop his classy act instantly.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Sitting safely on Me Vuong's hip, Cuc Bot giggles pointing down at the red envelopes skidding across the bricks.",
+      "raw_motion_detail": "Cuc Bot waves excitedly watching Ga Nhon drop his classy act instantly.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cuc Bot waves excitedly watching Ga Nhon drop his classy act instantly.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cuc_bot",
+          "handle_pascal": "@CucBot",
+          "dummy_hex": "#FFEE58",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mẹ ơi, bao đỏ biết chạy từ dưới gầm giường ra kia kìa!",
+          "dialogue_en_sub": "Mommy look, red envelopes are zooming right out from under the bed!",
+          "prosody_tagged_vi": "Mẹ ơi, bao đỏ biết chạy từ dưới gầm giường ra kia kìa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "question-mark black hair curl bounces gently while chubby clay finger points straight at the secret"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Out of the dark gap beneath the 48cm sap gu, two gleaming matte-orange webbed feet march silently forward.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent action setup: Ga Nhon abandons his cardboard cutout completely and belly-dives across the terracotta tiles fingers stretched toward the crimson wax-sealed envelope!",
+      "raw_motion_detail": "Out of the dark gap beneath the 48cm sap gu, two gleaming matte-orange webbed feet march silently forward.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Out of the dark gap beneath the 48cm sap gu, two gleaming matte-orange webbed feet march silently forward.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Cau Vang sprints out beside the sập gụ leg shouting for the heavy artillery.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Flat on his chest inches from the envelope, Ga Nhon cackles prematurely gripping his gold chain.",
+      "raw_motion_detail": "Cau Vang sprints out beside the sập gụ leg shouting for the heavy artillery.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cau Vang sprints out beside the sập gụ leg shouting for the heavy artillery.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chạm mép giấy rồi nhé, phong bao sáp đỏ này thuộc về anh!",
+          "dialogue_en_sub": "Fingers on the edge baby, this wax-sealed beauty belongs to me!",
+          "prosody_tagged_vi": "Chạm mép giấy rồi nhé, phong bao sáp đỏ này thuộc về anh!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Xam Dai Ca adjusts his sunglasses stepping neatly back out of the blast zone.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Cau Vang cups his paws shouting the village battle code toward the dark under-bed cavity.",
+      "raw_motion_detail": "Xam Dai Ca adjusts his sunglasses stepping neatly back out of the blast zone.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Xam Dai Ca adjusts his sunglasses stepping neatly back out of the blast zone.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cụ Ngỗng ơi, có người lạ thò tay vào lãnh địa gầm sập kìa!",
+          "dialogue_en_sub": "Elder Goose! An unauthorized stranger just reached into your under-bed turf!",
+          "prosody_tagged_vi": "Cụ Ngỗng ơi, có người lạ thò tay vào lãnh địa gầm sập kìa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ga Nhon lifts his spiky head slowly seeing a prominent orange forehead knob nose-to-nose with his dark shades.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ga Nhon's fingers curl over the crimson envelope edge — then stop cold feeling something warm, flat, and matte-orange clamping down on his wrist!",
+      "raw_motion_detail": "Ga Nhon lifts his spiky head slowly seeing a prominent orange forehead knob nose-to-nose with his dark shades.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon lifts his spiky head slowly seeing a prominent orange forehead knob nose-to-nose with his dark shades.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ... ơ kìa, sao dưới gầm sập lại có cái mỏ cam quen thế này?",
+          "dialogue_en_sub": "Wait a second, why is there a very familiar orange beak under this bed?",
+          "prosody_tagged_vi": "Ơ... ơ kìa, sao dưới gầm sập lại có cái mỏ cam quen thế này?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Zero BGM; Ga Nhon's dark sunglasses slide down to the tip of his pointy clay chin.",
+        "object_gaze_anchor": "deadpan 52cm Lion-Head Goose rising right in front of terrified Ga Nhon"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "TACTICAL 1.1s DEAD SILENCE: towering 52cm Ngong Su Tu rises straight up past the 48cm sap gu rim with bill tightly closed, eyes deadpan, brass bell glinting two inches from Ga Nhon's nose!",
+      "raw_motion_detail": "Zero BGM; Ga Nhon's dark sunglasses slide down to the tip of his pointy clay chin.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Zero BGM; Ga Nhon's dark sunglasses slide down to the tip of his pointy clay chin.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        },
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_BRASS_GOOSE_BELL"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep07_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Camera rocks violently at 0.8s; hollow cardboard flops neatly across Ga Nhon's head as Ngong Su Tu reclaims the wax envelope.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "IMPACT PAYOFF: Ngong Su Tu unleashes a point-blank courtyard honk & chest bump — launching Ga Nhon tumbling backward straight into his cardboard 'cousin', which folds completely flat like a pizza box!",
+      "raw_motion_detail": "Camera rocks violently at 0.8s; hollow cardboard flops neatly across Ga Nhon's head as Ngong Su Tu reclaims the wax envelope.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Camera rocks violently at 0.8s; hollow cardboard flops neatly across Ga Nhon's head as Ngong Su Tu reclaims the wax envelope.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        },
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Trời đất ơi, em họ ăn kiêng bị húc một phát gập phẳng lì luôn!",
+          "dialogue_en_sub": "Good gracious, your dieting cousin just got bumped completely accordion-flat!",
+          "prosody_tagged_vi": "Trời đất ơi, em họ ăn kiêng bị húc một phát gập phẳng lì luôn!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_FAKE_COUSIN_DUMMY",
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_goose_honk.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep07_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "fragrant curling incense smoke drifting above the 125cm lacquered five-fruit altar",
+        "body_micro_action": "Ga Nhon's fingers stealthily pat a tiny red chili vial inside his purple blazer pocket right before the 0.5s cut.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_day",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "0.5s HARD-CUT CLIFFHANGER: sweet Ba Tron sets a polite cup of lotus tea right beside the flattened cardboard cutout while humiliated Ga Nhon glares sharply at Ong Noi's apricot teapot!",
+      "raw_motion_detail": "Ga Nhon's fingers stealthily pat a tiny red chili vial inside his purple blazer pocket right before the 0.5s cut.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "ANCESTRAL_HALL_MAHOGANY_3200K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ga Nhon's fingers stealthily pat a tiny red chili vial inside his purple blazer pocket right before the 0.5s cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": true
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm brass chandelier illuminating carved mahogany sap gu and lacquer tray",
+        "secondary_source": "5600K cool daylight filtering through four-panel wooden lattice front doors",
+        "rim_light": "soft warm wood-bounced rim separating clay silhouettes from dark mahogany carving",
+        "foreground_repoussoir": "blurred corner of red silk couplet scroll occupying 10% of left edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Mời em họ bìa nằm nghỉ uống trà nhé, trưa nay nhà bác đãi trà mơ.",
+          "dialogue_en_sub": "Rest up dear cardboard cousin and have tea; at noon we serve Grandpa's apricot brew.",
+          "prosody_tagged_vi": "Mời em họ bìa nằm nghỉ uống trà nhé, trưa nay nhà bác đãi trà mơ.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_ancestral_hall_warm_tet.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    }
+  ]
+}

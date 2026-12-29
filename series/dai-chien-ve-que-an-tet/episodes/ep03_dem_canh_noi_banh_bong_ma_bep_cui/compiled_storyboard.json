@@ -1,0 +1,2977 @@
+{
+  "series_slug": "dai-chien-ve-que-an-tet",
+  "episode_id": "ep03_dem_canh_noi_banh_bong_ma_bep_cui",
+  "episode_number": 3,
+  "title_vi": "Đêm Canh Nồi Bánh: Bóng Ma Bếp Củi",
+  "title_en": "Midnight Cauldron Watch: The Woodfire Ghost",
+  "logline_vi": "Đêm 28 Tết canh nồi bánh chưng 50cm, Bố Còi ngủ gật cháy xém tay áo; bộ ba thú cưng phát hiện bóng kính râm rình chum mật mía 65cm ngoài cửa sổ — chính là Gã Nhọn để lại dấu giày tím!",
+  "Previously_on_recap": [
+    {
+      "source_episode_id": "ep02_tham_hoa_goi_banh_chung_vuong_40",
+      "shot_id": "ep02_sh23",
+      "clue_id": "CLUE_02_RULER_PORK_CAKE",
+      "duration_sec": 1.6,
+      "caption_vi": "Tập trước: Nồi bánh chưng đã lên bếp củi, tới ca trực đêm của Bố Còi!"
+    }
+  ],
+  "cliffhanger": {
+    "archetype": "silent_prop_reveal",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_03_MOLASSES_SHOEPRINT",
+    "hook_question_for_next_ep": "Dấu giày mật mía dẫn thẳng tới chậu đào cổ — sáng 29 Tết Gã Nhọn sẽ giở chiêu gì?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep03_sh03",
+    "mid_episode_reminder_shot_id": "ep03_sh15",
+    "double_twist_payoff_shot_id": "ep03_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "ĐÊM 28 TẾT: BÓNG MA RÌNH BẾP CỦI!",
+      "focus_character_id": "char_bo_coi",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "BỐ CÒI NGỦ GẬT CHÁY XÉM TAY ÁO!",
+      "focus_character_id": "char_muop_cam",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "DẤU GIÀY TÍM DÍNH MẬT MÍA!",
+      "focus_character_id": "char_ga_nhon",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep03_sh01",
+    "ep03_sh12",
+    "ep03_sh23",
+    "ep03_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep03_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Thick white clay steam curls up past hanging dried corn cobs as straight-backed Bo Coi sits stiffly on the 28cm stool.",
+        "object_gaze_anchor": "stark 2400K firelight fighting 5800K blue moonlight across the steaming 50cm cauldron"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent night woodfire kitchen: blazing 2400K orange embers flicker beneath the 50cm cast-iron pot while icy 5800K moonlight slices through the wooden back window.",
+      "raw_motion_detail": "Thick white clay steam curls up past hanging dried corn cobs as straight-backed Bo Coi sits stiffly on the 28cm stool.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Thick white clay steam curls up past hanging dried corn cobs as straight-backed Bo Coi sits stiffly on the 28cm stool.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_fire_crackle.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Bo Coi taps his chest confidently while round glasses reflect bright orange charcoal flames.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Bo Coi sits proudly upright on the 28cm wooden stool poking a glowing log with bamboo tongs as Ong Noi checks in before bed.",
+      "raw_motion_detail": "Bo Coi taps his chest confidently while round glasses reflect bright orange charcoal flames.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bo Coi taps his chest confidently while round glasses reflect bright orange charcoal flames.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bố cứ đi ngủ yên tâm, con thức trắng canh lửa chuẩn bài quê.",
+          "dialogue_en_sub": "Go rest easy Dad, I can stay awake all night tending fire like a pro.",
+          "prosody_tagged_vi": "Bố cứ đi ngủ yên tâm, con thức trắng canh lửa chuẩn bài quê.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cool 5800K moonlight catches the sticky amber drip pooling across the dusty wooden windowsill.",
+        "object_gaze_anchor": "sticky dark molasses puddle forming on the moonlit outer rim of the 65cm jar"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent Chekhov plant macro: thick glossy dark molasses drips slowly down the lip of the 65cm stoneware jar perched directly beneath the moonlit wooden slat window.",
+      "raw_motion_detail": "Cool 5800K moonlight catches the sticky amber drip pooling across the dusty wooden windowsill.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Cool 5800K moonlight catches the sticky amber drip pooling across the dusty wooden windowsill.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Ong Noi lifts one wispy eyebrow nodding at Bo Coi's already half-drooping eyelids.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Ong Noi smiles softly in the doorway, adjusting his brown silk ao the sleeve with dry fatherly skepticism.",
+      "raw_motion_detail": "Ong Noi lifts one wispy eyebrow nodding at Bo Coi's already half-drooping eyelids.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ong Noi lifts one wispy eyebrow nodding at Bo Coi's already half-drooping eyelids.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nhớ châm nước kẻo cạn nồi, đừng để củi canh ngược lại người nhé.",
+          "dialogue_en_sub": "Keep topping the water off, and don't let the firewood babysit you instead.",
+          "prosody_tagged_vi": "Nhớ châm nước kẻo cạn nồi, đừng để củi canh ngược lại người nhé.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Muop Cam pulls his lime bib up over his tiny nose glaring at Cau Vang who enjoys the warm fire.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Huddled away from the hearth near the brick wall, Muop Cam coughs at a drifting woodsmoke curl while clutching his velvet vest.",
+      "raw_motion_detail": "Muop Cam pulls his lime bib up over his tiny nose glaring at Cau Vang who enjoys the warm fire.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Muop Cam pulls his lime bib up over his tiny nose glaring at Cau Vang who enjoys the warm fire.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bếp gì mờ mịt thế này, mai lông cam biến thành mèo hun khói mất.",
+          "dialogue_en_sub": "This smoke is blinding, by dawn my orange fur will smell like smoked jerky.",
+          "prosody_tagged_vi": "Bếp gì mờ mịt thế này, mai lông cam biến thành mèo hun khói mất.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Bo Coi's bamboo fire-tongs slide loose across his knee with a soft wooden tap.",
+        "object_gaze_anchor": "Xam Dai Ca watching Bo Coi lose his battle against midnight sleep"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent midnight beat: Xam Dai Ca sits atop the firewood ledge watching Bo Coi's chin drop sharply toward his collar in a sudden micro-nod.",
+      "raw_motion_detail": "Bo Coi's bamboo fire-tongs slide loose across his knee with a soft wooden tap.",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Bo Coi's bamboo fire-tongs slide loose across his knee with a soft wooden tap.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_wood_creak.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cau Vang fans the coals calmly with a woven bamboo fan keeping the 50cm pot bubbling evenly.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Bo Coi jerks upright pretending he was meditating while his left sky-blue cuff dangles dangerously close to the red hearth embers.",
+      "raw_motion_detail": "Cau Vang fans the coals calmly with a woven bamboo fan keeping the 50cm pot bubbling evenly.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Cau Vang fans the coals calmly with a woven bamboo fan keeping the 50cm pot bubbling evenly.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bố có ngủ đâu, nhắm mắt nghe tiếng nồi sôi cho thấm vị Tết.",
+          "dialogue_en_sub": "I wasn't sleeping, just closing my eyes to savor the festive boiling rhythm.",
+          "prosody_tagged_vi": "Bố có ngủ đâu, nhắm mắt nghe tiếng nồi sôi cho thấm vị Tết.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cau Vang stops fanning immediately, lowering his snout into alert rural watchdog posture.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Cau Vang's upright right ear suddenly swivels toward the rear slatted window where dry courtyard leaves crunch softly.",
+      "raw_motion_detail": "Cau Vang stops fanning immediately, lowering his snout into alert rural watchdog posture.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cau Vang stops fanning immediately, lowering his snout into alert rural watchdog posture.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Suỵt, ngoài cửa sổ sau có tiếng bước chân giẫm lá khô lạ lắm.",
+          "dialogue_en_sub": "Shh, someone's stepping on dry leaves right outside that back slat window.",
+          "prosody_tagged_vi": "Suỵt, ngoài cửa sổ sau có tiếng bước chân giẫm lá khô lạ lắm.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cuff fabric chars neatly into a tiny black ring while Bo Coi smiles blissfully in his sleep.",
+        "object_gaze_anchor": "singed black smoke curl rising from sleeping Bo Coi's sky-blue shirt cuff"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent top-down cutaway: Bo Coi snores peacefully upright on the 28cm stool as a tiny orange ember lands on his dangling sky-blue sleeve hem, puffing thin gray clay smoke!",
+      "raw_motion_detail": "Cuff fabric chars neatly into a tiny black ring while Bo Coi smiles blissfully in his sleep.",
+      "camera_shot_type": "TOP_DOWN_INSERT",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TOP_DOWN_INSERT)",
+        "action_overlap": "Cuff fabric chars neatly into a tiny black ring while Bo Coi smiles blissfully in his sleep.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.75,
+          0.1
+        ],
+        "lookAt": [
+          0.0,
+          0.45,
+          -0.15
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_spark_pop.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Xam Dai Ca points one short chubby blue-grey paw calmly toward the 65cm molasses jar.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Xam Dai Ca narrows his eyes at the blue moonlit window slats where a spiky silhouette pauses.",
+      "raw_motion_detail": "Xam Dai Ca points one short chubby blue-grey paw calmly toward the 65cm molasses jar.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Xam Dai Ca points one short chubby blue-grey paw calmly toward the 65cm molasses jar.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Gió không có tóc gai nhọn đâu, có kẻ đang dòm vào sân nhà mình.",
+          "dialogue_en_sub": "The wind doesn't wear spiky durian hair; someone's peeking into our yard.",
+          "prosody_tagged_vi": "Gió không có tóc gai nhọn đâu, có kẻ đang dòm vào sân nhà mình.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Muop Cam hugs his round belly trembling as both airplane ears droop completely flat.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Muop Cam's tangerine head snaps toward the glowing moonlit slats, immediately jumping to wild ghost conclusions.",
+      "raw_motion_detail": "Muop Cam hugs his round belly trembling as both airplane ears droop completely flat.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Muop Cam hugs his round belly trembling as both airplane ears droop completely flat.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bóng ma đeo kính râm tới đòi ăn vụng bánh chưng thịt của tớ rồi!",
+          "dialogue_en_sub": "A sunglasses ghost came to steal my triple-pork cake in the dark!",
+          "prosody_tagged_vi": "Bóng ma đeo kính râm tới đòi ăn vụng bánh chưng thịt của tớ rồi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Moonlight flashes across Ga Nhon's chunky matte-gold chain as the pets freeze solid below.",
+        "object_gaze_anchor": "dark round sunglasses glinting directly between wooden kitchen window slats"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "MIDPOINT SILENT MINI-CLIFFHANGER: backlit by icy 5800K moonlight outside the wooden slats, spiky-haired Ga Nhon presses his dark round sunglasses right up to the window crack!",
+      "raw_motion_detail": "Moonlight flashes across Ga Nhon's chunky matte-gold chain as the pets freeze solid below.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Moonlight flashes across Ga Nhon's chunky matte-gold chain as the pets freeze solid below.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Dry clay logs clatter loudly pinning the door bar while Bo Coi mumbles in his sleep.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Panicking, Muop Cam bolts backward knocking over a neat stack of split firewood logs right across the kitchen wooden door latch — trapping them all inside!",
+      "raw_motion_detail": "Dry clay logs clatter loudly pinning the door bar while Bo Coi mumbles in his sleep.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Dry clay logs clatter loudly pinning the door bar while Bo Coi mumbles in his sleep.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khóa cửa lại đi, bóng ma không vào được là mình thoát nạn!",
+          "dialogue_en_sub": "Barricade the door now, if the ghost stays outside we survive!",
+          "prosody_tagged_vi": "Khóa cửa lại đi, bóng ma không vào được là mình thoát nạn!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_wood_crack.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Xam Dai Ca taps the jammed wooden latch twice with his chubby clay paw.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Xam Dai Ca calmly steps over a fallen firewood log, glaring unimpressed at the wedged kitchen door.",
+      "raw_motion_detail": "Xam Dai Ca taps the jammed wooden latch twice with his chubby clay paw.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Xam Dai Ca taps the jammed wooden latch twice with his chubby clay paw.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chú mày chặn luôn lối ra rồi, giờ cả lũ kẹt cứng với nồi khói.",
+          "dialogue_en_sub": "Genius move, you jammed our own exit so now we're trapped in a smokehouse.",
+          "prosody_tagged_vi": "Chú mày chặn luôn lối ra rồi, giờ cả lũ kẹt cứng với nồi khói.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Thick brown molasses stretches into a glossy clay strand gluing bamboo leaves onto the shoe heel.",
+        "object_gaze_anchor": "dark sticky molasses coating Ga Nhon's purple leather shoe outside the window"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent Chekhov mid-reminder: outside the slats, Ga Nhon's gloved fingers slip on the rim of the 65cm molasses jar, sending a sticky dark blob dripping straight onto his shiny purple shoe!",
+      "raw_motion_detail": "Thick brown molasses stretches into a glossy clay strand gluing bamboo leaves onto the shoe heel.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Thick brown molasses stretches into a glossy clay strand gluing bamboo leaves onto the shoe heel.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sticky_squelch.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cau Vang's single snaggletooth gleams in the orange firelight as he solves the mystery.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Cau Vang sniffs eagerly beneath the window slats, recognizing a familiar flashy cologne from Apartment 804.",
+      "raw_motion_detail": "Cau Vang's single snaggletooth gleams in the orange firelight as he solves the mystery.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cau Vang's single snaggletooth gleams in the orange firelight as he solves the mystery.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ma nào xịt nước hoa nồng thế, mùi y hệt ông hàng xóm tám lẻ tư!",
+          "dialogue_en_sub": "No ghost wears loud cologne like that, it smells just like neighbor eight-oh-four!",
+          "prosody_tagged_vi": "Ma nào xịt nước hoa nồng thế, mùi y hệt ông hàng xóm tám lẻ tư!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Ga Nhon checks his wrist watch and peers past the kitchen corner toward the prized phoenix peach tree.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Outside in blue moonlight, Ga Nhon mutters under his breath wiping sticky molasses off his blazer cuff while sketching a quick courtyard map.",
+      "raw_motion_detail": "Ga Nhon checks his wrist watch and peers past the kitchen corner toward the prized phoenix peach tree.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon checks his wrist watch and peers past the kitchen corner toward the prized phoenix peach tree.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hừ, dính cái mật gì nhớp nháp thế, sáng mai phải chốt cây đào sớm.",
+          "dialogue_en_sub": "Ugh what sticky gunk is this, tomorrow morning I lock down that peach tree fast.",
+          "prosody_tagged_vi": "Hừ, dính cái mật gì nhớp nháp thế, sáng mai phải chốt cây đào sớm.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "All three characters freeze in staggered 12fps blinks as Bo Coi stares at the charred round hole on his cuff.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Silent comedy beat: Bo Coi sniffs the air in his sleep, blinks open behind round glasses, and sees thin gray smoke rising right off his own toasted sleeve!",
+      "raw_motion_detail": "All three characters freeze in staggered 12fps blinks as Bo Coi stares at the charred round hole on his cuff.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "All three characters freeze in staggered 12fps blinks as Bo Coi stares at the charred round hole on his cuff.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Bo Coi grabs a metal water ladle spilling cold splashes across his own shoes.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Bo Coi leaps upright off the 28cm stool flapping his singed sleeve frantically, terrified the 50cm bánh chưng pot burned dry!",
+      "raw_motion_detail": "Bo Coi grabs a metal water ladle spilling cold splashes across his own shoes.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Bo Coi grabs a metal water ladle spilling cold splashes across his own shoes.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khét lẹt rồi, thôi chết bố để cạn nước cháy nồi bánh mất rồi!",
+          "dialogue_en_sub": "It's scorching! Oh no, I let the cauldron boil dry and ruined the cakes!",
+          "prosody_tagged_vi": "Khét lẹt rồi, thôi chết bố để cạn nước cháy nồi bánh mất rồi!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.25,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Bo Coi freezes mid-splash staring down at the black circular singe mark on his wrist.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Xam Dai Ca points coolly at Bo Coi's smoking sky-blue cuff with zero sympathy.",
+      "raw_motion_detail": "Bo Coi freezes mid-splash staring down at the black circular singe mark on his wrist.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Bo Coi freezes mid-splash staring down at the black circular singe mark on his wrist.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nồi còn đầy nước, thứ cháy khét là tay áo hình con vịt của bố.",
+          "dialogue_en_sub": "The pot's still full; what's roasting is your cute blue duck-shirt sleeve.",
+          "prosody_tagged_vi": "Nồi còn đầy nước, thứ cháy khét là tay áo hình con vịt của bố.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "crackling 2400K orange charcoal glow fighting 5800K cool moonlight through wooden slats",
+        "body_micro_action": "Cau Vang's ears perk forward as a wet sticky boot squeak echoes right outside.",
+        "object_gaze_anchor": "eye-line locked across Rural Woodfire Kitchen & Banh Chung Cauldron landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_WOODFIRE_KITCHEN",
+      "room_zone": "set_woodfire_kitchen_night",
+      "room_anchor_id": "SET_WOODFIRE_KITCHEN",
+      "raw_action_detail": "Cau Vang hops onto the 28cm stool nudging the back window latch open while pointing urgently into the courtyard dark.",
+      "raw_motion_detail": "Cau Vang's ears perk forward as a wet sticky boot squeak echoes right outside.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "HEARTH_EMBER_2400K_MOON_5800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cau Vang's ears perk forward as a wet sticky boot squeak echoes right outside.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "soft cotton-clay steam plumes drifting past hanging dried corn cobs and garlic braids"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2400K vivid orange wood-ember firelight glowing upward across faces from brick hearth",
+        "secondary_source": "5800K icy blue moonlight slicing through back wooden slat window above molasses jar",
+        "rim_light": "dramatic dual orange-blue rim accentuating hand-sculpted plasticine textures",
+        "foreground_repoussoir": "blurred firewood logs occupying 12% of bottom-right foreground corner"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Bố rọi đèn ra vườn mau, gã kính râm vừa trốn sát chum mật mía!",
+          "dialogue_en_sub": "Shine the light outside Dad, the sunglasses guy was just hiding by the molasses jar!",
+          "prosody_tagged_vi": "Bố rọi đèn ra vườn mau, gã kính râm vừa trốn sát chum mật mía!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_woodfire_night_crackle.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "threshold_shadow_omen",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "cool lunar-eve courtyard chill under glowing crimson veranda paper lanterns",
+        "body_micro_action": "Zero BGM; brass bell shadows sway ominously over the red bricks.",
+        "object_gaze_anchor": "sticky molasses shoeprint beside towering white shadow of 52cm Ngong Su Tu"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_COURTYARD_TET",
+      "room_zone": "set_courtyard_tet_night",
+      "room_anchor_id": "SET_COURTYARD_TET",
+      "raw_action_detail": "TACTICAL 1.1s DEAD SILENCE: moonlit courtyard bricks show Ga Nhon's sticky molasses shoe lifting off the brick with a slow wet squelch — right as a towering 52cm white shadow rises behind him!",
+      "raw_motion_detail": "Zero BGM; brass bell shadows sway ominously over the red bricks.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "TET_LANTERN_GLOW_3000K_NIGHT_5600K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Zero BGM; brass bell shadows sway ominously over the red bricks.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "3000K warm red paper porch lanterns casting crimson-amber pools on porch step",
+        "secondary_source": "5800K cool midnight moonlight washing over the 65cm ceramic soy jars",
+        "rim_light": "delicate amber-blue split rim outlining matte plasticine edges in courtyard shadows",
+        "foreground_repoussoir": "blurred corner of terracotta soy jar occupying 11% of right foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        },
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_rural_tet_courtyard_night.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep03_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "cool lunar-eve courtyard chill under glowing crimson veranda paper lanterns",
+        "body_micro_action": "Camera shakes hard at 0.8s while Ga Nhon's dark shades slip sideways off his pointy nose.",
+        "object_gaze_anchor": "eye-line locked across Northern Rural Red-Brick Tet Courtyard landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_COURTYARD_TET",
+      "room_zone": "set_courtyard_tet_night",
+      "room_anchor_id": "SET_COURTYARD_TET",
+      "raw_action_detail": "IMPACT PAYOFF: Ngong Su Tu explodes out from behind the 65cm soy jars wings wide, unleashing an ear-splitting midnight honk that sends Ga Nhon vaulting headfirst over the low garden hedge!",
+      "raw_motion_detail": "Camera shakes hard at 0.8s while Ga Nhon's dark shades slip sideways off his pointy nose.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "TET_LANTERN_GLOW_3000K_NIGHT_5600K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Camera shakes hard at 0.8s while Ga Nhon's dark shades slip sideways off his pointy nose.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm red paper porch lanterns casting crimson-amber pools on porch step",
+        "secondary_source": "5800K cool midnight moonlight washing over the 65cm ceramic soy jars",
+        "rim_light": "delicate amber-blue split rim outlining matte plasticine edges in courtyard shadows",
+        "foreground_repoussoir": "blurred corner of terracotta soy jar occupying 11% of right foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ngong_su_tu",
+          "handle_pascal": "@NgongSuTu",
+          "dummy_hex": "#ECEFF1",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "strictly closed_silent orange bill, proud 52cm neck cranes upright making brass neck bell glint silently"
+        },
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ối giời ơi, con ngỗng trắng này trực ca đêm không ngủ à!",
+          "dialogue_en_sub": "Good grief, does this white guard goose pull graveyard shifts without sleeping!",
+          "prosody_tagged_vi": "Ối giời ơi, con ngỗng trắng này trực ca đêm không ngủ à!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_rural_tet_courtyard_night.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_goose_honk.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep03_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "cool lunar-eve courtyard chill under glowing crimson veranda paper lanterns",
+        "body_micro_action": "Cau Vang and Xam Dai Ca lock eyes sharply at the unmistakable trail right before the 0.5s cut.",
+        "object_gaze_anchor": "eye-line locked across Northern Rural Red-Brick Tet Courtyard landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_COURTYARD_TET",
+      "room_zone": "set_courtyard_tet_night",
+      "room_anchor_id": "SET_COURTYARD_TET",
+      "raw_action_detail": "0.5s HARD-CUT CLIFFHANGER: golden flashlight beam illuminates a glistening trail of dark molasses purple shoeprints curving straight from the kitchen jar to the ancient phoenix peach pot!",
+      "raw_motion_detail": "Cau Vang and Xam Dai Ca lock eyes sharply at the unmistakable trail right before the 0.5s cut.",
+      "camera_shot_type": "TOP_DOWN_INSERT",
+      "color_script_lighting": "TET_LANTERN_GLOW_3000K_NIGHT_5600K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TOP_DOWN_INSERT)",
+        "action_overlap": "Cau Vang and Xam Dai Ca lock eyes sharply at the unmistakable trail right before the 0.5s cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.75,
+          0.1
+        ],
+        "lookAt": [
+          0.0,
+          0.45,
+          -0.15
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "3000K warm red paper porch lanterns casting crimson-amber pools on porch step",
+        "secondary_source": "5800K cool midnight moonlight washing over the 65cm ceramic soy jars",
+        "rim_light": "delicate amber-blue split rim outlining matte plasticine edges in courtyard shadows",
+        "foreground_repoussoir": "blurred corner of terracotta soy jar occupying 11% of right foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Dấu giày mật mía dẫn thẳng tới gốc đào, sáng mai có biến lớn.",
+          "dialogue_en_sub": "Molasses shoeprints straight to the peach trunk; tomorrow morning brings real trouble.",
+          "prosody_tagged_vi": "Dấu giày mật mía dẫn thẳng tới gốc đào, sáng mai có biến lớn.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_MOLASSES_JAR",
+        "PROP_POCKET_FLASHLIGHT"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_rural_tet_courtyard_night.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    }
+  ]
+}

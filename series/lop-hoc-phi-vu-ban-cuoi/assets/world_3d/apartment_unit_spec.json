@@ -1,0 +1,237 @@
+{
+  "unit_id": "lhpvbc_primary_school_4sets",
+  "dimensions_m": {
+    "width": 8.4,
+    "depth": 6.8,
+    "height": 3.1
+  },
+  "floor_tile_size_m": 0.4,
+  "sets": {
+    "SET_CLASSROOM_4B": {
+      "width_m": 8.4,
+      "depth_m": 6.8,
+      "height_m": 3.1
+    },
+    "SET_SCHOOL_CORRIDOR": {
+      "width_m": 8.5,
+      "depth_m": 2.4,
+      "height_m": 3.1
+    },
+    "SET_CANTEEN_COURTYARD": {
+      "width_m": 11.0,
+      "depth_m": 9.0,
+      "height_m": 4.2
+    },
+    "SET_GUARD_OFFICE": {
+      "width_m": 4.2,
+      "depth_m": 3.6,
+      "height_m": 2.9
+    }
+  },
+  "furniture": [
+    {
+      "id": "buc_giang_go_20cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Bục giảng gỗ lớp 4B cao đúng 20cm (có khe gầm 18cm cho Mèo Phấn chui giấu sổ)",
+      "size_m": [
+        3.2,
+        0.2,
+        1.35
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -2.55
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#9b6d41"
+    },
+    {
+      "id": "ban_giao_vien_76cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Bàn giáo viên gỗ trên bục giảng (cao 76cm tính từ mặt bục)",
+      "size_m": [
+        1.2,
+        0.76,
+        0.62
+      ],
+      "pos_3d": [
+        -0.85,
+        0.2,
+        -2.35
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#8c5c32"
+    },
+    {
+      "id": "ban_hoc_sinh_hai_ngan_62cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Bàn học sinh gỗ hai ngăn cao đúng 62cm (căn cứ bàn cuối & bàn đầu)",
+      "size_m": [
+        1.18,
+        0.62,
+        0.48
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -0.45
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#b6864c"
+    },
+    {
+      "id": "ghe_hoc_sinh_36cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Ghế gỗ học sinh cao đúng 36cm (mốc khóa trần chiều cao Mèo Phấn 27cm)",
+      "size_m": [
+        0.36,
+        0.36,
+        0.36
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#a87943"
+    },
+    {
+      "id": "be_cua_so_chan_song_xanh_85cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Bệ cửa sổ chớp gỗ xanh lá cao đúng 85cm (bệ nằm ngắm bắn của Mèo Phấn)",
+      "size_m": [
+        0.24,
+        0.85,
+        2.2
+      ],
+      "pos_3d": [
+        2.85,
+        0.0,
+        -0.5
+      ],
+      "rotation_deg_y": 270,
+      "color_hex": "#4c8b63"
+    },
+    {
+      "id": "ke_lon_dat_110cm",
+      "set_id": "SET_CLASSROOM_4B",
+      "label": "Kệ góc lớp cao 110cm đặt Lợn Đất Kế Hoạch Nhỏ màu đỏ",
+      "size_m": [
+        0.65,
+        1.1,
+        0.38
+      ],
+      "pos_3d": [
+        -2.75,
+        0.0,
+        0.85
+      ],
+      "rotation_deg_y": 90,
+      "color_hex": "#c49a6c"
+    },
+    {
+      "id": "lan_can_hanh_lang_92cm",
+      "set_id": "SET_SCHOOL_CORRIDOR",
+      "label": "Lan can sắt hành lang tầng 2 sơn xanh cao 92cm nhìn xuống tán phượng",
+      "size_m": [
+        8.5,
+        0.92,
+        0.1
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        1.15
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#3f7a58"
+    },
+    {
+      "id": "trong_truong_do_65cm",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "label": "Trống trường gỗ sơn đỏ trên giá hiên cao đúng 65cm cùng dùi trống",
+      "size_m": [
+        0.58,
+        0.65,
+        0.52
+      ],
+      "pos_3d": [
+        -2.2,
+        0.0,
+        -1.35
+      ],
+      "rotation_deg_y": 15,
+      "color_hex": "#c62828"
+    },
+    {
+      "id": "quay_cang_tin_90cm",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "label": "Quầy căng-tin mái tôn xanh pastel cao 90cm bày xoài xanh & nem chua rán",
+      "size_m": [
+        2.4,
+        0.9,
+        0.72
+      ],
+      "pos_3d": [
+        2.35,
+        0.0,
+        -1.65
+      ],
+      "rotation_deg_y": 340,
+      "color_hex": "#81d4fa"
+    },
+    {
+      "id": "sot_tre_dung_bong_58cm",
+      "set_id": "SET_CANTEEN_COURTYARD",
+      "label": "Sọt tre đan đựng bóng thể dục cao 58cm dưới gốc phượng",
+      "size_m": [
+        0.54,
+        0.58,
+        0.54
+      ],
+      "pos_3d": [
+        0.25,
+        0.0,
+        -0.8
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#d4a96a"
+    },
+    {
+      "id": "tu_kinh_tang_vat_135cm",
+      "set_id": "SET_GUARD_OFFICE",
+      "label": "Tủ kính tang vật khóa đồng cao đúng 135cm trong phòng bảo vệ",
+      "size_m": [
+        1.05,
+        1.35,
+        0.44
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -1.45
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#8d6e63"
+    },
+    {
+      "id": "ban_truc_bao_ve_78cm",
+      "set_id": "SET_GUARD_OFFICE",
+      "label": "Bàn trực gỗ phòng bảo vệ cao 78cm đặt đồng hồ bỏ túi & phích nước",
+      "size_m": [
+        1.15,
+        0.78,
+        0.58
+      ],
+      "pos_3d": [
+        -1.25,
+        0.0,
+        -0.6
+      ],
+      "rotation_deg_y": 90,
+      "color_hex": "#795548"
+    }
+  ]
+}

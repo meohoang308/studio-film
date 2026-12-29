@@ -1,0 +1,2852 @@
+{
+  "series_slug": "dai-chien-ve-que-an-tet",
+  "episode_id": "ep06_vu_an_50_phong_bao_li_xi_chi_vang",
+  "episode_number": 6,
+  "title_vi": "Vụ Án 50 Phong Bao Lì Xì Chỉ Vàng",
+  "title_en": "The Case of 50 Scrambled Lucky Envelopes",
+  "logline_vi": "Đêm Giao Thừa, Ông Nội niêm sáp đỏ 1 chỉ vàng vào phong bao chữ Phúc nổi; Mướp Cam vồ dải ruy-băng làm tung 50 phong bao đỏ giống hệt nhau khắp sập gụ 48cm ngay trước mắt Gã Nhọn rình ngoài khe cửa!",
+  "Previously_on_recap": [
+    {
+      "source_episode_id": "ep05_mam_ngu_qua_va_chuoi_nhua_5_nghin",
+      "shot_id": "ep05_sh24",
+      "clue_id": "CLUE_05_PLASTIC_BANANA_TAG",
+      "duration_sec": 1.6,
+      "caption_vi": "Tập trước: Gã Nhọn nghe lỏm tin Ông Nội có phong bao 1 chỉ vàng đêm Giao Thừa!"
+    }
+  ],
+  "cliffhanger": {
+    "archetype": "silent_prop_reveal",
+    "hard_cut_before_resolution_sec": 0.5,
+    "payoff_clue_id": "CLUE_06_WAX_SEAL_PHUC_ENVELOPE",
+    "hook_question_for_next_ep": "Gã Nhọn vác cần câu tre rình gầm sập gụ — sáng Mùng 1 cả đội thú làm sao tìm lại phong bao?"
+  },
+  "chekhov_twist_tracker": {
+    "visual_plant_shot_id": "ep06_sh03",
+    "mid_episode_reminder_shot_id": "ep06_sh15",
+    "double_twist_payoff_shot_id": "ep06_sh23"
+  },
+  "thumbnail_variants": [
+    {
+      "variant_id": "A_closeup_shock",
+      "headline_vi": "50 PHONG BAO TRỘN TUNG ĐÊM GIAO THỪA!",
+      "focus_character_id": "char_muop_cam",
+      "expression_id": "shock_meme",
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "B_versus_split",
+      "headline_vi": "MƯỚP CAM LÀM LẠC 1 CHỈ VÀNG!",
+      "focus_character_id": "char_ong_noi",
+      "expression_id": "smug_side_eye",
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      }
+    },
+    {
+      "variant_id": "C_cctv_evidence",
+      "headline_vi": "BÓNG CẦN CÂU RÌNH DƯỚI SẬP GỤ!",
+      "focus_character_id": "char_ga_nhon",
+      "expression_id": "panic_sweat",
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      }
+    }
+  ],
+  "shorts_hook_shot_ids": [
+    "ep06_sh01",
+    "ep06_sh12",
+    "ep06_sh23",
+    "ep06_sh24"
+  ],
+  "shots": [
+    {
+      "shot_id": "ep06_sh01",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "establishing_ma",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ong Noi's steady hand slides a gleaming miniature matte-gold bar neatly into a single embossed crimson envelope.",
+        "object_gaze_anchor": "gleaming gold ingot slipping smoothly inside the embossed Phuc crimson envelope"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent Giao Thua night ancestral hall: warm 2800K altar candles glow over the 76cm calligraphy desk while cool 5600K midnight blue filters through the carved wooden lattice door.",
+      "raw_motion_detail": "Ong Noi's steady hand slides a gleaming miniature matte-gold bar neatly into a single embossed crimson envelope.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Ong Noi's steady hand slides a gleaming miniature matte-gold bar neatly into a single embossed crimson envelope.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_distant_fireworks.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep06_sh02",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ba Tron smiles warmly watching her husband set the marked envelope carefully atop a lacquer tray of 49 plain red ones.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ong Noi presses a tiny crimson wax seal onto the envelope flap at his 76cm desk while speaking softly to Ba Tron.",
+      "raw_motion_detail": "Ba Tron smiles warmly watching her husband set the marked envelope carefully atop a lacquer tray of 49 plain red ones.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ba Tron smiles warmly watching her husband set the marked envelope carefully atop a lacquer tray of 49 plain red ones.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chỉ vàng này ông niêm sáp đỏ riêng, tặng người có lòng nhất nhà.",
+          "dialogue_en_sub": "I marked this gold envelope with red wax for the truest heart in the house.",
+          "prosody_tagged_vi": "Chỉ vàng này ông niêm sáp đỏ riêng, tặng người có lòng nhất nhà.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh03",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Candlelight shimmers across the raised wax dot as the tray settles onto the 48cm mahogany sap gu.",
+        "object_gaze_anchor": "distinct crimson wax seal dot setting the lucky gold envelope apart from 49 twins"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent Chekhov plant macro: tight view of the single embossed golden 'Phuc' character and tiny glossy crimson wax drop sitting right atop 49 identical crimson envelopes on the red lacquer tray.",
+      "raw_motion_detail": "Candlelight shimmers across the raised wax dot as the tray settles onto the 48cm mahogany sap gu.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Candlelight shimmers across the raised wax dot as the tray settles onto the 48cm mahogany sap gu.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh04",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ba Tron casts a fond look at the neatly stacked crimson pyramid.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ba Tron gently adjusts the silk tassel tied to the lacquer tray handle before calling Ong Noi out to light courtyard Giao Thua incense.",
+      "raw_motion_detail": "Ba Tron casts a fond look at the neatly stacked crimson pyramid.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ba Tron casts a fond look at the neatly stacked crimson pyramid.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Sắp đến giờ cúng ngoài sân rồi, ông ra thắp hương cùng các con đi.",
+          "dialogue_en_sub": "Almost midnight offering time dear, come light courtyard incense with the kids.",
+          "prosody_tagged_vi": "Sắp đến giờ cúng ngoài sân rồi, ông ra thắp hương cùng các con đi.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh05",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ga Nhon rubs both palms silently eyeing the crimson wax-sealed envelope resting atop the tray.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Outside the slightly ajar wooden lattice door crack, Ga Nhon's dark sunglasses glint greedily in 5600K blue midnight air.",
+      "raw_motion_detail": "Ga Nhon rubs both palms silently eyeing the crimson wax-sealed envelope resting atop the tray.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ga Nhon rubs both palms silently eyeing the crimson wax-sealed envelope resting atop the tray.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Một chỉ vàng nằm gọn trên khay, sáng mai anh qua rút trúng phóc.",
+          "dialogue_en_sub": "A whole gold bar sitting right on top; tomorrow morning I draw the jackpot.",
+          "prosody_tagged_vi": "Một chỉ vàng nằm gọn trên khay, sáng mai anh qua rút trúng phóc.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh06",
+      "scene_id": "sc01",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Muop Cam's feline instincts instantly override his dignity — pupils widening as his round belly crouches!",
+        "object_gaze_anchor": "swaying red silk tassel tempting Muop Cam straight toward the 50-envelope tray"
+      },
+      "narrative_phase": "cold_open",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent overhead view: once the adults step onto the porch, Muop Cam spots the dangling crimson silk tassel swaying off the lacquer tray edge above his tangerine head!",
+      "raw_motion_detail": "Muop Cam's feline instincts instantly override his dignity — pupils widening as his round belly crouches!",
+      "camera_shot_type": "HIGH_ANGLE_PERCH",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (HIGH_ANGLE_PERCH)",
+        "action_overlap": "Muop Cam's feline instincts instantly override his dignity — pupils widening as his round belly crouches!",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.95,
+          1.48,
+          1.25
+        ],
+        "lookAt": [
+          -0.15,
+          0.42,
+          -0.45
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.48,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh07",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Muop Cam reaches upward trying to bat the red silk tassel dangling off the lacquer tray.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Standing beside the 48cm mahogany sap gu leg, Muop Cam wiggles his giant pumpkin hips like a spring-loaded cat toy.",
+      "raw_motion_detail": "Muop Cam reaches upward trying to bat the red silk tassel dangling off the lacquer tray.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Muop Cam reaches upward trying to bat the red silk tassel dangling off the lacquer tray.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Dây tua đỏ rung rinh ngứa mắt quá, vồ nhẹ một cái cho đỡ buồn.",
+          "dialogue_en_sub": "That dangling red tassel is begging for a quick noble paw swipe.",
+          "prosody_tagged_vi": "Dây tua đỏ rung rinh ngứa mắt quá, vồ nhẹ một cái cho đỡ buồn.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh08",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Cau Vang points upward at the tall crimson pyramid stacked precariously on the tray edge.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Cau Vang darts in waving both yellow paws frantically beneath the 48cm sap gu rim.",
+      "raw_motion_detail": "Cau Vang points upward at the tall crimson pyramid stacked precariously on the tray edge.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cau Vang points upward at the tall crimson pyramid stacked precariously on the tray edge.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Đừng nhảy anh Mướp, trên khay có tận năm mươi phong bao ông xếp đấy!",
+          "dialogue_en_sub": "Don't pounce Muop! Grandpa stacked fifty red envelopes right on that tray!",
+          "prosody_tagged_vi": "Đừng nhảy anh Mướp, trên khay có tận năm mươi phong bao ông xếp đấy!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh09",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Xam Dai Ca doesn't even move a whisker as disaster accelerates.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Perched flat on the 76cm calligraphy desk, Xam Dai Ca issues one brief deadpan warning.",
+      "raw_motion_detail": "Xam Dai Ca doesn't even move a whisker as disaster accelerates.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Xam Dai Ca doesn't even move a whisker as disaster accelerates.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hất đổ khay vàng đêm Giao Thừa thì mai khỏi ăn gà luộc nhé.",
+          "dialogue_en_sub": "Tip the gold tray on New Year's Eve and you skip boiled chicken tomorrow.",
+          "prosody_tagged_vi": "Hất đổ khay vàng đêm Giao Thừa thì mai khỏi ăn gà luộc nhé.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh10",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "silent_scheming_contrast",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Tiny matte-black bead eyes lock onto the red silk tassel as his orange paws claw upward at 12fps.",
+        "object_gaze_anchor": "airborne pumpkin-bellied Muop Cam hurtling straight at the lacquer tray tassel"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent spring-coil launch: ignoring Xam Dai Ca completely, Muop Cam crouches low on his stubby 2cm hind legs, wiggles his huge 1:3 pumpkin belly twice, and rockets airborne straight at the swaying crimson silk tassel!",
+      "raw_motion_detail": "Tiny matte-black bead eyes lock onto the red silk tassel as his orange paws claw upward at 12fps.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Tiny matte-black bead eyes lock onto the red silk tassel as his orange paws claw upward at 12fps.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_cat_pounce.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep06_sh11",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ga Nhon clenches the door frame helplessly unable to shout without blowing his cover.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Peeking through the wooden lattice door crack, Ga Nhon's jaw drops watching the fat orange cat sail straight toward his gold prize.",
+      "raw_motion_detail": "Ga Nhon clenches the door frame helplessly unable to shout without blowing his cover.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Ga Nhon clenches the door frame helplessly unable to shout without blowing his cover.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Ơ kìa con mèo béo kia, tránh xa khay vàng của anh ra ngay!",
+          "dialogue_en_sub": "Hey you chunky orange cat, stay far away from my gold tray right now!",
+          "prosody_tagged_vi": "Ơ kìa con mèo béo kia, tránh xa khay vàng của anh ra ngay!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh12",
+      "scene_id": "sc02",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Fifty glossy red paper rectangles flutter across the 48cm sap gu and red brick tiles in chaotic silence.",
+        "object_gaze_anchor": "fifty identical crimson envelopes raining wildly across the carved mahogany sap gu"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "MIDPOINT SILENT MINI-CLIFFHANGER: Muop Cam's massive 1:3 pumpkin belly clips the lacquer tray lip — erupting all 50 IDENTICAL RED ENVELOPES into a slow-motion swirling clay snowstorm!",
+      "raw_motion_detail": "Fifty glossy red paper rectangles flutter across the 48cm sap gu and red brick tiles in chaotic silence.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Fifty glossy red paper rectangles flutter across the 48cm sap gu and red brick tiles in chaotic silence.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_paper_whoosh.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep06_sh13",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Envelopes fly left and right as Muop Cam scoops armfuls blindly without checking any seals.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Panic cleanup blitz! All three pets scramble across the 48cm sap gu stuffing scattered crimson envelopes furiously back onto the lacquer tray.",
+      "raw_motion_detail": "Envelopes fly left and right as Muop Cam scoops armfuls blindly without checking any seals.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Envelopes fly left and right as Muop Cam scoops armfuls blindly without checking any seals.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Nhặt nhanh lên, xếp vuông vắn lại là ông chẳng nhận ra đâu!",
+          "dialogue_en_sub": "Scoop faster guys! Stack them square again and Grandpa won't suspect a thing!",
+          "prosody_tagged_vi": "Nhặt nhanh lên, xếp vuông vắn lại là ông chẳng nhận ra đâu!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh14",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Cau Vang turns both flaps over realizing all fifty look like clones in dim candlelight.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Cau Vang inspects two identical envelopes anxiously, squinting at the identical gold foil prints.",
+      "raw_motion_detail": "Cau Vang turns both flaps over realizing all fifty look like clones in dim candlelight.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Cau Vang turns both flaps over realizing all fifty look like clones in dim candlelight.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Khoan đã, tờ nào có chấm sáp đỏ đựng chỉ vàng hả anh Mướp?",
+          "dialogue_en_sub": "Hold on bro, which twin envelope has the red wax seal holding the gold?",
+          "prosody_tagged_vi": "Khoan đã, tờ nào có chấm sáp đỏ đựng chỉ vàng hả anh Mướp?",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh15",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Candlelight dims off the gold foil as the true envelope vanishes into the dark under-bed cavity.",
+        "object_gaze_anchor": "wax-sealed gold envelope slipping quietly beneath the carved mahogany sap gu apron"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent Chekhov mid-reminder: unnoticed by the frantic pets above, the ONE embossed Phuc envelope bearing the crimson wax seal glides silently under the dark carved leg of the 48cm sap gu!",
+      "raw_motion_detail": "Candlelight dims off the gold foil as the true envelope vanishes into the dark under-bed cavity.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Candlelight dims off the gold foil as the true envelope vanishes into the dark under-bed cavity.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh16",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Muop Cam wipes invisible sweat off his tangerine brow while placing a random plain envelope dead center on top.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Hearing midnight firecrackers fade outside, Muop Cam pats a messy stack of 49 plain envelopes proudly claiming victory.",
+      "raw_motion_detail": "Muop Cam wipes invisible sweat off his tangerine brow while placing a random plain envelope dead center on top.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Muop Cam wipes invisible sweat off his tangerine brow while placing a random plain envelope dead center on top.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Tờ dày nhất tớ để trên cùng rồi, hoàn hảo không dấu vết luôn!",
+          "dialogue_en_sub": "I stuck the thickest one right on top, completely flawless zero evidence!",
+          "prosody_tagged_vi": "Tờ dày nhất tớ để trên cùng rồi, hoàn hảo không dấu vết luôn!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh17",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Xam Dai Ca taps the mahogany mat next to the tray where a single wax-crumb sits.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Xam Dai Ca counts the stack corners rapidly with his sharp detective eyes and frowns subtly.",
+      "raw_motion_detail": "Xam Dai Ca taps the mahogany mat next to the tray where a single wax-crumb sits.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Xam Dai Ca taps the mahogany mat next to the tray where a single wax-crumb sits.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Thiếu đúng một tờ rồi, mà tờ thiếu mới là tờ nặng nhất đấy.",
+          "dialogue_en_sub": "You're exactly one envelope short, and the missing one is the heavy one.",
+          "prosody_tagged_vi": "Thiếu đúng một tờ rồi, mà tờ thiếu mới là tờ nặng nhất đấy.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh18",
+      "scene_id": "sc03",
+      "cinematic_beat_type": "ensemble_reaction",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "All three clay pets snap instantly into angelic sitting statues with tightly sealed lips.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "false_bottom_twist",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Silent 3-pet horror freeze: the carved wooden front doors swing open as Ong Noi, Ba Tron, Me Vuong, and Bo Coi stroll back in smiling for midnight lucky money!",
+      "raw_motion_detail": "All three clay pets snap instantly into angelic sitting statues with tightly sealed lips.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "VEO_FAST_SILENT",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "All three clay pets snap instantly into angelic sitting statues with tightly sealed lips.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_xam_dai_ca",
+          "handle_pascal": "@XamDaiCa",
+          "dummy_hex": "#00E5FF",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "sits stone-still like a clay brick on high perch, pushes tiny round shades 1mm up forehead before dry blink"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh19",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Cuc Bot claps in his yellow Tet vest while Me Vuong holds him beaming near the altar.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Warm midnight cheer fills the hall as Ong Noi steps calmly toward the 48cm sap gu to bless the family.",
+      "raw_motion_detail": "Cuc Bot claps in his yellow Tet vest while Me Vuong holds him beaming near the altar.",
+      "camera_shot_type": "TWO_TIER_ENSEMBLE",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (TWO_TIER_ENSEMBLE)",
+        "action_overlap": "Cuc Bot claps in his yellow Tet vest while Me Vuong holds him beaming near the altar.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          1.15,
+          2.55
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -0.65
+        ],
+        "fov": 40.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_ba_tron",
+          "handle_pascal": "@BaTron",
+          "dummy_hex": "#CE93D8",
+          "pos_3d": [
+            -0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Giao Thừa rồi, ông mở hàng lì xì lấy lộc đầu năm cho cả nhà đi.",
+          "dialogue_en_sub": "It's midnight dear, hand out the lucky envelopes to bless the new year.",
+          "prosody_tagged_vi": "Giao Thừa rồi, ông mở hàng lì xì lấy lộc đầu năm cho cả nhà đi.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "gentle clay double micro-blink and warm tucking of brown cloth bag strap before speaking calmly"
+        },
+        {
+          "id": "char_me_vuong",
+          "handle_pascal": "@MeVuong",
+          "dummy_hex": "#FF007F",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "pink hair comb tilts sharply as eyes measure 90-degree alignment with crisp chin lift"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.38,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        },
+        {
+          "id": "char_cuc_bot",
+          "handle_pascal": "@CucBot",
+          "dummy_hex": "#FFEE58",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 4,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "question-mark black hair curl bounces gently while chubby clay finger points straight at the secret"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh20",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Ong Noi's fingertips pause delicately over the smooth plain paper flap.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Ong Noi smiles benignly reaching straight for the top envelope sitting center-tray.",
+      "raw_motion_detail": "Ong Noi's fingertips pause delicately over the smooth plain paper flap.",
+      "camera_shot_type": "OTS_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (OTS_LOW)",
+        "action_overlap": "Ong Noi's fingertips pause delicately over the smooth plain paper flap.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.85,
+          0.55,
+          1.35
+        ],
+        "lookAt": [
+          0.35,
+          0.48,
+          -0.55
+        ],
+        "fov": 36.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Chúc cả nhà năm mới thuận hòa, xem ai bốc trúng phong bao niêm sáp nào.",
+          "dialogue_en_sub": "Wishing everyone harmony this year; let's see who draws the wax-sealed prize.",
+          "prosody_tagged_vi": "Chúc cả nhà năm mới thuận hòa, xem ai bốc trúng phong bao niêm sáp nào.",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_bo_coi",
+          "handle_pascal": "@BoCoi",
+          "dummy_hex": "#4FC3F7",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "warm_happy",
+          "end_expr": "warm_happy",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "keeps straight upright spine and adjusts oversized round matte-black glasses with stiff nervous swallow"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh21",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "dialogue_sparring",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Cau Vang squeezes both eyes shut bracing for the reveal.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "Muop Cam sweats tiny matte-clay beads gripping Cau Vang's wool vest sleeve under the tray shadow.",
+      "raw_motion_detail": "Cau Vang squeezes both eyes shut bracing for the reveal.",
+      "camera_shot_type": "REACTION_CUTAWAY",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (REACTION_CUTAWAY)",
+        "action_overlap": "Cau Vang squeezes both eyes shut bracing for the reveal.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.22,
+          0.68,
+          1.1
+        ],
+        "lookAt": [
+          0.0,
+          0.62,
+          -0.4
+        ],
+        "fov": 34.0,
+        "lens_mm": 50,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Cầu giời đó đúng là tờ có vàng, không thì tớ ra ngủ chuồng ngỗng!",
+          "dialogue_en_sub": "Please be the gold envelope, otherwise I'm exiled to the goose coop tonight!",
+          "prosody_tagged_vi": "Cầu giời đó đúng là tờ có vàng, không thì tớ ra ngủ chuồng ngỗng!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh22",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "silent_eye_trace",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Zero BGM; Ong Noi's fingers turn the plain smooth paper over slowly in warm candlelight.",
+        "object_gaze_anchor": "plain seal-free red envelope bending light as air between Ong Noi's fingertips"
+      },
+      "narrative_phase": "escalation",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "TACTICAL 1.1s DEAD SILENCE: Ong Noi pinches the top red envelope gently — it bends feather-light with ZERO wax seal on the flap!",
+      "raw_motion_detail": "Zero BGM; Ong Noi's fingers turn the plain smooth paper over slowly in warm candlelight.",
+      "camera_shot_type": "MACRO_INSERT",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "REMOTION_MOTION_STILL_0CREDIT",
+      "motion_still_preset": "ken_burns_push_in",
+      "motion_still_duration_sec": 3.2,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (MACRO_INSERT)",
+        "action_overlap": "Zero BGM; Ong Noi's fingers turn the plain smooth paper over slowly in warm candlelight.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 4,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.36,
+          0.65
+        ],
+        "lookAt": [
+          0.0,
+          0.28,
+          -0.25
+        ],
+        "fov": 30.0,
+        "lens_mm": 50,
+        "camera_motion": "imperceptibly_slow_dolly_in"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "frozen_stone",
+          "end_expr": "frozen_stone",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        }
+      ],
+      "active_prop_ids": [
+        "PROP_GOLD_LIXI_ENVELOPE"
+      ],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 1.1,
+        "j_cut_lead_sec": 0.0,
+        "music_bed": null,
+        "sfx_cues": []
+      }
+    },
+    {
+      "shot_id": "ep06_sh23",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "0 -> +",
+      "three_physical_details": {
+        "env_pressure": "hushed Giao Thua midnight stillness lit by warm altar lamps over the 48cm mahogany sap gu",
+        "body_micro_action": "Camera jolts at 0.8s; Muop Cam drops flat onto his pumpkin belly pretending to be a throw pillow.",
+        "object_gaze_anchor": "eye-line locked across Traditional 3-Bay Ancestral Hall (Sap Gu & Altar) landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_ANCESTRAL_HALL",
+      "room_zone": "set_ancestral_hall_night",
+      "room_anchor_id": "SET_ANCESTRAL_HALL",
+      "raw_action_detail": "IMPACT PAYOFF: Ong Noi blinks mildly lifting the feather-light stack while Cau Vang lets out a strangled yelp spotting the empty wax crumb on the mat!",
+      "raw_motion_detail": "Camera jolts at 0.8s; Muop Cam drops flat onto his pumpkin belly pretending to be a throw pillow.",
+      "camera_shot_type": "WORMS_EYE_LOW",
+      "color_script_lighting": "GIAO_THUA_ALTAR_CANDLE_2800K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (WORMS_EYE_LOW)",
+        "action_overlap": "Camera jolts at 0.8s; Muop Cam drops flat onto his pumpkin belly pretending to be a throw pillow.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "thin white clay incense wisps curling lazily beside carved wooden lattice doors"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": 0.8,
+        "impact_shake_intensity": 6.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          -0.25,
+          0.24,
+          1.25
+        ],
+        "lookAt": [
+          0.05,
+          0.58,
+          -0.5
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "locked_static_wes_anderson"
+      },
+      "lighting": {
+        "primary_source": "2800K warm altar candles and crimson lantern glow across 50 red envelopes",
+        "secondary_source": "5600K cool midnight blue crack through slightly ajar wooden lattice door",
+        "rim_light": "crisp warm gold key rim outlining matte-clay faces around the 48cm sap gu",
+        "foreground_repoussoir": "softly blurred celadon teapot spout occupying 10% of lower-right foreground"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ong_noi",
+          "handle_pascal": "@OngNoi",
+          "dummy_hex": "#8D6E63",
+          "pos_3d": [
+            -0.75,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 2,
+          "start_expr": "smug_side_eye",
+          "end_expr": "smug_side_eye",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "calmly strokes wispy white clay goatee behind round spectacles before deliberate teacup sip"
+        },
+        {
+          "id": "char_cau_vang",
+          "handle_pascal": "@CauVang",
+          "dummy_hex": "#FFD600",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "shock_meme",
+          "end_expr": "shock_meme",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Hỏng rồi anh Mướp, phong bao niêm sáp đỏ không còn trên khay nữa!",
+          "dialogue_en_sub": "Disaster bro! The crimson wax-sealed envelope isn't on the tray anymore!",
+          "prosody_tagged_vi": "Hỏng rồi anh Mướp, phong bao niêm sáp đỏ không còn trên khay nữa!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "floppy left ear drops while upright right ear perks 0.5s before warm honest snaggletooth nod"
+        },
+        {
+          "id": "char_muop_cam",
+          "handle_pascal": "@MuopCam",
+          "dummy_hex": "#FF6D00",
+          "pos_3d": [
+            0.75,
+            0.0,
+            -0.55
+          ],
+          "ensemble_tier": 3,
+          "start_expr": "panic_sweat",
+          "end_expr": "panic_sweat",
+          "mouth_state": "closed_silent",
+          "dialogue_vi": null,
+          "dialogue_en_sub": null,
+          "prosody_tagged_vi": null,
+          "reaction_beat_sec": 0.95,
+          "physical_acting_beat": "tiny matte-black bead eyes dart 0.5s nervously before puffing 1:3 pumpkin belly under red velvet Tet vest"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_giao_thua_midnight_hall.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_clay_thump.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    },
+    {
+      "shot_id": "ep06_sh24",
+      "scene_id": "sc04",
+      "cinematic_beat_type": "impact_payoff",
+      "value_polarity_shift": "+ -> -",
+      "three_physical_details": {
+        "env_pressure": "cool lunar-eve courtyard chill under glowing crimson veranda paper lanterns",
+        "body_micro_action": "Hooked bamboo tip glints in 5800K moonlight right before the 0.5s hard cut.",
+        "object_gaze_anchor": "eye-line locked across Northern Rural Red-Brick Tet Courtyard landmark"
+      },
+      "narrative_phase": "true_payoff_cliffhanger",
+      "set_id": "SET_COURTYARD_TET",
+      "room_zone": "set_courtyard_tet_night",
+      "room_anchor_id": "SET_COURTYARD_TET",
+      "raw_action_detail": "0.5s HARD-CUT CLIFFHANGER: outside the moonlit lattice window, Ga Nhon flashes a wicked grin hoisting a long hooked bamboo fishing pole aimed straight under the 48cm sap gu!",
+      "raw_motion_detail": "Hooked bamboo tip glints in 5800K moonlight right before the 0.5s hard cut.",
+      "camera_shot_type": "DOORWAY_BACKLIT",
+      "color_script_lighting": "TET_LANTERN_GLOW_3000K_NIGHT_5600K",
+      "video_render_tier": "OMNI_FLASH_DIALOGUE",
+      "motion_still_preset": null,
+      "motion_still_duration_sec": null,
+      "disney_acting_3beat": {
+        "anticipation": "0.5s tactile eye-dart and weighted clay shift before beat (DOORWAY_BACKLIT)",
+        "action_overlap": "Hooked bamboo tip glints in 5800K moonlight right before the 0.5s hard cut.",
+        "settle": "crisp 12fps dry matte clay settle with sealed listener lips and micro-blink",
+        "living_bg": "pink clay peach petals drifting gently past red calligraphy couplets on wooden porch columns"
+      },
+      "visual_polish": {
+        "impact_shake_at_sec": null,
+        "impact_shake_intensity": 4.0,
+        "dust_motes": false
+      },
+      "duration_sec": 6,
+      "visual_cut_offset_sec": 0.0,
+      "camera_3d": {
+        "pos": [
+          0.0,
+          0.52,
+          1.85
+        ],
+        "lookAt": [
+          0.0,
+          0.72,
+          -1.1
+        ],
+        "fov": 38.0,
+        "lens_mm": 35,
+        "camera_motion": "smooth_rack_focus_fg_to_bg"
+      },
+      "lighting": {
+        "primary_source": "3000K warm red paper porch lanterns casting crimson-amber pools on porch step",
+        "secondary_source": "5800K cool midnight moonlight washing over the 65cm ceramic soy jars",
+        "rim_light": "delicate amber-blue split rim outlining matte plasticine edges in courtyard shadows",
+        "foreground_repoussoir": "blurred corner of terracotta soy jar occupying 11% of right foreground edge"
+      },
+      "characters_left_to_right": [
+        {
+          "id": "char_ga_nhon",
+          "handle_pascal": "@GaNhon",
+          "dummy_hex": "#AB47BC",
+          "pos_3d": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "ensemble_tier": 1,
+          "start_expr": "evil_grin",
+          "end_expr": "evil_grin",
+          "mouth_state": "speaking",
+          "dialogue_vi": "Lọt xuống gầm sập rồi à, sáng mai anh đem em họ sang câu!",
+          "dialogue_en_sub": "Slid under the wooden bed did it? Tomorrow I bring my cousin to fish it out!",
+          "prosody_tagged_vi": "Lọt xuống gầm sập rồi à, sáng mai anh đem em họ sang câu!",
+          "reaction_beat_sec": 0.65,
+          "physical_acting_beat": "pointy chin tilts smugly as fingers flick chunky matte-gold chain over flashy purple blazer"
+        }
+      ],
+      "active_prop_ids": [],
+      "audio_direction": {
+        "veo_original_audio": "mute",
+        "room_ambience_file": "amb_rural_tet_courtyard_night.wav",
+        "room_ambience_gain_db": -33.0,
+        "pre_impact_silence_sec": 0.0,
+        "j_cut_lead_sec": 0.25,
+        "music_bed": {
+          "track_id": "bed_tet_rural",
+          "file": "bed_rural_tet_playful.wav",
+          "base_gain_db": -19.0,
+          "speech_duck_db": -27.0
+        },
+        "sfx_cues": [
+          {
+            "file": "sfx_sting_reveal.wav",
+            "at_sec": 0.4,
+            "gain_db": -16.0
+          }
+        ]
+      }
+    }
+  ]
+}

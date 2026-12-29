@@ -1,0 +1,1044 @@
+{
+  "series_config": {
+    "series_slug": "ngo-nho-pho-hang-an",
+    "title_vi": "Ngõ Nhỏ Đất Sét: Đại Chiến Phố Hàng Ăn",
+    "title_en": "Clay Alley 36: Street Food Wars",
+    "genre": "3D Matte-Clay Deadpan Everyday Hanoi Street-Food Rivalry Mystery-Comedy",
+    "visual_style": "Handcrafted Aardman/Laika Matte-Clay Plasticine Miniature",
+    "season_number": 1,
+    "planned_episodes": 10,
+    "target_episode_duration_sec": [
+      135,
+      165
+    ],
+    "providers_override": {}
+  },
+  "franchise_engine": {
+    "core_friction_vi": "Phở bò gia truyền ninh xương 12 tiếng của Bà Cốm đối đầu trực diện xe ăn vặt & trà chanh 4.0 của Tít Béo cách nhau đúng 1 vạch sơn vàng giữa lòng Ngõ 36 rộng 3.2m — trong khi cả hai phải cùng chống lại âm mưu thâu tóm của chuỗi Phở Công Nghiệp Bóng Mỡ ngoài mặt phố.",
+    "arena_summary_vi": "4 bối cảnh liên thông khép kín chuẩn tỉ lệ Ngõ 36 Phố Hàng Ăn: Mặt trận giữa ngõ 3.2m (SET_ALLEY_FACEOFF), Bếp cặp nồi phở 75cm bốc khói bông-đất sét (SET_PHO_STALL_KITCHEN), Xe gỗ thông vàng 90cm (SET_SNACK_CART_40), và Góc tạp hóa tủ kính kẹo 82cm nối cổng vòm đầu ngõ (SET_GROCERY_CORNER).",
+    "season_mystery_vi": "Ai đứng sau loạt sự cố phá hoại từ sợi dây cước, hũ muối ớt đổi tráo đến vụ đánh cắp túi vải gấm đỏ 7 vị thảo quả gia truyền — và liệu Ngõ 36 có giữ được mặt bằng trước cơn sốt đất phố cổ?",
+    "channel_hook_vi": "Dòng phim đất sét thủ công nặn tay @XomDatSet — ẩm thực đường phố Hà Nội siêu chân thực, thoại Bắc ăn miếng trả miếng sắc lẹm, 2 thú cưng ngõ nhỏ biết nói, tách gọn Part 1/Part 2 Reels tại Shot 12."
+  },
+  "characters": [
+    {
+      "id": "char_ba_com",
+      "canonical_code": "BA_COM",
+      "handle_pascal": "@BaCom",
+      "flow_voice_ingredient": "VOICE_BA_COM",
+      "name_vi": "Bà Cốm (Nghệ Nhân Phở 12 Tiếng)",
+      "height_cm": 154,
+      "default_dummy_hex": "#D84315",
+      "gender": "female",
+      "gemini_voice_name": "Aoede",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 182.0,
+      "immutable_vocal_anchor": "warm seasoned Hanoi auntie Vietnamese voice, rich medium-low female pitch, crisp brisk rhythmic articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a round warm-hearted traditional Hanoi phở master grandmother (154cm), subtle visible fingerprints, uneven matte clay facets, neat black-grey hair bun pierced by a carved brown wooden hairpin, brown-and-cream checkered kitchen apron over dark ochre blouse, gripping a hammered brass ladle (strictly ZERO smooth Pixar 3D CGI sheen)",
+      "short_silhouette_vi": "Dáng tròn phúc hậu, búi tóc trâm gỗ, tạp dề ca-rô nâu, tay cầm muôi đồng",
+      "comic_flaw_vi": "Mắng khách cực nhanh khi nhắc bột nêm nhưng hay lén múc thêm gầu giòn cho sinh viên nghèo",
+      "sheet_png": "assets/characters/sheets/BA_COM.png",
+      "expression_atlas": [
+        "warm_happy",
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_tit_beo",
+      "canonical_code": "TIT_BEO",
+      "handle_pascal": "@TitBeo",
+      "flow_voice_ingredient": "VOICE_TIT_BEO",
+      "name_vi": "Tít Béo (Chủ Xe Ăn Vặt 4.0)",
+      "height_cm": 170,
+      "default_dummy_hex": "#29B6F6",
+      "gender": "male",
+      "gemini_voice_name": "Puck",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 198.0,
+      "immutable_vocal_anchor": "bouncy Gen-Z Hanoi young male Vietnamese voice, bright lively medium pitch, playful rapid conversational articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a plump winter-melon-shaped Gen-Z street snack boss (170cm), visible sculptor fingerprints, springy coiled instant-noodle curly clay hair, chunky matte orange-rimmed glasses, pastel sky-blue streetwear apron with pocket shaker, strictly ZERO smooth CGI polish or glossy vinyl sheen",
+      "short_silhouette_vi": "Thân bầu kiểu quả bí đao, tóc xoăn mì tôm, kính gọng cam, tạp dề xanh dương",
+      "comic_flaw_vi": "Nghiện topping lai tạp câu view và nhạc giã chanh nhưng tối muộn toàn thèm nước dùng Bà Cốm",
+      "sheet_png": "assets/characters/sheets/TIT_BEO.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "warm_happy",
+        "frozen_stone",
+        "evil_grin"
+      ]
+    },
+    {
+      "id": "char_na_chanh",
+      "canonical_code": "NA_CHANH",
+      "handle_pascal": "@NaChanh",
+      "flow_voice_ingredient": "VOICE_NA_CHANH",
+      "name_vi": "Na Chanh (Cháu Gái Điệp Viên Hai Mang)",
+      "height_cm": 158,
+      "default_dummy_hex": "#EC407A",
+      "gender": "female",
+      "gemini_voice_name": "Zephyr",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 228.0,
+      "immutable_vocal_anchor": "sharp witty young Hanoi female Vietnamese voice, clear vibrant medium pitch, nimble poised articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a petite sharp-tongued Hanoi niece (158cm), twin high matte-black clay hair buns, raspberry-pink striped apron over cream tee, miniature clay smartphone tucked in pocket, visible matte clay texture with ZERO glossy CGI polish",
+      "short_silhouette_vi": "Dáng gọn, tóc củ tỏi hai bên cao, tạp dề hồng mâm xôi, kè kè điện thoại quay clip",
+      "comic_flaw_vi": "Sáng thái hành cho cô ruột, tối lén quay TikTok cho Tít Béo, luôn mắc kẹt làm trọng tài hòa giải",
+      "sheet_png": "assets/characters/sheets/NA_CHANH.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "warm_happy",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_ong_phap_su",
+      "canonical_code": "ONG_PHAP_SU",
+      "handle_pascal": "@OngPhapSu",
+      "flow_voice_ingredient": "VOICE_ONG_PHAP_SU",
+      "name_vi": "Ông Pháp Sư (Nhà Phê Bình Ẩm Thực Ngõ)",
+      "height_cm": 166,
+      "default_dummy_hex": "#8D6E63",
+      "gender": "male",
+      "gemini_voice_name": "Charon",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 122.0,
+      "immutable_vocal_anchor": "solemn mature Hanoi elder gentleman Vietnamese voice, deep resonant baritone pitch, measured formal articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a slender retired Hanoi food critic (166cm), crisp buttoned matte-khaki short-sleeve shirt, sculpted dark wire-style walrus mustache, half-moon wire spectacles, black leather scorebook and brass-nib pen, visible fingerprints and dry matte finish",
+      "short_silhouette_vi": "Dáng thanh mảnh, sơ mi kaki cài kín cổ, ria kẽm dài, cầm sổ chấm điểm bìa đen",
+      "comic_flaw_vi": "Chấm từng cọng hành và độ trong nước dùng nghiêm túc như trao sao Michelin",
+      "sheet_png": "assets/characters/sheets/ONG_PHAP_SU.png",
+      "expression_atlas": [
+        "frozen_stone",
+        "shock_meme",
+        "smug_side_eye",
+        "warm_happy",
+        "panic_sweat"
+      ]
+    },
+    {
+      "id": "char_ba_loa_phuong",
+      "canonical_code": "BA_LOA_PHUONG",
+      "handle_pascal": "@BaLoaPhuong",
+      "flow_voice_ingredient": "VOICE_BA_LOA_PHUONG",
+      "name_vi": "Bà Loa Phường (Tổ Trưởng Tạp Hóa Đầu Ngõ)",
+      "height_cm": 156,
+      "default_dummy_hex": "#7E57C2",
+      "gender": "female",
+      "gemini_voice_name": "Kore",
+      "edge_voice": "vi-VN-HoaiMyNeural",
+      "fallback_pitch_hz": 205.0,
+      "immutable_vocal_anchor": "authoritative middle-aged Hanoi neighborhood warden female voice, firm projected medium pitch, clipped official articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a sturdy neighborhood warden and grocery boss (156cm), lavender floral cotton shirt, green sun-visor cap, gripping a bright-red miniature clay megaphone and coiled yellow measuring tape, subtle thumbprints and chalky matte pigment",
+      "short_silhouette_vi": "Vai vuông khỏe khoắn, áo hoa tím nhạt, mũ lưỡi trai xanh, loa mini đỏ & thước dây vàng",
+      "comic_flaw_vi": "Ám ảnh vạch sơn vàng từng milimet và hay đọc oang oang bí mật cả ngõ qua loa phường",
+      "sheet_png": "assets/characters/sheets/BA_LOA_PHUONG.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "frozen_stone",
+        "warm_happy"
+      ]
+    },
+    {
+      "id": "char_ga_bong_mo",
+      "canonical_code": "GA_BONG_MO",
+      "handle_pascal": "@GaBongMo",
+      "flow_voice_ingredient": "VOICE_GA_BONG_MO",
+      "name_vi": "Gã Bóng Mỡ (Chủ Chuỗi Phở Công Nghiệp)",
+      "height_cm": 175,
+      "default_dummy_hex": "#26A69A",
+      "gender": "male",
+      "gemini_voice_name": "Fenrir",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 148.0,
+      "immutable_vocal_anchor": "smooth theatrical Hanoi businessman male voice, sleek medium-low pitch, smug polished articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a tall inverted-triangle franchise schemer (175cm), sculpted comb-grooved matte slate pomade hair crest (strictly dry matte clay, not shiny CGI), sharp teal waistcoat over white shirt, painted-gold clay wristwatch, narrow sly eyes",
+      "short_silhouette_vi": "Cao gầy tam giác ngược, mái tóc chải rãnh sáp, ghi-lê xanh mòng két, ánh mắt ranh ma",
+      "comic_flaw_vi": "Chủ chuỗi phở bột nêm ngoài mặt phố, luôn bày trò bẩn nhằm cuỗm túi thảo quả và mặt bằng Ngõ 36",
+      "sheet_png": "assets/characters/sheets/GA_BONG_MO.png",
+      "expression_atlas": [
+        "evil_grin",
+        "smug_side_eye",
+        "shock_meme",
+        "panic_sweat",
+        "frozen_stone"
+      ]
+    },
+    {
+      "id": "char_meo_muc",
+      "canonical_code": "MEO_MUC",
+      "handle_pascal": "@MeoMuc",
+      "flow_voice_ingredient": "VOICE_MEO_MUC",
+      "name_vi": "Mèo Mực (Bếp Phó Ria Radar)",
+      "height_cm": 29,
+      "default_dummy_hex": "#37474F",
+      "gender": "male",
+      "gemini_voice_name": "Orus",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 162.0,
+      "immutable_vocal_anchor": "dry deadpan Hanoi male cartoon cat voice, cool steady low-medium pitch, unhurried ironic articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of a chubby bipedal tuxedo black clay cat (29cm, ALWAYS standing upright on two white-socked hind paws matching 28cm stool height), tiny tilted white paper chef hat, flour-dusted white mini apron, twitching sculpted wire whiskers, solid matte-black clay eyes with subtle white specular dot, ZERO glossy 3D CGI polish",
+      "short_silhouette_vi": "Mèo đen tuxedo đi tất trắng (29cm), mũ giấy đầu bếp nghiêng, tạp dề dính bột mì",
+      "comic_flaw_vi": "Ria radar ngửi ra bột nêm từ xa 3 mét, chuyên cà khịa giọng lạnh tanh nhưng cực trung thành",
+      "sheet_png": "assets/characters/sheets/MEO_MUC.png",
+      "expression_atlas": [
+        "smug_side_eye",
+        "frozen_stone",
+        "shock_meme",
+        "evil_grin",
+        "warm_happy"
+      ]
+    },
+    {
+      "id": "char_cun_bo",
+      "canonical_code": "CUN_BO",
+      "handle_pascal": "@CunBo",
+      "flow_voice_ingredient": "VOICE_CUN_BO",
+      "name_vi": "Cún Bơ (Đội Trưởng Tuần Tra Chong Chóng)",
+      "height_cm": 32,
+      "default_dummy_hex": "#FFB300",
+      "gender": "male",
+      "gemini_voice_name": "Sadachbia",
+      "edge_voice": "vi-VN-NamMinhNeural",
+      "fallback_pitch_hz": 212.0,
+      "immutable_vocal_anchor": "cheerful earnest young Hanoi male cartoon dog voice, warm upbeat medium pitch, crisp enthusiastic articulation",
+      "clay_surface_brief": "hand-sculpted chalky matte plasticine and modeling-wax stop-motion puppet of an ultra-short-legged 3cm-leg golden Corgi (32cm, ALWAYS standing upright on stubby hind paws beside 28cm plastic stools), matte yellow half-helmet topped with a tiny sculpted bamboo propeller, tan canvas chest delivery pouch, bright honest eyes, visible matte plasticine fingerprints and ZERO shiny CGI finish",
+      "short_silhouette_vi": "Corgi chân siêu ngắn 3cm (32cm), mũ bảo hiểm vàng gắn chong chóng tre, túi ngực giao hàng",
+      "comic_flaw_vi": "Nhiệt tình tuần tra giao thông ngõ, chạy nhanh hơn chân nên hay vấp ngã nhưng toàn phá án trúng phóc",
+      "sheet_png": "assets/characters/sheets/CUN_BO.png",
+      "expression_atlas": [
+        "warm_happy",
+        "shock_meme",
+        "panic_sweat",
+        "frozen_stone",
+        "smug_side_eye"
+      ]
+    }
+  ],
+  "sets": {
+    "SET_ALLEY_FACEOFF": {
+      "label_vi": "Mặt Trận Giữa Ngõ 36 (Rộng 3.2m Đối Đầu)",
+      "label_en": "Alley 36 Central 3.2m Faceoff Lane",
+      "scale_landmarks_vi": "Vạch sơn vàng giữa ngõ (6cm), ghế nhựa đỏ/xanh 28cm (ngang Mèo Mực/Cún Bơ), bàn nhựa 50cm, xe gỗ vàng 90cm",
+      "lighting_note_vi": "Nắng sáng phố cổ 4200K xiên mái tôn + đèn dây tóc 3000K quán phở đối lập LED pastel xe Tít Béo",
+      "lighting_day": {
+        "primary_source": "4200K crisp Hanoi morning sunbeam slicing diagonally between weathered red-brick eaves",
+        "secondary_source": "3000K warm tungsten bulb beneath Phở Bà Cốm tin awning balancing pastel snack-cart LEDs",
+        "rim_light": "soft warm golden edge rim separating hand-sculpted matte-clay silhouettes from mossy brick walls",
+        "foreground_repoussoir": "blurred matte-clay stack of 28cm red plastic stools occupying 10% of lower-left edge"
+      },
+      "lighting_night": {
+        "primary_source": "2800K warm hanging alleyway tungsten bulb casting tight pools over the yellow curb paint",
+        "secondary_source": "5800K deep indigo Hanoi night sky glow leaking through the brick entrance arch",
+        "rim_light": "subtle cool moonlight rim outlining clay cheekbones and bamboo propeller blades",
+        "foreground_repoussoir": "dark blurred brick arch corner occupying 10% of right foreground edge"
+      },
+      "color_script_day": "HANOI_ALLEY_MORNING_4200K",
+      "color_script_night": "HANOI_ALLEY_INDIGO_NIGHT_2800K",
+      "env_pressure_day": "3.2m narrow brick alley packed with drifting cotton-clay phở steam and rival stool rows",
+      "env_pressure_night": "hushed midnight brick lane lit by dim amber awning bulbs and deep indigo alley shadows",
+      "living_bg": "sculpted cotton-clay steam wisps curling upward while miniature laundry strings sway gently overhead",
+      "ambience_day": "amb_hanoi_alley_morning.wav",
+      "ambience_night": "amb_hanoi_alley_night.wav"
+    },
+    "SET_PHO_STALL_KITCHEN": {
+      "label_vi": "Bếp Quán Phở Bà Cốm (Cặp Nồi Inox 75cm)",
+      "label_en": "Ba Com Traditional Pho Kitchen Stall",
+      "scale_landmarks_vi": "Cặp nồi phở inox 75cm có khói bông-đất sét, rương gỗ gia vị 115cm, nồi bồ kết nắp móp 48cm sát sàn",
+      "lighting_note_vi": "Ánh than hồng 2700K & đèn vàng ấm 3200K làm nổi vân thịt gầu đất sét và làn khói bông",
+      "lighting_day": {
+        "primary_source": "3200K warm tungsten kitchen pendant illuminating twin 75cm stainless phở pots and clay garnishes",
+        "secondary_source": "4800K cool alleyway bounce daylight entering from the open front counter",
+        "rim_light": "soft warm steam-diffused rim light highlighting matte plasticine clay facets",
+        "foreground_repoussoir": "softly defocused stack of miniature white clay phở bowls at bottom-right frame edge"
+      },
+      "lighting_night": {
+        "primary_source": "2600K flickering charcoal ember glow beneath the 75cm simmering bone-broth pot",
+        "secondary_source": "6000K cool midnight blue moonlight slicing through the cracked wooden shutter",
+        "rim_light": "narrow amber ember rim tracing clay hands, ladle brass, and twitching cat whiskers",
+        "foreground_repoussoir": "blurred wooden chopping-block corner occupying 10% of lower-left edge"
+      },
+      "color_script_day": "PHO_KITCHEN_WARM_BROTH_3200K",
+      "color_script_night": "PHO_KITCHEN_MIDNIGHT_EMBER_2600K",
+      "env_pressure_day": "thick fragrant cotton-clay broth steam rising steadily beside stacked bowls and chopping block",
+      "env_pressure_night": "quiet dim kitchen where glowing charcoal embers cast giant clay shadows on tiled walls",
+      "living_bg": "slow rhythmic rising cotton-clay steam puffs from the 75cm twin stainless phở pots",
+      "ambience_day": "amb_pho_broth_simmer.wav",
+      "ambience_night": "amb_kitchen_night_embers.wav"
+    },
+    "SET_SNACK_CART_40": {
+      "label_vi": "Quầy Xe Ăn Vặt & Trà Chanh 4.0 Tít Béo (90cm)",
+      "label_en": "Tit Beo Gen-Z 90cm Yellow Pine Snack Cart",
+      "scale_landmarks_vi": "Xe gỗ thông vàng cao 90cm, rổ chanh tre 32cm, chân kẹp điện thoại livestream, ghế nhựa xanh 28cm dưới chân xe",
+      "lighting_note_vi": "Dải bóng đèn vàng 3400K + ánh đèn LED pastel dịu trên nền gạch cổ rêu phong",
+      "lighting_day": {
+        "primary_source": "4000K bright alley bounce light across the 90cm yellow pine snack cart and green lime basket",
+        "secondary_source": "3400K warm string-bulb glow under the orange-and-white striped canvas canopy",
+        "rim_light": "crisp warm pastel rim separating orange glasses and matte clay shaker cups",
+        "foreground_repoussoir": "out-of-focus matte-clay iced lemon tea cup with straw on lower-right edge"
+      },
+      "lighting_night": {
+        "primary_source": "3400K glowing cart string lights and soft cyan-amber LED sign casting colorful shadows",
+        "secondary_source": "5800K cool midnight street glow from behind the brick alley parapet",
+        "rim_light": "warm smartphone ring-light highlight along matte clay curls and aprons",
+        "foreground_repoussoir": "blurred corner of miniature chalkboard menu occupying 10% of left edge"
+      },
+      "color_script_day": "SNACK_CART_PASTEL_DAY_4000K",
+      "color_script_night": "SNACK_CART_NEON_NIGHT_3400K",
+      "env_pressure_day": "cluttered yellow pine cart packed with clay shakers, ice bins, squeeze sauces, and blinking LEDs",
+      "env_pressure_night": "humming cart lit by low ring-light glow while quiet brick walls echo every whisper",
+      "living_bg": "tiny matte-clay bunting flags fluttering softly beneath the striped orange awning",
+      "ambience_day": "amb_snack_cart_bustle.wav",
+      "ambience_night": "amb_alley_night_crickets.wav"
+    },
+    "SET_GROCERY_CORNER": {
+      "label_vi": "Góc Tạp Hóa Bà Loa Phường & Vòm Đầu Ngõ 36 (82cm)",
+      "label_en": "Ba Loa Phuong 82cm Candy Cabinet & Alley 36 Archway",
+      "scale_landmarks_vi": "Tủ kính khung gỗ bán kẹo 82cm, giá treo loa mini đỏ & thước dây vàng, vòm gạch đầu ngõ cao 250cm nối phố lớn",
+      "lighting_note_vi": "Nắng mặt phố 4600K chiếu xiên qua vòm gạch + đèn huỳnh quang ấm 3600K tủ kính ô mai",
+      "lighting_day": {
+        "primary_source": "4600K main-street daylight pouring through the weathered red-brick Alley 36 archway",
+        "secondary_source": "3600K warm shop bulb glowing inside the 82cm glass candy cabinet filled with clay jars",
+        "rim_light": "crisp sunlit archway rim outlining silhouettes stepping in from the main street",
+        "foreground_repoussoir": "blurred hanging plastic bags of dried clay snacks on upper-left edge"
+      },
+      "lighting_night": {
+        "primary_source": "3200K warm grocery porch bulb casting shadows over the 82cm glass cabinet",
+        "secondary_source": "5600K distant teal streetlamp glow from Gã Bóng Mỡ's franchise across the avenue",
+        "rim_light": "cool teal main-street backlight silhouetting schemers at the brick threshold",
+        "foreground_repoussoir": "blurred metal chain link hanging at upper-right archway edge"
+      },
+      "color_script_day": "GROCERY_ARCH_SUNLIT_4600K",
+      "color_script_night": "GROCERY_ARCH_TEAL_NIGHT_3200K",
+      "env_pressure_day": "sunlit brick bottleneck separating quiet Alley 36 from loud main-street franchise traffic",
+      "env_pressure_night": "shadowy archway threshold pulsing with distant franchise neon and hushed footsteps",
+      "living_bg": "tiny Ward 36 red pennant fluttering gently from the brick arch iron hook",
+      "ambience_day": "amb_grocery_arch_street.wav",
+      "ambience_night": "amb_main_street_distant_night.wav"
+    }
+  },
+  "hero_props": [
+    {
+      "prop_id": "prop_pho_bowl_classic",
+      "label_vi": "Bát phở tái gầu đất sét nặn tay với hành chẻ & nước dùng trong",
+      "size_cm": [
+        19,
+        19,
+        9
+      ],
+      "dummy_hex": "#FFF8E1",
+      "clay_detail": "white matte-clay bowl with sculpted ribbon noodles, marbled brisket slices, green scallion rings"
+    },
+    {
+      "prop_id": "prop_chili_bottle_red",
+      "label_vi": "Chai tương ớt nhựa đỏ nắp nhọn dễ đổ của quán phở",
+      "size_cm": [
+        6,
+        6,
+        17
+      ],
+      "dummy_hex": "#E53935",
+      "clay_detail": "squeezy matte vermilion chili bottle with tilted loose cap and thick clay chili bead at tip"
+    },
+    {
+      "prop_id": "prop_led_sign_stand",
+      "label_vi": "Biển đèn LED đứng chân sắt 'TRÀ CHANH 4.0' của Tít Béo",
+      "size_cm": [
+        38,
+        12,
+        85
+      ],
+      "dummy_hex": "#00E5FF",
+      "clay_detail": "wobbly pastel neon-clay A-frame signboard encroaching 2cm over yellow alley paint"
+    },
+    {
+      "prop_id": "prop_lime_kumquat_basket",
+      "label_vi": "Rổ tre đan đựng chanh tươi bị tráo hành tím & quất chua",
+      "size_cm": [
+        32,
+        32,
+        16
+      ],
+      "dummy_hex": "#7CB342",
+      "clay_detail": "hand-woven matte bamboo basket filled with glossy-matte sculpted purple shallots and tiny orange kumquats"
+    },
+    {
+      "prop_id": "prop_bamboo_shaker_cup",
+      "label_vi": "Cốc lắc trà chanh giã tay và chày gỗ của Tít Béo",
+      "size_cm": [
+        10,
+        10,
+        22
+      ],
+      "dummy_hex": "#FFEE58",
+      "clay_detail": "frosted clay shaker cup with miniature wooden muddler pestle and translucent sculpted ice cubes"
+    },
+    {
+      "prop_id": "prop_fishing_spool_black",
+      "label_vi": "Cuộn dây cước câu cá màu đen giả làm sợi tóc trong bát phở",
+      "size_cm": [
+        5,
+        5,
+        4
+      ],
+      "dummy_hex": "#212121",
+      "clay_detail": "tiny matte-black plastic fishing tackle spool trailing a stiff glossy monofilament loop"
+    },
+    {
+      "prop_id": "prop_fake_reviewer_disguise",
+      "label_vi": "Mũ tai bèo & râu giấy dán méo hóa trang Reviewer ảo của Gã Bóng Mỡ",
+      "size_cm": [
+        24,
+        24,
+        14
+      ],
+      "dummy_hex": "#6D4C41",
+      "clay_detail": "floppy khaki clay bucket hat paired with crooked stick-on paper mustache"
+    },
+    {
+      "prop_id": "prop_mozzarella_brick",
+      "label_vi": "Khối phô mai đất sét kéo sợi siêu đàn hồi nửa đêm",
+      "size_cm": [
+        18,
+        10,
+        8
+      ],
+      "dummy_hex": "#FFF176",
+      "clay_detail": "rubbery butter-yellow sculpted clay mozzarella slab stretching into thick elastic slingshot strands"
+    },
+    {
+      "prop_id": "prop_soapberry_pot",
+      "label_vi": "Nồi nước bồ kết rửa bát nắp nhôm móp & bình giữ nhiệt",
+      "size_cm": [
+        34,
+        34,
+        28
+      ],
+      "dummy_hex": "#546E7A",
+      "clay_detail": "dark tarnished pot with dented aluminum lid brimming with frothy brown-lavender soapberry bubbles"
+    },
+    {
+      "prop_id": "prop_salt_sugar_jars",
+      "label_vi": "Cặp hũ thủy tinh song sinh đường phèn & muối ớt rang dính vân sáp tóc",
+      "size_cm": [
+        12,
+        12,
+        16
+      ],
+      "dummy_hex": "#FF8A65",
+      "clay_detail": "identical round clay-glass jars showing a distinct teal pomade thumbprint smear on the lid"
+    },
+    {
+      "prop_id": "prop_red_brocade_pouch",
+      "label_vi": "Túi vải gấm đỏ đựng 7 vị thảo quả gia truyền & quế hồi Bà Cốm",
+      "size_cm": [
+        13,
+        10,
+        16
+      ],
+      "dummy_hex": "#B71C1C",
+      "clay_detail": "hand-sculpted crimson brocade drawstring pouch dusted with warm brown cinnamon-cardamom powder"
+    },
+    {
+      "prop_id": "prop_msg_flavor_jug",
+      "label_vi": "Can nhựa vàng 5 lít 'HƯƠNG BÒ SIÊU TỐC' trong kho Gã Bóng Mỡ",
+      "size_cm": [
+        22,
+        14,
+        32
+      ],
+      "dummy_hex": "#FFD600",
+      "clay_detail": "bright industrial yellow chemical jug with skull-styled beef sticker and oozing neon-brown drip"
+    },
+    {
+      "prop_id": "prop_red_megaphone_bt",
+      "label_vi": "Loa phường mini đỏ gắn đầu thu Bluetooth phát ghi âm của Bà Loa Phường",
+      "size_cm": [
+        16,
+        16,
+        24
+      ],
+      "dummy_hex": "#F44336",
+      "clay_detail": "chunky matte-red handheld megaphone with blinking blue miniature Bluetooth dongle clipped on handle"
+    },
+    {
+      "prop_id": "prop_for_sale_sign_alley",
+      "label_vi": "Biển sắt đỏ 'CHỦ NHÀ BÁN GẤP MẶT BẰNG ĐẦU NGÕ 36' treo trên cổng vòm",
+      "size_cm": [
+        95,
+        6,
+        48
+      ],
+      "dummy_hex": "#C62828",
+      "clay_detail": "heavy weathered red-and-white clay sheet-metal notice sign suspended by a snapping rusty iron chain"
+    },
+    {
+      "prop_id": "prop_scorebook_black",
+      "label_vi": "Sổ chấm điểm ẩm thực bìa đen & thước dây thép vàng",
+      "size_cm": [
+        14,
+        10,
+        2
+      ],
+      "dummy_hex": "#3E2723",
+      "clay_detail": "pocket black-leather critic scorebook with hand-inked 10.00 grid and coiled yellow tape measure"
+    }
+  ],
+  "clues": [
+    {
+      "clue_id": "CLUE_01_YELLOW_CURB_CHILI",
+      "prop_id": "prop_chili_bottle_red",
+      "description": "Chai tương ớt lỏng nắp đặt sát mép bàn đỏ và chân biển LED lấn 2cm vạch sơn vàng.",
+      "dummy_hex": "#E53935",
+      "size_cm": [
+        6.0,
+        6.0,
+        17.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep01_vach_son_vang_cuoc_chien_ghe_nhua",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Cận cảnh chai tương ớt nắp hờ sát mép bàn đỏ ngay cạnh vạch sơn vàng vừa kẻ."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep01_vach_son_vang_cuoc_chien_ghe_nhua",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực liếc thấy đầu chai tương ớt nghiêng thẳng về phía bát phở chấm điểm."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep01_vach_son_vang_cuoc_chien_ghe_nhua",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Biển LED đổ đập chai tương ớt bắn thẳng một vệt đỏ rực vào bát phở Ông Pháp Sư."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_02_KUMQUAT_ONION_BASKET",
+      "prop_id": "prop_lime_kumquat_basket",
+      "description": "Hai rổ tre y hệt nhau dưới gầm xe Tít Béo: một rổ chanh tươi, một rổ hành tím & quất chua của Bà Cốm.",
+      "dummy_hex": "#7CB342",
+      "size_cm": [
+        32.0,
+        32.0,
+        16.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep02_pho_gia_truyen_dau_tra_chanh_gia_tay",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Hai rổ tre sinh đôi xếp cạnh nhau dưới chân xe gỗ thông vàng."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep02_pho_gia_truyen_dau_tra_chanh_gia_tay",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực đẩy tráo rổ hành tím quất chua ngay trước mũi Cún Bơ đang chào cờ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep02_pho_gia_truyen_dau_tra_chanh_gia_tay",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Tít Béo giã nhuyễn hành tím pha trà làm Ông Pháp Sư dựng đứng ria ngay trên sóng live."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_03_BLACK_FISHING_SPOOL",
+      "prop_id": "prop_fishing_spool_black",
+      "description": "Cuộn dây cước câu cá màu đen giấu trong túi áo ghi-lê Gã Bóng Mỡ dùng giả làm sợi tóc.",
+      "dummy_hex": "#212121",
+      "size_cm": [
+        5.0,
+        5.0,
+        4.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep03_food_reviewer_ao_soi_day_cuoc_den",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Gã Bóng Mỡ nhét vội cuộn dây cước đen thò đuôi khỏi túi áo trước khi đội mũ giả reviewer."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep03_food_reviewer_ao_soi_day_cuoc_den",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực lẻn sau ghế nhựa đỏ phát hiện đầu sợi cước đen thòng khỏi túi áo."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep03_food_reviewer_ao_soi_day_cuoc_den",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Chong chóng Cún Bơ kéo bung cả cuộn dây cước lôi tụt bộ râu giả của Gã Bóng Mỡ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_04_STRETCHY_CLAY_CHEESE",
+      "prop_id": "prop_mozzarella_brick",
+      "description": "Khối phô mai đất sét siêu dẻo nấu lén nửa đêm biến thành dây ná cao su văng khắp ngõ.",
+      "dummy_hex": "#FFF176",
+      "size_cm": [
+        18.0,
+        10.0,
+        8.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep04_tham_hoa_pho_pho_mai_keo_soi_nua_dem",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Tít Béo bóc khối phô mai đàn hồi dẻo quánh lén đem sang bếp phở lúc nửa đêm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep04_tham_hoa_pho_pho_mai_keo_soi_nua_dem",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Sợi phô mai nóng vướng vào cán muôi đồng căng cứng như dây cung sắp bật."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep04_tham_hoa_pho_pho_mai_keo_soi_nua_dem",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Dây phô mai bật phựt bắn chùm phô mai dính chặt mũ tuần tra của Bà Loa Phường."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_05_SOAPBERRY_POT_LID",
+      "prop_id": "prop_soapberry_pot",
+      "description": "Nồi nước bồ kết rửa bát nắp nhôm móp đặt ngay sát chân nồi nước dùng phở lúc mất điện.",
+      "dummy_hex": "#546E7A",
+      "size_cm": [
+        34.0,
+        34.0,
+        28.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep05_mat_dien_ca_ngo_noi_nuoc_bo_ket",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Ánh than hồng rọi rõ chiếc nắp nhôm móp của nồi nước bồ kết đen đặt sát nồi phở."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep05_mat_dien_ca_ngo_noi_nuoc_bo_ket",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Đuôi Cún Bơ hích nhẹ làm tay Gã Bóng Mỡ trượt từ nồi phở sang trúng nắp nhôm móp."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep05_mat_dien_ca_ngo_noi_nuoc_bo_ket",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Gã Bóng Mỡ tu ngụm nước dùng chiến thắng rồi thổi bong bóng bồ kết tím bay đầy ngõ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_06_POMADE_GREASE_JAR",
+      "prop_id": "prop_salt_sugar_jars",
+      "description": "Vết vân tay sáp vuốt tóc xanh rêu dính trên nắp cặp hũ đường phèn — muối ớt bị tráo.",
+      "dummy_hex": "#FF8A65",
+      "size_cm": [
+        12.0,
+        12.0,
+        16.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep06_hoi_thi_am_thuc_to_36_hu_muoi_ot",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Cặp hũ thủy tinh y hệt nhau đặt cạnh bàn thi, nắp hũ loang một vết sáp tóc lạ."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep06_hoi_thi_am_thuc_to_36_hu_muoi_ot",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực quẹt vết sáp xanh mòng két trên nắp hũ muối ớt ra giấy ăn chứng cứ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep06_hoi_thi_am_thuc_to_36_hu_muoi_ot",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Cún Bơ đối chiếu mùi sáp tóc bóc mẽ Gã Bóng Mỡ giữa hội thi tổ dân phố 36."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_07_RED_CARDAMOM_POUCH",
+      "prop_id": "prop_red_brocade_pouch",
+      "description": "Túi vải gấm đỏ 7 vị thảo quả gia truyền mất tích cùng vệt bột quế & cúc áo xanh mòng két.",
+      "dummy_hex": "#B71C1C",
+      "size_cm": [
+        13.0,
+        10.0,
+        16.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep07_vu_an_mat_tui_thao_qua_gia_truyen",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Rương gỗ mở toang trống không, vương vệt bột quế nâu và dấu chân nhỏ xíu."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep07_vu_an_mat_tui_thao_qua_gia_truyen",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực chỉ móng trắng vào chiếc cúc áo màu xanh mòng két mắc trên then rương gỗ."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep07_vu_an_mat_tui_thao_qua_gia_truyen",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Cả ngõ nhìn sang quán đầu phố thấy bóng túi vải gấm đỏ lơ lửng trên két sắt Gã Bóng Mỡ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_08_MSG_CHEMICAL_JUG",
+      "prop_id": "prop_msg_flavor_jug",
+      "description": "Can nhựa vàng 5 lít 'Hương Bò Siêu Tốc' & đoạn ghi âm thú tội trong kho Gã Bóng Mỡ.",
+      "dummy_hex": "#FFD600",
+      "size_cm": [
+        22.0,
+        14.0,
+        32.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep08_dot_nhap_kho_huong_lieu_dau_pho",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Qua khe cửa kho lộ chồng can vàng 'Hương Bò Siêu Tốc' đặt sát két sắt."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep08_dot_nhap_kho_huong_lieu_dau_pho",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Chong chóng Cún Bơ gạt bật nắp can hương liệu phun làn khói mùi bò giả nồng nặc."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep08_dot_nhap_kho_huong_lieu_dau_pho",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Na Chanh ôm điện thoại chứa trọn clip kho hương liệu & ghi âm phá hoại thoát về Ngõ 36."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_09_BLUETOOTH_MEGAPHONE_REC",
+      "prop_id": "prop_red_megaphone_bt",
+      "description": "Loa phường mini đỏ gắn đầu Bluetooth phát ghi âm bóc phốt kèm túi thảo quả tráo bột ớt hiểm.",
+      "dummy_hex": "#F44336",
+      "size_cm": [
+        16.0,
+        16.0,
+        24.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep09_bay_livestream_loa_phuong_phan_cong",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Bà Loa Phường lén cắm cục thu Bluetooth nhỏ xíu vào tay cầm chiếc loa đỏ sau tủ kẹo."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep09_bay_livestream_loa_phuong_phan_cong",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Mèo Mực rút về túi thảo quả thật và thả túi nhử bột ớt hiểm vào nồi trình diễn."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep09_bay_livestream_loa_phuong_phan_cong",
+          "shot_id": "sh23",
+          "visual_or_line_note": "Ghi âm hối lộ vang dội từ loa phường đỏ lọt thẳng vào livestream của Gã Bóng Mỡ."
+        }
+      ]
+    },
+    {
+      "clue_id": "CLUE_10_LANDLORD_FOR_SALE_SIGN",
+      "prop_id": "prop_for_sale_sign_alley",
+      "description": "Tấm biển sắt đỏ 'BÁN NHÀ ĐẦU NGÕ 36' treo bằng xích gỉ trên vòm gạch rơi xuống giữa tiệc thắng lợi.",
+      "dummy_hex": "#C62828",
+      "size_cm": [
+        95.0,
+        6.0,
+        48.0
+      ],
+      "current_status": "PAID_OFF",
+      "touches": [
+        {
+          "touch_number": 1,
+          "status": "PLANTED_AS_JOKE",
+          "episode_id": "ep10_dai_tiec_combo_ngo_nho_bien_ban_nha",
+          "shot_id": "sh03",
+          "visual_or_line_note": "Trên đỉnh cổng vòm Ngõ 36, cuộn biển sắt đỏ treo sợi xích gỉ khẽ lắc theo gió sớm."
+        },
+        {
+          "touch_number": 2,
+          "status": "BACKGROUND_BRUSH_BY",
+          "episode_id": "ep10_dai_tiec_combo_ngo_nho_bien_ban_nha",
+          "shot_id": "sh14",
+          "visual_or_line_note": "Một mắt xích sắt gỉ trên đỉnh cổng vòm bung răng rắc giữa tiếng reo hò combo mới."
+        },
+        {
+          "touch_number": 3,
+          "status": "PAID_OFF",
+          "episode_id": "ep10_dai_tiec_combo_ngo_nho_bien_ban_nha",
+          "shot_id": "sh24",
+          "visual_or_line_note": "Biển đỏ 'CHỦ NHÀ BÁN GẤP MẶT BẰNG ĐẦU NGÕ 36' rơi sập xuống mở ngoặt mùa 2."
+        }
+      ]
+    }
+  ],
+  "relationship_arcs": [
+    {
+      "pair": [
+        "BA_COM",
+        "TIT_BEO"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": -6,
+          "state": "Tranh chấp từng 2cm vạch sơn vàng, hất đổ tương ớt."
+        },
+        {
+          "episode": "ep04",
+          "score": -4,
+          "state": "Tít Béo lén thử nghiệm phở phô mai bị bắt tại trận nhưng lộ lòng mê nước dùng."
+        },
+        {
+          "episode": "ep06",
+          "score": 0,
+          "state": "Từ nghi ngờ tráo hũ muối-đường chuyển sang phát hiện kẻ thù chung Gã Bóng Mỡ."
+        },
+        {
+          "episode": "ep07",
+          "score": 4,
+          "state": "Chính thức lập liên minh Ngõ 36 đi truy tìm túi thảo quả gia truyền."
+        },
+        {
+          "episode": "ep10",
+          "score": 9,
+          "state": "Sơn xóa vạch chia cắt, khai trương Combo Phở Nóng — Trà Chanh Ngõ 36."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "MEO_MUC",
+        "CUN_BO"
+      ],
+      "progression": [
+        {
+          "episode": "ep01",
+          "score": 1,
+          "state": "Mèo Mực khịa Cún Bơ tuần tra vụng về vấp ngã ngay vạch sơn."
+        },
+        {
+          "episode": "ep03",
+          "score": 5,
+          "state": "Phối hợp ăn ý ria radar + chong chóng tre kéo tụt râu reviewer giả."
+        },
+        {
+          "episode": "ep08",
+          "score": 8,
+          "state": "Cặp đôi mật vụ ngõ nhỏ đột nhập kho hương liệu giải cứu danh dự Ngõ 36."
+        },
+        {
+          "episode": "ep10",
+          "score": 10,
+          "state": "Đồng đội bất bại nâng ly trà chanh & lát gầu giòn giữa đại tiệc ngõ nhỏ."
+        }
+      ]
+    },
+    {
+      "pair": [
+        "BA_COM",
+        "NA_CHANH"
+      ],
+      "progression": [
+        {
+          "episode": "ep02",
+          "score": 2,
+          "state": "Cô ruột càu nhàu cháu gái mê quay clip hộ đối thủ bên kia ngõ."
+        },
+        {
+          "episode": "ep08",
+          "score": 7,
+          "state": "Na Chanh dùng chính kỹ năng quay điện thoại thu bằng chứng vạch mặt chuỗi phở giả."
+        },
+        {
+          "episode": "ep10",
+          "score": 10,
+          "state": "Cô cháu ăn ý đưa Combo Ngõ 36 bùng nổ đơn đặt hàng cả phố cổ."
+        }
+      ]
+    }
+  ],
+  "episodes_index": [
+    {
+      "episode_number": 1,
+      "episode_id": "ep01_vach_son_vang_cuoc_chien_ghe_nhua",
+      "predicament": "Rocks the Boat (Boundary Clash over 2cm Yellow Curb Paint)",
+      "title_vi": "Vạch Sơn Vàng & Cuộc Chiến Ghế Nhựa",
+      "title_en": "Yellow Curb Line & The Plastic Stool War",
+      "logline_vi": "Bà Loa Phường kẻ vạch sơn vàng chia đôi lòng Ngõ 36; biển đèn LED của Tít Béo lấn sang 2cm, châm ngòi màn hích ghế làm đổ thẳng chai tương ớt vào bát phở chấm điểm của Ông Pháp Sư!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Ông Pháp Sư chấm 0 điểm oan ức, liệu Bà Cốm có trả đũa xe trà chanh Tít Béo?"
+    },
+    {
+      "episode_number": 2,
+      "episode_id": "ep02_pho_gia_truyen_dau_tra_chanh_gia_tay",
+      "predicament": "Surefire Scheme (Viral Lemon-Mashing Bass Backfires via Basket Swap)",
+      "title_vi": "Phở Gia Truyền Đấu Trà Chanh Giã Tay",
+      "title_en": "Heirloom Pho vs. Hand-Smashed Lemon Tea",
+      "logline_vi": "Tít Béo bật loa kéo giã chanh bass ầm ĩ át tiếng ninh phở sáng của Bà Cốm; Mèo Mực ra tay tráo rổ chanh thành rổ hành tím và quất chua ngay trên sóng livestream!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Trà hành tím bất ngờ lên top tìm kiếm, Gã Bóng Mỡ đang gọi thuê ai vào phá Ngõ 36?"
+    },
+    {
+      "episode_number": 3,
+      "episode_id": "ep03_food_reviewer_ao_soi_day_cuoc_den",
+      "predicament": "Big Lie (Gã Bóng Mỡ Disguised as Fake Reviewer Planting Fishing Line)",
+      "title_vi": "Food Reviewer Ảo & Sợi Dây Cước Đen",
+      "title_en": "The Fake Food Reviewer & Black Fishing Line",
+      "logline_vi": "Gã Bóng Mỡ đội mũ tai bèo dán râu giấy giả làm reviewer nổi tiếng lén thả dây cước đen vào bát phở Bà Cốm; Mèo Mực và Cún Bơ lần ra cả cuộn cước thò khỏi túi áo!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Bị lột mặt nạ trước cả ngõ, liệu Tít Béo có nhân cơ hội rủ Na Chanh bày trò nấu lén lúc nửa đêm?"
+    },
+    {
+      "episode_number": 4,
+      "episode_id": "ep04_tham_hoa_pho_pho_mai_keo_soi_nua_dem",
+      "predicament": "Secret Experiment (Midnight Stretchy Cheese Pho Catapult)",
+      "title_vi": "Thảm Họa Phở Phô Mai Kéo Sợi Nửa Đêm",
+      "title_en": "Midnight Stretchy-Cheese Pho Disaster",
+      "logline_vi": "Nửa đêm lén đột nhập bếp phở để thử nghiệm món 'Phở Phô Mai Kéo Sợi', Tít Béo và Na Chanh vô tình bắn nguyên dây phô mai đất sét đàn hồi dính chặt mũ tuần tra Bà Loa Phường!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Cửa chớp bếp Bà Cốm bật mở giữa đêm, Tít Béo và Na Chanh giải thích sao về vệt phô mai trên mũ tổ trưởng?"
+    },
+    {
+      "episode_number": 5,
+      "episode_id": "ep05_mat_dien_ca_ngo_noi_nuoc_bo_ket",
+      "predicament": "Trapped in a Space / Blackout (Gã Bóng Mỡ Siphons Soapberry Dishwater)",
+      "title_vi": "Mất Điện Cả Ngõ & Nồi Nước Bồ Kết",
+      "title_en": "Alley Blackout & The Soapberry Dishwater Pot",
+      "logline_vi": "Tối thứ Bảy cả Ngõ 36 mất điện tối om; Gã Bóng Mỡ lẻn vào bếp Bà Cốm múc trộm nước dùng gia truyền, vấp đuôi Cún Bơ rồi múc nhầm trọn bình nước bồ kết rửa bát!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Uống nhầm nước bồ kết ê chề trước cả ngõ, Gã Bóng Mỡ sẽ giở trò bẩn gì ở Hội Thi Ẩm Thực Tổ 36?"
+    },
+    {
+      "episode_number": 6,
+      "episode_id": "ep06_hoi_thi_am_thuc_to_36_hu_muoi_ot",
+      "predicament": "Misunderstanding / Swap Chaos (Rock Sugar vs Chili Salt Swapped at Ward Contest)",
+      "title_vi": "Hội Thi Ẩm Thực Tổ 36 & Hũ Muối Ớt",
+      "title_en": "Ward 36 Culinary Contest & The Chili-Salt Swap",
+      "logline_vi": "Giữa Hội Thi 'Ẩm Thực Văn Minh Tổ 36', hũ đường phèn của Tít Béo và hũ muối ớt rang của Bà Cốm bị tráo; hai bên đổ lỗi gay gắt tới khi vết vân tay sáp tóc xanh tố cáo Gã Bóng Mỡ!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Trong lúc cả ngõ mải đuổi Gã Bóng Mỡ, bàn tay đeo găng nào vừa mở rương gỗ nhà Bà Cốm?"
+    },
+    {
+      "episode_number": 7,
+      "episode_id": "ep07_vu_an_mat_tui_thao_qua_gia_truyen",
+      "predicament": "Time Bomb (Cardamom Pouch Stolen Hours Before District Judge; Mèo Mực Framed)",
+      "title_vi": "Vụ Án Mất Túi Thảo Quả Gia Truyền",
+      "title_en": "Case of the Stolen Heirloom Cardamom Pouch",
+      "logline_vi": "Túi vải gấm đỏ 7 vị thảo quả biến mất khỏi rương gỗ ngay trước giờ giám khảo quận đến chấm; Mèo Mực bị vu oan vì dính đầy bột quế trên ria trước khi chỉ ra chiếc cúc áo xanh mòng két!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Liên minh Ngõ 36 đã thành lập, làm sao đột nhập kho của Gã Bóng Mỡ lấy lại túi thảo quả trước sáng mai?"
+    },
+    {
+      "episode_number": 8,
+      "episode_id": "ep08_dot_nhap_kho_huong_lieu_dau_pho",
+      "predicament": "Rock and a Hard Place / Infiltration (Ice-Crew Disguise Raids Chemical Backroom)",
+      "title_vi": "Đột Nhập Kho Hương Liệu Đầu Phố",
+      "title_en": "Infiltrating the Chemical Flavor Backroom",
+      "logline_vi": "Tít Béo, Na Chanh, Mèo Mực và Cún Bơ cải trang thành đội giao đá viên đột nhập kho sau quán Gã Bóng Mỡ, phát hiện chồng can hương liệu hóa học và chiếc túi gấm đỏ trên két sắt!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Gã Bóng Mỡ bất ngờ dựng biển livestream vu khống vào 8h sáng mai, Ngõ 36 sẽ phản công bằng vũ khí gì?"
+    },
+    {
+      "episode_number": 9,
+      "episode_id": "ep09_bay_livestream_loa_phuong_phan_cong",
+      "predicament": "Live Broadcast Reversal (Bluetooth Megaphone Confession + Ghost-Pepper Decoy Swap)",
+      "title_vi": "Bẫy Livestream & Loa Phường Phản Công",
+      "title_en": "Livestream Ambush & The Megaphone Counterstrike",
+      "logline_vi": "Gã Bóng Mỡ mở livestream bôi nhọ Phở Bà Cốm dùng gói gia vị công nghiệp; cả Ngõ 36 kết nối Bluetooth phát thẳng ghi âm hối lộ lên loa phường và tráo túi thảo quả bằng túi bột ớt hiểm!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Gã Bóng Mỡ vừa đưa muỗng nước dùng trộn bột ớt hiểm lên sát miệng ngay trên sóng trực tiếp — chuyện gì sẽ nổ ra ở Tập Cuối?"
+    },
+    {
+      "episode_number": 10,
+      "episode_id": "ep10_dai_tiec_combo_ngo_nho_bien_ban_nha",
+      "predicament": "Season Finale Double-Reversal (Combo Triumph + Landlord For-Sale Stinger)",
+      "title_vi": "Đại Tiệc Combo Ngõ Nhỏ & Biển Bán Nhà",
+      "title_en": "Alley 36 Combo Feast & The For-Sale Sign",
+      "logline_vi": "Gã Bóng Mỡ nuốt gọn nước ớt hiểm ngay trên sóng live và bị rút giấy phép chuỗi phở; Bà Cốm cùng Tít Béo sơn xóa vạch chia ranh khai trương 'Combo Phở Nóng - Trà Chanh Ngõ 36' — trước khi tấm biển bán nhà rơi sập đầu ngõ!",
+      "shot_count": 24,
+      "midpoint_split_shot_id": "sh12",
+      "cliffhanger_hook_vi": "Chủ nhà đòi bán gấp mặt bằng đầu Ngõ 36 — liệu liên minh Phở & Trà Chanh có cứu nổi con ngõ đất sét ở Mùa 2?"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "unit_id": "nnpha_hanoi_alley_36",
+  "dimensions_m": {
+    "width": 3.2,
+    "depth": 12.0,
+    "height": 4.5
+  },
+  "floor_tile_size_m": 0.4,
+  "sets": [
+    "SET_ALLEY_FACEOFF",
+    "SET_PHO_STALL_KITCHEN",
+    "SET_SNACK_CART_40",
+    "SET_GROCERY_CORNER"
+  ],
+  "furniture": [
+    {
+      "id": "yellow_curb_paint_line",
+      "label": "Vạch sơn vàng chia đôi lòng Ngõ 36 (rộng 6cm, mốc ranh giới vỉa hè)",
+      "size_m": [
+        0.06,
+        0.005,
+        8.5
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#FDD835"
+    },
+    {
+      "id": "plastic_stool_red_28cm",
+      "label": "Ghế nhựa đỏ cao 28cm quán Bà Cốm (mốc khóa tỷ lệ ngang Mèo Mực 29cm & Cún Bơ 32cm)",
+      "size_m": [
+        0.26,
+        0.28,
+        0.26
+      ],
+      "pos_3d": [
+        -0.62,
+        0.0,
+        -0.75
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#D32F2F"
+    },
+    {
+      "id": "plastic_stool_blue_28cm",
+      "label": "Ghế nhựa xanh cao 28cm xe Tít Béo (mốc khóa tỷ lệ thú cưng bên Tây ngõ)",
+      "size_m": [
+        0.26,
+        0.28,
+        0.26
+      ],
+      "pos_3d": [
+        0.64,
+        0.0,
+        -0.75
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#1976D2"
+    },
+    {
+      "id": "plastic_tea_table_red_50cm",
+      "label": "Bàn nhựa đỏ cao 50cm quán Phở Bà Cốm (luôn cao hơn đỉnh đầu Mèo Mực & Cún Bơ)",
+      "size_m": [
+        0.68,
+        0.5,
+        0.48
+      ],
+      "pos_3d": [
+        -0.88,
+        0.0,
+        -0.95
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#C62828"
+    },
+    {
+      "id": "plastic_tea_table_blue_50cm",
+      "label": "Bàn trà chanh nhựa xanh cao 50cm xe Tít Béo",
+      "size_m": [
+        0.68,
+        0.5,
+        0.48
+      ],
+      "pos_3d": [
+        0.88,
+        0.0,
+        -0.95
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#1565C0"
+    },
+    {
+      "id": "twin_stainless_pho_pots_75cm",
+      "label": "Cặp nồi nước dùng phở inox cao 75cm có làn khói bông-đất sét điêu khắc",
+      "size_m": [
+        1.15,
+        0.75,
+        0.62
+      ],
+      "pos_3d": [
+        -1.25,
+        0.0,
+        -1.55
+      ],
+      "rotation_deg_y": 90,
+      "color_hex": "#B0BEC5"
+    },
+    {
+      "id": "soapberry_pot_dented_48cm",
+      "label": "Nồi nước bồ kết rửa bát nắp nhôm móp cao 48cm sát chân bệ bếp",
+      "size_m": [
+        0.36,
+        0.48,
+        0.36
+      ],
+      "pos_3d": [
+        -1.18,
+        0.0,
+        -0.85
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#455A64"
+    },
+    {
+      "id": "heirloom_wooden_spice_chest",
+      "label": "Rương gỗ tối màu đựng túi vải gấm đỏ thảo quả đặt trên kệ bếp 115cm",
+      "size_m": [
+        0.34,
+        0.24,
+        0.24
+      ],
+      "pos_3d": [
+        -1.38,
+        1.15,
+        -1.95
+      ],
+      "rotation_deg_y": 90,
+      "color_hex": "#5D4037"
+    },
+    {
+      "id": "yellow_pine_snack_cart_90cm",
+      "label": "Xe ăn vặt & trà chanh gỗ thông vàng cao 90cm của Tít Béo gắn đèn LED",
+      "size_m": [
+        1.32,
+        0.9,
+        0.64
+      ],
+      "pos_3d": [
+        1.22,
+        0.0,
+        -1.45
+      ],
+      "rotation_deg_y": 270,
+      "color_hex": "#FBC02D"
+    },
+    {
+      "id": "glass_candy_cabinet_82cm",
+      "label": "Tủ kính khung gỗ bán kẹo ô mai cao 82cm của Bà Loa Phường đầu ngõ",
+      "size_m": [
+        1.18,
+        0.82,
+        0.46
+      ],
+      "pos_3d": [
+        -0.95,
+        0.0,
+        -3.4
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#A1887F"
+    },
+    {
+      "id": "alley_36_brick_archway",
+      "label": "Cổng vòm gạch cổ Ngõ 36 cao 250cm nối ra mặt phố lớn Phố Hàng Ăn",
+      "size_m": [
+        3.2,
+        2.5,
+        0.45
+      ],
+      "pos_3d": [
+        0.0,
+        0.0,
+        -4.8
+      ],
+      "rotation_deg_y": 0,
+      "color_hex": "#8D4E38"
+    }
+  ]
+}
