@@ -1488,7 +1488,7 @@ def _audit_one_video(args_tuple: Tuple[Dict[str, Any], Path, Path, bool, float, 
                 for c in shot.get("characters_left_to_right", [])
             )
         )
-        if mb and db and not muop_elevated and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
+        if mb and db and not muop_elevated and _shot_expects_bipedal_dog(shot) and ct not in ("MACRO_INSERT", "TOP_DOWN_INSERT") and "MUOP_CAM" in present_codes and "CAU_VANG" in present_codes:
             if 0.09 * fh <= mb[3] <= 0.68 * fh and 0.09 * fh <= db[3] <= 0.68 * fh and (db[3] / max(1.0, float(db[2]))) >= 0.85:
                 if db[1] > mb[1] + int(0.03 * fh) and db[3] < mb[3] * 0.92:
                     scale_inv_msgs.append(f"[04d-SCALE] Video t={t_s:.1f}s CAU_VANG lower & shorter than MUOP_CAM ({db[3]/fh:.1%} < {mb[3]/fh:.1%})")

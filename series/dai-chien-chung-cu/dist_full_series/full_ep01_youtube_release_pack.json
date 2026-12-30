@@ -10,15 +10,23 @@
     "Tập 1A: Khách Quê Bấm Chuông Nhà 802",
     "Tập 1B: Mưu Hèn Kế Bẩn & Hũ Quỹ Đen 15 Củ"
   ],
-  "total_duration_sec": 281.4,
-  "total_duration_display": "04:41",
-  "youtube_format": "YouTube Long-Form Video (16:9, >3:00 — vượt trần Shorts)",
-  "midroll_note": "Đạt chuẩn YouTube Long Video (pre-roll/post-roll ads). Ghép thêm Tập 2 (1A+1B+2A+2B ≈ 9-10p) để vượt mốc 08:00 bật Mid-roll.",
+  "total_duration_sec": 281.8,
+  "total_duration_display": "04:42",
+  "recommended_primary_video": "dist_full_series/full_ep01_master_9x16.mp4",
+  "youtube_format": "Cách 1: YouTube Long-Form Video Dọc 9:16 (>3:00 vượt trần Shorts, có sẵn phụ đề nhảy màu BouncingCaptions trong video)",
+  "midroll_note": "Đạt chuẩn YouTube Long Video (pre-roll/post-roll ads, >03:00 tự xếp Long-form & bung full dọc trên điện thoại). Ghép thêm Tập 2 (1A+1B+2A+2B ≈ 9-10p) để vượt mốc 08:00 bật Mid-roll.",
+  "subtitle_upload_note": "Video full_ep01_master_9x16.mp4 ĐÃ có sẵn phụ đề Tiếng Việt nhảy màu trong hình (người xem không cần bật CC). Trên YouTube Studio chỉ nên tải thêm file phụ đề Tiếng Anh (full_ep01_en.srt) cho khán giả quốc tế; không cần gắn full_ep01_vi.srt lên CC để tránh đè 2 lớp chữ Tiếng Việt.",
   "youtube_titles_ab_test": [
     "Đại Chiến Chung Cư Tập 1 Full: Chó Quê Lên Phố & Nổ Quỹ Đen 15 Củ",
     "Tập 1 Trọn Bộ (1A+1B): Gài Bẫy Chó Quê, Mèo Báo Lộ Quỹ Đen Bố Còi!",
     "Khi Chó Quê Lên Chung Cư Đụng Thái Tử Mèo Phố | Tập 1 Full (3D Clay)"
   ],
+  "youtube_thumbnails_16x9": [
+    "dist_full_series/full_ep01_thumb_A_16x9.png",
+    "dist_full_series/full_ep01_thumb_B_16x9.png",
+    "dist_full_series/full_ep01_thumb_C_16x9.png"
+  ],
+  "social_cover_9x16": "dist_full_series/full_ep01_cover_9x16.png",
   "youtube_long_16x9": {
     "ab_test_title_thumbnail_pairs": [
       {
@@ -73,8 +81,8 @@
     "shorts_related_video_funnel_note": "Gắn Video Tập 1 Full (16:9) này vào mục 'Video liên quan (Related Video)' của cả 2 YouTube Shorts Tập 1A và Tập 1B để kéo view chéo sang Long Video."
   },
   "subtitles": [
-    "dist_full_series/full_ep01_vi.srt",
-    "dist_full_series/full_ep01_en.srt"
+    "dist_full_series/full_ep01_en.srt",
+    "dist_full_series/full_ep01_vi.srt"
   ],
   "chapters_file": "dist_full_series/full_ep01_chapters.txt"
 }

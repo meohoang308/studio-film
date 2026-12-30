@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -218,13 +219,25 @@ def _build_merged_youtube_release_pack(
         "included_part_titles": part_titles,
         "total_duration_sec": round(total_dur_sec, 2),
         "total_duration_display": f"{dur_mm:02d}:{dur_ss:02d}",
-        "youtube_format": "YouTube Long-Form Video (16:9, >3:00 — vượt trần Shorts)",
+        "recommended_primary_video": f"dist_full_series/{output_name}_master_9x16.mp4",
+        "youtube_format": "Cách 1: YouTube Long-Form Video Dọc 9:16 (>3:00 vượt trần Shorts, có sẵn phụ đề nhảy màu BouncingCaptions trong video)",
         "midroll_note": (
             "Đủ chuẩn Mid-roll (>= 08:00)"
             if total_dur_sec >= 480.0
-            else "Đạt chuẩn YouTube Long Video (pre-roll/post-roll ads). Ghép thêm Tập 2 (1A+1B+2A+2B ≈ 9-10p) để vượt mốc 08:00 bật Mid-roll."
+            else "Đạt chuẩn YouTube Long Video (pre-roll/post-roll ads, >03:00 tự xếp Long-form & bung full dọc trên điện thoại). Ghép thêm Tập 2 (1A+1B+2A+2B ≈ 9-10p) để vượt mốc 08:00 bật Mid-roll."
+        ),
+        "subtitle_upload_note": (
+            f"Video {output_name}_master_9x16.mp4 ĐÃ có sẵn phụ đề Tiếng Việt nhảy màu trong hình (người xem không cần bật CC). "
+            f"Trên YouTube Studio chỉ nên tải thêm file phụ đề Tiếng Anh ({output_name}_en.srt) cho khán giả quốc tế; "
+            f"không cần gắn {output_name}_vi.srt lên CC để tránh đè 2 lớp chữ Tiếng Việt."
         ),
         "youtube_titles_ab_test": [str(p.get("title") or "").strip() for p in ab_pairs],
+        "youtube_thumbnails_16x9": [
+            f"dist_full_series/{output_name}_thumb_A_16x9.png",
+            f"dist_full_series/{output_name}_thumb_B_16x9.png",
+            f"dist_full_series/{output_name}_thumb_C_16x9.png",
+        ],
+        "social_cover_9x16": f"dist_full_series/{output_name}_cover_9x16.png",
         "youtube_long_16x9": {
             "ab_test_title_thumbnail_pairs": ab_pairs,
             "description_4_tier": desc_4_tier,
@@ -234,18 +247,21 @@ def _build_merged_youtube_release_pack(
             "pinned_comment": pinned_comment,
             "shorts_related_video_funnel_note": shorts_funnel_note,
         },
-        "subtitles": [f"dist_full_series/{output_name}_vi.srt", f"dist_full_series/{output_name}_en.srt"],
+        "subtitles": [f"dist_full_series/{output_name}_en.srt", f"dist_full_series/{output_name}_vi.srt"],
         "chapters_file": f"dist_full_series/{output_name}_chapters.txt",
     }
 
     txt_lines = [
-        f"=== YOUTUBE LONG-FORM RELEASE PACK — {output_name} ({series_slug}) ===",
+        f"=== YOUTUBE LONG-FORM RELEASE PACK (CÁCH 1 — DỌC 9:16 >3 PHÚT CÓ SẴN PHỤ ĐỀ) — {output_name} ({series_slug}) ===",
+        f"File Video chính    : dist_full_series/{output_name}_master_9x16.mp4 (1080x1920, có sẵn chữ nhảy BouncingCaptions như 1A & 1B)",
+        f"Thumbnail 16:9 YT   : {output_name}_thumb_A_16x9.png | _thumb_B_16x9.png | _thumb_C_16x9.png (bắt buộc up ảnh 16:9 trên YouTube Studio cho video Long >3p)",
+        f"Phụ đề CC khuyên up : Chỉ up {output_name}_en.srt (Tiếng Anh quốc tế); không cần up _vi.srt để khỏi đè 2 lớp chữ Việt",
         f"Gồm các phần        : {' + '.join(ep_ids)}",
-        f"Tổng thời lượng     : {round(total_dur_sec, 2)}s ({dur_mm:02d}:{dur_ss:02d}) — YouTube Long Video 16:9",
+        f"Tổng thời lượng     : {round(total_dur_sec, 2)}s ({dur_mm:02d}:{dur_ss:02d}) — YouTube tự xếp Video Dài Long-Form (>03:00)",
         f"Ghi chú Mid-roll    : {pack_json['midroll_note']}",
         f"Phễu kéo view       : {shorts_funnel_note}",
         "",
-        "--- 1. TIÊU ĐỀ A/B/C TEST (YOUTUBE LONG 16:9) ---",
+        "--- 1. TIÊU ĐỀ A/B/C TEST (YOUTUBE LONG-FORM) ---",
     ]
     for p in ab_pairs:
         txt_lines.append(
@@ -406,6 +422,18 @@ def merge_episodes(
         if entries and not dry_run and not metadata_only:
             _concat_mp4s_lossless([x[1] for x in entries], out_mp4)
 
+        # Cách 1 (Primary Full-Episode Delivery): also losslessly concatenate burned-caption social masters (`episode_master_<asp>.mp4`)
+        master_files: List[Path] = []
+        for ep_dir, _, _, _ in entries:
+            mp = ep_dir / "dist" / f"episode_master_{asp}.mp4"
+            if mp.exists() and mp.stat().st_size > 100_000:
+                master_files.append(mp)
+        if len(master_files) == len(entries) and master_files:
+            out_master_mp4 = out_dir / f"{output_name}_master_{asp}.mp4"
+            summary["aspects"][asp]["master_output_mp4"] = str(out_master_mp4)
+            if not dry_run and not metadata_only:
+                _concat_mp4s_lossless(master_files, out_master_mp4)
+
     # Build merged bilingual SRTs + cumulative YouTube Chapter timestamps from exact probed MP4 durations
     chapters: List[str] = []
     vi_blocks_all: List[str] = []
@@ -496,6 +524,53 @@ def merge_episodes(
         yt_txt_p.write_text(yt_pack_txt, encoding="utf-8")
         summary["youtube_release_pack_json"] = str(yt_json_p)
         summary["youtube_release_pack_txt"] = str(yt_txt_p)
+
+        # Export ready-to-upload 16:9 YouTube Long-Form thumbnails & 9:16 social cover into dist_full_series/
+        part_a_dir = primary_entries[0][0]
+        part_b_dir = primary_entries[-1][0]
+        thumb_sources = [
+            (f"{output_name}_thumb_A_16x9.png", [part_b_dir / "dist" / "thumb_A_closeup_shock.png", part_a_dir / "dist" / "thumb_A_closeup_shock.png"]),
+            (f"{output_name}_thumb_B_16x9.png", [part_a_dir / "dist" / "thumb_B_versus_split.png", part_b_dir / "dist" / "thumb_B_versus_split.png"]),
+            (f"{output_name}_thumb_C_16x9.png", [part_b_dir / "dist" / "thumb_C_cctv_evidence.png", part_a_dir / "dist" / "thumb_C_cctv_evidence.png"]),
+            (f"{output_name}_cover_9x16.png", [part_b_dir / "dist" / "cover_9x16.png", part_a_dir / "dist" / "cover_9x16.png"]),
+        ]
+        exported_thumbs: List[str] = []
+        for dst_name, cands in thumb_sources:
+            src_p = next((p for p in cands if p.exists() and p.stat().st_size > 10_000), None)
+            if src_p is not None:
+                dst_p = out_dir / dst_name
+                shutil.copy2(src_p, dst_p)
+                exported_thumbs.append(str(dst_p))
+        summary["exported_thumbnails"] = exported_thumbs
+
+        # Export Facebook & TikTok Full-Episode (>3m) ready-to-paste copy pack for Cách 1 (`full_epXX_master_9x16.mp4`)
+        ep_tag = f"Tập {episode_number} Full" if episode_number is not None else "Trọn Bộ Series"
+        dur_mm_f, dur_ss_f = divmod(int(round(offset_sec)), 60)
+        fb_tt_txt = "\n".join(
+            [
+                f"=== FACEBOOK VIDEO & TIKTOK FULL EPISODE (>3 PHÚT) PACK — {output_name} ({series_slug}) ===",
+                f"File Video up       : dist_full_series/{output_name}_master_9x16.mp4 (1080x1920, {dur_mm_f:02d}:{dur_ss_f:02d}, có sẵn chữ nhảy BouncingCaptions)",
+                f"Ảnh bìa 9:16        : dist_full_series/{output_name}_cover_9x16.png",
+                "",
+                "--- 1. CAPTION FACEBOOK (VIDEO DÀI / WATCH — NGẮN GỌN KHÔNG SPOIL) ---",
+                f"😂 Trọn bộ {ep_tag} (1A + 1B) không cắt ghép: Chó quê lên chung cư đụng thái tử mèo phố — xem tới phút cuối nổ quỹ đen 15 củ!",
+                "",
+                "#DaiChienChungCu #HoatHinhDatSet #XomDatSet",
+                "",
+                "--- 2. BÌNH LUẬN GHIM FACEBOOK ---",
+                yt_pack_json["youtube_long_16x9"]["pinned_comment"],
+                "",
+                "--- 3. CAPTION TIKTOK FULL EPISODE (CHUẨN TIKTOK SEARCH SEO) ---",
+                f"Hoạt hình đất sét 3D Đại Chiến Chung Cư {ep_tag} (1A+1B): Khi chó quê Cậu Vàng lên phố đụng thái tử mèo Mướp Cam và pha đập bình nổ 15 củ quỹ đen của Bố Còi!",
+                "Lưu lại xem dần trọn bộ 10 tập trên kênh Xóm Đất Sét nhé — bạn về phe Cậu Vàng hay Mướp Cam? 😂👇",
+                "",
+                "#DaiChienChungCu #HoatHinhDatSet #ChoQueLenPho #XomDatSet #PhimNganHai",
+                "",
+            ]
+        )
+        fb_tt_p = out_dir / f"{output_name}_facebook_tiktok_full_pack.txt"
+        fb_tt_p.write_text(fb_tt_txt, encoding="utf-8")
+        summary["facebook_tiktok_full_pack_txt"] = str(fb_tt_p)
 
     return summary
 
