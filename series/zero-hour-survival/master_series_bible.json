@@ -1,0 +1,131 @@
+{
+  "series_slug": "zero-hour-survival",
+  "channel_name": "Zero Hour Survival",
+  "channel_handle": "@ZeroHourSurvivalSim",
+  "tagline": "Second-person survival simulations engineered from real physics, verified telemetry, and eyewitness history.",
+  "target_market": "US / Tier-1 English",
+  "estimated_rpm_usd": [6.0, 12.0],
+  "recurring_anchor_avatar": {
+    "id": "REF_SURVIVOR_YOU",
+    "description": "High-contrast stylized graphic-novel silhouette survivor figure in charcoal tactical rain jacket with subtle amber hood trim and matte backpack; featureless visor/rim-lit profile to eliminate AI face uncanny valley and project universal 'YOU' viewer immersion."
+  },
+  "signature_hud_elements": [
+    "Countdown Clock (T-MM:SS / Real Event Time)",
+    "Live Physical Telemetry Gauge (Wind MPH / Temp F / Pressure mb / Oxygen % / Dose R/hr)",
+    "Dynamic Survival Odds Meter (0%-100% updating after each Decision Fork)",
+    "Animated Choice A vs Choice B Tactical Decision Forks with FATAL / SURVIVE stamp",
+    "Pure-Code SVG Physics Cross-Sections & Floorplans"
+  ],
+  "season_1_episodes": [
+    {
+      "episode_number": 1,
+      "episode_id": "ep01_ef5_tornado",
+      "category": "Extreme Weather (US)",
+      "title_primary": "Could You Survive Being Trapped Inside an EF5 Tornado?",
+      "thumb_text_a": "47 SECONDS LEFT",
+      "thumb_text_b": "NEVER HIDE HERE",
+      "thumb_text_c": "200 MPH INSIDE",
+      "key_physics_hook": "Rain-wrapped wedge, Venturi highway overpass wind tunnel trap, interior core shelter hierarchy, post-storm gas/power line killers.",
+      "status": "PILOT_ACTIVE"
+    },
+    {
+      "episode_number": 2,
+      "episode_id": "ep02_pompeii_79ad",
+      "category": "Historical Disaster",
+      "title_primary": "Minute by Minute: Surviving Pompeii as Mount Vesuvius Erupts (79 AD)",
+      "thumb_text_a": "DON'T STAY INSIDE",
+      "thumb_text_b": "500°F ASH WAVE",
+      "thumb_text_c": "TOO LATE AT 1 AM",
+      "key_physics_hook": "Phase 1 pumice fallout roof collapse vs. Phase 2 pyroclastic density currents moving at 450 mph.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 3,
+      "episode_id": "ep03_titanic_engine_room",
+      "category": "Maritime History",
+      "title_primary": "Could You Survive Inside the Titanic's Engine Room?",
+      "thumb_text_a": "37 MINUTES LEFT",
+      "thumb_text_b": "DOORS LOCK SHUT",
+      "thumb_text_c": "28°F WATER SHOCK",
+      "key_physics_hook": "Watertight bulkhead drop alarms, secret boiler-room escape ladders, cold-shock response in -2°C Atlantic water.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 4,
+      "episode_id": "ep04_everest_1996_blizzard",
+      "category": "Extreme Cold",
+      "title_primary": "Trapped in the 1996 Mount Everest Death Zone Blizzard",
+      "thumb_text_a": "-40°F • NO OXYGEN",
+      "thumb_text_b": "DON'T FALL ASLEEP",
+      "thumb_text_c": "DEADLY MISTAKE",
+      "key_physics_hook": "33% sea-level oxygen above 8,000m, paradoxical undressing hypothermia hallucination, snow-cave thermal retention.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 5,
+      "episode_id": "ep05_cat5_hurricane_surge",
+      "category": "Extreme Weather (US)",
+      "title_primary": "Surviving a Category 5 Hurricane Storm Surge in a Flooded House",
+      "thumb_text_a": "NEVER GO UPSTAIRS",
+      "thumb_text_b": "BRING AN AXE",
+      "thumb_text_c": "15 FT WALL",
+      "key_physics_hook": "Storm surge hydrostatic pressure and the lethal windowless-attic drowning trap.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 6,
+      "episode_id": "ep06_chernobyl_90s_roof",
+      "category": "Historical Disaster",
+      "title_primary": "90 Seconds on the Chernobyl Roof: Could You Survive the Shift?",
+      "thumb_text_a": "90 SECONDS MAX",
+      "thumb_text_b": "INVISIBLE KILLER",
+      "thumb_text_c": "12,000 ROENTGEN",
+      "key_physics_hook": "Masha zone biorobot roof clearing, inverse-square radiation drop, improvised lead apron shielding.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 7,
+      "episode_id": "ep07_2004_tsunami_warning",
+      "category": "Natural Disaster",
+      "title_primary": "2004 Indian Ocean Tsunami: The 10-Minute Warning Everyone Missed",
+      "thumb_text_a": "SEA VANISHED",
+      "thumb_text_b": "DON'T DRIVE AWAY",
+      "thumb_text_c": "10 MINUTES LEFT",
+      "key_physics_hook": "Drawback trough warning physics, gridlock traffic fatality vs. vertical evacuation to reinforced concrete upper floors.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 8,
+      "episode_id": "ep08_california_megafire",
+      "category": "Extreme Weather (US)",
+      "title_primary": "Trapped in a California Megafire Traffic Jam — How Would You Escape?",
+      "thumb_text_a": "STAY IN THE CAR",
+      "thumb_text_b": "1,600°F OUTSIDE",
+      "thumb_text_c": "WRONG EXIT",
+      "key_physics_hook": "Radiant heat vs. convective flame front, recirculate-air survival inside a stalled vehicle vs. fleeing on foot.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 9,
+      "episode_id": "ep09_lost_72h_pacific",
+      "category": "Ocean Survival",
+      "title_primary": "Lost at Sea: Could You Survive 72 Hours in the Middle of the Pacific?",
+      "thumb_text_a": "DAY 1 → DAY 3",
+      "thumb_text_b": "DON'T DRINK IT",
+      "thumb_text_c": "27X FASTER LOSS",
+      "key_physics_hook": "Hypertonic seawater kidney shutdown, 25x water conductive heat loss, HELP posture.",
+      "status": "PLANNED"
+    },
+    {
+      "episode_number": 10,
+      "episode_id": "ep10_chile_mine_2010",
+      "category": "Historical Confined Survival",
+      "title_primary": "Trapped 2,300 Feet Underground: Surviving the 2010 Chilean Mine",
+      "thumb_text_a": "17 DAYS DARK",
+      "thumb_text_b": "2 SPOONS A DAY",
+      "thumb_text_c": "90°F HUMID TRAP",
+      "key_physics_hook": "Rationing 2 teaspoons of tuna every 48 hours, psychological daylight schedules, borehole acoustic contact.",
+      "status": "PLANNED"
+    }
+  ]
+}

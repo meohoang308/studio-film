@@ -73,6 +73,11 @@ _prev_backup/
 
 # Temp, Cache & Logs
 .tmp/
+**/.remotion_public/
+**/dist/*_audio_master.wav
+**/audio/narration_master.wav
+**/audio/sfx_ambience_bed.wav
+**/dist/.tmp_*.mp4
 *.log
 *.bak
 *.tmp

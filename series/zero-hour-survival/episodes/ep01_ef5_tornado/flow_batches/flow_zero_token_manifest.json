@@ -1,0 +1,1608 @@
+{
+  "series_slug": "zero-hour-survival",
+  "episode_id": "ep01_ef5_tornado",
+  "format": "us-documentary-survival-16x9",
+  "aspect_ratio": "16:9",
+  "default_video_mode": "frames",
+  "total_shots": 63,
+  "generated_at": "2026-12-31T08:19:14.685176+00:00",
+  "skills_catalog_sha256": "2244efb4b5cf62683abb8fc0805a691c84f2a401bf95b2ff3f7b3e2327954ea8",
+  "shared_skills_applied": [
+    "01a-series-twist-writer",
+    "01b-vn-seasonal-trend-and-family-comedy",
+    "01c-cinematic-scene-expander",
+    "01d-script-beat-dedup-and-spoiler-gate",
+    "01e-multi-series-bible-and-world-engine",
+    "02b-camera-rig-and-persistent-world-ledger",
+    "02c-clay-reference-surface-lock",
+    "02d-furniture-anchor-and-layout-lock",
+    "03-clay-cinematic-director",
+    "03b-physical-staging-ensemble-director",
+    "03c-visual-comedy-cinematography",
+    "03d-disney-acting-and-color-script",
+    "03g-stopmotion-prompt-compressor",
+    "03h-cinematic-axis-eyeline-and-match-cut",
+    "03i-bridge-ai-continuous-camera",
+    "03j-shot-reverse-shot-subgroup-staging",
+    "04b-google-flow-low-token-browser",
+    "04c-omni-credit-optimizer",
+    "04d-perceptual-continuity-and-master-qc",
+    "04e-frame0-pixel-lock-video-engine",
+    "04f-pro-video-watermark-auto-remover",
+    "05b-disney-8layer-sound-and-polish",
+    "05c-local-rvc-seedvc-timbre-and-accent-lock",
+    "06-remotion-nle-packager",
+    "06b-single-source-multiplatform-viral-exporter",
+    "07-kaizen-bug-to-skill"
+  ],
+  "series_skills_applied": [
+    "zhs-01-us-survival-retention-writer",
+    "zhs-02-tactical-diorama-and-remotion-hud",
+    "zhs-03-us-youtube-ctr-and-shorts-funnel"
+  ],
+  "phase1_hybrid_summary": {
+    "planning_mode": "hybrid-2x2",
+    "total_visual_targets": 63,
+    "grid_count": 10,
+    "grid_covered_shots": 40,
+    "solo_count": 23,
+    "total_phase1_calls": 33
+  },
+  "credit_budget_report": {
+    "total_shots": 12,
+    "flow_video_calls_needed": 12,
+    "tier_breakdown": {
+      "OMNI_FLASH_DIALOGUE": 0,
+      "VEO_FAST_SILENT": 12,
+      "REMOTION_MOTION_STILL_0CREDIT": 41,
+      "REUSE_CACHED_VIDEO_0CREDIT": 0
+    },
+    "wan_local_broll_count": 7
+  },
+  "phase1_grid_jobs": [
+    {
+      "shotId": "GRID_01",
+      "isGridJob": true,
+      "gridId": "GRID_01",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b005",
+        "b008",
+        "b009",
+        "b010"
+      ],
+      "outputKeyframeName": "GRID_01",
+      "outputGridRelPath": "renders/grids/GRID_01.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Wide stylized diorama of a Midwestern suburban strip mall parking lot before a storm, hazy humid light, wet asphalt reflections, a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) pushing a shopping cart toward a parked compact car under darkening clouds | [PANEL 2 (TOP-RIGHT)]: Clean interior car dashboard close-up showing a matte black smartphone clipped securely into an air-vent dashboard mount beside the steering wheel, screen glowing bright amber with a bold clean warning triangle icon (zero readable text), heavy rain streaking down the windshield outside toward dark storm clouds, strictly NO hands, NO fingers, NO disembodied limbs | [PANEL 3 (BOTTOM-LEFT)]: Elevated isometric view of suburban road intersection where glowing amber tail lights move slowly beneath towering slate-blue storm wall, drivers oblivious to rotating low cloud base | [PANEL 4 (BOTTOM-RIGHT)]: Stylized diorama aerial map view of a Midwest town grid under a massive expanding circular dark storm footprint backlit by cold silver lightning bolts"
+    },
+    {
+      "shotId": "GRID_02",
+      "isGridJob": true,
+      "gridId": "GRID_02",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b011",
+        "b013",
+        "b016",
+        "b017"
+      ],
+      "outputKeyframeName": "GRID_02",
+      "outputGridRelPath": "renders/grids/GRID_02.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Moody graphic-novel diorama of a Midwestern brick municipal hospital corridor showing glowing amber exit lights and clean empty tornado shelter stairwell sign on concrete wall | [PANEL 2 (TOP-RIGHT)]: Side-by-side atmospheric comparison diorama: clear slender tornado cone over open dusk plain vs black impenetrable wall of rain concealing a massive mile-wide wedge | [PANEL 3 (BOTTOM-LEFT)]: Dramatic low-angle upward shot of swirling dark emerald-green clouds boiling over glowing amber streetlamps and silhouette rooftops, crisp graphic-novel line shading | [PANEL 4 (BOTTOM-RIGHT)]: Highway horizon swallowed by an opaque vertical black wall of rain and mist, faint monstrous cylindrical outline barely visible inside lightning flash"
+    },
+    {
+      "shotId": "GRID_03",
+      "isGridJob": true,
+      "gridId": "GRID_03",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b019",
+        "b021",
+        "b023",
+        "b027"
+      ],
+      "outputKeyframeName": "GRID_03",
+      "outputGridRelPath": "renders/grids/GRID_03.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Close-up low perspective on sedan tires hydroplaning over glowing wet interstate white lane markings as mist blasts horizontally underneath chassis | [PANEL 2 (TOP-RIGHT)]: Overhead tactical perspective of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in dark sedan stuck in braking traffic approaching a concrete highway overpass ahead, dark storm wall towering across the left horizon | [PANEL 3 (BOTTOM-LEFT)]: Silhouette driver figures scurrying up a steep muddy embankment beneath heavy concrete bridge beams as horizontal rain and stray cardboard streak past amber headlights | [PANEL 4 (BOTTOM-RIGHT)]: Stark graphic-novel cutaway beneath a dark concrete bridge span showing roaring crimson-streaked wind blasting gravel and splintered timber directly through narrow gap"
+    },
+    {
+      "shotId": "GRID_04",
+      "isGridJob": true,
+      "gridId": "GRID_04",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b028",
+        "b030",
+        "b033",
+        "b034"
+      ],
+      "outputKeyframeName": "GRID_04",
+      "outputGridRelPath": "renders/grids/GRID_04.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Somber graphic-novel diorama of scoured dark concrete bridge pillars after an extreme storm, amber police tape line stretching across cracked wet embankment beneath overcast slate sky | [PANEL 2 (TOP-RIGHT)]: Side cross-section tactical diorama showing dark rain and debris streaks soaring horizontally over a shallow earth ditch where a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) lies tucked flat shielding neck and head | [PANEL 3 (BOTTOM-LEFT)]: Dark graphic-novel street scene of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) sprinting off a wet exit shoulder toward a sturdy single-story brick suburban house glowing amber through curtains while storm clouds loom behind | [PANEL 4 (BOTTOM-RIGHT)]: Suburban silhouette figure standing on porch frantically lifting a window sash while distant swirling rain wall tears branches off backyard oaks"
+    },
+    {
+      "shotId": "GRID_05",
+      "isGridJob": true,
+      "gridId": "GRID_05",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b037",
+        "b038",
+        "b040",
+        "b041"
+      ],
+      "outputKeyframeName": "GRID_05",
+      "outputGridRelPath": "renders/grids/GRID_05.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Dark technical diorama cutaway of a suburban house interior showing wind blasts shooting through an open living-room window, ballooning drywall ceiling seams upward | [PANEL 2 (TOP-RIGHT)]: Dramatic close-up silhouette inside living room as flying wooden shingle punctures glass window, shards suspended mid-air under cool lightning backlight | [PANEL 3 (BOTTOM-LEFT)]: Stylized tactical warning plate showing an aluminum-sided trailer lifting off concrete block piers under angry swirling blue-black cloud wall | [PANEL 4 (BOTTOM-RIGHT)]: Architectural blueprint cutaway diorama showing concentric wooden stud frames, bathroom copper plumbing wall, and solid exterior brick shell shielding center core"
+    },
+    {
+      "shotId": "GRID_06",
+      "isGridJob": true,
+      "gridId": "GRID_06",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b042",
+        "b044",
+        "b045",
+        "b047"
+      ],
+      "outputKeyframeName": "GRID_06",
+      "outputGridRelPath": "renders/grids/GRID_06.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Tight moody diorama frame of sturdy gloved hand gripping a matte amber tactical flashlight beam cutting sharply through thick grey airborne drywall haze | [PANEL 2 (TOP-RIGHT)]: Dark tactical flat-lay diorama on tile floor highlighting a matte amber bicycle helmet, heavy folded twin mattress, and rugged work boots under crisp emergency lantern beam | [PANEL 3 (BOTTOM-LEFT)]: Laboratory wind-tunnel cutaway illustration showing a flying pine 2x4 wooden plank cleanly striking and punching partway through a suburban brick-veneer mock wall | [PANEL 4 (BOTTOM-RIGHT)]: Macro graphic-novel vector diorama showing amber bike helmet polycarbonate shell cracking softly to deflect a sharp wooden shard away from silhouette head profile"
+    },
+    {
+      "shotId": "GRID_07",
+      "isGridJob": true,
+      "gridId": "GRID_07",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b050",
+        "b051",
+        "b049",
+        "b057"
+      ],
+      "outputKeyframeName": "GRID_07",
+      "outputGridRelPath": "renders/grids/GRID_07.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Close-up silhouette of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) quickly pulling tight laces on heavy leather work boots beside a cast-iron bathtub illuminated by dim flickering bathroom vanity bulb | [PANEL 2 (TOP-RIGHT)]: Cozy-turned-grim tactical cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) crouched low inside porcelain bathtub wearing matte amber helmet under angled heavy mattress leaning against tiled interior wall | [PANEL 3 (BOTTOM-LEFT)]: Top-down cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) braced tightly in fetal defensive posture inside dark porcelain bathtub under diagonal mattress shield, storm shadows sweeping walls | [PANEL 4 (BOTTOM-RIGHT)]: Over-the-shoulder view past splintered bathroom doorway into darkened wreckage-strewn hallway lit by sharp blue lightning silhouette revealing debris tumbling violently sideways"
+    },
+    {
+      "shotId": "GRID_08",
+      "isGridJob": true,
+      "gridId": "GRID_08",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b058",
+        "b059",
+        "b063",
+        "b060"
+      ],
+      "outputKeyframeName": "GRID_08",
+      "outputGridRelPath": "renders/grids/GRID_08.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Abstract high-contrast graphic-novel frame of spinning concrete dust clouds and diagonal white rain slashes lit by urgent silver strobe lightning inside half-stripped wooden wall frame | [PANEL 2 (TOP-RIGHT)]: Stark low-angle diorama of an unsupported exterior brick wall tilting precariously inward across wet floorboards while dust plumes billow along shattered molding | [PANEL 3 (BOTTOM-LEFT)]: Clean dark diorama cutaway of flattened suburban house perimeter leaving one small intact central bathroom plumbing cage cradling silhouette figure beneath mattress | [PANEL 4 (BOTTOM-RIGHT)]: Iconic aerial dark diorama of a leveled suburban block where only one small central wooden bathroom cube framed by copper pipes stands intact surrounded by neat concentric rings of debris"
+    },
+    {
+      "shotId": "GRID_09",
+      "isGridJob": true,
+      "gridId": "GRID_09",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b065",
+        "b067",
+        "b069",
+        "b071"
+      ],
+      "outputKeyframeName": "GRID_09",
+      "outputGridRelPath": "renders/grids/GRID_09.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Tight atmospheric graphic-novel close-up of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) helmeted silhouette shielding nose and mouth inside dark rain jacket collar as dust motes drift past warm amber flashlight glint | [PANEL 2 (TOP-RIGHT)]: Eerie wide quiet diorama shot of flattened suburban block soaked in mist, single unbroken street sign bent at forty-five degrees, warm faint amber emergency beacons glowing down empty horizon | [PANEL 3 (BOTTOM-LEFT)]: Close-up tactical graphic-novel frame of cracked iron residential gas meter half-buried beneath damp splintered lumber with subtle amber warning vapor wisps rising into twilight mist | [PANEL 4 (BOTTOM-RIGHT)]: Isometric suburban street overlay with crisp amber wind vector arrows showing survivor backing steadily upwind away from leaking residential gas meter icon"
+    },
+    {
+      "shotId": "GRID_10",
+      "isGridJob": true,
+      "gridId": "GRID_10",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b077",
+        "b072",
+        "b080",
+        "b073"
+      ],
+      "outputKeyframeName": "GRID_10",
+      "outputGridRelPath": "renders/grids/GRID_10.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Wide silhouette composition of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in heavy boots and amber-trimmed rain jacket stepping cautiously across dry gravel ridge away from tangled dark wires toward red-and-blue emergency rescue light glow in distance | [PANEL 2 (TOP-RIGHT)]: Silhouette view looking upward past split jagged oak canopy trunk dangling heavy broken branch precariously across misty dusk sidewalk | [PANEL 3 (BOTTOM-LEFT)]: Stylized diorama of emergency rescue crew silhouettes arriving with crisp warm amber floodlights illuminating twisted neighborhood wreckage under fading indigo dusk | [PANEL 4 (BOTTOM-RIGHT)]: High-angle diorama of wet residential boulevard lined with debris where bright red-and-blue emergency response trucks weave cleanly down a cleared center lane"
+    }
+  ],
+  "phase1_image_jobs": [
+    {
+      "shotId": "b005",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b005",
+      "outputRelPath": "renders/b005_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Wide stylized diorama of a Midwestern suburban strip mall parking lot before a storm, hazy humid light, wet asphalt reflections, a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) pushing a shopping cart toward a parked compact car under darkening clouds. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b008",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b008",
+      "outputRelPath": "renders/b008_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Clean interior car dashboard close-up showing a matte black smartphone clipped securely into an air-vent dashboard mount beside the steering wheel, screen glowing bright amber with a bold clean warning triangle icon (zero readable text), heavy rain streaking down the windshield outside toward dark storm clouds, strictly NO hands, NO fingers, NO disembodied limbs. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b009",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b009",
+      "outputRelPath": "renders/b009_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Elevated isometric view of suburban road intersection where glowing amber tail lights move slowly beneath towering slate-blue storm wall, drivers oblivious to rotating low cloud base. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b010",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b010",
+      "outputRelPath": "renders/b010_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stylized diorama aerial map view of a Midwest town grid under a massive expanding circular dark storm footprint backlit by cold silver lightning bolts. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b011",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b011",
+      "outputRelPath": "renders/b011_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Moody graphic-novel diorama of a Midwestern brick municipal hospital corridor showing glowing amber exit lights and clean empty tornado shelter stairwell sign on concrete wall. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b013",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b013",
+      "outputRelPath": "renders/b013_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Side-by-side atmospheric comparison diorama: clear slender tornado cone over open dusk plain vs black impenetrable wall of rain concealing a massive mile-wide wedge. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b016",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b016",
+      "outputRelPath": "renders/b016_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dramatic low-angle upward shot of swirling dark emerald-green clouds boiling over glowing amber streetlamps and silhouette rooftops, crisp graphic-novel line shading. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b017",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b017",
+      "outputRelPath": "renders/b017_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Highway horizon swallowed by an opaque vertical black wall of rain and mist, faint monstrous cylindrical outline barely visible inside lightning flash. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b019",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b019",
+      "outputRelPath": "renders/b019_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Close-up low perspective on sedan tires hydroplaning over glowing wet interstate white lane markings as mist blasts horizontally underneath chassis. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b021",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b021",
+      "outputRelPath": "renders/b021_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Overhead tactical perspective of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in dark sedan stuck in braking traffic approaching a concrete highway overpass ahead, dark storm wall towering across the left horizon. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b023",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b023",
+      "outputRelPath": "renders/b023_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Silhouette driver figures scurrying up a steep muddy embankment beneath heavy concrete bridge beams as horizontal rain and stray cardboard streak past amber headlights. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b027",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b027",
+      "outputRelPath": "renders/b027_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stark graphic-novel cutaway beneath a dark concrete bridge span showing roaring crimson-streaked wind blasting gravel and splintered timber directly through narrow gap. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b028",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b028",
+      "outputRelPath": "renders/b028_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Somber graphic-novel diorama of scoured dark concrete bridge pillars after an extreme storm, amber police tape line stretching across cracked wet embankment beneath overcast slate sky. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b030",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b030",
+      "outputRelPath": "renders/b030_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Side cross-section tactical diorama showing dark rain and debris streaks soaring horizontally over a shallow earth ditch where a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) lies tucked flat shielding neck and head. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b033",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b033",
+      "outputRelPath": "renders/b033_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dark graphic-novel street scene of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) sprinting off a wet exit shoulder toward a sturdy single-story brick suburban house glowing amber through curtains while storm clouds loom behind. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b034",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b034",
+      "outputRelPath": "renders/b034_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Suburban silhouette figure standing on porch frantically lifting a window sash while distant swirling rain wall tears branches off backyard oaks. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b037",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b037",
+      "outputRelPath": "renders/b037_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dark technical diorama cutaway of a suburban house interior showing wind blasts shooting through an open living-room window, ballooning drywall ceiling seams upward. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b038",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b038",
+      "outputRelPath": "renders/b038_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dramatic close-up silhouette inside living room as flying wooden shingle punctures glass window, shards suspended mid-air under cool lightning backlight. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b040",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b040",
+      "outputRelPath": "renders/b040_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stylized tactical warning plate showing an aluminum-sided trailer lifting off concrete block piers under angry swirling blue-black cloud wall. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b041",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b041",
+      "outputRelPath": "renders/b041_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Architectural blueprint cutaway diorama showing concentric wooden stud frames, bathroom copper plumbing wall, and solid exterior brick shell shielding center core. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b042",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b042",
+      "outputRelPath": "renders/b042_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Tight moody diorama frame of sturdy gloved hand gripping a matte amber tactical flashlight beam cutting sharply through thick grey airborne drywall haze. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b044",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b044",
+      "outputRelPath": "renders/b044_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dark tactical flat-lay diorama on tile floor highlighting a matte amber bicycle helmet, heavy folded twin mattress, and rugged work boots under crisp emergency lantern beam. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b045",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b045",
+      "outputRelPath": "renders/b045_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Laboratory wind-tunnel cutaway illustration showing a flying pine 2x4 wooden plank cleanly striking and punching partway through a suburban brick-veneer mock wall. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b047",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b047",
+      "outputRelPath": "renders/b047_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Macro graphic-novel vector diorama showing amber bike helmet polycarbonate shell cracking softly to deflect a sharp wooden shard away from silhouette head profile. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b050",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b050",
+      "outputRelPath": "renders/b050_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Close-up silhouette of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) quickly pulling tight laces on heavy leather work boots beside a cast-iron bathtub illuminated by dim flickering bathroom vanity bulb. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b051",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b051",
+      "outputRelPath": "renders/b051_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Cozy-turned-grim tactical cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) crouched low inside porcelain bathtub wearing matte amber helmet under angled heavy mattress leaning against tiled interior wall. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b049",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b049",
+      "outputRelPath": "renders/b049_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Top-down cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) braced tightly in fetal defensive posture inside dark porcelain bathtub under diagonal mattress shield, storm shadows sweeping walls. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b057",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b057",
+      "outputRelPath": "renders/b057_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Over-the-shoulder view past splintered bathroom doorway into darkened wreckage-strewn hallway lit by sharp blue lightning silhouette revealing debris tumbling violently sideways. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b058",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b058",
+      "outputRelPath": "renders/b058_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Abstract high-contrast graphic-novel frame of spinning concrete dust clouds and diagonal white rain slashes lit by urgent silver strobe lightning inside half-stripped wooden wall frame. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b059",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b059",
+      "outputRelPath": "renders/b059_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stark low-angle diorama of an unsupported exterior brick wall tilting precariously inward across wet floorboards while dust plumes billow along shattered molding. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b063",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b063",
+      "outputRelPath": "renders/b063_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Clean dark diorama cutaway of flattened suburban house perimeter leaving one small intact central bathroom plumbing cage cradling silhouette figure beneath mattress. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b060",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b060",
+      "outputRelPath": "renders/b060_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Iconic aerial dark diorama of a leveled suburban block where only one small central wooden bathroom cube framed by copper pipes stands intact surrounded by neat concentric rings of debris. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b065",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b065",
+      "outputRelPath": "renders/b065_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Tight atmospheric graphic-novel close-up of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) helmeted silhouette shielding nose and mouth inside dark rain jacket collar as dust motes drift past warm amber flashlight glint. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b067",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b067",
+      "outputRelPath": "renders/b067_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Eerie wide quiet diorama shot of flattened suburban block soaked in mist, single unbroken street sign bent at forty-five degrees, warm faint amber emergency beacons glowing down empty horizon. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b069",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b069",
+      "outputRelPath": "renders/b069_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Close-up tactical graphic-novel frame of cracked iron residential gas meter half-buried beneath damp splintered lumber with subtle amber warning vapor wisps rising into twilight mist. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b071",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b071",
+      "outputRelPath": "renders/b071_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Isometric suburban street overlay with crisp amber wind vector arrows showing survivor backing steadily upwind away from leaking residential gas meter icon. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b077",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b077",
+      "outputRelPath": "renders/b077_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Wide silhouette composition of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in heavy boots and amber-trimmed rain jacket stepping cautiously across dry gravel ridge away from tangled dark wires toward red-and-blue emergency rescue light glow in distance. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b072",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b072",
+      "outputRelPath": "renders/b072_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Silhouette view looking upward past split jagged oak canopy trunk dangling heavy broken branch precariously across misty dusk sidewalk. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b080",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b080",
+      "outputRelPath": "renders/b080_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stylized diorama of emergency rescue crew silhouettes arriving with crisp warm amber floodlights illuminating twisted neighborhood wreckage under fading indigo dusk. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b073",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b073",
+      "outputRelPath": "renders/b073_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "High-angle diorama of wet residential boulevard lined with debris where bright red-and-blue emergency response trucks weave cleanly down a cleared center lane. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b078",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b078",
+      "outputRelPath": "renders/b078_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Hero graphic-novel wide frame of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) standing calm on wet pavement at dawn overlooking calm misty horizon clearing above broken skyline, subtle emerald dawn rim light. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b001",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b001",
+      "outputRelPath": "renders/b001_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Low-angle street view of a quiet Midwestern American intersection at dusk, streetlights flickering dead beneath a towering bruised-emerald supercell shelf cloud, dark graphic-novel silhouette survivor a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) standing beside a parked sedan looking up. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b002",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b002",
+      "outputRelPath": "renders/b002_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Tactical elevated view down a wet suburban avenue as wind gusts bend power poles and spin a fallen amber traffic signal, rain whipping sideways across distant shrouded darkness. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b003",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b003",
+      "outputRelPath": "renders/b003_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Massive rain-wrapped EF5 wedge tornado silhouette emerging violently out of solid black curtains of rain over suburban rooftops, lightning back-lighting swirling outer debris rings, ultra-dramatic dark graphic-novel diorama. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b020",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b020",
+      "outputRelPath": "renders/b020_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Wide cinematic dashcam-style diorama frame looking down a suburban highway as curtains of black rain peel apart to reveal a colossal rotating EF5 wall cloud sweeping tree silhouettes upward. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b022",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b022",
+      "outputRelPath": "renders/b022_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Tense side-angle diorama of several cars braking sharply beside a concrete interstate overpass in driving rain, hazard lights flashing amber while a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) stares ahead through fogged windshield. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b035",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b035",
+      "outputRelPath": "renders/b035_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Dramatic exterior pull-back from trembling suburban house as towering emerald-black EF5 outer wall engulfs distant water tower in mist and sparks. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b046",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b046",
+      "outputRelPath": "renders/b046_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Dramatic slow-motion dark graphic-novel visualization of spinning wooden beam rocketing through rain-lit storm corridor toward a suburban wall edge. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b052",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b052",
+      "outputRelPath": "renders/b052_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Dark suburban silhouette neighborhood exploding with a brilliant cyan-turquoise electrical transformer arc across wet storm sky before instantly plunging every window pitch black. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b055",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b055",
+      "outputRelPath": "renders/b055_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Dramatic graphic-novel interior view of cracking dark plaster ceiling bowing upward while sheets of rainwater and glowing embers spray past shadowed doorway frame. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b056",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b056",
+      "outputRelPath": "renders/b056_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Upward perspective from inside roofless framed bathroom core as shattered roof rafters lift slowly away into massive spinning charcoal storm funnel glowing amber at edge. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b068",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b068",
+      "outputRelPath": "renders/b068_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Atmospheric dusk shot of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) rising carefully out of intact tub core surrounded by quiet shattered wooden framing, soft mist drifting over wet debris under cool slate sky. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b083",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b083",
+      "outputRelPath": "renders/b083_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "chips": [],
+      "prompt": "Teaser diorama transition: ancient Roman stone colonnade silhouette under colossal black volcanic ash column glowing deep molten orange on the horizon at night, falling embers drifting across frame. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b014",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b014",
+      "outputRelPath": "renders/b014_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Hauntingly still tree-lined suburban street under heavy charcoal storm sky, wet leaves motionless before a sudden horizontal gust sweeps across asphalt. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b015",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b015",
+      "outputRelPath": "renders/b015_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Dark cinematic view through rain-lashed car windshield as violent white hailstones bounce furiously off wet hood and asphalt under amber headlights. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b031",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b031",
+      "outputRelPath": "renders/b031_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Swirling dark vortex mist and glowing sparks whipping rapidly underneath a concrete overpass abutment as torrential rain reverses horizontally. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b054",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b054",
+      "outputRelPath": "renders/b054_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Interior silhouette view of cramped dark bathroom as violent white dust pours through ceiling vent and wooden door frame vibrates under blinding strobing cracks of lightning. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b064",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b064",
+      "outputRelPath": "renders/b064_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Stormy grey fiberglass insulation and splintered boards swirling furiously above a dark protective silhouette shelter rim under strobing rainlight. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b066",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b066",
+      "outputRelPath": "renders/b066_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Towering dark vortex wall pulling away across rain-soaked ruins at dusk as pale silver shafts of cloudlight break faintly over wet timber wreckage. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b074",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b074",
+      "outputRelPath": "renders/b074_start.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "SOLO_PLATE_16X9",
+      "chips": [],
+      "prompt": "Still dark puddle on cracked suburban asphalt with a downed glossy black utility power wire resting across murky water, faint eerie reflection of twilight clouds. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_A",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_A",
+      "outputRelPath": "renders/thumb_bg_A.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "THUMBNAIL_HERO_16X9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a colossal rain-wrapped EF5 wedge tornado descending violently beside a flooded Midwestern road, stark blinding turquoise-white lightning fork splitting charcoal clouds, tiny glowing amber streetlights and lone sedan silhouette at bottom right. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_B",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_B",
+      "outputRelPath": "renders/thumb_bg_B.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "THUMBNAIL_HERO_16X9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a stark graphic-novel cutaway beneath a concrete highway overpass as raging crimson-and-amber horizontal wind streaks and shattered gravel blast violently through the narrow girder gap beneath dark steel bridge beams during a raging storm. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_C",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_C",
+      "outputRelPath": "renders/thumb_bg_C.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "THUMBNAIL_HERO_16X9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a dramatic architectural diorama cutaway of a Midwestern frame house whose outer walls are torn open by swirling storm clouds, revealing one glowing emerald-lit small interior bathroom core centered around a porcelain bathtub shielding a lone silhouette survivor in an amber helmet. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    }
+  ],
+  "phase1_hybrid_image_jobs": [
+    {
+      "shotId": "GRID_01",
+      "isGridJob": true,
+      "gridId": "GRID_01",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b005",
+        "b008",
+        "b009",
+        "b010"
+      ],
+      "outputKeyframeName": "GRID_01",
+      "outputGridRelPath": "renders/grids/GRID_01.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Wide stylized diorama of a Midwestern suburban strip mall parking lot before a storm, hazy humid light, wet asphalt reflections, a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) pushing a shopping cart toward a parked compact car under darkening clouds | [PANEL 2 (TOP-RIGHT)]: Clean interior car dashboard close-up showing a matte black smartphone clipped securely into an air-vent dashboard mount beside the steering wheel, screen glowing bright amber with a bold clean warning triangle icon (zero readable text), heavy rain streaking down the windshield outside toward dark storm clouds, strictly NO hands, NO fingers, NO disembodied limbs | [PANEL 3 (BOTTOM-LEFT)]: Elevated isometric view of suburban road intersection where glowing amber tail lights move slowly beneath towering slate-blue storm wall, drivers oblivious to rotating low cloud base | [PANEL 4 (BOTTOM-RIGHT)]: Stylized diorama aerial map view of a Midwest town grid under a massive expanding circular dark storm footprint backlit by cold silver lightning bolts"
+    },
+    {
+      "shotId": "GRID_02",
+      "isGridJob": true,
+      "gridId": "GRID_02",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b011",
+        "b013",
+        "b016",
+        "b017"
+      ],
+      "outputKeyframeName": "GRID_02",
+      "outputGridRelPath": "renders/grids/GRID_02.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Moody graphic-novel diorama of a Midwestern brick municipal hospital corridor showing glowing amber exit lights and clean empty tornado shelter stairwell sign on concrete wall | [PANEL 2 (TOP-RIGHT)]: Side-by-side atmospheric comparison diorama: clear slender tornado cone over open dusk plain vs black impenetrable wall of rain concealing a massive mile-wide wedge | [PANEL 3 (BOTTOM-LEFT)]: Dramatic low-angle upward shot of swirling dark emerald-green clouds boiling over glowing amber streetlamps and silhouette rooftops, crisp graphic-novel line shading | [PANEL 4 (BOTTOM-RIGHT)]: Highway horizon swallowed by an opaque vertical black wall of rain and mist, faint monstrous cylindrical outline barely visible inside lightning flash"
+    },
+    {
+      "shotId": "GRID_03",
+      "isGridJob": true,
+      "gridId": "GRID_03",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b019",
+        "b021",
+        "b023",
+        "b027"
+      ],
+      "outputKeyframeName": "GRID_03",
+      "outputGridRelPath": "renders/grids/GRID_03.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Close-up low perspective on sedan tires hydroplaning over glowing wet interstate white lane markings as mist blasts horizontally underneath chassis | [PANEL 2 (TOP-RIGHT)]: Overhead tactical perspective of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in dark sedan stuck in braking traffic approaching a concrete highway overpass ahead, dark storm wall towering across the left horizon | [PANEL 3 (BOTTOM-LEFT)]: Silhouette driver figures scurrying up a steep muddy embankment beneath heavy concrete bridge beams as horizontal rain and stray cardboard streak past amber headlights | [PANEL 4 (BOTTOM-RIGHT)]: Stark graphic-novel cutaway beneath a dark concrete bridge span showing roaring crimson-streaked wind blasting gravel and splintered timber directly through narrow gap"
+    },
+    {
+      "shotId": "GRID_04",
+      "isGridJob": true,
+      "gridId": "GRID_04",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b028",
+        "b030",
+        "b033",
+        "b034"
+      ],
+      "outputKeyframeName": "GRID_04",
+      "outputGridRelPath": "renders/grids/GRID_04.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Somber graphic-novel diorama of scoured dark concrete bridge pillars after an extreme storm, amber police tape line stretching across cracked wet embankment beneath overcast slate sky | [PANEL 2 (TOP-RIGHT)]: Side cross-section tactical diorama showing dark rain and debris streaks soaring horizontally over a shallow earth ditch where a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) lies tucked flat shielding neck and head | [PANEL 3 (BOTTOM-LEFT)]: Dark graphic-novel street scene of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) sprinting off a wet exit shoulder toward a sturdy single-story brick suburban house glowing amber through curtains while storm clouds loom behind | [PANEL 4 (BOTTOM-RIGHT)]: Suburban silhouette figure standing on porch frantically lifting a window sash while distant swirling rain wall tears branches off backyard oaks"
+    },
+    {
+      "shotId": "GRID_05",
+      "isGridJob": true,
+      "gridId": "GRID_05",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b037",
+        "b038",
+        "b040",
+        "b041"
+      ],
+      "outputKeyframeName": "GRID_05",
+      "outputGridRelPath": "renders/grids/GRID_05.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Dark technical diorama cutaway of a suburban house interior showing wind blasts shooting through an open living-room window, ballooning drywall ceiling seams upward | [PANEL 2 (TOP-RIGHT)]: Dramatic close-up silhouette inside living room as flying wooden shingle punctures glass window, shards suspended mid-air under cool lightning backlight | [PANEL 3 (BOTTOM-LEFT)]: Stylized tactical warning plate showing an aluminum-sided trailer lifting off concrete block piers under angry swirling blue-black cloud wall | [PANEL 4 (BOTTOM-RIGHT)]: Architectural blueprint cutaway diorama showing concentric wooden stud frames, bathroom copper plumbing wall, and solid exterior brick shell shielding center core"
+    },
+    {
+      "shotId": "GRID_06",
+      "isGridJob": true,
+      "gridId": "GRID_06",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b042",
+        "b044",
+        "b045",
+        "b047"
+      ],
+      "outputKeyframeName": "GRID_06",
+      "outputGridRelPath": "renders/grids/GRID_06.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Tight moody diorama frame of sturdy gloved hand gripping a matte amber tactical flashlight beam cutting sharply through thick grey airborne drywall haze | [PANEL 2 (TOP-RIGHT)]: Dark tactical flat-lay diorama on tile floor highlighting a matte amber bicycle helmet, heavy folded twin mattress, and rugged work boots under crisp emergency lantern beam | [PANEL 3 (BOTTOM-LEFT)]: Laboratory wind-tunnel cutaway illustration showing a flying pine 2x4 wooden plank cleanly striking and punching partway through a suburban brick-veneer mock wall | [PANEL 4 (BOTTOM-RIGHT)]: Macro graphic-novel vector diorama showing amber bike helmet polycarbonate shell cracking softly to deflect a sharp wooden shard away from silhouette head profile"
+    },
+    {
+      "shotId": "GRID_07",
+      "isGridJob": true,
+      "gridId": "GRID_07",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b050",
+        "b051",
+        "b049",
+        "b057"
+      ],
+      "outputKeyframeName": "GRID_07",
+      "outputGridRelPath": "renders/grids/GRID_07.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Close-up silhouette of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) quickly pulling tight laces on heavy leather work boots beside a cast-iron bathtub illuminated by dim flickering bathroom vanity bulb | [PANEL 2 (TOP-RIGHT)]: Cozy-turned-grim tactical cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) crouched low inside porcelain bathtub wearing matte amber helmet under angled heavy mattress leaning against tiled interior wall | [PANEL 3 (BOTTOM-LEFT)]: Top-down cutaway of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) braced tightly in fetal defensive posture inside dark porcelain bathtub under diagonal mattress shield, storm shadows sweeping walls | [PANEL 4 (BOTTOM-RIGHT)]: Over-the-shoulder view past splintered bathroom doorway into darkened wreckage-strewn hallway lit by sharp blue lightning silhouette revealing debris tumbling violently sideways"
+    },
+    {
+      "shotId": "GRID_08",
+      "isGridJob": true,
+      "gridId": "GRID_08",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b058",
+        "b059",
+        "b063",
+        "b060"
+      ],
+      "outputKeyframeName": "GRID_08",
+      "outputGridRelPath": "renders/grids/GRID_08.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Abstract high-contrast graphic-novel frame of spinning concrete dust clouds and diagonal white rain slashes lit by urgent silver strobe lightning inside half-stripped wooden wall frame | [PANEL 2 (TOP-RIGHT)]: Stark low-angle diorama of an unsupported exterior brick wall tilting precariously inward across wet floorboards while dust plumes billow along shattered molding | [PANEL 3 (BOTTOM-LEFT)]: Clean dark diorama cutaway of flattened suburban house perimeter leaving one small intact central bathroom plumbing cage cradling silhouette figure beneath mattress | [PANEL 4 (BOTTOM-RIGHT)]: Iconic aerial dark diorama of a leveled suburban block where only one small central wooden bathroom cube framed by copper pipes stands intact surrounded by neat concentric rings of debris"
+    },
+    {
+      "shotId": "GRID_09",
+      "isGridJob": true,
+      "gridId": "GRID_09",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b065",
+        "b067",
+        "b069",
+        "b071"
+      ],
+      "outputKeyframeName": "GRID_09",
+      "outputGridRelPath": "renders/grids/GRID_09.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Tight atmospheric graphic-novel close-up of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) helmeted silhouette shielding nose and mouth inside dark rain jacket collar as dust motes drift past warm amber flashlight glint | [PANEL 2 (TOP-RIGHT)]: Eerie wide quiet diorama shot of flattened suburban block soaked in mist, single unbroken street sign bent at forty-five degrees, warm faint amber emergency beacons glowing down empty horizon | [PANEL 3 (BOTTOM-LEFT)]: Close-up tactical graphic-novel frame of cracked iron residential gas meter half-buried beneath damp splintered lumber with subtle amber warning vapor wisps rising into twilight mist | [PANEL 4 (BOTTOM-RIGHT)]: Isometric suburban street overlay with crisp amber wind vector arrows showing survivor backing steadily upwind away from leaking residential gas meter icon"
+    },
+    {
+      "shotId": "GRID_10",
+      "isGridJob": true,
+      "gridId": "GRID_10",
+      "layout": "2x2",
+      "aspectRatio": "16:9",
+      "shotIds": [
+        "b077",
+        "b072",
+        "b080",
+        "b073"
+      ],
+      "outputKeyframeName": "GRID_10",
+      "outputGridRelPath": "renders/grids/GRID_10.png",
+      "targetDownloadResolution": "2K",
+      "videoRenderTier": "PHASE1_HYBRID_GRID_2X2",
+      "skip_due_to_cached_reuse": false,
+      "chips": [],
+      "prompt": "16:9 widescreen 2x2 Master Storyboard Contact Sheet split into 4 equal-sized 16:9 panels (2 rows x 2 columns, full-bleed to outer canvas edges) separated ONLY by straight solid black 8px grid lines along the exact 50% horizontal and 50% vertical centerlines (STRICTLY ZERO panel numbers, ZERO letters, ZERO text, ZERO speech bubbles, ZERO white outer border!). UNIFIED ART DIRECTION ACROSS ALL 4 PANELS: Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces. [PANEL 1 (TOP-LEFT)]: Wide silhouette composition of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) in heavy boots and amber-trimmed rain jacket stepping cautiously across dry gravel ridge away from tangled dark wires toward red-and-blue emergency rescue light glow in distance | [PANEL 2 (TOP-RIGHT)]: Silhouette view looking upward past split jagged oak canopy trunk dangling heavy broken branch precariously across misty dusk sidewalk | [PANEL 3 (BOTTOM-LEFT)]: Stylized diorama of emergency rescue crew silhouettes arriving with crisp warm amber floodlights illuminating twisted neighborhood wreckage under fading indigo dusk | [PANEL 4 (BOTTOM-RIGHT)]: High-angle diorama of wet residential boulevard lined with debris where bright red-and-blue emergency response trucks weave cleanly down a cleared center lane"
+    },
+    {
+      "shotId": "b078",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b078",
+      "outputRelPath": "renders/b078_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "grid_remainder",
+      "chips": [],
+      "prompt": "Hero graphic-novel wide frame of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) standing calm on wet pavement at dawn overlooking calm misty horizon clearing above broken skyline, subtle emerald dawn rim light. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b001",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b001",
+      "outputRelPath": "renders/b001_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Low-angle street view of a quiet Midwestern American intersection at dusk, streetlights flickering dead beneath a towering bruised-emerald supercell shelf cloud, dark graphic-novel silhouette survivor a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) standing beside a parked sedan looking up. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b002",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b002",
+      "outputRelPath": "renders/b002_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Tactical elevated view down a wet suburban avenue as wind gusts bend power poles and spin a fallen amber traffic signal, rain whipping sideways across distant shrouded darkness. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b003",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b003",
+      "outputRelPath": "renders/b003_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Massive rain-wrapped EF5 wedge tornado silhouette emerging violently out of solid black curtains of rain over suburban rooftops, lightning back-lighting swirling outer debris rings, ultra-dramatic dark graphic-novel diorama. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b020",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b020",
+      "outputRelPath": "renders/b020_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Wide cinematic dashcam-style diorama frame looking down a suburban highway as curtains of black rain peel apart to reveal a colossal rotating EF5 wall cloud sweeping tree silhouettes upward. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b022",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b022",
+      "outputRelPath": "renders/b022_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Tense side-angle diorama of several cars braking sharply beside a concrete interstate overpass in driving rain, hazard lights flashing amber while a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) stares ahead through fogged windshield. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b035",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b035",
+      "outputRelPath": "renders/b035_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Dramatic exterior pull-back from trembling suburban house as towering emerald-black EF5 outer wall engulfs distant water tower in mist and sparks. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b046",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b046",
+      "outputRelPath": "renders/b046_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Dramatic slow-motion dark graphic-novel visualization of spinning wooden beam rocketing through rain-lit storm corridor toward a suburban wall edge. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b052",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b052",
+      "outputRelPath": "renders/b052_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Dark suburban silhouette neighborhood exploding with a brilliant cyan-turquoise electrical transformer arc across wet storm sky before instantly plunging every window pitch black. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b055",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b055",
+      "outputRelPath": "renders/b055_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Dramatic graphic-novel interior view of cracking dark plaster ceiling bowing upward while sheets of rainwater and glowing embers spray past shadowed doorway frame. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b056",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b056",
+      "outputRelPath": "renders/b056_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Upward perspective from inside roofless framed bathroom core as shattered roof rafters lift slowly away into massive spinning charcoal storm funnel glowing amber at edge. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b068",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b068",
+      "outputRelPath": "renders/b068_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Atmospheric dusk shot of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) rising carefully out of intact tub core surrounded by quiet shattered wooden framing, soft mist drifting over wet debris under cool slate sky. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b083",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b083",
+      "outputRelPath": "renders/b083_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "hero_flow_motion",
+      "chips": [],
+      "prompt": "Teaser diorama transition: ancient Roman stone colonnade silhouette under colossal black volcanic ash column glowing deep molten orange on the horizon at night, falling embers drifting across frame. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b014",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b014",
+      "outputRelPath": "renders/b014_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Hauntingly still tree-lined suburban street under heavy charcoal storm sky, wet leaves motionless before a sudden horizontal gust sweeps across asphalt. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b015",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b015",
+      "outputRelPath": "renders/b015_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Dark cinematic view through rain-lashed car windshield as violent white hailstones bounce furiously off wet hood and asphalt under amber headlights. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b031",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b031",
+      "outputRelPath": "renders/b031_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Swirling dark vortex mist and glowing sparks whipping rapidly underneath a concrete overpass abutment as torrential rain reverses horizontally. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b054",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b054",
+      "outputRelPath": "renders/b054_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Interior silhouette view of cramped dark bathroom as violent white dust pours through ceiling vent and wooden door frame vibrates under blinding strobing cracks of lightning. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b064",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b064",
+      "outputRelPath": "renders/b064_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Stormy grey fiberglass insulation and splintered boards swirling furiously above a dark protective silhouette shelter rim under strobing rainlight. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b066",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b066",
+      "outputRelPath": "renders/b066_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Towering dark vortex wall pulling away across rain-soaked ruins at dusk as pale silver shafts of cloudlight break faintly over wet timber wreckage. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "b074",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_b074",
+      "outputRelPath": "renders/b074_start.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "wan_local_start",
+      "chips": [],
+      "prompt": "Still dark puddle on cracked suburban asphalt with a downed glossy black utility power wire resting across murky water, faint eerie reflection of twilight clouds. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_A",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_A",
+      "outputRelPath": "renders/thumb_bg_A.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "thumbnail_hero_16x9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a colossal rain-wrapped EF5 wedge tornado descending violently beside a flooded Midwestern road, stark blinding turquoise-white lightning fork splitting charcoal clouds, tiny glowing amber streetlights and lone sedan silhouette at bottom right. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_B",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_B",
+      "outputRelPath": "renders/thumb_bg_B.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "thumbnail_hero_16x9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a stark graphic-novel cutaway beneath a concrete highway overpass as raging crimson-and-amber horizontal wind streaks and shattered gravel blast violently through the narrow girder gap beneath dark steel bridge beams during a raging storm. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    },
+    {
+      "shotId": "thumb_bg_C",
+      "isGridJob": false,
+      "aspectRatio": "16:9",
+      "outputKeyframeName": "KF_thumb_bg_C",
+      "outputRelPath": "renders/thumb_bg_C.png",
+      "targetDownloadResolution": "2K",
+      "soloReason": "thumbnail_hero_16x9",
+      "chips": [],
+      "prompt": "Wide cinematic 16:9 thumbnail composition with dark clean negative space on the LEFT 42% of the frame for typography, and on the RIGHT 58% a dramatic architectural diorama cutaway of a Midwestern frame house whose outer walls are torn open by swirling storm clouds, revealing one glowing emerald-lit small interior bathroom core centered around a porcelain bathtub shielding a lone silhouette survivor in an amber helmet. Dark graphic-novel tactical 3D diorama illustration, 16:9 widescreen, matte charcoal #0B111A shadows, steel storm blue #1E3A5F atmosphere, crisp rim lighting, emergency amber #F59E0B practical accents, inked architectural clarity, zero text, zero captions, zero watermarks, zero photoreal human faces."
+    }
+  ],
+  "phase2_video_jobs": [
+    {
+      "shotId": "b001",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b001"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Low-angle street view of a quiet Midwestern American intersection at dusk, streetlights flickering dead beneath a towering bruised-emerald supercell shelf cloud, dark graphic-novel silhouette survivor a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) standing beside a parked sedan looking up. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b001_raw.mp4"
+    },
+    {
+      "shotId": "b002",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b002"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Tactical elevated view down a wet suburban avenue as wind gusts bend power poles and spin a fallen amber traffic signal, rain whipping sideways across distant shrouded darkness. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b002_raw.mp4"
+    },
+    {
+      "shotId": "b003",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b003"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Massive rain-wrapped EF5 wedge tornado silhouette emerging violently out of solid black curtains of rain over suburban rooftops, lightning back-lighting swirling outer debris rings, ultra-dramatic dark graphic-novel diorama. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b003_raw.mp4"
+    },
+    {
+      "shotId": "b020",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b020"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Wide cinematic dashcam-style diorama frame looking down a suburban highway as curtains of black rain peel apart to reveal a colossal rotating EF5 wall cloud sweeping tree silhouettes upward. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b020_raw.mp4"
+    },
+    {
+      "shotId": "b022",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b022"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Tense side-angle diorama of several cars braking sharply beside a concrete interstate overpass in driving rain, hazard lights flashing amber while a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) stares ahead through fogged windshield. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b022_raw.mp4"
+    },
+    {
+      "shotId": "b035",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b035"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Dramatic exterior pull-back from trembling suburban house as towering emerald-black EF5 outer wall engulfs distant water tower in mist and sparks. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b035_raw.mp4"
+    },
+    {
+      "shotId": "b046",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b046"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Dramatic slow-motion dark graphic-novel visualization of spinning wooden beam rocketing through rain-lit storm corridor toward a suburban wall edge. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b046_raw.mp4"
+    },
+    {
+      "shotId": "b052",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b052"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Dark suburban silhouette neighborhood exploding with a brilliant cyan-turquoise electrical transformer arc across wet storm sky before instantly plunging every window pitch black. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b052_raw.mp4"
+    },
+    {
+      "shotId": "b055",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b055"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Dramatic graphic-novel interior view of cracking dark plaster ceiling bowing upward while sheets of rainwater and glowing embers spray past shadowed doorway frame. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b055_raw.mp4"
+    },
+    {
+      "shotId": "b056",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b056"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Upward perspective from inside roofless framed bathroom core as shattered roof rafters lift slowly away into massive spinning charcoal storm funnel glowing amber at edge. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b056_raw.mp4"
+    },
+    {
+      "shotId": "b068",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b068"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Atmospheric dusk shot of a stylized silhouette survivor in a charcoal tactical rain jacket with subtle amber hood trim and matte backpack (faceless rim-lit profile) rising carefully out of intact tub core surrounded by quiet shattered wooden framing, soft mist drifting over wet debris under cool slate sky. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b068_raw.mp4"
+    },
+    {
+      "shotId": "b083",
+      "phase": "videos",
+      "aspectRatio": "16:9",
+      "durationBucketSec": 5,
+      "useFramesMode": true,
+      "skipFlowVideo": false,
+      "videoRenderTier": "VEO_FAST_SILENT",
+      "preferredModel": "veo-fast",
+      "recommendedGenRes": "720p",
+      "chips": [
+        "KF_b083"
+      ],
+      "prompt": "STRICT FRAME-0 OBJECT LOCK: preserve exact existing architecture, walls, and fixtures from the start frame; strictly NO spawning new lamps, props, doors, or floating objects. Slow tense cinematic documentary camera movement over 5 seconds: Teaser diorama transition: ancient Roman stone colonnade silhouette under colossal black volcanic ash column glowing deep molten orange on the horizon at night, falling embers drifting across frame. Subtle natural wind debris motion and gentle flicker on existing practical lights only, dark graphic-novel tactical diorama style, 16:9 widescreen, zero speech, zero subtitles, zero watermarks.",
+      "outputRelPath": "renders/b083_raw.mp4"
+    }
+  ]
+}

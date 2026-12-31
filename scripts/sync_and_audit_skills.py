@@ -128,12 +128,42 @@ def compute_skills_catalog_snapshot(series_slug: str) -> Dict[str, Any]:
 
 def _check_episode_parity(ep_dir: Path) -> Dict[str, Any]:
     sb_path = ep_dir / "compiled_storyboard.json"
+    ep_plan_path = ep_dir / "episode_plan.json"
     ps_path = ep_dir / ".harness" / "pipeline_state.json"
     man_path = ep_dir / "flow_batches" / "flow_zero_token_manifest.json"
     guides_dir = ep_dir / "guides_3d"
     renders_dir = ep_dir / "renders"
 
     issues: List[str] = []
+    if ep_plan_path.exists() and not sb_path.exists():
+        ep_plan = json.loads(ep_plan_path.read_text(encoding="utf-8"))
+        beats = ep_plan.get("beats") or []
+        gates = set()
+        if ps_path.exists():
+            gates = set(json.loads(ps_path.read_text(encoding="utf-8")).get("episode_gates_passed") or [])
+        if "STORY_AUDIT_PASS" not in gates:
+            issues.append("Missing Gate 1 (STORY_AUDIT_PASS)")
+        man_sha = None
+        if man_path.exists():
+            man_sha = json.loads(man_path.read_text(encoding="utf-8")).get("skills_catalog_sha256")
+        else:
+            issues.append("Missing flow_zero_token_manifest.json")
+        hud_count = sum(1 for b in beats if b.get("visual_tier") == "remotion_hud")
+        hud_pct = round((hud_count / max(1, len(beats))) * 100.0, 1)
+        if beats and hud_pct < 20.0:
+            issues.append(f"remotion_hud_pct={hud_pct}% (< 20% YPP transformative floor)")
+        return {
+            "ok": len(issues) == 0,
+            "issues": issues,
+            "shots": len(beats),
+            "missing_guides": 0,
+            "max_consec_wide": 0,
+            "non_wide_pct": hud_pct,
+            "manifest_skills_sha": man_sha,
+            "has_renders": renders_dir.exists() and any(renders_dir.glob("*.png")),
+            "is_released_archive": "PACKAGED" in gates,
+            "format": "us-documentary-survival-16x9",
+        }
     if not sb_path.exists():
         return {"ok": False, "issues": ["Missing compiled_storyboard.json"], "has_renders": False}
 
@@ -363,7 +393,11 @@ def main() -> None:
 
     if args.all_episodes:
         ledger_path = get_series_dir(series_slug) / ".harness" / "character_intro_ledger.json"
-        target_eps = json.loads(ledger_path.read_text(encoding="utf-8"))["canonical_episode_order"]
+        if ledger_path.exists():
+            target_eps = json.loads(ledger_path.read_text(encoding="utf-8"))["canonical_episode_order"]
+        else:
+            eps_root = get_series_dir(series_slug) / "episodes"
+            target_eps = sorted(p.name for p in eps_root.iterdir() if p.is_dir()) if eps_root.exists() else []
     elif args.episode:
         target_eps = [args.episode]
     else:

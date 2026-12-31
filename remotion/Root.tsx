@@ -15,6 +15,34 @@ import {
   ThumbnailCard,
   type ThumbnailCardProps,
 } from "./compositions/ThumbnailCard";
+import type { SurvivalEpisodePlan } from "../schemas/survival_models";
+import {
+  SurvivalDocMaster16x9,
+  type SurvivalDocMasterProps,
+} from "./compositions/SurvivalDocMaster16x9";
+import {
+  SurvivalShort9x16,
+  type SurvivalShortProps,
+} from "./compositions/SurvivalShort9x16";
+import {
+  SurvivalThumbnailCard,
+  type SurvivalThumbnailProps,
+} from "./compositions/SurvivalThumbnailCard";
+import {
+  SurvivalShortCoverCard,
+  type SurvivalShortCoverProps,
+} from "./compositions/SurvivalShortCoverCard";
+
+const EMPTY_SURVIVAL_PLAN: SurvivalEpisodePlan = {
+  series_slug: "zero-hour-survival",
+  episode_id: "ep01_ef5_tornado",
+  episode_number: 1,
+  location_label: "JOPLIN, MO",
+  title_primary: "Zero Hour Survival",
+  titles_ab_test: [],
+  shorts_slices: [],
+  beats: [],
+};
 
 const EMPTY_STORYBOARD: CompiledStoryboard = {
   series_slug: "dai-chien-chung-cu",
@@ -143,6 +171,76 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           storyboard: EMPTY_STORYBOARD,
           variantIndex: 0,
+        }}
+      />
+
+      <Composition<any, SurvivalDocMasterProps & Record<string, unknown>>
+        id="SurvivalDocMaster16x9"
+        component={SurvivalDocMaster16x9}
+        fps={30}
+        width={1920}
+        height={1080}
+        durationInFrames={900}
+        defaultProps={{
+          plan: EMPTY_SURVIVAL_PLAN,
+          burnSubtitles: false,
+          startSec: 0,
+        }}
+        calculateMetadata={({ props }) => {
+          const fps = 30;
+          const total = props.plan.total_duration_sec || 60;
+          const s = props.startSec ?? 0;
+          const e = props.endSec !== undefined ? props.endSec : total;
+          return { durationInFrames: Math.max(30, Math.round(Math.max(1, e - s) * fps)) };
+        }}
+      />
+
+      <Composition<any, SurvivalShortProps & Record<string, unknown>>
+        id="SurvivalShort9x16"
+        component={SurvivalShort9x16}
+        fps={30}
+        width={1080}
+        height={1920}
+        durationInFrames={900}
+        defaultProps={{
+          plan: EMPTY_SURVIVAL_PLAN,
+          shortTag: "short1_overpass",
+          ctaText: "Full survival sim — tap Related Video ↓",
+        }}
+        calculateMetadata={({ props }) => {
+          const fps = 30;
+          const tagged = (props.plan.beats || []).filter((b) => b.short_clip_tag === props.shortTag);
+          const slice = tagged.length > 0 ? tagged : (props.plan.beats || []).slice(0, 4);
+          const s = props.startSec ?? slice[0]?.actual_start_sec ?? 0;
+          const e = props.endSec ?? slice[slice.length - 1]?.actual_end_sec ?? s + 45;
+          const dur = Math.min(58, Math.max(3, e - s));
+          return { durationInFrames: Math.max(30, Math.round(dur * fps)) };
+        }}
+      />
+
+      <Composition<any, SurvivalThumbnailProps & Record<string, unknown>>
+        id="SurvivalThumbnailCard"
+        component={SurvivalThumbnailCard}
+        fps={30}
+        width={1920}
+        height={1080}
+        durationInFrames={1}
+        defaultProps={{
+          plan: EMPTY_SURVIVAL_PLAN,
+          variantIndex: 0,
+        }}
+      />
+
+      <Composition<any, SurvivalShortCoverProps & Record<string, unknown>>
+        id="SurvivalShortCoverCard"
+        component={SurvivalShortCoverCard}
+        fps={30}
+        width={1080}
+        height={1920}
+        durationInFrames={1}
+        defaultProps={{
+          plan: EMPTY_SURVIVAL_PLAN,
+          sliceIndex: 0,
         }}
       />
     </>

@@ -1239,7 +1239,7 @@ async function configureFlowSettings(page, phase, aspectRatio = "9:16", duration
   if (
     phase === "images" &&
     primarySpec.matchTokens.some((tok) => labelNow.includes(tok)) &&
-    (labelNow.includes(wantAspectToken) || labelNow.includes("9:16")) &&
+    (labelNow.includes(wantAspectToken) || labelNow.includes(aspectRatio)) &&
     labelNow.includes("x1")
   ) {
     return;
@@ -3025,8 +3025,8 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
         }
         await page.mouse.move(2, 2).catch(() => {});
         await sleep(15000);
-        // Re-detect genuinely new top-leftmost portrait video card not in seenMediaUrls
-        const nextTop = await page.evaluate((knownArr) => {
+        // Re-detect genuinely new top-leftmost target-aspect video card not in seenMediaUrls
+        const nextTop = await page.evaluate(({ knownArr, isPortraitVid }) => {
           window.scrollTo(0, 0);
           const sc = document.querySelector(".cdk-virtual-scrollable.page-container");
           if (sc && sc.scrollTop > 0) sc.scrollTop = 0;
@@ -3047,7 +3047,8 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
                 const m = imgs[0] || vids[0];
                 const r = m.getBoundingClientRect();
                 const src = m.currentSrc || m.src || m.poster || "";
-                if (src && r.height > r.width * 1.1 && r.height > 100) {
+                const aspectOk = isPortraitVid ? r.height > r.width * 1.1 && r.height > 100 : r.width > r.height * 1.1 && r.width > 120;
+                if (src && aspectOk) {
                   cards.push({ src, top: r.top, left: r.left });
                 }
                 break;
@@ -3058,7 +3059,7 @@ async function renameAndDownloadCardByAsbSrc(page, newAsbSrc, renameTo, destFile
           cards.sort((a, b) => (Math.abs(a.top - b.top) > 30 ? a.top - b.top : a.left - b.left));
           const top = cards[0];
           return top && !known.has(base(top.src)) ? top.src : null;
-        }, seenMediaUrls ? Array.from(seenMediaUrls) : []).catch(() => null);
+        }, { knownArr: seenMediaUrls ? Array.from(seenMediaUrls) : [], isPortraitVid: aspectRatio === "9:16" }).catch(() => null);
         curTargetSrc = nextTop;
       } else {
         await sleep(1200);
@@ -3350,7 +3351,8 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
                   const mr = m.getBoundingClientRect();
                   const isReadyImg = m.tagName !== "IMG" || (m.complete && m.naturalWidth > 140);
                   const src = m.tagName === "IMG" ? (m.src || "") : (m.currentSrc || m.src || m.poster || "");
-                  if (mr.height > mr.width * 1.1 && mr.height > 100) {
+                  const aspectOk = isPortrait ? mr.height > mr.width * 1.1 && mr.height > 100 : mr.width > mr.height * 1.1 && mr.width > 120;
+                  if (aspectOk) {
                     portraitCards.push({
                       src,
                       isReadyImg,
@@ -3369,7 +3371,8 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             if (isVoiceCard(vidEl)) continue;
             const mr = vidEl.getBoundingClientRect();
             const src = vidEl.currentSrc || vidEl.src || vidEl.querySelector("source")?.src || vidEl.poster || "";
-            if (src && mr.height > mr.width * 1.1 && mr.height > 100) {
+            const aspectOk = isPortrait ? mr.height > mr.width * 1.1 && mr.height > 100 : mr.width > mr.height * 1.1 && mr.width > 120;
+            if (src && aspectOk) {
               if (!portraitCards.some((c) => Math.abs(c.top - mr.top) < 25 && Math.abs(c.left - mr.left) < 25)) {
                 portraitCards.push({ src, isReadyImg: true, top: mr.top, left: mr.left });
               }
@@ -3397,6 +3400,7 @@ async function executeShotOnPage(page, job, phase, destFile, aspectRatio, optCfg
             const r = img.getBoundingClientRect();
             if (r.height < 110) continue;
             if (isPortrait && (r.width > r.height * 1.05 || (img.naturalWidth > 0 && img.naturalHeight > 0 && img.naturalWidth >= img.naturalHeight))) continue;
+            if (!isPortrait && (r.height > r.width * 1.05 || (img.naturalWidth > 0 && img.naturalHeight > 0 && img.naturalHeight >= img.naturalWidth))) continue;
             if (!known.has(base(img.src)) && img.complete && img.naturalWidth > 180) {
               return { foundSrc: img.src, rejected: false };
             }
@@ -3618,7 +3622,7 @@ async function main() {
   };
   const cdpUrl = process.env.FLOW_CDP_URL || flowOpts.cdp_url || "http://127.0.0.1:9222";
   const projectUrl = cli.projectUrl || process.env.FLOW_PROJECT_URL || flowOpts.default_project_url || flowOpts.flow_url;
-  const aspectRatio = cli.aspectRatio || flowOpts.aspect_ratio || "9:16";
+  const aspectRatio = cli.aspectRatio || manifest.aspect_ratio || flowOpts.aspect_ratio || "9:16";
   cli.videoMode = String(cli.videoMode || flowOpts.default_video_mode || "frames").trim().toLowerCase();
 
   // Apply 04c Omni Credit Optimizer: filter 0-credit Motion-Still & Cached-Reuse jobs before uploading or rendering!

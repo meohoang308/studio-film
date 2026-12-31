@@ -56,17 +56,21 @@ def find_split_axis(
     return center, False, min_std
 
 
-def trim_uniform_border(panel: np.ndarray, max_trim_frac: float = 0.035) -> np.ndarray:
-    """Strips any residual solid black/white divider pixels along all 4 edges of a sliced panel."""
+def trim_uniform_border(panel: np.ndarray, max_trim_frac: float = 0.06) -> np.ndarray:
+    """Strips any residual solid/anti-aliased black/white divider lines or dark pillarboxes along all 4 edges."""
     h, w = panel.shape[:2]
     gray = cv2.cvtColor(panel, cv2.COLOR_BGR2GRAY)
     max_y = max(4, int(round(h * max_trim_frac)))
     max_x = max(4, int(round(w * max_trim_frac)))
+    max_pillar_x = max(max_x, int(round(w * 0.15)))
 
     def is_border_line(arr_1d: np.ndarray) -> bool:
         mean_v = float(arr_1d.mean())
         std_v = float(arr_1d.std())
-        return std_v < 18.0 and (mean_v < 38.0 or mean_v > 225.0)
+        return std_v < 24.0 and (mean_v < 42.0 or mean_v > 212.0)
+
+    def is_dark_pillarbox(arr_1d: np.ndarray) -> bool:
+        return float(arr_1d.mean()) < 18.0 and float(arr_1d.std()) < 12.0
 
     top = 0
     while top < max_y and is_border_line(gray[top, :]):
@@ -75,17 +79,23 @@ def trim_uniform_border(panel: np.ndarray, max_trim_frac: float = 0.035) -> np.n
     while (h - bottom) < max_y and bottom > top + 20 and is_border_line(gray[bottom - 1, :]):
         bottom -= 1
     left = 0
-    while left < max_x and is_border_line(gray[:, left]):
+    while left < max_pillar_x and ((left < max_x and is_border_line(gray[:, left])) or is_dark_pillarbox(gray[:, left])):
         left += 1
     right = w
-    while (w - right) < max_x and right > left + 20 and is_border_line(gray[:, right - 1]):
+    while (
+        (w - right) < max_pillar_x
+        and right > left + 20
+        and (((w - right) < max_x and is_border_line(gray[:, right - 1])) or is_dark_pillarbox(gray[:, right - 1]))
+    ):
         right -= 1
 
-    # Add a 1.2% clean inner safety inset so anti-aliased gutter shadows never survive
-    inset_y = max(3, int(round((bottom - top) * 0.012)))
-    inset_x = max(3, int(round((right - left) * 0.012)))
+    # Add a 2.0% clean inner safety inset so anti-aliased gutter shadows never survive
+    inset_y = max(4, int(round((bottom - top) * 0.020)))
+    inset_x = max(4, int(round((right - left) * 0.020)))
     y0, y1 = top + inset_y, bottom - inset_y
     x0, x1 = left + inset_x, right - inset_x
+    if y1 <= y0 + 20 or x1 <= x0 + 20:
+        return panel
     return panel[y0:y1, x0:x1]
 
 
@@ -124,6 +134,7 @@ def slice_grid_image(
     high_res_size: Tuple[int, int] = (1080, 1920),
     skip_existing: bool = False,
     require_divider: bool = True,
+    aspect_ratio: str = "9:16",
 ) -> List[Path]:
     img = cv2.imread(str(grid_img_path))
     if img is None:
@@ -191,10 +202,16 @@ def slice_grid_image(
                     f"Grid {grid_img_path.name} panel {sid} collapsed to invalid size ({cell_w}x{cell_h})"
                 )
             cell_aspect = cell_w / float(cell_h)
-            if not (0.42 <= cell_aspect <= 0.72):
-                raise RuntimeError(
-                    f"Grid {grid_img_path.name} panel {sid} has skewed aspect ratio ({cell_aspect:.3f}, expected ~0.5625 for 9:16)"
-                )
+            if aspect_ratio == "16:9":
+                if not (1.38 <= cell_aspect <= 2.15):
+                    raise RuntimeError(
+                        f"Grid {grid_img_path.name} panel {sid} has skewed aspect ratio ({cell_aspect:.3f}, expected ~1.778 for 16:9)"
+                    )
+            else:
+                if not (0.42 <= cell_aspect <= 0.72):
+                    raise RuntimeError(
+                        f"Grid {grid_img_path.name} panel {sid} has skewed aspect ratio ({cell_aspect:.3f}, expected ~0.5625 for 9:16)"
+                    )
             cell_std = float(cv2.cvtColor(clean_cell, cv2.COLOR_BGR2GRAY).std())
             if cell_std < 5.0:
                 raise RuntimeError(
@@ -216,10 +233,11 @@ def slice_grid_image(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Slice 2x2 or 3x3 Master Storyboard Grids into 9:16 Start-Frames")
+    parser = argparse.ArgumentParser(description="Slice 2x2 or 3x3 Master Storyboard Grids into 9:16 or 16:9 Start-Frames")
     parser.add_argument("--series", default=None)
     parser.add_argument("--episode", required=True)
     parser.add_argument("--grid-id", default=None, help="Slice a specific grid_id or all grids present in renders/grids/")
+    parser.add_argument("--aspect", choices=["9:16", "16:9"], default=None, help="Override aspect ratio (defaults to manifest aspect_ratio or 9:16)")
     parser.add_argument("--out-width", type=int, default=None, help="Override panel output width (default from studio.config.json)")
     parser.add_argument("--out-height", type=int, default=None, help="Override panel output height (default from studio.config.json)")
     parser.add_argument("--skip-existing", action="store_true", help="Do not overwrite already-existing *_start.png panels")
@@ -231,15 +249,20 @@ def main() -> None:
     cfg_out = rules.get("sliced_panel_output_size", [756, 1344])
     cfg_hi = rules.get("high_res_panel_output_size", [1080, 1920])
     require_div = bool(rules.get("require_strict_grid_dividers", True)) and not args.allow_fallback_center
-    out_size = (
-        int(args.out_width or cfg_out[0]),
-        int(args.out_height or cfg_out[1]),
-    )
-    high_res_size = (int(cfg_hi[0]), int(cfg_hi[1]))
 
     ep_dir = get_episode_dir(cfg["active_series"], args.episode)
     manifest_path = ep_dir / "flow_batches" / "master_grids_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    aspect_ratio = str(args.aspect or manifest.get("aspect_ratio") or (cfg.get("series_meta") or {}).get("aspect_ratio") or "9:16")
+    if aspect_ratio == "16:9":
+        out_size = (int(args.out_width or 1280), int(args.out_height or 720))
+        high_res_size = (1920, 1080)
+    else:
+        out_size = (
+            int(args.out_width or cfg_out[0]),
+            int(args.out_height or cfg_out[1]),
+        )
+        high_res_size = (int(cfg_hi[0]), int(cfg_hi[1]))
     grids_dir = ep_dir / "renders" / "grids"
     renders_dir = ep_dir / "renders"
 
@@ -263,6 +286,7 @@ def main() -> None:
             high_res_size=high_res_size,
             skip_existing=args.skip_existing,
             require_divider=require_div,
+            aspect_ratio=aspect_ratio,
         )
         sliced_grids += 1
     if args.grid_id and sliced_grids == 0:
